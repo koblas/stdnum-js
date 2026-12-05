@@ -72,6 +72,8 @@ const STATE_CODES: Record<string, string> = {
   '35': 'Anadaman and Nicobar Islands',
   '36': 'Telangana',
   '37': 'Andhra Pradesh (New)',
+  '38': 'Ladakh',
+  '97': 'Other Territory',
 };
 
 const VALID_STATE_CODES = Object.keys(STATE_CODES);
