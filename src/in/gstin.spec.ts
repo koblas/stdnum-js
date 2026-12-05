@@ -14,7 +14,12 @@ describe('in/gstin', () => {
     expect(result.isValid && result.compact).toEqual('27AAPFU0939F1ZV');
   });
 
-  test.each(['27AAPFU0939F1ZV', '29AAGCB7383J1Z4'])('validate:%s', value => {
+  test.each([
+    '27AAPFU0939F1ZV',
+    '29AAGCB7383J1Z4',
+    '38AAPFU0939F1ZS',
+    '97AAPFU0939F1ZO',
+  ])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.isValid).toEqual(true);
