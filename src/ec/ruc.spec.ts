@@ -27,6 +27,18 @@ describe('ec/ruc', () => {
     },
   );
 
+  // A natural-person RUC is a cedula plus an establishment number; the
+  // compact form keeps all 13 digits.
+  test.each(['1700000001001', '1700000001002', '1234567897-001'])(
+    'validate-natural-compact:%s',
+    value => {
+      const result = validate(value);
+
+      expect(result.isValid && result.compact).toEqual(value.replace('-', ''));
+      expect(result.isValid && result.isIndividual).toEqual(true);
+    },
+  );
+
   it('validate:1792060346-00', () => {
     const result = validate('1792060346-00');
 
