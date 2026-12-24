@@ -1,7 +1,11 @@
 /**
  * TIN (Taxpayer Identification Number).
  *
+ * This number consists of 9 digits. A branch code of 3 to 5 digits may follow.
+ *
  * Source
+ *   https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2036-2026%20Digest.pdf (3 and 5 digit branch codes)
+ *   https://efps.bir.gov.ph/efps-war/EFPSWeb_war/help/help1601c_v2.html (4 digit branch codes)
  *   https://orus.ph/tin-format/
  *   https://lookuptax.com/docs/tax-identification-number/philippines-tax-id-guide
  *   https://taxdo.com/resources/global-tax-id-validation-guide/philippines
@@ -19,14 +23,14 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -./,');
 }
 
-const idRegexp = /^\d{9}(\d{3})?$/;
+const idRegexp = /^\d{9}(\d{3,5})?$/;
 
 const impl: Validator = {
   name: 'Taxpayer Identification Number',
   localName: 'Taxpayer Identification Number',
   abbreviation: 'TIN',
-  examples: ['123456789', '123456789000'],
-  formats: ['nnnnnnnnn', 'nnnnnnnnnnnn'],
+  examples: ['123456789', '123456789000', '1234567890000', '12345678900000'],
+  formats: ['nnnnnnnnn', 'nnnnnnnnnnnn', 'nnnnnnnnnnnnn', 'nnnnnnnnnnnnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -51,7 +55,7 @@ const impl: Validator = {
       return { isValid: false, error };
     }
 
-    if (value.length < 9 || value.length > 12) {
+    if (value.length < 9 || value.length > 14) {
       return { isValid: false, error: new exceptions.InvalidLength() };
     }
 

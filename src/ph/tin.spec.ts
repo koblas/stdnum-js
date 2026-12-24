@@ -8,7 +8,12 @@ describe('ph/tin', () => {
     expect(result).toEqual('123456789');
   });
 
-  test.each(['123456789', '123456789000'])('validate:%s', value => {
+  test.each([
+    '123456789',
+    '123456789000',
+    '123-456-789-0000',
+    '123-456-789-00000', // sample invoice in BIR RMC 77-2024
+  ])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.isValid).toBeTruthy();
@@ -20,9 +25,12 @@ describe('ph/tin', () => {
     expect(result.error).toBeInstanceOf(InvalidFormat);
   });
 
-  test.each(['12345678', '1111111111111', '11111111'])('validate:%s', value => {
-    const result = validate(value);
+  test.each(['12345678', '111111111111111', '11111111'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.error).toBeInstanceOf(InvalidLength);
-  });
+      expect(result.error).toBeInstanceOf(InvalidLength);
+    },
+  );
 });
