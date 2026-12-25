@@ -8,6 +8,29 @@ describe('de/stnr', () => {
     expect(result).toEqual('181/815/0815 5');
   });
 
+  test.each([
+    ['181/815/08155', '181/815/0815 5'],
+    ['181/815/0815 5', '181/815/0815 5'],
+    ['93815/08152', '93/815/0815 2'],
+  ])('format:%s with separators', (value, expected) => {
+    expect(format(value)).toEqual(expected);
+  });
+
+  // The first digit of the regional number is not in the 13 digit form
+  test.each([
+    ['3048081508155', '048/815/0815 5'], // Brandenburg
+    ['2613081508153', '013/815/0815 3'], // Hessen
+    ['4079081508151', '079/815/0815 1'], // Mecklenburg-Vorpommern
+    ['1010081508182', '010/815/0818 2'], // Saarland
+    ['3201012312340', '201/123/1234 0'], // Sachsen
+    ['3101081508154', '101/815/0815 4'], // Sachsen-Anhalt
+    ['4151081508156', '151/815/0815 6'], // Thüringen
+    ['9181081508155', '181/815/0815 5'], // Bayern, no fixed digit
+    ['5133081508159', '133/8150/815 9'], // Nordrhein-Westfalen, no fixed digit
+  ])('format:%s to the regional number', (value, expected) => {
+    expect(format(value)).toEqual(expected);
+  });
+
   it('validate:10863924976', () => {
     const result = validate('10863924976');
 
