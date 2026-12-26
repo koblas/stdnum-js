@@ -77,6 +77,11 @@ function validateLocal(value: string): ValidateReturn {
     return { isValid: false, error: new exceptions.InvalidComponent() };
   }
 
+  // The number starts with the year of issuance
+  if (parseInt(front.slice(0, 4), 10) > new Date().getFullYear()) {
+    return { isValid: false, error: new exceptions.InvalidComponent() };
+  }
+
   const sum = weightedSum(front, {
     modulus: 11,
     weights: [10, 8, 6, 4, 9, 7, 5, 3, 1],
