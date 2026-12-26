@@ -42,6 +42,23 @@ describe('tw/ui', () => {
     expect(result.isValid).toEqual(false);
   });
 
+  // The format used since January 2, 2021. A800000014 is from
+  // https://github.com/doggy8088/taiwan-id-validator2, the others are made up
+  test.each(['A800000014', 'F900000011', 'Z812345672'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
+
+      expect(result.isValid && result.compact).toEqual(value);
+    },
+  );
+
+  it('validate:A800000015', () => {
+    const result = validate('A800000015');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
   test.each(['AB12345677', 'CC00151114', 'AB00501503'])('valid:', value => {
     const result = validate(value);
     expect(result.isValid).toEqual(true);
