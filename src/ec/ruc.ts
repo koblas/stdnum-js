@@ -74,7 +74,10 @@ const impl: Validator = {
         return { isValid: false, error: new exceptions.InvalidComponent() };
       }
 
-      return ci.validate(front);
+      const result = ci.validate(front);
+
+      // The compact form is the whole RUC, not just the cedula
+      return result.isValid ? { ...result, compact: value } : result;
     }
 
     if (value[2] === '6') {
