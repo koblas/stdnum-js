@@ -10,6 +10,13 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.17.7](https://github.com/koblas/stdnum-js/compare/v1.17.6...v1.17.7) (2026-12-26)
+
+
+### Bug Fixes
+
+* **sg/uen:** reject company numbers with a future year ([#294](https://github.com/koblas/stdnum-js/issues/294)) ([1d114f3](https://github.com/koblas/stdnum-js/commit/1d114f3c493f4b5b9f36cef22f22bba63d69b5ce))
+
 ## [1.17.6](https://github.com/koblas/stdnum-js/compare/v1.17.5...v1.17.6) (2026-12-26)
 
 
