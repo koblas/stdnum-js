@@ -1,5 +1,5 @@
 import { validate, format } from './uen';
-import { InvalidLength } from '../exceptions';
+import { InvalidComponent, InvalidLength } from '../exceptions';
 
 describe('sg/uen', () => {
   it('format:T01FC6132D', () => {
@@ -30,6 +30,12 @@ describe('sg/uen', () => {
     const result = validate('T01FC6132D');
 
     expect(result.isValid && result.compact).toEqual('T01FC6132D');
+  });
+
+  it('validate:997807243C issued in a future year', () => {
+    const result = validate('997807243C');
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
   });
 
   it('validate:123456', () => {
