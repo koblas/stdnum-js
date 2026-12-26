@@ -17,6 +17,7 @@
  *   https://bajajfinserv.in/insights/what-is-goods-and-service-tax-identification-number
  *   https://ddvat.gov.in/docs/List%20of%20State%20Code.pdf
  *   https://en.wikipedia.org/wiki/Goods_and_Services_Tax_(India)
+ *   https://docs.cleartax.in/cleartax-docs/e-invoicing-api/e-invoicing-api-reference/resources-and-master/state-master
  *
  * ENTITY
  */
@@ -72,6 +73,8 @@ const STATE_CODES: Record<string, string> = {
   '35': 'Anadaman and Nicobar Islands',
   '36': 'Telangana',
   '37': 'Andhra Pradesh (New)',
+  '38': 'Ladakh',
+  '97': 'Other Territory',
 };
 
 const VALID_STATE_CODES = Object.keys(STATE_CODES);

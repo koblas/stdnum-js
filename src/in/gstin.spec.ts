@@ -20,6 +20,15 @@ describe('in/gstin', () => {
     expect(result.isValid).toEqual(true);
   });
 
+  test.each([
+    ['Ladakh', '38AAPFU0939F1ZS'],
+    ['Other Territory', '97AAPFU0939F1ZO'],
+  ])('validate %s: %s', (_, value) => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
   it('validate:27AAPFU0939F1Z', () => {
     const result = validate('27AAPFU0939F1Z');
 
