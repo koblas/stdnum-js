@@ -6,6 +6,9 @@ export const banksMap: Record<
   }
 > = {
   // source: https://es.wikipedia.org/wiki/CLABE#C.C3.B3digo_de_banco (Jan 9, 2017)
+  // source: https://www.banxico.org.mx/cep-scl/listaInstituciones.do (Dec 25, 2026),
+  //   the last three digits of the institution key are the bank code
+  1: { tag: 'BANXICO', name: 'Banco de México' },
   2: { tag: 'BANAMEX', name: 'Banco Nacional de México, S.A.' },
   6: { tag: 'BANCOMEXT', name: 'Banco Nacional de Comercio Exterior' },
   9: { tag: 'BANOBRAS', name: 'Banco Nacional de Obras y Servicios Públicos' },
@@ -73,19 +76,29 @@ export const banksMap: Record<
     tag: 'BIM',
     name: 'Banco Inmobiliario Mexicano, S.A., Institución de Banca Múltiple',
   },
+  151: { tag: 'DONDE', name: 'DONDE' },
   152: {
     tag: 'BANCREA',
     name: 'Banco Bancrea, S.A., Institución de Banca Múltiple',
   },
+  154: { tag: 'BANCO COVALTO', name: 'BANCO COVALTO' },
+  155: { tag: 'ICBC', name: 'ICBC' },
   156: { tag: 'SABADELL', name: 'Banco Sabadell, S.A. I.B.M.' },
+  157: { tag: 'SHINHAN', name: 'SHINHAN' },
+  158: { tag: 'MIZUHO BANK', name: 'MIZUHO BANK' },
+  159: { tag: 'BANK OF CHINA', name: 'BANK OF CHINA' },
+  160: { tag: 'BANCO S3', name: 'BANCO S3' },
   166: {
     tag: 'BANSEFI',
     name: 'Banco del Ahorro Nacional y Servicios Financieros, S.N.C.',
   },
+  167: { tag: 'HEY BANCO', name: 'HEY BANCO' },
   168: {
     tag: 'HIPOTECARIA FEDERAL',
     name: 'Sociedad Hipotecaria Federal, S.N.C.',
   },
+  169: { tag: 'OPENBANK', name: 'OPENBANK' },
+  170: { tag: 'REVOLUT BANK', name: 'REVOLUT BANK' },
   600: { tag: 'MONEXCB', name: 'Monex Casa de Bolsa, S.A. de C.V.' },
   601: { tag: 'GBM', name: 'GBM Grupo Bursátil Mexicano, S.A. de C.V.' },
   602: { tag: 'MASARI CC.', name: 'Masari Casa de Cambio, S.A. de C.V.' },
@@ -171,13 +184,40 @@ export const banksMap: Record<
     tag: 'OPCIONES EMPRESARIALES DEL NOROESTE',
     name: 'Opciones Empresariales Del Noreste, S.A. DE C.V.',
   },
+  660: { tag: 'ALTOR', name: 'Altor' },
+  661: { tag: 'KLAR', name: 'KLAR' },
   670: {
     tag: 'LIBERTAD',
     name: 'Libertad Servicios Financieros, S.A. De C.V.',
   },
+  677: { tag: 'CAJA POP MEXICA', name: 'CAJA POP MEXICA' },
+  680: { tag: 'CRISTOBAL COLON', name: 'CRISTOBAL COLON' },
+  683: { tag: 'CAJA TELEFONIST', name: 'CAJA TELEFONIST' },
+  684: { tag: 'TRANSFER', name: 'TRANSFER' },
+  685: { tag: 'FONDO (FIRA)', name: 'FONDO (FIRA)' },
+  688: { tag: 'CREDICLUB', name: 'CREDICLUB' },
+  699: { tag: 'FONDEADORA', name: 'FONDEADORA' },
+  703: { tag: 'COBRE', name: 'COBRE' },
+  706: { tag: 'ARCUS FI', name: 'ARCUS FI' },
+  710: { tag: 'NVIO', name: 'NVIO' },
+  714: { tag: 'PPBALANCEMX', name: 'PPBALANCEMX' },
+  715: { tag: 'CASHI CUENTA', name: 'CASHI CUENTA' },
+  720: { tag: 'MEXPAGO', name: 'MexPago' },
+  721: { tag: 'ALBO', name: 'albo' },
+  722: { tag: 'MERCADO PAGO W', name: 'Mercado Pago W' },
+  723: { tag: 'CUENCA', name: 'Cuenca' },
+  725: { tag: 'COOPDESARROLLO', name: 'COOPDESARROLLO' },
+  727: { tag: 'TRANSFER DIRECT', name: 'TRANSFER DIRECT' },
+  728: { tag: 'SPIN BY OXXO', name: 'SPIN BY OXXO' },
+  729: { tag: 'DEP Y PAG DIG', name: 'Dep y Pag Dig' },
+  730: { tag: 'CLIP', name: 'Clip' },
+  732: { tag: 'PEIBO', name: 'Peibo' },
+  734: { tag: 'FINCO PAY', name: 'FINCO PAY' },
+  738: { tag: 'FINTOC', name: 'FINTOC' },
   846: { tag: 'STP', name: 'Sistema de Transferencias y Pagos STP' },
   901: { tag: 'CLS', name: 'CLS Bank International' },
   902: { tag: 'INDEVAL', name: 'SD. INDEVAL, S.A. de C.V.' },
+  903: { tag: 'CODI VALIDA', name: 'CoDi Valida' },
   999: { tag: 'N/A', name: 'N/A' },
 };
 
@@ -650,6 +690,9 @@ const citiesPairs = [
   [946, 'Nochistlán'],
   [958, 'Valparaíso'],
   [960, 'Calera de V. Rosales'],
+  // Not in the ABM list of cities: used by institutions without branches,
+  // such as Mercado Pago (722), Spin by OXXO (728) and NVIO (710)
+  [969, 'Ciudad de México'],
 ];
 
 export const cities: Record<number, string> = citiesPairs.reduce(
