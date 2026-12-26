@@ -35,15 +35,12 @@ function clean(input: string) {
   return strings.cleanUnicode(input, ' -');
 }
 
-// const OLD_FMT = /^[A-Z][ABCD]\d{8}$/;
-// const NEW_FMT = /^[A-Z][89]\d{8}$/;
-
 const impl = {
   name: 'UI Number',
   localName: '中華民國國民身分證',
   abbreviation: 'UI',
-  examples: ['AB00501503'],
-  formats: ['aannnnnnnn'],
+  examples: ['AB00501503', 'A800000014'],
+  formats: ['aannnnnnnn', 'annnnnnnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -76,7 +73,8 @@ const impl = {
     if (!strings.isalpha(issuer)) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
-    if (!/[A-D]/.test(gender)) {
+    // A-D until January 1, 2021, 8 and 9 since then
+    if (!/[A-D89]/.test(gender)) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
     if (!strings.isdigits(code)) {
