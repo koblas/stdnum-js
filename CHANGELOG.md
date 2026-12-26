@@ -10,6 +10,13 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.17.8](https://github.com/koblas/stdnum-js/compare/v1.17.7...v1.17.8) (2026-12-26)
+
+
+### Bug Fixes
+
+* **in/gstin:** accept state codes 38 (Ladakh) and 97 (Other Territory) ([#296](https://github.com/koblas/stdnum-js/issues/296)) ([1796407](https://github.com/koblas/stdnum-js/commit/17964077d4b65f73d0489a574ce268efe9bc410c))
+
 ## [1.17.7](https://github.com/koblas/stdnum-js/compare/v1.17.6...v1.17.7) (2026-12-26)
 
 
