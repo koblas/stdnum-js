@@ -5,7 +5,11 @@
  * where where the first 2 digits indicate province, followed by 8 digits and
  * a 2 digit checksum
  *
+ * The checksum is the first 10 digits modulo 97. If the 8 digits start with 0,
+ * that 0 is left out: 28 01234567 is calculated as 28 1234567.
+ *
  * Sources:
+ *   https://intervia.com/doc/validar-numeros-de-la-seguridad-social/ (checksum)
  *   https://cis.ier.hit-u.ac.jp/English/society/conference1001/delgado-paper.pdf
  *   https://www.grupoalquerque.es/ferias/2012/archivos/digitos/codigo_seguridad_social.pdf
  *
@@ -117,7 +121,8 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    if (parseInt(province + body, 10) % 97 !== parseInt(check, 10)) {
+    const front = province + body.replace(/^0/, '');
+    if (parseInt(front, 10) % 97 !== parseInt(check, 10)) {
       return { isValid: false, error: new exceptions.InvalidChecksum() };
     }
 
