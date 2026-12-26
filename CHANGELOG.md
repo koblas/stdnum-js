@@ -10,6 +10,19 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.17.6](https://github.com/koblas/stdnum-js/compare/v1.17.5...v1.17.6) (2026-12-26)
+
+
+### Bug Fixes
+
+* **al/nipt:** accept the birth months of women and foreign citizens, check the check letter ([#289](https://github.com/koblas/stdnum-js/issues/289)) ([a03cf89](https://github.com/koblas/stdnum-js/commit/a03cf899c419bc8850f3087922c0b1bd31894a83))
+* **de/stnr:** keep the first digit of the state and accept separators in format() ([#288](https://github.com/koblas/stdnum-js/issues/288)) ([3279254](https://github.com/koblas/stdnum-js/commit/3279254ddb466f117e6b6489216ee1b8694e734e))
+* **ec/ruc:** return all 13 digits as compact for natural-person RUCs ([#282](https://github.com/koblas/stdnum-js/issues/282)) ([08b55f1](https://github.com/koblas/stdnum-js/commit/08b55f179eb8562f55c6c281c20ac5ddaa142ff1))
+* **es/nss:** leave out the leading 0 of the number in the checksum ([#290](https://github.com/koblas/stdnum-js/issues/290)) ([8d55cad](https://github.com/koblas/stdnum-js/commit/8d55cadd21076ea9981e84f457605c5531e0af95))
+* **mx/clabe:** accept the banks and wallets that joined since 2017 ([#287](https://github.com/koblas/stdnum-js/issues/287)) ([f6371a6](https://github.com/koblas/stdnum-js/commit/f6371a66118df2c804038dfa860ce3f0433fbe11))
+* **ph/tin:** accept four- and five-digit branch codes ([#286](https://github.com/koblas/stdnum-js/issues/286)) ([b8cc837](https://github.com/koblas/stdnum-js/commit/b8cc8376109ed364d7c190467f96b838eb7eb24f))
+* **tw/ui:** accept the format used since 2021 ([#291](https://github.com/koblas/stdnum-js/issues/291)) ([35d04de](https://github.com/koblas/stdnum-js/commit/35d04debde613b6c48848273038f950e1815e3bb))
+
 ## [1.17.5](https://github.com/koblas/stdnum-js/compare/v1.17.4...v1.17.5) (2026-11-26)
 
 
