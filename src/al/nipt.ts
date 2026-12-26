@@ -3,9 +3,28 @@
  * NIPT (Numri i Identifikimit për Personin e Tatueshëm, Albanian VAT number)
  *
  * The Albanian NIPT is a 10-digit number with the first and last character
- * being letters.
+ * being letters. People use their personal number (NUP), which has the same
+ * structure.
+ *
+ * - Characters 1-2: the year of birth or registration. The letter is the
+ *   decade (A is 1900-1909).
+ * - Characters 3-4: the month. For people it is 1-12 for men and 51-62 for
+ *   women, or 31-42 and 81-92 if they are not Albanian citizens. For
+ *   businesses it depends on the district: 13-24 for Tirana, and other blocks
+ *   of 12 for the other districts.
+ * - Characters 5-6: the day.
+ * - Characters 7-9: a serial number.
+ * - Character 10: the check letter. python-stdnum does not check it.
  *
  * Sources:
+ *
+ * Decision 827 of 2003 of the Council of Ministers, as amended in 2019
+ * (personal numbers, with the check letter):
+ * https://qbz.gov.al/eli/vendim/2003/12/11/827
+ * https://qbz.gov.al/eli/vendim/2019/04/17/219
+ *
+ * OECD (business numbers, with the months):
+ * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Albania-TIN.pdf
  *
  * https://en.wikipedia.org/wiki/VAT_identification_number
  *
@@ -14,7 +33,7 @@
 
 import * as exceptions from '../exceptions';
 import { ValidateReturn, Validator } from '../types';
-import { strings, isValidDate } from '../util';
+import { strings, isValidDate, weightedSum } from '../util';
 
 function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   // eslint-disable-next-line prefer-const
@@ -31,6 +50,39 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   }
 
   return [value, null];
+}
+
+// Remainder 0 is W
+const CHECK_LETTERS = 'WABCDEFGHIJKLMNOPQRSTUV';
+
+// Added to the month of birth: men, women, foreign men, foreign women
+const PERSON_MONTH_OFFSETS = [0, 50, 30, 80];
+
+function personMonth(code: number): number | undefined {
+  return PERSON_MONTH_OFFSETS.map(offset => code - offset).find(
+    month => month >= 1 && month <= 12,
+  );
+}
+
+function checkLetters(value: string, isPerson: boolean): string[] {
+  const remainder = (weights: number[]) =>
+    (CHECK_LETTERS.indexOf(value[0]) +
+      weightedSum(value.slice(1, 9), { weights, modulus: 23 })) %
+    23;
+
+  const current = remainder([1, 2, 3, 4, 5, 6, 7, 8]);
+  const letters = [CHECK_LETTERS[current]];
+
+  if (current === 0) {
+    // Some business numbers (seen from 2012 on) have A here
+    letters.push('A');
+  }
+  if (isPerson) {
+    // Identity cards issued before 2010 can have a letter with these weights
+    letters.push(CHECK_LETTERS[remainder([2, 3, 4, 5, 6, 7, 8, 9])]);
+  }
+
+  return letters;
 }
 
 const impl: Validator = {
@@ -58,8 +110,7 @@ const impl: Validator = {
 
   /**
    * Check if the number is a valid Albanian NIPT number.
-   * This checks the length, formatting and other contraints. It does not check
-   * for control letter.
+   * This checks the length, formatting, date and check letter.
    */
   validate(input: string): ValidateReturn {
     const [value, error] = clean(input);
@@ -73,7 +124,7 @@ const impl: Validator = {
     if (!/^[A-M]\d{8}[A-Z]$/.test(value)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
     }
-    const [ccode, ydigit, monthDistrict, day, , check] = strings.splitAt(
+    const [ccode, ydigit, monthCode, day, , check] = strings.splitAt(
       value,
       1,
       2,
@@ -81,25 +132,25 @@ const impl: Validator = {
       6,
       9,
     );
-    const month = ((parseInt(monthDistrict, 10) - 1) % 12) + 1;
     const yearVal = ccode.charCodeAt(0) - 65;
     const year = 1900 + yearVal * 10 + parseInt(ydigit, 10);
-    if (!isValidDate(String(year), String(month), day)) {
-      return { isValid: false, error: new exceptions.InvalidComponent() };
-    }
-    if (!/^[A-Z]$/.test(check)) {
+
+    // The same code can be a person's month or a business's month
+    const code = parseInt(monthCode, 10);
+    const businessMonth = ((code - 1) % 12) + 1;
+    const birthMonth = personMonth(code);
+    if (
+      ![businessMonth, birthMonth].some(
+        month =>
+          month !== undefined && isValidDate(String(year), String(month), day),
+      )
+    ) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    // TODO: check calculation is not understood
-    // const sumValue = `${yearVal}${value.substring(1, 9)}`;
-    // const checkValue = check.charCodeAt(0) - 65;
-
-    // const sum = weightedSum(sumValue, { weights: [1], modulus: 26 });
-    // console.log(value, sumValue, sum, checkValue);
-    // if (sum !== checkValue) {
-    //   return { isValid: false, error: new exceptions.InvalidChecksum() };
-    // }
+    if (!checkLetters(value, birthMonth !== undefined).includes(check)) {
+      return { isValid: false, error: new exceptions.InvalidChecksum() };
+    }
 
     return {
       isValid: true,

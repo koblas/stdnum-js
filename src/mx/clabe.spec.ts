@@ -65,4 +65,25 @@ describe('mx/clabe', () => {
 
     expect(result.isValid && result.compact).toEqual('002010777777777770');
   });
+
+  // Banks that joined after 2017; the account numbers are made up
+  test.each([
+    ['Mercado Pago', '722969000000000018'],
+    ['Spin by OXXO', '728969000000000025'],
+    ['Klar', '661180000000000039'],
+    ['Hey Banco', '167580000000000049'],
+  ])('validate:%s:%s', (_, value) => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
+  test.each([
+    ['unknown bank', '200180000000000050'],
+    ['unknown city', '722970000000000065'],
+  ])('validate:%s:%s', (_, value) => {
+    const result = validate(value);
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
+  });
 });
