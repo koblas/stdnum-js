@@ -41,7 +41,7 @@ type Match =
 
 type MFunc = (v: string) => Match;
 
-function buildMatch(fmt: string): MFunc {
+function buildMatch(fmt: string, prefix: string): MFunc {
   const pattern = fmt.replace(/([FBUP])\1*/g, m => {
     return `(\\d{${m.length}})`;
   });
@@ -56,7 +56,7 @@ function buildMatch(fmt: string): MFunc {
 
     return {
       match: true,
-      f: m[1] ?? '',
+      f: `${prefix}${m[1] ?? ''}`,
       b: m[2] ?? '',
       u: m[3] ?? '',
       p: m[4] ?? '',
@@ -71,9 +71,13 @@ function buildMatcher(
   region: MFunc;
   country: MFunc;
 } {
+  // Some states have a fixed digit before the tax office number. It is part of
+  // the regional number, but the 13 digit form leaves it out.
+  const prefix = /^\d*/.exec(rfmt)?.[0] ?? '';
+
   return {
-    region: buildMatch(rfmt),
-    country: buildMatch(cfmt),
+    region: buildMatch(rfmt, prefix),
+    country: buildMatch(cfmt, prefix),
   };
 }
 
@@ -138,7 +142,7 @@ const impl: Validator = {
   format(input: string): string {
     const [value] = clean(input);
 
-    const match = findMatch(input);
+    const match = findMatch(value);
 
     if (!match || !match.match) {
       return value;
