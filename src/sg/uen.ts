@@ -14,7 +14,12 @@
  *   digits of the issuance year, followed by two letters representing the
  *   entity type, 4 digits and finally a check letter.
  *
+ * python-stdnum does not know the entity types EC, FS, HC, PW and VC. They are
+ * all used in the UEN register.
+ *
  * Source
+ *   https://data.gov.sg/collections/1/view (UEN register)
+ *   https://www.acra.gov.sg/how-to-guides/setting-up-a-vcc/incorporating-a-new-vcc (VC)
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Singapore-TIN.pdf
  *   https://www.uen.gov.sg/ueninternet/faces/pages/admin/aboutUEN.jspx
  *
@@ -40,13 +45,16 @@ const OTHER_UEN_ENTITY_TYPES = [
   'CS',
   'CX',
   'DP',
+  'EC',
   'FB',
   'FC',
   'FM',
   'FN',
+  'FS',
   'GA',
   'GB',
   'GS',
+  'HC',
   'HS',
   'LL',
   'LP',
@@ -61,12 +69,14 @@ const OTHER_UEN_ENTITY_TYPES = [
   'PA',
   'PB',
   'PF',
+  'PW',
   'RF',
   'RP',
   'SM',
   'SS',
   'TC',
   'TU',
+  'VC',
   'VH',
   'XL',
 ];

@@ -32,6 +32,19 @@ describe('sg/uen', () => {
     expect(result.isValid && result.compact).toEqual('T01FC6132D');
   });
 
+  // Made-up numbers with a valid check letter
+  test.each([
+    ['T20VC9999E', 'variable capital company'],
+    ['T24HC9999L', 'healthcare service provider'],
+    ['T19FS9999B', 'other financial representative office'],
+    ['T25PW9999E', 'platform work association'],
+    ['S68EC9999H', 'international education language centre'],
+  ])('validate:%s (%s)', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
   it('validate:997807243C issued in a future year', () => {
     const result = validate('997807243C');
 
