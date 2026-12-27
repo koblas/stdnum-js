@@ -1,6 +1,6 @@
 ---
 name: review-contribution
-description: Review or verify a pull request from an outside contributor to stdnum-js. Reads the diff without running it, checks each claim against official sources, tests current main, reads CI, and gives a fixed-format verdict. Use when asked to review, verify or check an external PR, or whether one is safe to merge.
+description: Review or verify a pull request from an outside contributor to stdnum-js. Reads the diff without running it, checks each claim against official sources, tests current main, reads CI, gives a fixed-format verdict and drafts a reply that thanks the contributor. Use when asked to review, verify or check an external PR, or whether one is safe to merge.
 ---
 
 # Review an outside contribution
@@ -54,7 +54,7 @@ Build an up-to-date `main` into a scratch folder and set up python-stdnum as `CL
 - Are `isIndividual`, `isCompany`, `compact()` and `format()` still right?
 - Do the tests cover both sides of the rule, including what must still fail?
 - Are the fixtures official specimens or made up? If one may be a real person's number, that blocks the merge. Don't repeat the number in the report.
-- Are the sources in the doc comment, with any deliberate difference from python-stdnum? Is that difference noted on issue #91?
+- Are the sources in the doc comment, with any deliberate difference from python-stdnum? Is that difference listed in `DIFFERENCES.md`, with what the PR couldn't verify?
 - Is it one fix, with a Conventional Commit title?
 
 ## 5. Read CI
@@ -102,6 +102,10 @@ PR <link>, commit <short sha>. Contributor's code was read, not run.
 ### Separate from this PR
 
 - <Existing bugs found on the way.>
+
+### Reply to the contributor
+
+<The draft from step 7.>
 ```
 
 Choosing the verdict:
@@ -113,4 +117,33 @@ Choosing the verdict:
 
 Only list problems you can show with an input, a source or a rule in `CLAUDE.md`. Existing bugs go under "Separate from this PR" and never hold up the contributor; offer to open an issue or a follow-up fix.
 
-If asked to post the review, draft it for the contributor first: thank them, put required changes before optional ones, and link the sources.
+## 7. Write to the contributor
+
+Every review ends with a draft reply, whatever the verdict. Someone gave their time to fix this library, and many are here for the first time. Check `author_association`: welcome a `FIRST_TIME_CONTRIBUTOR` or `FIRST_TIMER`.
+
+- **Start with a specific thank-you.** Name what they did well: the source they found, a clear description, tests that fail without the fix. If the line would fit any PR, rewrite it. Don't praise what isn't true.
+- **All good:** say what was checked and confirmed. Keep it to a few sentences and don't invent small complaints.
+- **Changes needed:** give the required ones first, each with the reason, an example input and a suggested fix. Mark the rest as optional. Talk about the code, not the person, and ask when the intent isn't clear.
+- **Not merging:** explain why, with the source, and say what would change the answer.
+- **Can't tell yet:** say what is missing, and whether they can help or only need to wait.
+- **Small leftovers**, such as a missing `DIFFERENCES.md` entry or formatting: suggest that the maintainer offers to do them, so that a good fix isn't held up.
+- Write in plain, friendly words. Many contributors don't have English as a first language. Leave out internal labels such as the verdict names.
+- Don't promise a merge or a release date that the maintainer hasn't agreed to.
+
+**Show the draft and ask before posting.** It speaks for the maintainer. Once they agree, post that text. Approve or merge only if they asked for that too.
+
+```bash
+gh api repos/koblas/stdnum-js/issues/<n>/comments -F body=@"$TMPDIR/reply.md"
+```
+
+Example when all is good:
+
+> Thank you for this, and welcome! Linking the registry's own announcement made it easy to check: the new rule, the date and all six test numbers match, and the tests fail without your fix, as they should.
+
+Example when changes are needed:
+
+> Thank you for tracking this down. You're right that the 2026 rule isn't handled, and the source you linked confirms it.
+>
+> One thing needs to change first: numbers whose check digit is 0 are now rejected, because `11 - sum` gives 11 when `sum` is 0. `((11 - sum) % 11) % 10` fixes it. Could you also add a test for that case?
+>
+> Optional: the source link would be useful in the doc comment too.
