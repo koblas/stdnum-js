@@ -10,6 +10,31 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.18.0](https://github.com/koblas/stdnum-js/compare/v1.17.8...v1.18.0) (2026-12-27)
+
+
+### Features
+
+* add be/eid, es/cae, jp/in_, nl/identiteitskaartnummer, ru/ogrn and si/maticna ([#310](https://github.com/koblas/stdnum-js/issues/310)) ([d2cef69](https://github.com/koblas/stdnum-js/commit/d2cef69b1592724ce3b2a12ed195d4f69a3062ea))
+* add be/ogm_vcs, de/leitweg, eu/excise, fr/rcs and sn/ninea ([#309](https://github.com/koblas/stdnum-js/issues/309)) ([422bf8f](https://github.com/koblas/stdnum-js/commit/422bf8ff2fc55e7fca1b36329ee477a3ff84a7ed))
+* add gb/nhs, ch/esr, eu/eic and eu/nace ([#314](https://github.com/koblas/stdnum-js/issues/314)) ([e5cc301](https://github.com/koblas/stdnum-js/commit/e5cc301f081213620023fbcbaf2d437f132d3fc4))
+* add gb/sedol, gb/upn, es/ccc and es/cups ([#315](https://github.com/koblas/stdnum-js/issues/315)) ([9aaee6e](https://github.com/koblas/stdnum-js/commit/9aaee6e094b14e0a0808eafa7a01aad3e5079aa6))
+* add sk/ico, om/vat, ir/kodemelli and gen/upi ([#307](https://github.com/koblas/stdnum-js/issues/307)) ([e433b9b](https://github.com/koblas/stdnum-js/commit/e433b9bc752ac0dbffe583e922d16306bb031d9c))
+* add the last 18 validators from python-stdnum ([#317](https://github.com/koblas/stdnum-js/issues/317)) ([1a323bf](https://github.com/koblas/stdnum-js/commit/1a323bf810fb2324189525f84ade53ade181127b))
+* add us/rtn, cz/bankaccount, es/referenciacatastral and de/wkn ([#316](https://github.com/koblas/stdnum-js/issues/316)) ([f060a05](https://github.com/koblas/stdnum-js/commit/f060a0534769c16f3cdbff35d14f3c033e54571f))
+
+
+### Bug Fixes
+
+* **fi/hetu:** reject individual numbers 900 to 999 ([#312](https://github.com/koblas/stdnum-js/issues/312)) ([c8aea49](https://github.com/koblas/stdnum-js/commit/c8aea493e464c367d4a86d818cd121e33316c584))
+* **is/kennitala:** accept personal numbers without a check digit ([#301](https://github.com/koblas/stdnum-js/issues/301)) ([43ba477](https://github.com/koblas/stdnum-js/commit/43ba4772719eea221c98a86883d57e6a72c00194))
+* **is/kennitala:** accept system IDs starting with 8 or 9 ([#305](https://github.com/koblas/stdnum-js/issues/305)) ([a2cbf75](https://github.com/koblas/stdnum-js/commit/a2cbf75105ab6ffee75272b371abe1a15a6fa7ef))
+* **nl/passport:** reject the letter O ([#311](https://github.com/koblas/stdnum-js/issues/311)) ([1352b68](https://github.com/koblas/stdnum-js/commit/1352b68d2bc9486984720a4344f707a859a64aff))
+* **us/ssn:** correct the list of known sample numbers ([#319](https://github.com/koblas/stdnum-js/issues/319)) ([9cdc7a7](https://github.com/koblas/stdnum-js/commit/9cdc7a7c8f9beeeadd35c519838c3399b8f881cd))
+* **us/ssn:** reject serial number 0000 ([#318](https://github.com/koblas/stdnum-js/issues/318)) ([a47991b](https://github.com/koblas/stdnum-js/commit/a47991bb5e2ae0209ebe420c112a05d84735eb57))
+* **util:** ignore line breaks and spaces around a number ([#306](https://github.com/koblas/stdnum-js/issues/306)) ([b17fe72](https://github.com/koblas/stdnum-js/commit/b17fe72be91065a19ea0e275dae0db16880981a6))
+* **vn/mst:** accept 12 digit personal identification numbers ([#308](https://github.com/koblas/stdnum-js/issues/308)) ([3c2b902](https://github.com/koblas/stdnum-js/commit/3c2b902fa7e2c4b62568ab76112834ba81ff42ef))
+
 ## [1.17.8](https://github.com/koblas/stdnum-js/compare/v1.17.7...v1.17.8) (2026-12-27)
 
 
