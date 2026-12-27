@@ -7,10 +7,17 @@
  * check digit. Area 000, 666 and 900-999, group 00 and serial 0000 are never
  * assigned.
  *
+ * Placeholders such as 111-11-1111 and numbers from sample cards and
+ * advertising are rejected too. python-stdnum accepts most of these, see
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
  * Sources:
  *    https://en.wikipedia.org/wiki/Social_Security_number
  *    https://www.ssa.gov/employer/verifySSN.htm
  *    https://secure.ssa.gov/poms.nsf/lnx/0110201035 (never assigned)
+ *    https://www.hud.gov/sites/documents/43301x62hsgh.pdf (sample cards)
+ *    https://www.hud.gov/sites/dfiles/PIH/documents/50058errorcodes.pdf
+ *      (placeholders)
  *
  * INDIVIDUAL
  */
@@ -20,6 +27,7 @@ import { strings } from '../util';
 import { Validator, ValidateReturn } from '../types';
 
 const invalidSSN = [
+  // Placeholders
   '111111111',
   '222222222',
   '333333333',
@@ -27,13 +35,10 @@ const invalidSSN = [
   '555555555',
   '777777777',
   '888888888',
-  '999999999',
-  '123123123',
-  '999999999',
-  // Used in Advertising and known "invalid"
-  '002281852',
+  // Printed on sample cards or used in advertising
+  '022281852',
   '042103580',
-  '062360749',
+  '062360794',
   '078051120',
   '095073645',
   '128036045',
@@ -46,7 +51,6 @@ const invalidSSN = [
   '165247999',
   '189092294',
   '212097694',
-  '212099999',
   '219099999',
   '306302348',
   '308125070',

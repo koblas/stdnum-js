@@ -43,4 +43,23 @@ describe('us/ssn', () => {
       expect(validate(value).isValid).toBe(true);
     },
   );
+
+  // Placeholders, sample cards and advertising
+  it.each([
+    '111-11-1111',
+    '078-05-1120',
+    '219-09-9999',
+    '022-28-1852',
+    '062-36-0794',
+  ])('rejects %s', value => {
+    expect(validate(value).error).toBeInstanceOf(InvalidComponent);
+  });
+
+  // Copying errors for the numbers above, and one without a source
+  it.each(['002-28-1852', '062-36-0749', '212-09-9999', '123-12-3123'])(
+    'accepts %s',
+    value => {
+      expect(validate(value).isValid).toBe(true);
+    },
+  );
 });

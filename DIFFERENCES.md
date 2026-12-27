@@ -371,12 +371,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Why:** the other series are reserved, so no bank has such a number.
 - **Source:** American Bankers Association, [routing number policy](https://www.aba.com/news-research/analysis-guides/routing-number-policy-procedures).
 
-### `us/ssn`: separators can be anywhere
+### `us/ssn`: known sample numbers are rejected, and separators can be anywhere
 
-- **Here:** dashes and spaces are removed wherever they are.
-- **python-stdnum:** allows dashes only in the standard places.
-- **Why:** every validator in this library handles separators this way.
-- **Source:** none. This is about how input is handled, not about the number.
+- **Here:** 28 specific numbers are rejected: nine equal digits, such as 111-11-1111, and numbers that were printed on sample cards or used in advertising. Dashes and spaces are removed wherever they are.
+- **python-stdnum:** rejects only three of them: 078-05-1120, 219-09-9999 and 457-55-5462. It allows dashes only in the standard places.
+- **Why:** people copy these numbers from cards and forms. Every validator in this library handles separators this way.
+- **Source:** the US housing department (HUD), for the [sample cards](https://www.hud.gov/sites/documents/43301x62hsgh.pdf) and the [equal digits](https://www.hud.gov/sites/dfiles/PIH/documents/50058errorcodes.pdf).
+- **Not verified:** HUD lists 219-09-9998. That may be a mistake for 219-09-9999, which the Social Security Administration's history page gives, so only 219-09-9999 is rejected. The history page could only be read as a search result. No official source was found for 457-55-5462.
 
 ### `us/tin`: the rules of the separate US validators apply
 
