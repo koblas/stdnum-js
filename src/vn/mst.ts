@@ -20,12 +20,29 @@
  * indicating branches of the enterprise. These digits are usually
  * separated from the first ten digits using a dash (-)
  *
+ * Since 1 July 2025 the tax number of individuals, households and household
+ * businesses is the 12 digit personal identification number (số định danh cá
+ * nhân) of the individual or the head of the household or business. People who
+ * have none, such as foreigners, still get a 10 digit number.
+ *
+ * Its digits are the province or country where the birth was registered (3),
+ * the century and sex (1: 0 and 1 for 1900-1999, 2 and 3 for 2000-2099, and so
+ * on), the year of birth (2) and a random number (6). There is no check digit.
+ * The layout comes from Decree 137/2015, repealed in 2024. No newer rule
+ * defines it.
+ *
  * Source
+ *   https://english.luatvietnam.vn/law-on-tax-administration-no-108-2025-qh15-dated-december-10-2025-of-the-national-assembly-421539-doc1.html (Article 11)
+ *   https://en.baochinhphu.vn/id-numbers-to-be-used-as-personal-tax-code-from-july-2025-111241230102120542.htm
+ *   https://luatvietnam.vn/tin-phap-luat/y-nghia-12-chu-so-tren-the-can-cuoc-cong-dan-230-17670-article.html (the 12 digits)
  *   https://vi.wikipedia.org/wiki/Thuế_Việt_Nam#Mã_số_thuế_(MST)_của_doanh_nghiệp
  *   https://easyinvoice.vn/ma-so-thue/
  *   https://ub.com.vn/threads/huong-dan-tra-cuu-ma-so-thue-doanh-nghiep-moi-nhat.261393/
  *
- * /ENTITY
+ * Differs from python-stdnum, which only accepts 10 and 13 digits. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -41,8 +58,8 @@ const impl: Validator = {
   name: 'Vietnamese Tax Number',
   localName: 'Mã số thuế',
   abbreviation: 'MST',
-  examples: ['0100112437', '0312687878001'],
-  formats: ['nnnnnnnnnn', 'nnnnnnnnnn-nnn'],
+  examples: ['0100112437', '0312687878001', '001000012345'],
+  formats: ['nnnnnnnnnn', 'nnnnnnnnnn-nnn', 'nnnnnnnnnnnn'],
   compact(input: string): string {
     const [value, err] = clean(input);
 
@@ -56,6 +73,10 @@ const impl: Validator = {
   format(input: string): string {
     const [value] = clean(input);
 
+    if (value.length === 12) {
+      return value;
+    }
+
     return strings.splitAt(value, 10).join('-');
   },
 
@@ -65,12 +86,28 @@ const impl: Validator = {
     if (error) {
       return { isValid: false, error };
     }
-    if (value.length !== 10 && value.length !== 13) {
+    if (![10, 12, 13].includes(value.length)) {
       return { isValid: false, error: new exceptions.InvalidLength() };
     }
     if (!strings.isdigits(value)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
     }
+
+    if (value.length === 12) {
+      const century = 19 + Math.floor(Number(value[3]) / 2);
+
+      if (Number(`${century}${value.slice(4, 6)}`) > new Date().getFullYear()) {
+        return { isValid: false, error: new exceptions.InvalidComponent() };
+      }
+
+      return {
+        isValid: true,
+        compact: value,
+        isIndividual: true,
+        isCompany: false,
+      };
+    }
+
     const [province, sequence, check, suffix] = strings.splitAt(
       value,
       2,
