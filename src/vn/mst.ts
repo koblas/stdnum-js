@@ -28,6 +28,8 @@
  * Its digits are the province or country where the birth was registered (3),
  * the century and sex (1: 0 and 1 for 1900-1999, 2 and 3 for 2000-2099, and so
  * on), the year of birth (2) and a random number (6). There is no check digit.
+ * The layout comes from Decree 137/2015, repealed in 2024. No newer rule
+ * defines it.
  *
  * Source
  *   https://english.luatvietnam.vn/law-on-tax-administration-no-108-2025-qh15-dated-december-10-2025-of-the-national-assembly-421539-doc1.html (Article 11)
