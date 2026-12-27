@@ -35,6 +35,16 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** none. It follows from what the field means.
 - **Details:** [#230](https://github.com/koblas/stdnum-js/pull/230)
 
+### Check digits 00, 01 and 99 are rejected in IBANs and creditor identifiers
+
+Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
+
+- **Here:** the check digits must equal 98 minus the remainder, so they are always 02 to 98. For `me/iban` this also goes for the national check digits.
+- **python-stdnum:** tests whether the remainder is 1, which also accepts 00, 01 and 99. It also accepts a letter in the place of a check digit.
+- **Why:** the formula can't produce those values.
+- **Source:** ISO 7064 Mod 97, 10. Apache Commons Validator [rejects the same three values](https://github.com/apache/commons-validator/blob/master/src/main/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigit.java).
+- **Not verified:** the text of ISO 7064 and ISO 13616 could not be opened.
+
 ## By validator
 
 ### `al/nipt`: the date and the check letter are verified
@@ -53,6 +63,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Why:** this library converts all input to upper case.
 - **Source:** none. This is about how input is handled, not about the number.
 
+### `at/postleitzahl`: any code from 1000 to 9999 is accepted
+
+- **Here:** the code must have 4 digits and can't start with 0. Whether it is in use isn't checked, and spaces inside the code are ignored.
+- **python-stdnum:** the code must be in a stored list of 2,234 codes.
+- **Why:** the list goes out of date and would then reject real codes. It also leaves out special codes such as 1400 (United Nations) and 1136 (ORF).
+- **Source:** the regulator's [list of postal codes](https://data.rtr.at/api/v1/tables/plz.json), in which every code fits this rule, and [Wikipedia](https://en.wikipedia.org/wiki/Postal_codes_in_Austria) for the first digit and the special codes.
+- **Not verified:** no official page was found for the first digit or for the two special codes.
+
 ### `be/bis`: a day past the end of a known month is rejected
 
 - **Here:** day `00` means that the day is unknown. A day such as 30 February is rejected.
@@ -60,6 +78,13 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Why:** same rule as `be/nn`.
 - **Source:** see `be/nn`.
 - **Details:** [#229](https://github.com/koblas/stdnum-js/pull/229)
+
+### `be/iban`: the bank code is not looked up
+
+- **Here:** any 3 digits are accepted as the bank code.
+- **python-stdnum:** rejects codes that are not in its copy of the National Bank of Belgium's list.
+- **Why:** the list changes. The bank's list of 11 December 2026 has five Belgian bank codes that are missing from the copy of January 2026: 128, 167, 606, 875 and 919.
+- **Source:** the [bank identification codes](https://www.nbb.be/en/payment-systems/payment-standards/bank-identification-codes) of the National Bank of Belgium.
 
 ### `be/nn`: a day past the end of a known month is rejected
 
@@ -108,6 +133,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** [domzo13.cz: Rodná čísla](https://www.domzo13.cz/sw/evok/help/born_numbers.html), which python-stdnum cites too.
 - **Not verified:** the same page says a few later numbers of this kind may exist. They would be rejected here.
 
+### `de/handelsregisternummer`: the court is not checked, and GsR is accepted
+
+- **Here:** any court name is accepted, also with "Amtsgericht" or "AG" in front, and `GsR` is a valid register. The compact form is upper case and keeps the court as written, so `Berlin` and `Berlin (Charlottenburg)` give different results. A court name with a digit in it is rejected.
+- **python-stdnum:** accepts only courts from a list and returns the name in that list. It rejects `GsR`.
+- **Why:** the list lacks courts and spellings such as Halle (Saale), Karlsruhe and Freiburg im Breisgau, and registers keep moving between courts. GsR is the register for civil law partnerships (eGbR), open since 1 January 2024.
+- **Source:** the official [list of courts](https://www.xrepository.de/details/urn:xoev-de:xjustiz:codeliste:gds.gerichte), version 3.7. All 1,191 local courts in it, 422 of them closed, are accepted here. For GsR, the [Gesellschaftsregisterverordnung, annex 1](https://www.gesetze-im-internet.de/gesrv/anlage_1.html).
+- **Not verified:** the annex could not be opened. The list of courts doesn't say which ones keep a register. The limits of 6 digits and 3 letters come from python-stdnum.
+
 ### `de/leitweg`: an empty middle part is rejected
 
 - **Here:** `991--35` is invalid.
@@ -139,6 +172,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** the [OECD sheet for Spain](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/SPAIN-TIN.pdf), as cited in the module.
 - **Not verified:** the sheet was not opened when this entry was written.
 
+### `eu/at_02`: the length and the format are checked
+
+- **Here:** the number must have 8 to 35 characters: two letters, two digits, a business code of 3 and a national identifier of 1 to 28.
+- **python-stdnum:** checks only the characters and the check digits, so it accepts `0001`.
+- **Why:** the standard below sets the parts and the maximum of 35.
+- **Source:** Spanish banking standard [19.14](https://www.caixabank.cat/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/Cuaderno19_14_Febrero2014.pdf), section 3.2.2.
+- **Not verified:** the European [EPC262-08](https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/creditor-identifier-overview) could not be opened. The national identifier's own rules differ by country and are not checked.
+
 ### `eu/eic`: the letter for the kind of object is checked
 
 - **Here:** the third character must be A, T, V, W, X, Y or Z.
@@ -161,6 +202,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Why:** revision 2.1 is the current one, and `validate()` takes no options here.
 - **Source:** [Regulation (EC) No 1893/2006](https://eur-lex.europa.eu/eli/reg/2006/1893/2025-01-01/eng), as amended by Regulation (EU) 2023/137.
 - **Not verified:** the regulation could not be opened. The codes come from [Eurostat's manual](https://www.cso.ie/en/media/csoie/methods/cars/NACE_Rev._2.1_Manual_and_Guidelines.pdf) and match python-stdnum's list.
+
+### `fi/associationid`: numbers below 100 are not checked against a list
+
+- **Here:** any number from 1 to 999999 is accepted. A value of only zeros is rejected.
+- **python-stdnum:** accepts only 42 of the numbers from 1 to 99, and accepts `000` to `000000`.
+- **Why:** the list holds the short numbers that were registered in 2015. It is not a rule about the format, and it rejects numbers of associations that had left the register by then.
+- **Source:** none for the list. The [commit that added it](https://github.com/arthurdejong/python-stdnum/commit/db24746) calls it a whitelist of registered short numbers. The [Finnish Patent and Registration Office](https://www.prh.fi/en/companiesandorganisations/yhdistysrekisteri/business_id.html) stopped using the numbers on 18 September 2019.
+- **Not verified:** no official source was found for the length of 1 to 6 digits or for the first number being 1.
 
 ### `fr/rcs`: cities with spaces and the letters C and D are accepted
 
@@ -221,6 +270,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Not verified:** the Minister of Justice's rule for alien registration numbers, which isn't public.
 - **Details:** [#202](https://github.com/koblas/stdnum-js/pull/202), [#256](https://github.com/koblas/stdnum-js/pull/256)
 
+### `nl/postcode`: 0001 to 0999 are accepted
+
+- **Here:** the numbers 0001 to 0999 are valid. The compact form has no space.
+- **python-stdnum:** accepts only 1000 to 9999, and returns the code with a space.
+- **Why:** in 2025 this range was set aside for Bonaire, Sint Eustatius and Saba, which were expected to start using it from the end of 2026.
+- **Source:** [Staatscourant 2025, 13802](https://zoek.officielebekendmakingen.nl/stcrt-2025-13802.pdf), article 2.
+- **Not verified:** whether the codes are in use yet. No official page was found for the letters SA, SD and SS.
+
 ### `nz/bank`: branches are checked against allocated ranges
 
 - **Here:** any branch inside a bank's allocated range is accepted.
@@ -279,12 +336,33 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** the [Fiscal Information Agency](https://www.fia.gov.tw/singlehtml/3?cntId=c4d9cff38c8642ef8872774ee9987283), as cited in the module.
 - **Not verified:** the page was not opened when this entry was written.
 
+### `us/atin`: the 9 and the 93 are checked, and separators can be anywhere
+
+- **Here:** the first digit must be 9, and the fourth and fifth digits must be 93. Dashes and spaces are removed wherever they are.
+- **python-stdnum:** accepts any nine digits, with a dash only in the standard places.
+- **Why:** the IRS issues ATINs only in the form 9NN-93-NNNN. Every validator in this library handles separators this way.
+- **Source:** [Internal Revenue Manual 3.13.40](https://www.irs.gov/irm/part3/irm_03-013-040).
+
 ### `us/ein`: separators can be anywhere
 
 - **Here:** dashes and spaces are removed wherever they are.
 - **python-stdnum:** allows a dash only in the standard place.
 - **Why:** every validator in this library handles separators this way.
 - **Source:** none. This is about how input is handled, not about the number.
+
+### `us/itin`: 50 to 65 is allowed, and separators can be anywhere
+
+- **Here:** the fourth and fifth digits can also be 50 to 65. Dashes and spaces are removed wherever they are.
+- **python-stdnum:** allows only 70 to 88, 90 to 92 and 94 to 99, and a dash only in the standard places.
+- **Why:** the IRS also issues numbers with 50 to 65. Every validator in this library handles separators this way.
+- **Source:** [IRS Publication 4757](https://www.irs.gov/pub/irs-pdf/p4757.pdf) and [Internal Revenue Manual 3.21.263](https://www.irs.gov/irm/part3/irm_03-021-263r).
+
+### `us/ptin`: all zeros and all nines are rejected
+
+- **Here:** P00000000 and P99999999 are rejected. Spaces are removed wherever they are.
+- **python-stdnum:** accepts both numbers, and allows no space inside a number.
+- **Why:** the valid range is P00000001 to P99999998. Every validator in this library handles separators this way.
+- **Source:** [Internal Revenue Manual 3.12.220](https://www.irs.gov/irm/part3/irm_03-012-220r).
 
 ### `us/rtn`: the first two digits are checked
 
@@ -299,6 +377,13 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **python-stdnum:** allows dashes only in the standard places.
 - **Why:** every validator in this library handles separators this way.
 - **Source:** none. This is about how input is handled, not about the number.
+
+### `us/tin`: the rules of the separate US validators apply
+
+- **Here:** a number must be valid for `us/ssn`, `us/itin`, `us/atin`, `us/ein` or `us/ptin`. Dashes and spaces are removed wherever they are, so 07-3456789 is read as an SSN.
+- **python-stdnum:** accepts any nine digits, because its ATIN check does, with a dash only in the standard places. Its `format()` tries ATIN last, after EIN.
+- **Why:** it follows from the entries for those validators. The compact form doesn't say which kind a number is, so `format()` prefers the form for a person.
+- **Source:** see the entries for `us/atin`, `us/itin` and `us/ptin`.
 
 ### `vn/mst`: numbers starting with 00 are rejected
 

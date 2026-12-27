@@ -534,7 +534,7 @@ export const personValidators: Record<string, Validator[]> = {
   TW: [TW.ubn],
   TZ: [TZ.nid],
   UA: [UA.rntrc],
-  US: [US.ssn],
+  US: [US.ssn, US.itin],
   UY: [UY.nie, UY.cedula],
   VN: [VN.mst],
   ZA: [ZA.tin, ZA.idnr],

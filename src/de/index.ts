@@ -1,3 +1,4 @@
+export * as handelsregisternummer from './handelsregisternummer';
 export * as idnr from './idnr';
 export * as leitweg from './leitweg';
 export * as pwnr from './pwnr';
