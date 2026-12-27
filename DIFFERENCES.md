@@ -352,6 +352,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Not verified:** the uen.gov.sg page that should list the types. EC rests on a single registered entity.
 - **Details:** [#298](https://github.com/koblas/stdnum-js/pull/298)
 
+### `sv/nit`: DUI numbers are accepted
+
+- **Here:** the number of the ID card (DUI, 8 digits and a check digit) is valid, as the number of an individual. The 14 digit NIT is checked as before.
+- **python-stdnum:** accepts only the 14 digit NIT.
+- **Why:** since a reform of November 2021 adult Salvadorans have one number for both documents. Companies, minors and foreigners keep the 14 digits.
+- **Source:** the [parliament](https://www.asamblea.gob.sv/node/11734) for the reform, and the [Supreme Court](https://www.csj.gob.sv/wp-content/uploads/2022/03/09.03.2022-Indicaciones-relativas-a-la-homologacion-del-DUI-y-NIT-boletin-01.pdf) for who keeps the 14 digits.
+- **Not verified:** an official page for the check digit of the DUI. The rule is from a [forum post](https://www.svcommunity.org/forum/programacioacuten/como-calcular-digito-verificador-del-dui-y-nit/msg951882/#msg951882), like the one for the NIT.
+
 ### `tw/ubn`: the check sum must be divisible by 5
 
 - **Here:** a weighted sum divisible by 5 is valid.
