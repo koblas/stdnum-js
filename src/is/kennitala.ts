@@ -15,7 +15,8 @@
  *
  * Differs from python-stdnum: since 14 December 2026 personal kennitalas are
  * issued without a calculated check digit, so the check digit is only verified
- * for organisations (first digit 4 to 7).
+ * for organisations (first digit 4 to 7). See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * PERSON/ENTITY
  */
