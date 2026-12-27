@@ -101,6 +101,13 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** [domzo13.cz: Rodná čísla](https://www.domzo13.cz/sw/evok/help/born_numbers.html), which python-stdnum cites too.
 - **Not verified:** the same page says a few later numbers of this kind may exist. They would be rejected here.
 
+### `de/leitweg`: an empty middle part is rejected
+
+- **Here:** `991--35` is invalid.
+- **python-stdnum:** accepts it when the check digits match.
+- **Why:** the hyphen before the middle part is only used when there is a middle part.
+- **Source:** [Leitweg-ID format specification 2.0.2](https://e-rechnung.service.rlp.de/fileadmin/zre-upload.rlp.de/allgemeine_Dokumente/Leitweg-ID-Formatspezifikation-v2-0-2.pdf), table 1, element 5.
+
 ### `ec/ruc`: company numbers have no check digit
 
 - **Here:** when the third digit is 6 or 9, only the length, the province and the establishment number are checked.
@@ -116,6 +123,22 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Why:** these numbers take the place of a DNI for people who don't have one.
 - **Source:** the [OECD sheet for Spain](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/SPAIN-TIN.pdf), as cited in the module.
 - **Not verified:** the sheet was not opened when this entry was written.
+
+### `eu/excise`: 13 characters are required, and only the format is checked
+
+- **Here:** the number must have a country code and 11 letters or digits. `EL` is accepted for Greece as well as `GR`. French numbers get no extra checks.
+- **python-stdnum:** pads short numbers with zeros, so a cut-off number is valid. It accepts any characters after the country code, rejects `EL`, and requires French numbers to start with `FR0` and have the letter E, N, C or B in ninth place.
+- **Why:** a number with missing characters should be rejected. The French rule rejects numbers that French customs uses in its own examples, such as `FR099515A0011`, and customs says that new numbers start with `FR1`. That is also why `fr/accise` wasn't ported.
+- **Source:** French customs' [DTI+ error guide](https://www.douane.gouv.fr/sites/default/files/uploads/files/2025/Guide%20explicatif%20des%20principales%20erreurs%20en%20DTI%2B.pdf) (2025), and the Irish [EMCS trader guide](https://www.revenue.ie/en/online-services/support/documents/emcs/technical-information/emcs-trader-guide.pdf) for `EL`.
+- **Not verified:** the EMCS trader guide was read only as a search result. It speaks of country codes in general, so `GR` is still accepted.
+
+### `fr/rcs`: cities with spaces and the letters C and D are accepted
+
+- **Here:** `RCS Le Mans B ...` is valid, the letter can be A, B, C or D, and the compact form is upper case.
+- **python-stdnum:** rejects cities with a space and the letters C and D, and keeps the case of the city.
+- **Why:** several registries are in cities with a space in the name, and civil companies are registered under D.
+- **Source:** the Paris commercial court registry's [list for civil companies](https://greffe-tc-paris.fr/procedure_sheet_download/mentionsrcsimmatsc), which calls their register "RCS D".
+- **Not verified:** that page was read only as a search result. No source was found for C (economic interest groups).
 
 ### `id/nik`: current province codes are used
 

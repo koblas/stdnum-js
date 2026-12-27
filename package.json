@@ -297,6 +297,12 @@
       "import": "./lib/esm/et/index.js",
       "default": "./lib/cjs/et/index.js"
     },
+    "./eu": {
+      "types": "./lib/esm/eu/index.d.ts",
+      "node": "./lib/cjs/eu/index.js",
+      "import": "./lib/esm/eu/index.js",
+      "default": "./lib/cjs/eu/index.js"
+    },
     "./fi": {
       "types": "./lib/esm/fi/index.d.ts",
       "node": "./lib/cjs/fi/index.js",

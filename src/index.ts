@@ -44,6 +44,7 @@ import * as EE from './ee';
 import * as EG from './eg';
 import * as ES from './es';
 import * as ET from './et';
+import * as EU from './eu';
 import * as FI from './fi';
 import * as FJ from './fj';
 import * as FO from './fo';
@@ -195,6 +196,7 @@ export {
   EG,
   ES,
   ET,
+  EU,
   FI,
   FJ,
   FO,
@@ -341,6 +343,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
   EG,
   ES,
   ET,
+  EU,
   FI,
   FJ,
   FO,
@@ -574,7 +577,7 @@ export const entityValidators: Record<string, Validator[]> = {
   ES: [ES.cif],
   FI: [FI.alv, FI.ytunnus],
   FJ: [FJ.tin],
-  FR: [FR.siren, FR.siret, FR.tva],
+  FR: [FR.rcs, FR.siren, FR.siret, FR.tva],
   GB: [GB.vat],
   GD: [GD.tin],
   GE: [GE.tin],
@@ -620,6 +623,7 @@ export const entityValidators: Record<string, Validator[]> = {
   SI: [SI.ddv],
   SK: [SK.dph, SK.ico],
   SM: [SM.coe],
+  SN: [SN.ninea],
   SV: [SV.nit],
   TR: [TR.vkn],
   TT: [TT.nid],
