@@ -6,8 +6,16 @@
  * calculation details and https://tarkistusmerkit.teppovuori.fi/tarkmerk.htm#hetu1
  * for historical details.
  *
+ * Individual numbers run from 002 to 899. Numbers from 900 to 999 are used for
+ * test data and temporary codes, which aren't real identity codes, so they are
+ * rejected.
+ *
  * Birth dates in the future are rejected; python-stdnum only checks that the
  * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
+ * Source
+ *   https://dvv.fi/en/personal-identity-code
+ *   https://vero.fi/en/positivecreditregister/for-software-developers/stakeholder-testing/instructions-on-the-anonymisation-of-test-data
  *
  * PERSON
  */
@@ -95,8 +103,10 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    // For historical reasons individual numbers start at 002
-    if (parseInt(person, 10) < 2) {
+    // For historical reasons individual numbers start at 002. Numbers from 900
+    // are for test data and temporary codes.
+    const individual = parseInt(person, 10);
+    if (individual < 2 || individual >= 900) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
