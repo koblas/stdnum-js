@@ -163,6 +163,13 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** the Paris commercial court registry's [list for civil companies](https://greffe-tc-paris.fr/procedure_sheet_download/mentionsrcsimmatsc), which calls their register "RCS D".
 - **Not verified:** that page was read only as a search result. No source was found for C (economic interest groups).
 
+### `gb/upn`: the local authority is not checked
+
+- **Here:** any three digits are accepted for the local authority.
+- **python-stdnum:** accepts only codes from a list made in 2011.
+- **Why:** that list has no Welsh codes and none of the English ones added since, such as 838 to 839 and 940 to 943, so real numbers are rejected. It also rejects the example in the official guide. A new list would soon be out of date too, as more councils change in April 2027. The check letter already catches any single wrong digit.
+- **Source:** the [UPN guide](https://www.gov.uk/government/publications/unique-pupil-numbers), which says that numbers from Welsh schools are kept, and the [current codes](https://get-information-schools.service.gov.uk/Guidance/LaNameCodes).
+
 ### `id/nik`: current province codes are used
 
 - **Here:** the first 2 digits must be one of the 38 current province codes, including 65 and 92 to 96.

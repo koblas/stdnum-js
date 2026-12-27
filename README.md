@@ -175,6 +175,8 @@ How you can help! This library currently support about half the countries in the
 | France                 | FR   | NIF             | Person             | NIF (Numéro d'Immatriculation Fiscale, French tax identification number)                                                               |
 | Great Britain          | GB   | NHS             | Person             | NHS number (National Health Service patient identifier)                                                                                |
 | Great Britain          | GB   | NINO            | Person             | NINO (United Kingdom National Insurance Number)                                                                                        |
+| Great Britain          | GB   | SEDOL           | Bank               | SEDOL (Stock Exchange Daily Official List number, for securities)                                                                      |
+| Great Britain          | GB   | UPN             | Person             | UPN (Unique Pupil Number, for schools in England and Wales)                                                                            |
 | Great Britain          | GB   | UTR             | Person             | UTR (United Kingdom Unique Taxpayer Reference)                                                                                         |
 | Great Britain          | GB   | VAT             | Company            | VAT (United Kingdom (and Isle of Man) VAT registration number)                                                                         |
 | Ghana                  | GH   | TIN             | Person/Company     | Taxpayer Identification Number, Ghana tax number                                                                                       |
@@ -287,7 +289,9 @@ How you can help! This library currently support about half the countries in the
 | Slovakia               | SK   | ICO             | Company            | IČO (Identifikačné číslo organizácie, Slovak organisation identifier)                                                                  |
 | Slovakia               | SK   | RC              | Person             | RČ (Rodné číslo, the Slovak birth number)                                                                                              |
 | Spain                  | ES   | CAE             | Company            | Excise number (Código de Actividad y del Establecimiento)                                                                              |
+| Spain                  | ES   | CCC             | Bank               | Bank account number (Código Cuenta Cliente)                                                                                            |
 | Spain                  | ES   | CIF             | Tax/Vat            | Tax Identifier (Código de Identificación Fiscal)                                                                                       |
+| Spain                  | ES   | CUPS            | Utility            | Electricity or gas supply point (Código Universal del Punto de Suministro)                                                             |
 | Spain                  | ES   | DNI             | Person             | Identity code (Documento Nacional de Identidad)                                                                                        |
 | Spain                  | ES   | NIE             | Person             | Identity code foreigner (Número de Identificación de Extranjero)                                                                       |
 | Spain                  | ES   | NIF             | Tax                | Tax Identifier (Número de Identificación Fiscal)                                                                                       |
