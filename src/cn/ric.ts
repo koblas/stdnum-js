@@ -15,7 +15,7 @@
  * county code against a dated list.
  *
  * Birth dates in the future are rejected; python-stdnum only checks that the
- * date exists. See https://github.com/koblas/stdnum-js/issues/91.
+ * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/cn/ric.py

@@ -88,4 +88,19 @@ describe('is/kennitala', () => {
 
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });
+
+  // Official test numbers from Þjóðskrá without a calculated check digit (from 14 Dec 2026)
+  it.each([
+    '281191-3049',
+    '020980-4299',
+    '040404-4400',
+    '100514-8220',
+    '241219-8560',
+    '300322-8340',
+  ])('validate:%s (individual without check digit)', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value.replace('-', ''));
+    expect(result.isValid && result.isIndividual).toEqual(true);
+  });
 });

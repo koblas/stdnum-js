@@ -19,7 +19,7 @@
  * still fail the check digit.
  *
  * Birth dates in the future are rejected; python-stdnum only checks that the
- * date exists. See https://github.com/koblas/stdnum-js/issues/91.
+ * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * For an alien registration number (century/gender digit 5 to 8) only the
  * length, digits and birth date are checked. The Enforcement Decree of the
@@ -28,7 +28,7 @@
  * Minister of Justice, who hasn't published it. The check digit formula
  * isn't public: python-stdnum applies the RRN formula, other validators add
  * 2 to it, and neither cites a source. This differs from python-stdnum, see
- * https://github.com/koblas/stdnum-js/issues/91.
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source:
  *   http://www.law.go.kr/lsSc.do?tabMenuId=tab18&p1=&subMenu=1&nwYn=1&section=&tabNo=&query=개인정보+보호법

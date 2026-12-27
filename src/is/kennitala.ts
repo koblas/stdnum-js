@@ -16,14 +16,18 @@
  * English page only 8; both are accepted here. The English page also says that
  * the change, planned for 1 November 2021, was postponed indefinitely.
  *
- * python-stdnum only allows a first digit of 0-7, so it rejects these. The
- * difference is deliberate.
- *
  * Source
  *   https://www.skra.is/library/Samnyttar-skrar-/Folk/eg-i-thjodskra/Kynning_uppl%C3%BDsingafundur_mai2021.pdf
  *   https://www.skra.is/english/people/my-registration/id-numbers/system-id-number/
+ *   https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/
  *   https://en.wikipedia.org/wiki/Icelandic_identification_number
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/is_/kennitala.py
+ *
+ * Differs from python-stdnum: since 14 December 2026 personal kennitalas are
+ * issued without a calculated check digit, so the check digit is only verified
+ * for organisations (first digit 4 to 7). System IDs starting with 8 or 9 are
+ * accepted; python-stdnum only allows a first digit of 0 to 7. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * PERSON/ENTITY
  */
@@ -95,13 +99,15 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    const sum = weightedSum(value, {
-      modulus: 11,
-      weights: [3, 2, 7, 6, 5, 4, 3, 2, 1, 0],
-    });
+    if (isOrg) {
+      const sum = weightedSum(value, {
+        modulus: 11,
+        weights: [3, 2, 7, 6, 5, 4, 3, 2, 1, 0],
+      });
 
-    if (sum !== 0) {
-      return { isValid: false, error: new exceptions.InvalidChecksum() };
+      if (sum !== 0) {
+        return { isValid: false, error: new exceptions.InvalidChecksum() };
+      }
     }
 
     return {

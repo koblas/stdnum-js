@@ -10,7 +10,7 @@
  * first 9 digits, plus the 9th digit times 5 divided by 10 (rounded down).
  * python-stdnum does not check it. Of the 231 real-world numbers in
  * python-stdnum's tests, 228 pass. See
- * https://github.com/koblas/stdnum-js/issues/91.
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Korea-TIN.pdf

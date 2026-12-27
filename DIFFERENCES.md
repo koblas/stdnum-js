@@ -1,0 +1,218 @@
+# Differences from python-stdnum
+
+This library started as a port of [python-stdnum](https://github.com/arthurdejong/python-stdnum), and most validators still give the same answers. This page lists the ones that differ on purpose, with the reason and the source.
+
+If a number gives different results in the two libraries and the reason isn't here, please [open an issue](https://github.com/koblas/stdnum-js/issues): it may be a bug.
+
+Results were compared with python-stdnum 2.2. Validators that python-stdnum doesn't have are not listed.
+
+## Adding an entry
+
+Add or change the entry in the same pull request as the code. Keep entries in alphabetical order and use this shape:
+
+```markdown
+### `cc/name`: the rule in a few words
+
+- **Here:** what this library does.
+- **python-stdnum:** what it does instead.
+- **Why:** the reason, with the date a rule changed if there is one.
+- **Source:** links, official ones first. If there is none, say so.
+- **Not verified:** what could not be checked. Leave this out if there is nothing.
+- **Details:** the pull request or issue. Optional.
+```
+
+Never use a real person's number as an example. `src/differences.spec.ts` checks the names, the order and the required lines.
+
+## Rules shared by several validators
+
+### Birth dates in the future are rejected
+
+Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`, `lv/pvn`, `pl/pesel`, `ro/cnp`, `se/personnummer` and `si/emso`.
+
+- **Here:** a number whose birth date is after today is rejected. The check uses the current time, with no margin for time zones.
+- **python-stdnum:** checks only that the date exists.
+- **Why:** nobody can hold such a number yet.
+- **Source:** none. It follows from what the field means.
+- **Details:** [#230](https://github.com/koblas/stdnum-js/pull/230)
+
+## By validator
+
+### `al/nipt`: the date and the check letter are verified
+
+- **Here:** characters 3-4 must give a real month, read either as a month of birth or as a business registration month, and the check letter must match. Remainder 0 can be `A` as well as `W`, and the older weights 2 to 9 are accepted for personal numbers.
+- **python-stdnum:** checks only the length and the format.
+- **Why:** the decisions below define both the date and the check letter.
+- **Source:** Council of Ministers [Decision 827 of 2003](https://qbz.gov.al/eli/vendim/2003/12/11/827), amended by [Decision 219 of 2019](https://qbz.gov.al/eli/vendim/2019/04/17/219), and the [OECD sheet](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Albania-TIN.pdf) for business months.
+- **Not verified:** the text of these sources could not be opened. The rule rests on the description in #289 and on the 87 numbers in python-stdnum's tests, which all pass. The remainder 0 exception comes only from 4 of those numbers. The OECD sheet's example, as given in #289, fails the check letter.
+- **Details:** [#289](https://github.com/koblas/stdnum-js/pull/289)
+
+### `at/businessid`: the letter can be upper or lower case
+
+- **Here:** `FN 122119m` and `FN 122119M` are both valid, and the compact form is upper case.
+- **python-stdnum:** accepts only the lower case letter.
+- **Why:** this library converts all input to upper case.
+- **Source:** none. This is about how input is handled, not about the number.
+
+### `be/bis`: a day past the end of a known month is rejected
+
+- **Here:** day `00` means that the day is unknown. A day such as 30 February is rejected.
+- **python-stdnum:** also treats a day past the end of the month as unknown.
+- **Why:** same rule as `be/nn`.
+- **Source:** see `be/nn`.
+- **Details:** [#229](https://github.com/koblas/stdnum-js/pull/229)
+
+### `be/nn`: a day past the end of a known month is rejected
+
+- **Here:** day `00` means that the day is unknown. A day such as 30 February is rejected.
+- **python-stdnum:** also treats a day past the end of the month as unknown.
+- **Why:** under the official rule, the day counts up from 00 only when the serial numbers run out. Going past the end of the month that way is too unlikely to justify accepting impossible dates.
+- **Source:** [IT000 Rijksregisternummer](https://www.rijksregister.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf), section "Onvolledige geboortedatum".
+- **Details:** [#229](https://github.com/koblas/stdnum-js/pull/229)
+
+### `be/vat`: check values 00, 98 and 99 are rejected
+
+- **Here:** the last two digits must equal 97 minus the first 8 digits modulo 97, so they are always 01 to 97.
+- **python-stdnum:** tests whether the sum is divisible by 97, which also accepts 00, 98 and 99.
+- **Why:** the formula can't produce those values.
+- **Source:** rule `u:mod97-0208` in the [Peppol BIS Billing 3.0 rules](https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/master/rules/sch/PEPPOL-EN16931-UBL.sch#L75-L80).
+- **Not verified:** no Belgian government page that states the formula was found.
+
+### `bg/vat`: 10-digit numbers have no check digit
+
+- **Here:** only the length and the digits of a 10-digit number are checked. 9-digit numbers keep their check digit.
+- **python-stdnum:** requires a 10-digit number to pass one of the personal, foreigner or other check digits.
+- **Why:** since 2024 a 10-digit number is an official number from the National Revenue Agency, which publishes no check digit for it.
+- **Source:** none recorded. The module doc comment states the rule without a link.
+- **Not verified:** the 2024 change, against an official page.
+
+### `cn/ric`: only the province code is checked
+
+- **Here:** the first 2 digits must be a province code.
+- **python-stdnum:** checks all 6 digits against a dated county table built from Chinese Wikipedia.
+- **Why:** the table has about 6,900 lines, changes over time and isn't from an official source.
+- **Source:** [GB 11643-1999](https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码), as described on Wikipedia.
+- **Details:** [#233](https://github.com/koblas/stdnum-js/pull/233)
+
+### `cz/rc`: remainder 10 is rejected for births from 1985 on
+
+- **Here:** when the first 9 digits modulo 11 give 10, check digit 0 is accepted only for birth years before 1985.
+- **python-stdnum:** accepts it for any year.
+- **Why:** an internal regulation (FSÚ Č. Vk. 2898/1985) ended the exception.
+- **Source:** [domzo13.cz: Rodná čísla](https://www.domzo13.cz/sw/evok/help/born_numbers.html), which python-stdnum cites too.
+- **Not verified:** the same page says a few later numbers of this kind may exist. They would be rejected here.
+
+### `ec/ruc`: company numbers have no check digit
+
+- **Here:** when the third digit is 6 or 9, only the length, the province and the establishment number are checked.
+- **python-stdnum:** applies the old modulus 11 check digit. If a number fails one reading, it also tries another, so it accepts a few with establishment number 000.
+- **Why:** the tax authority says these numbers have no specific validation algorithm, and the old check rejects real registered numbers.
+- **Source:** [SRI electronic invoicing](https://www.sri.gob.ec/web/intersri/facturacion-electronica) and [minka.gob.ec issue 32](https://minka.gob.ec/mintel/ge/rutr/gobec_forms/-/issues/32).
+- **Details:** [#196](https://github.com/koblas/stdnum-js/pull/196)
+
+### `es/dni`: numbers starting with K, L or M are accepted
+
+- **Here:** `K` (under 14), `L` (living abroad) and `M` (foreigners without an NIE) are accepted, with the check letter calculated from the 7 digits.
+- **python-stdnum:** `es.dni` accepts only digits before the check letter.
+- **Why:** these numbers take the place of a DNI for people who don't have one.
+- **Source:** the [OECD sheet for Spain](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/SPAIN-TIN.pdf), as cited in the module.
+- **Not verified:** the sheet was not opened when this entry was written.
+
+### `id/nik`: current province codes are used
+
+- **Here:** the first 2 digits must be one of the 38 current province codes, including 65 and 92 to 96.
+- **python-stdnum:** checks the first 4 digits against an older table without North Kalimantan and the Papua provinces created in 2022.
+- **Why:** the old table rejects numbers issued in those provinces.
+- **Source:** Ministry of Home Affairs decrees [100.1.1-6117 of 2022](https://id.wikisource.org/wiki/Halaman:Kepmendagri_Nomor_100.1.1-6117_Tahun_2022.pdf/3496) and 300.2.2-2430 of 2025, [as tabulated here](https://github.com/cahyadsn/wilayah#data-kepmendagri-no-30022-2430-tahun-2025).
+- **Not verified:** the 2025 decree itself. Codes 65, 92 and 96 rest on that table.
+- **Details:** [#214](https://github.com/koblas/stdnum-js/pull/214)
+
+### `in/gstin`: state codes 38 and 97 are accepted
+
+- **Here:** 38 (Ladakh) and 97 (Other Territory) are valid state codes.
+- **python-stdnum:** rejects both.
+- **Why:** both codes are in use.
+- **Source:** the [ClearTax state list](https://docs.cleartax.in/cleartax-docs/e-invoicing-api/e-invoicing-api-reference/resources-and-master/state-master), as cited in the module.
+- **Not verified:** the list was not opened when this entry was written.
+- **Details:** [#296](https://github.com/koblas/stdnum-js/pull/296)
+
+### `is/kennitala`: personal numbers have no check digit, and system IDs are accepted
+
+- **Here:** the check digit is verified only for organisations. A mistyped check digit in a personal number is not caught. Any ten digits starting with 8 or 9 are accepted as a system ID (kerfiskennitala) of an individual.
+- **python-stdnum:** verifies the check digit for everybody, and rejects a first digit of 8 or 9.
+- **Why:** since 14 December 2026, Iceland's national registry issues personal numbers without a calculated check digit. The birth date can't tell old numbers from new ones, because people of any age can be newly registered. System IDs in the new form hold no birth date or check digit: the registry says that all digits after the first are random.
+- **Source:** [Þjóðskrá: Kennitölur án vartölu](https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/) and its [questions and answers](https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/spurt-og-svarad-um-kennitolur-an-vartolu). For system IDs, its [May 2021 briefing](https://www.skra.is/library/Samnyttar-skrar-/Folk/eg-i-thjodskra/Kynning_uppl%C3%BDsingafundur_mai2021.pdf) and [System ID number](https://www.skra.is/english/people/my-registration/id-numbers/system-id-number/) page.
+- **Not verified:** that organisations' numbers keep the check digit. The registry says that the change covers individuals, and no official statement about organisations was found. Also not verified: that system IDs in the new form are in use, because the English page says that the change was postponed indefinitely. That page gives a first digit of 8 only, the briefing 8 or 9.
+- **Details:** [#301](https://github.com/koblas/stdnum-js/pull/301)
+
+### `kr/brn`: the check digit is verified
+
+- **Here:** the last digit must match the check digit.
+- **python-stdnum:** checks only the length and three fields.
+- **Why:** it catches typing mistakes. Of the 231 numbers in python-stdnum's tests, 228 pass, and one of the other 3 looks like a placeholder.
+- **Source:** [oppadu.com](https://www.oppadu.com/formulas/business-registration-number-check/), a secondary source.
+- **Not verified:** no National Tax Service document for the algorithm was found.
+
+### `kr/rrn`: no check digit since 2020 or for foreign residents
+
+- **Here:** for births from 2020 on, and for alien registration numbers (7th digit 5 to 8), only the length, the digits and the birth date are checked.
+- **python-stdnum:** applies the region and check digit rules to all of them.
+- **Why:** numbers issued since October 2020 end in random digits. For alien registration numbers, no check digit formula has been published.
+- **Source:** [Financial News, 2020-06-29](https://www.fnnews.com/news/202006291754239525) for the random digits, and the [Enforcement Decree of the Immigration Act, Article 40-3](https://www.law.go.kr/LSW//lumLsLinkPop.do?lspttninfSeq=82633&chrClsCd=010202) for alien registration numbers.
+- **Not verified:** the Minister of Justice's rule for alien registration numbers, which isn't public.
+- **Details:** [#202](https://github.com/koblas/stdnum-js/pull/202), [#256](https://github.com/koblas/stdnum-js/pull/256)
+
+### `nz/bank`: branches are checked against allocated ranges
+
+- **Here:** any branch inside a bank's allocated range is accepted.
+- **python-stdnum:** `nz.bankaccount` accepts only branches in its copy of the current register.
+- **Why:** accounts keep their numbers when a branch closes.
+- **Source:** the [Payments NZ bank branch register](https://www.paymentsnz.co.nz/resources/industry-registers/bank-branch-register/).
+- **Not verified:** that accounts at closed branches keep their numbers.
+- **Details:** [#241](https://github.com/koblas/stdnum-js/pull/241)
+
+### `nz/ird`: the upper limit is 200,000,000
+
+- **Here:** numbers up to 200,000,000 are accepted.
+- **python-stdnum:** stops at 150,000,000.
+- **Why:** Inland Revenue raised the limit in February 2026.
+- **Source:** [Inland Revenue](https://www.ird.govt.nz/updates/news-folder/2026/increase-to-ird-number-validation-upper-limit).
+- **Details:** [#266](https://github.com/koblas/stdnum-js/pull/266)
+
+### `se/personnummer`: coordination numbers are accepted
+
+- **Here:** a day from 61 to 91 is a coordination number (samordningsnummer), which adds 60 to the day of birth. Birth years before 1800 are rejected.
+- **python-stdnum:** `se.personnummer` rejects coordination numbers and has no lower limit on the year.
+- **Why:** coordination numbers identify people who aren't in the Swedish population register. The numbers were introduced in 1947, so nobody born before 1800 has one.
+- **Source:** [Skatteverket](https://skatteverket.se/servicelankar/otherlanguages/inenglishengelska/individualsandemployees/coordinationnumbers), as cited in the module.
+- **Not verified:** the page was not opened when this entry was written.
+
+### `sg/uen`: entity types EC, FS, HC, PW and VC are accepted
+
+- **Here:** these five types are valid.
+- **python-stdnum:** rejects them.
+- **Why:** Singapore issues numbers with these types.
+- **Source:** the government's [UEN register](https://data.gov.sg/collections/1/view), updated 2026-12-15.
+- **Not verified:** the uen.gov.sg page that should list the types. EC rests on a single registered entity.
+- **Details:** [#298](https://github.com/koblas/stdnum-js/pull/298)
+
+### `tw/ubn`: the check sum must be divisible by 5
+
+- **Here:** a weighted sum divisible by 5 is valid.
+- **python-stdnum:** version 2.2 requires it to be divisible by 10.
+- **Why:** the Ministry of Finance relaxed the rule on 2023-04-01 to make more numbers available.
+- **Source:** the [Fiscal Information Agency](https://www.fia.gov.tw/singlehtml/3?cntId=c4d9cff38c8642ef8872774ee9987283), as cited in the module.
+- **Not verified:** the page was not opened when this entry was written.
+
+### `us/ein`: separators can be anywhere
+
+- **Here:** dashes and spaces are removed wherever they are.
+- **python-stdnum:** allows a dash only in the standard place.
+- **Why:** every validator in this library handles separators this way.
+- **Source:** none. This is about how input is handled, not about the number.
+
+### `us/ssn`: separators can be anywhere
+
+- **Here:** dashes and spaces are removed wherever they are.
+- **python-stdnum:** allows dashes only in the standard places.
+- **Why:** every validator in this library handles separators this way.
+- **Source:** none. This is about how input is handled, not about the number.
