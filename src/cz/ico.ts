@@ -4,6 +4,14 @@
  * The IČO is an 8-digit identifier assigned to every business entity
  * registered in the Czech Republic. It uses a weighted modulus-11 checksum.
  *
+ * Numbers starting with 9 are rejected. No official text for this rule was
+ * found, but the public business register has no such number, and every number
+ * read from it follows the checksum (checked in December 2026).
+ *
+ * Source
+ *   https://csu.gov.cz/registr-ekonomickych-subjektu-otevrena-data-dokumentace
+ *   https://cs.wikipedia.org/wiki/Identifikační_číslo_osoby
+ *
  * ENTITY
  */
 

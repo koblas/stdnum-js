@@ -263,3 +263,11 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **python-stdnum:** allows dashes only in the standard places.
 - **Why:** every validator in this library handles separators this way.
 - **Source:** none. This is about how input is handled, not about the number.
+
+### `vn/mst`: numbers starting with 00 are rejected
+
+- **Here:** the first two digits can't be 00.
+- **python-stdnum:** accepts 00.
+- **Why:** the first two digits are the code of the province that issued the number, and the published lists of codes start at 01 (Hanoi).
+- **Source:** [Circular 95/2016/TT-BTC](https://luatminhkhue.vn/van-ban/thong-tu-95-2016-tt-btc.aspx) for the meaning of the digits.
+- **Not verified:** the circular was read only as a search result, and the official list of province codes was not found.
