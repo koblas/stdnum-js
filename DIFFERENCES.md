@@ -93,6 +93,13 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** [GB 11643-1999](https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码), as described on Wikipedia.
 - **Details:** [#233](https://github.com/koblas/stdnum-js/pull/233)
 
+### `cz/bankaccount`: the bank is not checked, and two digits other than 0 are required
+
+- **Here:** any 4-digit bank code is accepted. The account needs at least two digits other than 0, and nothing may follow the bank code.
+- **python-stdnum:** accepts only bank codes from a stored list. It also accepts an account of only zeros, and ignores anything after the bank code, so `/01005` is read as `/0100`.
+- **Why:** banks come and go. In December 2026 the stored list had no 6600, 7101 or 8620, so real accounts were rejected. The rule about two digits is in the decree.
+- **Source:** [Decree 169/2011](https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_169_2011.pdf), article 5 and annex, and the Czech National Bank's [list of codes](https://www.cnb.cz/cs/platebni-styk/.galleries/ucty_kody_bank/download/kody_bank_CR.csv).
+
 ### `cz/rc`: remainder 10 is rejected for births from 1985 on
 
 - **Here:** when the first 9 digits modulo 11 give 10, check digit 0 is accepted only for birth years before 1985.
@@ -278,6 +285,13 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **python-stdnum:** allows a dash only in the standard place.
 - **Why:** every validator in this library handles separators this way.
 - **Source:** none. This is about how input is handled, not about the number.
+
+### `us/rtn`: the first two digits are checked
+
+- **Here:** the first two digits must be 00 to 12, 21 to 32, 61 to 72 or 80.
+- **python-stdnum:** accepts any first two digits.
+- **Why:** the other series are reserved, so no bank has such a number.
+- **Source:** American Bankers Association, [routing number policy](https://www.aba.com/news-research/analysis-guides/routing-number-policy-procedures).
 
 ### `us/ssn`: separators can be anywhere
 

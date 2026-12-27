@@ -133,6 +133,7 @@ How you can help! This library currently support about half the countries in the
 | Canada                 | CA   | SIN             | Person             | Person Identifier (Social Insurance Number)                                                                                            |
 | Cuba                   | CU   | NI              | Person             | Número de identidad, Cuban identity card numbers                                                                                       |
 | Cyprus                 | CY   | VAT             | Company            | Αριθμός Εγγραφής Φ.Π.Α. (Cypriot VAT number)                                                                                           |
+| Czech Republic         | CZ   | BANKACCOUNT     | Bank               | Číslo účtu (Czech bank account number)                                                                                                 |
 | Czech Republic         | CZ   | DIC             | Vat                | Daňové identifikační číslo, Czech VAT number                                                                                           |
 | Czech Republic         | CZ   | ICO             | Company            | Identifikační číslo osoby, Czech Company Identification Number                                                                         |
 | Czech Republic         | CZ   | RC              | Person             | Rodné číslo, the Czech birth number                                                                                                    |
@@ -153,6 +154,7 @@ How you can help! This library currently support about half the countries in the
 | Germany                | DE   | STNR            | Company            | Steuernummer, German tax number                                                                                                        |
 | Germany                | DE   | SVNR            | Person             | Sozialversicherungsnummer, German social security / pension insurance number number                                                    |
 | Germany                | DE   | VAT             | Company            | Vat identifier                                                                                                                         |
+| Germany                | DE   | WKN             | Bank               | Wertpapierkennnummer (securities number, format only)                                                                                  |
 | Denmark                | DK   | VAT             | Company            | Momsregistreringsnummer, Danish VAT number                                                                                             |
 | Dominican Republic     | DO   | CEDULA          | Person             | Person Identifier (Cédula de Residencia)                                                                                               |
 | Dominican Republic     | DO   | NCF             | Vat                | Tax Receipt Number (Números de Comprobante Fiscal)                                                                                     |
@@ -296,6 +298,7 @@ How you can help! This library currently support about half the countries in the
 | Spain                  | ES   | NIE             | Person             | Identity code foreigner (Número de Identificación de Extranjero)                                                                       |
 | Spain                  | ES   | NIF             | Tax                | Tax Identifier (Número de Identificación Fiscal)                                                                                       |
 | Spain                  | ES   | NSS             | Person             | El número de Seguridad Social, Social Security Number                                                                                  |
+| Spain                  | ES   | REFERENCIACATASTRAL | Property       | Property number in the land registry (Referencia catastral)                                                                            |
 | Sri Lanka              | LK   | NIC             | Person             | NIC Number                                                                                                                             |
 | Uruguay                | UY   | RUT             | Tax/Vat            | Tax Identifier (Registro Único Tributario)                                                                                             |
 | Uruguay                | UY   | CEDULA          | Person             | Person Identifier (Cédula de Residencia)                                                                                               |
@@ -303,6 +306,7 @@ How you can help! This library currently support about half the countries in the
 | Ukraine                | UA   | RNTRC           | Person             | КПП, RNTRC (Individual taxpayer registration number in Ukraine)                                                                        |
 | Ukraine                | UA   | EDRPOU          | Company            | ЄДРПОУ, EDRPOU (Identifier for enterprises and organizations in Ukraine)                                                               |
 | United States          | US   | EIN             | Tax/Company        | Tax Identifier (Employer Identification Number)                                                                                        |
+| United States          | US   | RTN             | Bank               | ABA routing transit number                                                                                                             |
 | United States          | US   | SSN             | Tax/Individual     | Tax Identifier (Social Security Number)                                                                                                |
 | Venezuelan             | VE   | RIF             | Vat                | Vat Identifier (Registro de Identificación Fiscal)                                                                                     |
 | Vietnam                | VN   | MST             | Company            | Mã số thuế, Vietnam tax number                                                                                                         |
