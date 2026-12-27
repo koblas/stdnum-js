@@ -1,5 +1,5 @@
 import { validate, format } from './passport';
-import { InvalidFormat, InvalidLength } from '../exceptions';
+import { InvalidComponent, InvalidFormat, InvalidLength } from '../exceptions';
 
 describe('nl/passport', () => {
   it('format:AB1234567', () => {
@@ -19,6 +19,15 @@ describe('nl/passport', () => {
 
     expect(result.error).toBeInstanceOf(InvalidFormat);
   });
+
+  test.each(['AO1234567', 'OB1234567', 'AB12O4567', 'ab1234o67'])(
+    'letter O is rejected: %s',
+    value => {
+      const result = validate(value);
+
+      expect(result.error).toBeInstanceOf(InvalidComponent);
+    },
+  );
 
   test.each(['AB12345678', '1111111111', '11111111'])('validate:%s', value => {
     const result = validate(value);
