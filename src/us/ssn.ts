@@ -4,11 +4,13 @@
  * The Social Security Number is used to identify individuals for taxation
  * purposes. It is a 9-digit number that consists of a 3-digit area number, a
  * 2-digit group number and a 4-digit serial number. The number does not use a
- * check digit.
+ * check digit. Area 000, 666 and 900-999, group 00 and serial 0000 are never
+ * assigned.
  *
  * Sources:
  *    https://en.wikipedia.org/wiki/Social_Security_number
  *    https://www.ssa.gov/employer/verifySSN.htm
+ *    https://secure.ssa.gov/poms.nsf/lnx/0110201035 (never assigned)
  *
  * INDIVIDUAL
  */
@@ -103,6 +105,9 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
     if (/^\d{3}00\d{4}/.test(value)) {
+      return { isValid: false, error: new exceptions.InvalidComponent() };
+    }
+    if (value.endsWith('0000')) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 

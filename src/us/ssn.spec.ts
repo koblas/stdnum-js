@@ -25,4 +25,22 @@ describe('us/ssn', () => {
 
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });
+
+  // Never assigned: the area, the group or the serial number
+  it.each([
+    '000-12-3456',
+    '666-12-3456',
+    '900-12-3456',
+    '123-00-4567',
+    '123-45-0000',
+  ])('rejects %s', value => {
+    expect(validate(value).error).toBeInstanceOf(InvalidComponent);
+  });
+
+  it.each(['123-45-0001', '123-45-1000', '123-45-0010'])(
+    'accepts %s',
+    value => {
+      expect(validate(value).isValid).toBe(true);
+    },
+  );
 });
