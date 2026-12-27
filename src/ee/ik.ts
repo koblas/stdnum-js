@@ -6,7 +6,7 @@
  * 3 digit serial and a check digit.
  *
  * Birth dates in the future are rejected; python-stdnum only checks that the
- * date exists. See https://github.com/koblas/stdnum-js/issues/91.
+ * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source
  *    https://www.riigiteataja.ee/akt/106032012004

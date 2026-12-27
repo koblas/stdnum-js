@@ -13,7 +13,7 @@
  * Source
  *   https://github.com/arthurdejong/python-stdnum/issues/488 (first digit)
  *   https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/master/rules/sch/PEPPOL-EN16931-UBL.sch (u:mod97-0208, check digits)
- *   https://github.com/koblas/stdnum-js/issues/91 (difference from python-stdnum)
+ *   https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md (difference from python-stdnum)
  *
  * ENTITY
  */

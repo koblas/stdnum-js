@@ -494,6 +494,8 @@ TODO -- Usage examples
 Thanks to [python-stdnum](https://arthurdejong.org/python-stdnum/) for providing the inspiration and
 many of the checksum algorithm sources
 
+Some validators differ from python-stdnum on purpose. See [DIFFERENCES.md](https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md) for the list and the sources.
+
 ### References
 
 https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/
