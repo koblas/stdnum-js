@@ -135,6 +135,15 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Not verified:** the list was not opened when this entry was written.
 - **Details:** [#296](https://github.com/koblas/stdnum-js/pull/296)
 
+### `is/kennitala`: personal numbers have no check digit
+
+- **Here:** the check digit is verified only for organisations. A mistyped check digit in a personal number is not caught.
+- **python-stdnum:** verifies it for everybody.
+- **Why:** since 14 December 2026, Iceland's national registry issues personal numbers without a calculated check digit. The birth date can't tell old numbers from new ones, because people of any age can be newly registered.
+- **Source:** [Þjóðskrá: Kennitölur án vartölu](https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/) and its [questions and answers](https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/spurt-og-svarad-um-kennitolur-an-vartolu).
+- **Not verified:** that organisations' numbers keep the check digit. The registry says that the change covers individuals, and no official statement about organisations was found.
+- **Details:** [#301](https://github.com/koblas/stdnum-js/pull/301)
+
 ### `kr/brn`: the check digit is verified
 
 - **Here:** the last digit must match the check digit.
