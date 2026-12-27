@@ -113,6 +113,7 @@ How you can help! This library currently support about half the countries in the
 | Bosnia and Herzegovina | BA   | JMBG            | Person             | Unique Master Citizen Number                                                                                                           |
 | Belize                 | BZ   | TIN             | Person/Company     | Brazilian Tax ID ()                                                                                                                    |
 | Belgium                | BE   | BIS             | Person             | Belgian Number for Foreigners                                                                                                          |
+| Belgium                | BE   | EID             | Person             | Electronic identity card number (the card, not the person)                                                                             |
 | Belgium                | BE   | INSZ, NISS      | Person             | Belgian Social Security Identification Number (Identificatienummer van de Sociale Zekerheid, Numéro d'Identification Sécurité Sociale) |
 | Belgium                | BE   | NN              | Person             | Belgian National Number (Numéro National)                                                                                              |
 | Belgium                | BE   | OGM_VCS         | Bank               | OGM-VCS, structured communication for bank transfers                                                                                   |
@@ -216,6 +217,7 @@ How you can help! This library currently support about half the countries in the
 | Malta                  | MT   | VAT             | Vat                | Maltese VAT number                                                                                                                     |
 | Mauritius              | MU   | NID             | Person             | ID number (Mauritian national identifier)                                                                                              |
 | Japan                  | JP   | CN              | Company            | 法人番号, hōjin bangō, Japanese Corporate Number                                                                                       |
+| Japan                  | JP   | IN_             | Person             | 個人番号, kojin bangō, Japanese Individual Number (My Number)                                                                              |
 | Kenya                  | KE   | PIN             | Person/Company     | Personal Identification Number, Kenya tax number                                                                                       |
 | South Korea            | KR   | BRN             | Company            | 사업자 등록 번호, South Korea Business Registration Number)                                                                            |
 | South Korea            | KR   | RRN             | Person             | South Korean resident registration number                                                                                              |
@@ -229,6 +231,7 @@ How you can help! This library currently support about half the countries in the
 | Malaysia               | MY   | NRIC            | Person             | Malaysian National Registration Identity Card Number                                                                                   |
 | Netherlands            | NL   | BSN             | Person             | Burgerservicenummer, the Dutch citizen identification number                                                                           |
 | Netherlands            | NL   | BTW             | Vat                | Btw-identificatienummer (Omzetbelastingnummer, the Dutch VAT number)                                                                   |
+| Netherlands            | NL   | Identiteitskaartnummer | Person             | Identiteitskaartnummer, Dutch identity card number (the card, not the person)                                                          |
 | Netherlands            | NL   | Onderwijsnummer | Person             | Onderwijsnummer (the Dutch student identification number)                                                                              |
 | New Zealand            | NZ   | IRD             | Person/Company     | New Zealand Inland Revenue Department (Te Tari Tāke) number                                                                            |
 | New Zealand            | NZ   | BANK            | Bank               | New Zealand Bank Account numbers - checkdigit                                                                                          |
@@ -249,6 +252,7 @@ How you can help! This library currently support about half the countries in the
 | Portugual              | PT   | CC              | Person/Company     | Número de Cartão de Cidadão, Portuguese Identity number                                                                                |
 | Portugual              | PT   | NIF             | Vat                | Número de identificação fiscal, Portuguese VAT number                                                                                  |
 | Russia                 | RU   | INN             | Tax/Vat            | Tax Identifier (Идентификационный номер налогоплательщика)                                                                             |
+| Russia                 | RU   | OGRN            | Company            | Primary State Registration Number (Основной государственный регистрационный номер)                                                     |
 | Romania                | RO   | CF              | Vat                | Cod de înregistrare în scopuri de TVA, Romanian VAT number                                                                             |
 | Romania                | RO   | CNP             | Person             | Cod Numeric Personal, Romanian Numerical Personal Code)                                                                                |
 | Romania                | RO   | CUI             | Tax                | Codul Unic de Înregistrare, Romanian company identifier                                                                                |
@@ -274,9 +278,11 @@ How you can help! This library currently support about half the countries in the
 | Turkey                 | TR   | VKN             | Tax                | Vergi Kimlik Numarası, Turkish tax identification number                                                                               |
 | Slovenia               | SI   | DDV             | Vat                | ID za DDV (Davčna številka, Slovenian VAT number)                                                                                      |
 | Slovenia               | SI   | JMBG            | Person             | Unique Master Citizen Number (Enotna matična številka občana)                                                                          |
+| Slovenia               | SI   | MATICNA         | Company            | Business register number (Matična številka poslovnega registra)                                                                        |
 | Slovakia               | SK   | DPH             | Vat                | IČ DPH (IČ pre daň z pridanej hodnoty, Slovak VAT number)                                                                              |
 | Slovakia               | SK   | ICO             | Company            | IČO (Identifikačné číslo organizácie, Slovak organisation identifier)                                                                  |
 | Slovakia               | SK   | RC              | Person             | RČ (Rodné číslo, the Slovak birth number)                                                                                              |
+| Spain                  | ES   | CAE             | Company            | Excise number (Código de Actividad y del Establecimiento)                                                                              |
 | Spain                  | ES   | CIF             | Tax/Vat            | Tax Identifier (Código de Identificación Fiscal)                                                                                       |
 | Spain                  | ES   | DNI             | Person             | Identity code (Documento Nacional de Identidad)                                                                                        |
 | Spain                  | ES   | NIE             | Person             | Identity code foreigner (Número de Identificación de Extranjero)                                                                       |
