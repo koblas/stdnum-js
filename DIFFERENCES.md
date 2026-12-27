@@ -224,3 +224,11 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **python-stdnum:** allows dashes only in the standard places.
 - **Why:** every validator in this library handles separators this way.
 - **Source:** none. This is about how input is handled, not about the number.
+
+### `vn/mst`: 12 digit personal numbers are accepted
+
+- **Here:** a 12 digit personal identification number is valid, unless its year of birth is in the future.
+- **python-stdnum:** accepts only 10 and 13 digits.
+- **Why:** since 2025-07-01 this is the tax number of individuals, households and household businesses.
+- **Source:** [Article 11 of the Law on Tax Administration](https://english.luatvietnam.vn/law-on-tax-administration-no-108-2025-qh15-dated-december-10-2025-of-the-national-assembly-421539-doc1.html) and the [government's news portal](https://en.baochinhphu.vn/id-numbers-to-be-used-as-personal-tax-code-from-july-2025-111241230102120542.htm).
+- **Not verified:** the list of province and country codes in the first three digits, so any code is accepted.
