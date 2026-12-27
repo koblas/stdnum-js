@@ -44,6 +44,7 @@ import * as EE from './ee';
 import * as EG from './eg';
 import * as ES from './es';
 import * as ET from './et';
+import * as EU from './eu';
 import * as FI from './fi';
 import * as FJ from './fj';
 import * as FO from './fo';
@@ -195,6 +196,7 @@ export {
   EG,
   ES,
   ET,
+  EU,
   FI,
   FJ,
   FO,
@@ -341,6 +343,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
   EG,
   ES,
   ET,
+  EU,
   FI,
   FJ,
   FO,
@@ -496,6 +499,7 @@ export const personValidators: Record<string, Validator[]> = {
   IS: [IS.kennitala],
   IT: [IT.codicefiscale],
   JM: [JM.tin],
+  JP: [JP.in_],
   KR: [KR.rrn],
   LI: [LI.peid],
   LT: [LT.asmens],
@@ -571,10 +575,10 @@ export const entityValidators: Record<string, Validator[]> = {
   DO: [DO.ncf, DO.rnc],
   EC: [EC.ruc],
   EE: [EE.kmkr, EE.registrikood],
-  ES: [ES.cif],
+  ES: [ES.cae, ES.cif],
   FI: [FI.alv, FI.ytunnus],
   FJ: [FJ.tin],
-  FR: [FR.siren, FR.siret, FR.tva],
+  FR: [FR.rcs, FR.siren, FR.siret, FR.tva],
   GB: [GB.vat],
   GD: [GD.tin],
   GE: [GE.tin],
@@ -613,13 +617,14 @@ export const entityValidators: Record<string, Validator[]> = {
   PY: [PY.ruc],
   RO: [RO.onrc, RO.cui],
   RS: [RS.pib],
-  RU: [RU.inn],
+  RU: [RU.inn, RU.ogrn],
   SC: [SC.tin],
   SE: [SE.orgnr, SE.vat],
   SG: [SG.uen],
-  SI: [SI.ddv],
+  SI: [SI.ddv, SI.maticna],
   SK: [SK.dph, SK.ico],
   SM: [SM.coe],
+  SN: [SN.ninea],
   SV: [SV.nit],
   TR: [TR.vkn],
   TT: [TT.nid],

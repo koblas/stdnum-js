@@ -1,11 +1,14 @@
 /**
  * Dutch Passport Number (Nederlands paspoort).
  *
- * Format: Dutch passport/ID document number is 9 characters: positions 1-2 are letters, positions 3-8 are letters or digits, position 9 is a digit (e.g. AB1234567 or SPECIM01). The letter 'O' is not used (to avoid confusion with 0), but [A-Z] is retained for simplicity. Microsoft Purview describes it generically as 'nine letters or digits'.
+ * The number has 9 characters: two letters, six letters or digits, and a digit
+ * (e.g. AB1234567). The letter O is never used, to avoid confusion with 0. The
+ * digit 0 is only found in older passports.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-netherlands-passport-number
  *   https://www.rvig.nl/sites/default/files/2025-05/Kenmerkenbrochure%20Nederlands%20paspoort%20model%202021%20EN.pdf
+ *   https://www.rvig.nl/sites/default/files/2023-02/Kenmerkenbrochure%20paspoorten%20en%20identiteitskaarten%20model%202014%20NL.pdf
  *   https://en.wikipedia.org/wiki/Dutch_passport
  *   https://www.government.nl/faq/how-do-i-know-if-my-passport-number-includes-a-number-0-or-a-letter-o
  *
@@ -59,6 +62,11 @@ const impl: Validator = {
     const match = value.match(idRegexp);
     if (!match) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
+    }
+
+    // The letter O is never used
+    if (value.includes('O')) {
+      return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
     return {
