@@ -1,5 +1,6 @@
 import { stdnum } from './index';
 import * as ean from './gen/ean';
+import * as upi from './gen/upi';
 import { Validator } from './types';
 
 // Every validator documents at least one example number and the patterns its
@@ -28,6 +29,7 @@ const validators: [string, Validator][] = [
     ]),
   ),
   ['gen/ean', ean],
+  ['gen/upi', upi],
 ];
 
 describe('validator examples and formats', () => {

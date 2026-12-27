@@ -64,6 +64,7 @@ import * as ID from './id';
 import * as IE from './ie';
 import * as IL from './il';
 import * as IN from './in';
+import * as IR from './ir';
 import * as IS from './is';
 import * as IT from './it';
 import * as JM from './jm';
@@ -214,6 +215,7 @@ export {
   IE,
   IL,
   IN,
+  IR,
   IS,
   IT,
   JM,
@@ -359,6 +361,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
   IE,
   IL,
   IN,
+  IR,
   IS,
   IT,
   JM,
@@ -489,6 +492,7 @@ export const personValidators: Record<string, Validator[]> = {
   IE: [IE.pps],
   IL: [IL.idnr],
   IN: [IN.aadhaar],
+  IR: [IR.kodemelli],
   IS: [IS.kennitala],
   IT: [IT.codicefiscale],
   JM: [JM.tin],
@@ -600,6 +604,7 @@ export const entityValidators: Record<string, Validator[]> = {
   NL: [NL.btw],
   NO: [NO.mva, NO.orgnr],
   NZ: [NZ.ird],
+  OM: [OM.vat],
   PE: [PE.ruc],
   PH: [PH.tin],
   PK: [PK.ntn],
@@ -613,7 +618,7 @@ export const entityValidators: Record<string, Validator[]> = {
   SE: [SE.orgnr, SE.vat],
   SG: [SG.uen],
   SI: [SI.ddv],
-  SK: [SK.dph],
+  SK: [SK.dph, SK.ico],
   SM: [SM.coe],
   SV: [SV.nit],
   TR: [TR.vkn],

@@ -178,6 +178,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** [Inland Revenue](https://www.ird.govt.nz/updates/news-folder/2026/increase-to-ird-number-validation-upper-limit).
 - **Details:** [#266](https://github.com/koblas/stdnum-js/pull/266)
 
+### `om/vat`: the check character is verified only when digits 3 and 4 are 0
+
+- **Here:** if the third or fourth digit isn't 0, only the format is checked.
+- **python-stdnum:** (added after version 2.2) ignores those two digits, but verifies the check character for every number.
+- **Why:** the Tax Authority doesn't publish the rule. All 22 known numbers match ISO 7064 MOD 11-2 over digits 3 to 9, and all have 0 in those two places. Under that rule python-stdnum would reject most valid numbers with other values there.
+- **Source:** [Lookuptax](https://www.lookuptax.com/validate/oman/vat), which says that no rule is published and that some numbers end in X. The rule itself comes from the numbers in python-stdnum's tests.
+- **Not verified:** the rule, against an official document. Oman's [Peppol rules](https://docs.peppol.eu/poac/om/pint-om/trn-invoice/rule/PINT-jurisdiction-aligned-rules/) say "10 digits" and don't mention X.
+
 ### `se/personnummer`: coordination numbers are accepted
 
 - **Here:** a day from 61 to 91 is a coordination number (samordningsnummer), which adds 60 to the day of birth. Birth years before 1800 are rejected.
