@@ -47,4 +47,31 @@ describe('gh/tin', () => {
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
+
+  // Made up.
+  it('format:GHA0000000000', () => {
+    expect(format('GHA0000000000')).toEqual('GHA-000000000-0');
+  });
+
+  it('validate:GHA-000000000-0', () => {
+    expect(validate('GHA-000000000-0')).toEqual({
+      isValid: true,
+      compact: 'GHA0000000000',
+      isIndividual: true,
+      isCompany: false,
+    });
+  });
+
+  it('validate:NGA-000000000-0', () => {
+    // A foreigner, here from Nigeria
+    expect(validate('NGA-000000000-0').isValid).toEqual(true);
+  });
+
+  it('validate:GHA-000000000-A', () => {
+    expect(validate('GHA-000000000-A').error).toBeInstanceOf(InvalidFormat);
+  });
+
+  it('validate:GHA-00000000-0', () => {
+    expect(validate('GHA-00000000-0').error).toBeInstanceOf(InvalidLength);
+  });
 });
