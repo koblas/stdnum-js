@@ -59,6 +59,14 @@ describe('validator examples and formats', () => {
       expect(validator.compact(example)).toEqual(example);
     });
 
+    it.each(examples)('ignores whitespace around %s', example => {
+      for (const padded of [` ${example} `, `\t${example}\r\n`]) {
+        expect(validator.validate(padded)).toEqual(validator.validate(example));
+        expect(validator.compact(padded)).toEqual(example);
+        expect(validator.format(padded)).toEqual(validator.format(example));
+      }
+    });
+
     it.each(examples)('format(%s) matches a declared format', example => {
       const formatted = validator.format(example);
 
