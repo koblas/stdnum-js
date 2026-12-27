@@ -45,6 +45,21 @@ describe('fi/hetu', () => {
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });
 
+  it('validate:131052-899V (highest individual number)', () => {
+    const result = validate('131052-899V');
+
+    expect(result.isValid && result.compact).toEqual('131052-899V');
+  });
+
+  test.each(['131052-900W', '131052-9993', '131002A950L'])(
+    'rejects test and temporary codes: %s',
+    value => {
+      const result = validate(value);
+
+      expect(result.error).toBeInstanceOf(InvalidComponent);
+    },
+  );
+
   it('validate:12345678', () => {
     const result = validate('12345678');
 
