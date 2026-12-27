@@ -8,7 +8,20 @@
  * random digits, a check digit and a century digit (9 for 1900-1999, 0 for
  * 2000-2099).
  *
+ * System IDs (kerfiskennitala), for individuals who are not in the population
+ * register, start with 8 or 9 in their new form. They have ten digits and hold
+ * no birth date. The registry says that they are not check-digit tested and
+ * that all digits after the first are random, so the last digit is not a
+ * century. The registry's 2021 briefing gives a first digit of 8 or 9, its
+ * English page only 8; both are accepted here. The English page also says that
+ * the change, planned for 1 November 2021, was postponed indefinitely.
+ *
+ * python-stdnum only allows a first digit of 0-7, so it rejects these. The
+ * difference is deliberate.
+ *
  * Source
+ *   https://www.skra.is/library/Samnyttar-skrar-/Folk/eg-i-thjodskra/Kynning_uppl%C3%BDsingafundur_mai2021.pdf
+ *   https://www.skra.is/english/people/my-registration/id-numbers/system-id-number/
  *   https://en.wikipedia.org/wiki/Icelandic_identification_number
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/is_/kennitala.py
  *
@@ -55,6 +68,16 @@ const impl: Validator = {
     }
     if (!strings.isdigits(value)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
+    }
+
+    // System IDs (kerfiskennitala): the other nine digits are random
+    if (value[0] === '8' || value[0] === '9') {
+      return {
+        isValid: true,
+        compact: value,
+        isIndividual: true,
+        isCompany: false,
+      };
     }
 
     const [dd, mm, yy, , centry] = strings.splitAt(value, 2, 4, 6, 9);

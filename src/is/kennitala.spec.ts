@@ -51,4 +51,41 @@ describe('is/kennitala', () => {
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
+
+  // System IDs. 892350-1739 is the registry's own published example
+  it('validate:892350-1739', () => {
+    const result = validate('892350-1739');
+
+    expect(result.isValid && result.compact).toEqual('8923501739');
+    expect(result.isValid && result.isIndividual).toEqual(true);
+    expect(result.isValid && result.isCompany).toEqual(false);
+  });
+
+  // Made-up values: the last digit of a system ID is random, not a century
+  it.each(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'])(
+    'validate: system IDs ending in %s',
+    last => {
+      expect(validate(`800000-000${last}`).isValid).toEqual(true);
+      expect(validate(`999999-999${last}`).isValid).toEqual(true);
+    },
+  );
+
+  it('validate:892350-173', () => {
+    const result = validate('892350-173');
+
+    expect(result.error).toBeInstanceOf(InvalidLength);
+  });
+
+  it('validate:892350-17A9', () => {
+    const result = validate('892350-17A9');
+
+    expect(result.error).toBeInstanceOf(InvalidFormat);
+  });
+
+  // 7 is the highest first digit of a dated number (day 31 + 40 = 71)
+  it('validate:792350-1739', () => {
+    const result = validate('792350-1739');
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
+  });
 });
