@@ -9,8 +9,13 @@
  * 2000-2099).
  *
  * Source
+ *   https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/kennitolur-an-vartolu/
  *   https://en.wikipedia.org/wiki/Icelandic_identification_number
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/is_/kennitala.py
+ *
+ * Differs from python-stdnum: since 14 December 2026 personal kennitalas are
+ * issued without a calculated check digit, so the check digit is only verified
+ * for organisations (first digit 4 to 7).
  *
  * PERSON/ENTITY
  */
@@ -72,13 +77,15 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    const sum = weightedSum(value, {
-      modulus: 11,
-      weights: [3, 2, 7, 6, 5, 4, 3, 2, 1, 0],
-    });
+    if (isOrg) {
+      const sum = weightedSum(value, {
+        modulus: 11,
+        weights: [3, 2, 7, 6, 5, 4, 3, 2, 1, 0],
+      });
 
-    if (sum !== 0) {
-      return { isValid: false, error: new exceptions.InvalidChecksum() };
+      if (sum !== 0) {
+        return { isValid: false, error: new exceptions.InvalidChecksum() };
+      }
     }
 
     return {
