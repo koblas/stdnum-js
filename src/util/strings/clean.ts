@@ -268,8 +268,9 @@ const mapped: Record<string, string> = {
 };
 
 /**
- * Clean up visually similar unicode values, by default
- * trim whitespace
+ * Clean up visually similar unicode values and remove deletechars (spaces by
+ * default). Whitespace around the value, line breaks included, is always
+ * removed.
  */
 export function cleanUnicode(
   value: string,
@@ -285,6 +286,7 @@ export function cleanUnicode(
     .map(c => mapped[c] ?? c)
     .filter(c => !deletechars.includes(c))
     .join('')
+    .trim()
     .toLocaleUpperCase();
 
   if (stripPrefix && stripPrefix.length !== 0) {
