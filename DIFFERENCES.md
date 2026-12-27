@@ -132,6 +132,13 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** the [OECD sheet for Spain](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/SPAIN-TIN.pdf), as cited in the module.
 - **Not verified:** the sheet was not opened when this entry was written.
 
+### `eu/eic`: the letter for the kind of object is checked
+
+- **Here:** the third character must be A, T, V, W, X, Y or Z.
+- **python-stdnum:** accepts any letter, digit or minus sign there.
+- **Why:** the manual lists only these seven kinds.
+- **Source:** ENTSO-E [EIC reference manual](https://eepublicdownloads.entsoe.eu/clean-documents/EDI/Library/EIC_Reference_Manual_Release_5_5.pdf), chapters 4.2 and 5.3.
+
 ### `eu/excise`: 13 characters are required, and only the format is checked
 
 - **Here:** the number must have a country code and 11 letters or digits. `EL` is accepted for Greece as well as `GR`. French numbers get no extra checks.
@@ -139,6 +146,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Why:** a number with missing characters should be rejected. The French rule rejects numbers that French customs uses in its own examples, such as `FR099515A0011`, and customs says that new numbers start with `FR1`. That is also why `fr/accise` wasn't ported.
 - **Source:** French customs' [DTI+ error guide](https://www.douane.gouv.fr/sites/default/files/uploads/files/2025/Guide%20explicatif%20des%20principales%20erreurs%20en%20DTI%2B.pdf) (2025), and the Irish [EMCS trader guide](https://www.revenue.ie/en/online-services/support/documents/emcs/technical-information/emcs-trader-guide.pdf) for `EL`.
 - **Not verified:** the EMCS trader guide was read only as a search result. It speaks of country codes in general, so `GR` is still accepted.
+
+### `eu/nace`: only revision 2.1 is checked
+
+- **Here:** codes that exist only in revision 2.0, such as 62.01, are rejected.
+- **python-stdnum:** checks revision 2.1 too, but can be told to use revision 2.0.
+- **Why:** revision 2.1 is the current one, and `validate()` takes no options here.
+- **Source:** [Regulation (EC) No 1893/2006](https://eur-lex.europa.eu/eli/reg/2006/1893/2025-01-01/eng), as amended by Regulation (EU) 2023/137.
+- **Not verified:** the regulation could not be opened. The codes come from [Eurostat's manual](https://www.cso.ie/en/media/csoie/methods/cars/NACE_Rev._2.1_Manual_and_Guidelines.pdf) and match python-stdnum's list.
 
 ### `fr/rcs`: cities with spaces and the letters C and D are accepted
 
