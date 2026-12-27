@@ -116,6 +116,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Source:** [SRI electronic invoicing](https://www.sri.gob.ec/web/intersri/facturacion-electronica) and [minka.gob.ec issue 32](https://minka.gob.ec/mintel/ge/rutr/gobec_forms/-/issues/32).
 - **Details:** [#196](https://github.com/koblas/stdnum-js/pull/196)
 
+### `es/cae`: any activity code of the right shape is accepted
+
+- **Here:** the two-character activity code must be a letter followed by a letter or digit.
+- **python-stdnum:** checks the code against the list from 2007.
+- **Why:** the list has changed since. A 2019 order replaced it, and a 2025 order added codes for e-cigarette liquids and nicotine products, so python-stdnum rejects numbers with newer codes, such as `T2`.
+- **Source:** orders [HAC/135/2019](https://www.boe.es/buscar/doc.php?id=BOE-A-2019-2144) and [HAC/86/2025](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1732).
+- **Not verified:** the orders were read only as search results.
+
 ### `es/dni`: numbers starting with K, L or M are accepted
 
 - **Here:** `K` (under 14), `L` (living abroad) and `M` (foreigners without an NIE) are accepted, with the check letter calculated from the 7 digits.
@@ -208,6 +216,14 @@ Applies to `cn/ric`, `cu/ni`, `cz/rc`, `ee/ik`, `fi/hetu`, `kr/rrn`, `lt/asmens`
 - **Why:** the Tax Authority doesn't publish the rule. All 22 known numbers match ISO 7064 MOD 11-2 over digits 3 to 9, and all have 0 in those two places. Under that rule python-stdnum would reject most valid numbers with other values there.
 - **Source:** [Lookuptax](https://www.lookuptax.com/validate/oman/vat), which says that no rule is published and that some numbers end in X. The rule itself comes from the numbers in python-stdnum's tests.
 - **Not verified:** the rule, against an official document. Oman's [Peppol rules](https://docs.peppol.eu/poac/om/pint-om/trn-invoice/rule/PINT-jurisdiction-aligned-rules/) say "10 digits" and don't mention X.
+
+### `ru/ogrn`: only numbers that identify a company or sole trader are accepted
+
+- **Here:** a 13-digit number must start with 1 or 5, and a 15-digit number with 3.
+- **python-stdnum:** accepts 13 digits starting with 1 to 9, and 15 digits starting with 3 or 4.
+- **Why:** the other first digits mark later entries in the register about the same holder (ГРН and ГРНИП), not the holder itself.
+- **Source:** Ministry of Finance [order 165n](https://legalacts.ru/doc/prikaz-minfina-rossii-ot-30102017-n-165n-ob-utverzhdenii/) of 2017 for companies, and the [number structure](https://ru.wikipedia.org/wiki/Основной_государственный_регистрационный_номер) on Russian Wikipedia for sole traders.
+- **Not verified:** the order was read only as a search result.
 
 ### `se/personnummer`: coordination numbers are accepted
 

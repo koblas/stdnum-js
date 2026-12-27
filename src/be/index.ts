@@ -1,4 +1,5 @@
 export * as bis from './bis';
+export * as eid from './eid';
 export * as insz from './insz';
 export * as nn from './nn';
 export * as ogm_vcs from './ogm_vcs';
