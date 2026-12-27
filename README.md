@@ -186,6 +186,7 @@ How you can help! This library currently support about half the countries in the
 | Iceland                | IS   | VSK             | Vat                | Virðisaukaskattsnúmer, Icelandic VAT number                                                                                            |
 | Indonesia              | ID   | NIK             | Person             | NIK (Nomor Induk Kependudukan, Indonesian identity number).                                                                            |
 | Indonesia              | ID   | NPWP            | Person/Company     | NPWP (Nomor Pokok Wajib Pajak, Indonesian VAT Number).                                                                                 |
+| Iran                   | IR   | KODEMELLI       | Person             | Kod-e Melli (کد ملی, Iranian national identity code)                                                                                   |
 | Ireland                | IE   | PPS             | Person             | Personal Public Service Number, Irish personal number                                                                                  |
 | Ireland                | IE   | VAT             | Tax/Vat            | Ireland Value Added Tax ID                                                                                                             |
 | India                  | IN   | AADHAAR         | Company            | Indian digital resident personal identity number                                                                                       |
@@ -232,6 +233,7 @@ How you can help! This library currently support about half the countries in the
 | Norway                 | NO   | MVA             | Vat                | Merverdiavgift, Norwegian VAT number                                                                                                   |
 | Norway                 | NO   | Orgnr           | Company            | Organisasjonsnummer, Norwegian organisation number                                                                                     |
 | Paraguay               | PY   | RUC             | Tax/Vat            | Tax Identifier (Registro Único de Contribuyentes)                                                                                      |
+| Oman                   | OM   | VAT             | Vat                | VATIN, Omani VAT identification number                                                                                                 |
 | Peru                   | PE   | CUI             | Person             | Person Identifier (Cédula Única de Identidad)                                                                                          |
 | Peru                   | PE   | RUC             | Tax/Vat            | Tax Identifier (Registro Único de Contribuyentes)                                                                                      |
 | Peru                   | PE   | CE              | Person             | Person Identifier (Carné de Extranjería)                                                                                               |
@@ -268,6 +270,7 @@ How you can help! This library currently support about half the countries in the
 | Slovenia               | SI   | DDV             | Vat                | ID za DDV (Davčna številka, Slovenian VAT number)                                                                                      |
 | Slovenia               | SI   | JMBG            | Person             | Unique Master Citizen Number (Enotna matična številka občana)                                                                          |
 | Slovakia               | SK   | DPH             | Vat                | IČ DPH (IČ pre daň z pridanej hodnoty, Slovak VAT number)                                                                              |
+| Slovakia               | SK   | ICO             | Company            | IČO (Identifikačné číslo organizácie, Slovak organisation identifier)                                                                  |
 | Slovakia               | SK   | RC              | Person             | RČ (Rodné číslo, the Slovak birth number)                                                                                              |
 | Spain                  | ES   | CIF             | Tax/Vat            | Tax Identifier (Código de Identificación Fiscal)                                                                                       |
 | Spain                  | ES   | DNI             | Person             | Identity code (Documento Nacional de Identidad)                                                                                        |

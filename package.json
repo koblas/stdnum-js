@@ -417,6 +417,12 @@
       "import": "./lib/esm/in/index.js",
       "default": "./lib/cjs/in/index.js"
     },
+    "./ir": {
+      "types": "./lib/esm/ir/index.d.ts",
+      "node": "./lib/cjs/ir/index.js",
+      "import": "./lib/esm/ir/index.js",
+      "default": "./lib/cjs/ir/index.js"
+    },
     "./is": {
       "types": "./lib/esm/is/index.d.ts",
       "node": "./lib/cjs/is/index.js",
