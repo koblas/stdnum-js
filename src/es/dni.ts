@@ -28,7 +28,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Spanish Personal Identify Code',
+  name: 'Spanish Personal Identity Code',
   localName: 'Documento Nacional de Identidad',
   abbreviation: 'DNI',
   examples: ['54362315K', 'K1234567L'],
