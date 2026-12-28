@@ -8,7 +8,7 @@ argument-hint: "<change to document, or the page to write or fix>"
 
 Document this: $ARGUMENTS
 
-`docs/guides/write-documentation.md` is the version of these rules for contributors. `.claude/rules/docs-voice.md` is how a page reads.
+`docs/guides/write-documentation.md` is the version of these rules for contributors. `.claude/rules/docs-voice.md` is how a page reads: a 10th-grade reading level, plain words, short sentences. Read it before you write a sentence, and check your draft against its "Reading level" section before you finish.
 
 ## 1. Find what a reader can now see
 
@@ -27,7 +27,7 @@ Read the diff or the code, and list what changed for a user: an export, a field,
 | "The calculation is in …" instead of a table | The validator does its own arithmetic. It gets a table if it uses `weightedSum()`, but don't change a validator only for that |
 | The layout | `tools/docs/generate.mjs` |
 
-A new validator or country needs no page written by hand: the generator makes its pages. The doc comment is published text, so read the result: `npm run docs:generate`, then `docs/reference/countries/<cc>/<number>.md`. Lines after `Source`, `Sources:` or `More information:` become the source list. Lines indented under a paragraph become a code block, and `- ` starts a list.
+A new validator or country needs no page written by hand: the generator makes its pages. The doc comment is published text and follows the same voice rule ("Validator doc comments"), so read the result: `npm run docs:generate`, then `docs/reference/countries/<cc>/<number>.md`. Lines after `Source`, `Sources:` or `More information:` become the source list. Lines indented under a paragraph become a code block, and `- ` starts a list.
 
 ## 3. Pick the kind of page
 
@@ -60,5 +60,7 @@ npx prettier --check tools/docs docs/javascripts docs/stylesheets src/docs.spec.
 ```
 
 `npm run docs` builds in strict mode: a broken link or anchor fails it. For a change to the layout, look at the page in a browser, in light and dark and at phone width.
+
+Then read each changed paragraph once more against the voice rule: sentence length, formal words, idioms, an "it" with two possible meanings. Fix what you find.
 
 Report the pages changed, the kind of each, and anything that could not be confirmed.

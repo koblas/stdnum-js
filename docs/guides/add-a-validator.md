@@ -16,7 +16,7 @@ This writes `src/br/cpf.ts` and `src/br/cpf.spec.ts`, and adds the validator to 
 
 ## 3. Write the rule
 
-- Start the file with a comment that explains the number and lists the sources. It becomes the text of the number's page.
+- Start the file with a comment that explains the number and lists the sources. It becomes the text of the number's page, so write it for a reader of the site: see [How to write documentation](write-documentation.md).
 - Fill in `name`, `localName`, `abbreviation`, `examples` and `formats`.
 - Never use a real person's number, in an example or in a test.
 

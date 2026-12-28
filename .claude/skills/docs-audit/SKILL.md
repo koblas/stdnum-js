@@ -40,7 +40,7 @@ Bundle sizes, version numbers, "more than N countries", dates, and links that no
 
 ## 5. Voice
 
-Check each page against `.claude/rules/docs-voice.md`. Most important: "valid" used to mean registered or real, and a country rule stated without a source.
+Check each page, and the doc comments of the sampled validators, against `.claude/rules/docs-voice.md`. Most important: "valid" used to mean registered or real, and a country rule stated without a source. Then reading level: sentences over 30 words, formal words with a plain equal, idioms, terms used before they are explained, and a doc comment that talks about the code's history instead of the number.
 
 ## Report
 

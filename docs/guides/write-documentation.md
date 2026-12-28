@@ -34,7 +34,19 @@ import { BR } from 'stdnum';
 BR.cpf.format('39053344705'); // => '390.533.447-05'
 ```
 
-## 4. Preview and check
+## 4. Write plainly
+
+Write for a 10th-grade reader, who may not be a programmer and may read English as a second language.
+
+- Keep most sentences under 20 words, with one idea in each.
+- Pick the common word: "has", not "consists of".
+- Leave out idioms and figures of speech.
+- Explain a term the first time, or add it to the [Glossary](../concepts/glossary.md).
+- Never drop a number or a caveat to make a sentence shorter.
+
+The same goes for the comment at the top of a validator, which becomes the text of the number's page.
+
+## 5. Preview and check
 
 You need [uv](https://docs.astral.sh/uv/). Preview the site at <http://localhost:8000>:
 

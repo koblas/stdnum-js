@@ -1,11 +1,23 @@
 ---
 paths:
   - "docs/**"
+  - "src/*/*.ts"
 ---
 
 # Documentation voice
 
-Applies to every page of the documentation site. Which kind of page a sentence belongs on, and the checks, are in the `/docs` skill; this file is how the sentence reads once it is there. Model pages: `docs/guides/validate-vat.md`, `docs/concepts/what-valid-means.md`.
+Applies to every page of the documentation site, and to the comment at the top of each `src/<cc>/<name>.ts`, which is published as that number's description. Which kind of page a sentence belongs on, and the checks, are in the `/docs` skill; this file is how the sentence reads once it is there. Model pages: `docs/guides/validate-vat.md`, `docs/concepts/what-valid-means.md`.
+
+## Reading level
+
+Write for a 10th-grade reader. Many readers are not programmers, and many read English as a second language or through a translator. To check a paragraph:
+
+- Most sentences have under 20 words. None has more than 30.
+- A common word beats a formal one: "has" not "consists of" or "comprises", "use" not "utilize", "about" not "approximately", "office" not "authority" when either is right.
+- A term the reader may not know is explained the first time, or is in the glossary: "modulus", "MRZ", "legal entity".
+- Read it aloud. If you need a second breath, split the sentence.
+
+The reading level limits the words, not the facts. Never drop a number, a range or a caveat to make a sentence shorter.
 
 ## Register follows the kind of page
 
@@ -21,7 +33,8 @@ Applies to every page of the documentation site. Which kind of page a sentence b
 - Say the arithmetic in words the first time: "dividing 221 by 11 leaves a remainder of 1", not only "221 mod 11 is 1".
 - One idea per sentence. Split a sentence that needs a colon and a comma to hold together.
 - Lead with the fact or the action; the condition follows.
-- Present tense. No "will" for normal behavior.
+- Present tense and active voice. No "will" for normal behavior. "The office issues the number", not "the number is issued by the office", when the actor is known.
+- A pronoun points at the noun just before it. When "it" or "this" could mean two things, repeat the noun.
 - No filler: "simply", "just", "easily", "of course", "note that", "please". No "we" or "our".
 - No marketing adjectives ("powerful", "robust"). Say what it does.
 - Exact counts and sizes, measured, with what they were measured on. Leave out a count that changes with every release.
@@ -41,6 +54,17 @@ Applies to every page of the documentation site. Which kind of page a sentence b
 - Never state a country's rule from memory. It comes from the validator, its doc comment or a source you opened.
 - Say what isn't known: "the method is not published", "could not be confirmed".
 - Never use a real person's number, even one from a public list.
+
+## Validator doc comments
+
+The opening comment of a validator is prose for the site, not notes for the next programmer.
+
+- First line: `ABBR (Local name, English description).`
+- Then what the number is for, who gets it, its length and parts, and whether it has a check digit. Only what a source or the code supports.
+- No history of the code or of the research: not "the previous regex", "the project's guess", "no Purview SIT exists". When a format is unconfirmed, say "No official source for this format was found."
+- A paragraph is separated by a blank line. Lines indented two spaces or more become a code block: use that for layouts and tables of prefixes, never for prose. Lines starting with `- ` are a list.
+- Sources go under a `Sources:` line, one URL per line, official ones first.
+- Rewording must not change a fact. Keep every number, range, date and name.
 
 ## Admonitions and links
 
