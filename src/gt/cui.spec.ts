@@ -1,5 +1,9 @@
 import { validate, format } from './cui';
-import { InvalidLength, InvalidChecksum } from '../exceptions';
+import {
+  InvalidLength,
+  InvalidChecksum,
+  InvalidComponent,
+} from '../exceptions';
 
 describe('gt/cui', () => {
   it('format:2415751810000', () => {
@@ -30,5 +34,19 @@ describe('gt/cui', () => {
     const result = validate('1680352240101');
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
+  // Made-up numbers for the municipalities Sipacate (0514) and Petatán (1333)
+  it.each(['1234567890514', '1234567891333'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
+  // The first municipality code that isn't in use in the same departments
+  it.each(['1234567890515', '1234567891334'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
   });
 });
