@@ -10,6 +10,15 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.18.1](https://github.com/koblas/stdnum-js/compare/v1.18.0...v1.18.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **gt/cui:** accept numbers from Sipacate and Petatán ([#321](https://github.com/koblas/stdnum-js/issues/321)) ([0d3b931](https://github.com/koblas/stdnum-js/commit/0d3b931e72c3a9e45c5281ae689a89e85a022d2d))
+* **ng/tin:** accept the 13 digit Tax ID ([#320](https://github.com/koblas/stdnum-js/issues/320)) ([1423ec9](https://github.com/koblas/stdnum-js/commit/1423ec9ac3bfee72046710d4710d54e1a8a4bef1))
+* **ng/tin:** accept the company TIN issued by FIRS ([#323](https://github.com/koblas/stdnum-js/issues/323)) ([2b879f7](https://github.com/koblas/stdnum-js/commit/2b879f70c5645e3960733e3ee04b00d60d5b3860))
+
 ## [1.18.0](https://github.com/koblas/stdnum-js/compare/v1.17.8...v1.18.0) (2026-12-27)
 
 
