@@ -1,7 +1,11 @@
-import { validate, format } from './anum';
+import { validate, format, name } from './anum';
 import { InvalidLength, InvalidChecksum } from '../exceptions';
 
 describe('hu/anum', () => {
+  it('name', () => {
+    expect(name).toEqual('Hungarian VAT Number');
+  });
+
   it('format:HU-12892312', () => {
     const result = format('HU-12892312');
 

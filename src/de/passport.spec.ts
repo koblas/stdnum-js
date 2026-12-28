@@ -1,7 +1,11 @@
-import { validate, format } from './passport';
+import { validate, format, localName } from './passport';
 import { InvalidLength, InvalidChecksum, InvalidFormat } from '../exceptions';
 
 describe('de/passport', () => {
+  it('localName', () => {
+    expect(localName).toEqual('Reisepass');
+  });
+
   it('format:C01X00T47', () => {
     const result = format('C01X00T47');
 
