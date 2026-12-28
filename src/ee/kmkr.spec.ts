@@ -1,7 +1,11 @@
-import { validate, format } from './kmkr';
+import { validate, format, name } from './kmkr';
 import { InvalidLength, InvalidChecksum } from '../exceptions';
 
 describe('ee/kmkr', () => {
+  it('name', () => {
+    expect(name).toEqual('Estonian VAT Number');
+  });
+
   it('format:EE 100 931 558', () => {
     const result = format('EE 100 931 558');
 

@@ -1,7 +1,11 @@
-import { validate, format } from './dni';
+import { validate, format, name } from './dni';
 import { InvalidLength, InvalidChecksum } from '../exceptions';
 
 describe('es/dni', () => {
+  it('name', () => {
+    expect(name).toEqual('Spanish Personal Identity Code');
+  });
+
   it('format:54362315K', () => {
     const result = format('54362315K');
 

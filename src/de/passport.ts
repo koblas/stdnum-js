@@ -27,7 +27,7 @@ const idRegexp =
 
 const impl: Validator = {
   name: 'German Passport Number',
-  localName: 'Ausweisen',
+  localName: 'Reisepass',
   abbreviation: 'Passport',
   examples: ['C01X00T47', 'C01X00T478', 'CZ6311T472D'],
   formats: ['acccccccc', 'accccccccc', 'accccccccna', 'annnnnnn'],

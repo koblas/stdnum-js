@@ -1,7 +1,11 @@
-import { validate, format } from './vn';
+import { validate, format, localName } from './vn';
 import { InvalidLength, InvalidFormat } from '../exceptions';
 
 describe('fo/vn', () => {
+  it('localName', () => {
+    expect(localName).toEqual('Vinnutal');
+  });
+
   it('format:623857', () => {
     const result = format('623857');
 
