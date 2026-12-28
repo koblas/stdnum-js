@@ -6,6 +6,17 @@
  * 2 digits for the issuing tax office (Finanzamtsnummer) and 7 digits for the
  * subject (Steuernummer). The last of those 7 digits is a check digit.
  *
+ * Check digit:
+ *
+ * The check digit is the last digit. It is calculated from the first 8 digits.
+ * Count the positions from the left, starting at 1. The digits in positions 1,
+ * 3, 5 and 7 are used as they are. Each digit in positions 2, 4, 6 and 8 is
+ * doubled. If the doubled value is more than 9, subtract 9 from it.
+ *
+ * Add the 8 results. Divide the sum by 10 and take the remainder. Subtract the
+ * remainder from 10. The result is the check digit. A result of 10 gives the
+ * check digit 0.
+ *
  * Sources:
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Austria-TIN.pdf
  *    https://de.wikipedia.org/wiki/Abgabenkontonummer

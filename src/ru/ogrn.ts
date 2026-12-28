@@ -5,13 +5,24 @@
  * The number identifies an entry in the state register. Legal entities have 13
  * digits (ОГРН) and sole traders 15 digits (ОГРНИП). It holds the type of
  * entry, the last two digits of the year, the region, a serial number and a
- * check digit: the last digit of the rest modulo 11 (13 digits) or 13 (15
- * digits).
+ * check digit.
  *
  * The first digit is 1 or 5 for a legal entity and 3 for a sole trader. Other
  * digits mark later entries about the same holder (ГРН, ГРНИП), which don't
  * identify it. This differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
+ * Check digit:
+ *
+ * The check digit is the last digit.
+ *
+ * For a number with 13 digits, read the first 12 digits as one number. Divide
+ * it by 11 and take the remainder. The last digit of the remainder is the check
+ * digit, so a remainder of 10 gives 0.
+ *
+ * For a number with 15 digits, read the first 14 digits as one number. Divide
+ * it by 13 and take the remainder. The last digit of the remainder is the check
+ * digit, so 10 gives 0, 11 gives 1 and 12 gives 2.
  *
  * Source
  *   https://legalacts.ru/doc/prikaz-minfina-rossii-ot-30102017-n-165n-ob-utverzhdenii/

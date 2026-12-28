@@ -8,6 +8,13 @@
  *               accepted.
  *   4 digits  - A serial number.
  *
+ * Check digit:
+ *
+ * The check digit is the 10th digit. Multiply the first 9 digits, from left
+ * to right, by the weights 4, 3, 2, 7, 6, 5, 4, 3, 2. Add the products. Divide
+ * the sum by 11 and take the remainder. Subtract the remainder from 11. The
+ * check digit is the last digit of the result: 11 gives 1 and 10 gives 0.
+ *
  * Source
  *    https://www5.services.mrq.gouv.qc.ca/mrqanonyme/g1/g1c/g1c1a_I_ValidationNoTVQ/PageIdentificationNoTVQ.aspx
  *    https://wiki.scn.sap.com/wiki/display/CRM/Canada

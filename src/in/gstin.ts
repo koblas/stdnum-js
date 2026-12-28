@@ -11,6 +11,23 @@
  * PAN. The 14th character is 'Z'. The last character is a check character, a
  * letter or digit calculated with the Luhn mod 36 algorithm.
  *
+ * Check digit:
+ *
+ * The check character is the 15th and last character. It is calculated from
+ * the first 14 characters. Each character has a value. A digit counts as its
+ * own value. A letter counts as 10 for A, 11 for B, 12 for C, and so on to 35
+ * for Z.
+ *
+ * Count the positions from the left, starting at 1. The values in positions 1,
+ * 3, 5, 7, 9, 11 and 13 are used as they are. Each value in positions 2, 4, 6,
+ * 8, 10, 12 and 14 is doubled. Then divide each of the 14 results by 36. Add
+ * the whole-number answer and the remainder of that division. For example, 46
+ * divided by 36 is 1 with a remainder of 10, which gives 11.
+ *
+ * Add the 14 results. Divide the sum by 36 and take the remainder. Subtract
+ * the remainder from 36. If that gives 36, use 0. The check character is the
+ * digit or letter with this value.
+ *
  * Source
  *   https://bajajfinserv.in/insights/what-is-goods-and-service-tax-identification-number
  *   https://ddvat.gov.in/docs/List%20of%20State%20Code.pdf

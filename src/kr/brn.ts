@@ -6,11 +6,18 @@
  * office number (3 digits), the type of business (2 digits), a serially
  * assigned value (4 digits) and a single check digit.
  *
- * The check digit is verified. It uses weights 1, 3, 7, 1, 3, 7, 1, 3, 5 over
- * the first 9 digits, plus the 9th digit times 5 divided by 10 (rounded down).
- * python-stdnum does not check it. Of the 231 real-world numbers in
- * python-stdnum's tests, 228 pass. See
+ * The check digit is verified. python-stdnum does not check it. Of the 231
+ * real-world numbers in python-stdnum's tests, 228 pass. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
+ * Check digit:
+ *
+ * The check digit is the 10th digit. Multiply the first 9 digits, from left
+ * to right, by the weights 1, 3, 7, 1, 3, 7, 1, 3, 5. Add the products. Then
+ * multiply the 9th digit by 5 again, divide by 10, drop the part after the
+ * decimal point, and add that to the sum. Divide the sum by 10 and take the
+ * remainder. Subtract the remainder from 10. The result is the check digit. A
+ * result of 10 gives 0.
  *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Korea-TIN.pdf

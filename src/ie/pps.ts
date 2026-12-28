@@ -9,6 +9,17 @@
  * all new PPS numbers. Pre-2013 values may have 'W', 'T', or 'X' as the second
  * letter; the check ignores it.
  *
+ * Check digit:
+ *
+ * The check character is the 8th character, the first letter. Each letter has
+ * a value: W is 0, A is 1, B is 2 and so on up to V, which is 22. Multiply the
+ * 7 digits, from left to right, by the weights 8, 7, 6, 5, 4, 3, 2. Add the
+ * products. When the number has a second letter and it is A, B or H, add 9
+ * times the value of that letter. Divide the sum by 23 and take the remainder.
+ * The check character is the letter with that value.
+ *
+ * The check letter is calculated the same way as in ie/vat.
+ *
  * PERSON
  */
 

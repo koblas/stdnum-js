@@ -11,6 +11,15 @@
  * digits for the year of birth, 2 for the month of birth, 5 for the place of
  * birth (COG), 3 for a serial number and 2 check digits.
  *
+ * Check digit:
+ *
+ * The last two characters are the check digits. Read the first 13 characters
+ * as one number. Characters 6 and 7 can be 2A or 2B (Corsica): replace 2A
+ * with 19 and 2B with 18 first. Divide the number by 97 and take the
+ * remainder. Subtract the remainder from 97. The result, written with two
+ * digits, is the check digits: 7 is written 07. The check digits go from 01
+ * to 97.
+ *
  * More information:
  *   https://www.insee.fr/en/metadonnees/definition/c1409
  *   https://en.wikipedia.org/wiki/INSEE_code

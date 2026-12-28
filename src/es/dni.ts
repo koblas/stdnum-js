@@ -7,6 +7,19 @@
  * Since 2010, foreign nationals are issued an NIE (Número de Identificación de
  * Extranjeros, Foreigner's Identity Number) instead.
  *
+ * Check digit:
+ *
+ * The check letter is the last character. A DNI that starts with a digit uses
+ * its first 8 digits. A DNI that starts with K, L or M uses the 7 digits after
+ * that letter.
+ *
+ * Read those digits as one number. Divide the number by 23 and take the
+ * remainder. The remainder gives the check letter from this table:
+ *
+ *    0 T    1 R    2 W    3 A    4 G    5 M    6 Y    7 F
+ *    8 P    9 D   10 X   11 B   12 N   13 J   14 Z   15 S
+ *   16 Q   17 V   18 H   19 L   20 C   21 K   22 E
+ *
  * Sources:
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/SPAIN-TIN.pdf
  *

@@ -10,6 +10,22 @@
  * from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * Check digit:
+ *
+ * The number has no digit that is set apart as a check digit. The prefix and
+ * the account are each tested on their own, in the same way. The prefix is
+ * first filled with leading zeros to 6 digits, and the account to 10 digits.
+ *
+ * Start at the last digit of the part and move to the left. Multiply the
+ * digits by these weights, in this order:
+ *
+ *   1, 2, 4, 8, 5, 10, 9, 7, 3, 6
+ *
+ * So the last digit is multiplied by 1, the one before it by 2, and so on. The
+ * prefix has 6 digits and uses the first 6 weights. Add the results. Divide
+ * the sum by 11. The part passes when the remainder is 0. A prefix of only
+ * zeros passes. The bank code takes no part in the test.
+ *
  * Source
  *   https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_169_2011.pdf
  *     (Decree 169/2011)

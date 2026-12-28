@@ -5,6 +5,18 @@
  * appears on the Documento Nacional de Identidad (DNI), the national identity
  * document of Peru. The number has 8 digits and an optional extra check digit.
  *
+ * Check digit:
+ *
+ * A number with 8 digits has no check digit. In a number with 9 characters,
+ * the check character is the last one. It can be a digit or a letter. Multiply
+ * the 8 digits, from left to right, by the weights 3, 2, 7, 6, 5, 4, 3, 2. Add
+ * the products. Divide the sum by 11 and take the remainder. The remainder
+ * gives a digit and a letter, and the check character can be either of them:
+ *
+ *   Remainder  0  1  2  3  4  5  6  7  8  9  10
+ *   Digit      6  5  4  3  2  1  1  0  9  8  7
+ *   Letter     K  J  I  H  G  F  E  D  C  B  A
+ *
  * Source
  *    https://www.gob.pe/235-documento-nacional-de-identidad-dni
  *    https://es.wikipedia.org/wiki/Documento_Nacional_de_Identidad_(Perú)

@@ -7,6 +7,24 @@
  * recursive check digit. Leading zeros may be left out: compact() removes them
  * and format() puts them back. It can't consist of zeros only.
  *
+ * Check digit:
+ *
+ * The last digit is the check digit. It is found from all the digits before
+ * it, with a carry that starts at 0 and this table:
+ *
+ *   last digit of the sum:  0  1  2  3  4  5  6  7  8  9
+ *   new carry:              0  9  4  6  8  2  7  1  3  5
+ *
+ * Go through the digits from left to right. For each digit, add the digit to
+ * the carry. Take the last digit of that sum and look it up in the table. The
+ * value under it is the new carry.
+ *
+ * After the last digit before the check digit, subtract the carry from 10. The
+ * result is the check digit. When the carry is 0, the check digit is 0.
+ *
+ * Leading zeros do not change the carry, so the result is the same with or
+ * without them.
+ *
  * Source
  *   https://www.six-group.com/dam/download/banking-services/standardization/qr-bill/ig-qr-bill-v2.3-en.pdf
  *     (section 2.12.1 and annex B)

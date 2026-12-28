@@ -14,6 +14,18 @@
  *    ended that exception. python-stdnum accepts it for any year.
  *  - Birth dates in the future are rejected.
  *
+ * Check digit:
+ *
+ * A number with 9 digits has no check digit. In a number with 10 digits, the
+ * check digit is the last digit. Read the first 9 digits as one number. Divide
+ * it by 11 and take the remainder. A remainder from 0 to 9 is the check digit.
+ *
+ * A remainder of 10 depends on the birth year. The first 2 digits are the last
+ * 2 digits of the year. In a number with 10 digits, the values 54 to 99 mean
+ * 1954 to 1999, and 00 to 53 mean 2000 to 2053. For a birth year before 1985, a
+ * remainder of 10 gives the check digit 0. For 1985 or later, a number with a
+ * remainder of 10 is never valid.
+ *
  * Source
  *   https://www.domzo13.cz/sw/evok/help/born_numbers.html
  *

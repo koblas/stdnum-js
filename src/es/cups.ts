@@ -8,6 +8,22 @@
  *   F border point, P main meter, R redundant meter, C check meter and
  *   X, Y or Z recorder
  *
+ * Check digit:
+ *
+ * The two check letters are the 19th and 20th characters. They are found from
+ * the 16 digits after ES.
+ *
+ * Read the 16 digits as one number. Divide it by 529 and take the remainder.
+ * Divide that remainder by 23. The whole-number result gives the first check
+ * letter. What is left over gives the second check letter. Each value from 0
+ * to 22 stands for a letter:
+ *
+ *    0 T   1 R   2 W   3 A   4 G   5 M   6 Y   7 F   8 P   9 D  10 X  11 B
+ *   12 N  13 J  14 Z  15 S  16 Q  17 V  18 H  19 L  20 C  21 K  22 E
+ *
+ * The digit and letter that may follow the check letters are not part of the
+ * check.
+ *
  * Source
  *   https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-19040
  *     (procedure P.O. 10.8)

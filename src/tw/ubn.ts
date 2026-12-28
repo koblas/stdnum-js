@@ -5,6 +5,22 @@
  * for tax (VAT) purposes. The number has 8 digits, and the last is a check
  * digit.
  *
+ * Check digit:
+ *
+ * The last digit, the 8th, is the check digit. All 8 digits take part in the
+ * check. Multiply them, from left to right, by these weights:
+ *
+ *   1, 2, 1, 2, 1, 2, 4, 1
+ *
+ * Do not add the results themselves. Add the digits of each result. A result
+ * of 12, for example, adds 1 and 2. The number passes when the sum divides by
+ * 5 with no remainder.
+ *
+ * There is one special case. When the 7th digit is 7, the number also passes
+ * when the sum plus 1 divides by 5 with no remainder. The 7th digit times 4 is
+ * then 28, and its digits add up to 10. The 10 may count as 1 and 0, which
+ * adds 1 to the sum, or as 0 alone.
+ *
  * Since 2023-04-01 the Ministry of Finance uses a looser check digit rule: the
  * weighted digit sum must be "divisible by 5", where before it had to be
  * "divisible by 10". This makes room for more numbers and keeps existing

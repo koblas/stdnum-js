@@ -3,9 +3,15 @@
  *
  * The number identifies the card, not the holder. The holder is identified by
  * the national number, see be/nn. The eID number has 12 digits, printed as
- * 000-0011032-71. The last two digits are the first ten modulo 97, or 97 if the
- * remainder is 0. Cards for foreign residents have other formats, which aren't
- * covered.
+ * 000-0011032-71. The last two digits are check digits. Cards for foreign
+ * residents have other formats, which aren't covered.
+ *
+ * Check digit:
+ *
+ * The last two digits are the check digits. Read the first 10 digits as one
+ * number. Divide that number by 97 and take the remainder. The remainder,
+ * written with two digits, is the check digits. For example, a remainder of 5
+ * is written as 05. A remainder of 0 gives the check digits 97.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Belgian_identity_card

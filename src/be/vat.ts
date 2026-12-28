@@ -3,12 +3,18 @@
  *
  * The enterprise number (ondernemingsnummer) is a unique identifier of
  * companies within the Belgian administrative services. It was previously
- * the VAT ID number. The number has 10 digits and starts with 0 or 1. It ends
- * with a mod-97 check: the last 2 digits are 97 minus the first 8 digits mod
- * 97, so they are always between 01 and 97.
+ * the VAT ID number. The number has 10 digits and starts with 0 or 1. The last
+ * 2 digits are check digits.
  *
  * Unlike python-stdnum, check values 00, 98 and 99 are rejected. python-stdnum
  * tests (first 8 digits + last 2 digits) % 97 === 0, which also accepts them.
+ *
+ * Check digit:
+ *
+ * The last 2 digits are the check digits. Read the first 8 digits as one
+ * number. Divide it by 97 and take the remainder. Subtract the remainder from
+ * 97. The result, written with 2 digits, is the check digits. The result is
+ * always between 01 and 97, so 00, 98 and 99 never pass.
  *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/issues/488 (first digit)

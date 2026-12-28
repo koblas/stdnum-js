@@ -24,10 +24,11 @@ Read the diff or the code, and list what changed for a user: an export, a field,
 | Name, examples, pattern | The validator's properties |
 | A difference from python-stdnum | `DIFFERENCES.md`, in its entry format |
 | "Used by" | `personValidators`, `entityValidators` or `euVat` in `src/index.ts` |
-| "The calculation is in …" instead of a table | The validator does its own arithmetic. It gets a table if it uses `weightedSum()`, but don't change a validator only for that |
+| "The calculation is in …" with no explanation | The validator does its own arithmetic, so the generator can't work the sum. Write a `Check digit:` section in the doc comment (see the voice rule), and test it: code the rule from your prose alone and compare it with `validate()` on the examples and on every one-character change of them |
+| A wrong "What is checked" row | The row comes from the error classes the source file uses and from running the examples. Fix the validator, not the page |
 | The layout | `tools/docs/generate.mjs` |
 
-A new validator or country needs no page written by hand: the generator makes its pages. The doc comment is published text and follows the same voice rule ("Validator doc comments"), so read the result: `npm run docs:generate`, then `docs/reference/countries/<cc>/<number>.md`. Lines after `Source`, `Sources:` or `More information:` become the source list. Lines indented under a paragraph become a code block, and `- ` starts a list.
+A new validator or country needs no page written by hand: the generator makes its pages. The doc comment is published text and follows the same voice rule ("Validator doc comments"), so read the result: `npm run docs:generate`, then `docs/reference/countries/<cc>/<number>.md`. Lines after `Check digit:` become the start of the page's Check digit section. Lines after `Source`, `Sources:` or `More information:` become the source list. Lines indented under a paragraph become a code block, and `- ` starts a list.
 
 ## 3. Pick the kind of page
 

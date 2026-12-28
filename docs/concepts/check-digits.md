@@ -32,7 +32,7 @@ These add up to 259. Dividing 259 by 11 leaves a remainder of 6, so the check di
 
 Change one digit, and in most cases one of the two check digits no longer matches. A few changes do slip through, because the remainders 0 and 1 both give `0`.
 
-Many number pages show a table like this one. Each table is made by running the validator on its own example. "221 mod 11" is the short way to write the remainder of 221 divided by 11.
+Many number pages show a table like this one. Each table is made by running the validator on its own example. The page then says how the remainder becomes the check digit. Where that part was found by trying many numbers and not written by hand, the page says so. "221 mod 11" is the short way to write the remainder of 221 divided by 11.
 
 ## The common algorithms
 

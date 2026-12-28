@@ -4,6 +4,20 @@
  * The Cypriot Αριθμός Εγγραφής Φ.Π.Α. (VAT) number has 9 characters. The last
  * one is a letter and is the check digit.
  *
+ * Check digit:
+ *
+ * The check character is the last character, a letter. It is calculated from
+ * the first 8 digits. Count the positions from the left, starting at 1. The
+ * digits in positions 2, 4, 6 and 8 are used as they are. Each digit in
+ * positions 1, 3, 5 and 7 is replaced by a value from this table:
+ *
+ *   digit  0  1  2  3  4  5   6   7   8   9
+ *   value  1  0  5  7  9  13  15  17  19  21
+ *
+ * Add the 8 results. Divide the sum by 26 and take the remainder. The
+ * remainder gives the letter: 0 is A, 1 is B, 2 is C, and so on to 25, which is
+ * Z.
+ *
  * ENTITY
  */
 

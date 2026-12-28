@@ -16,6 +16,24 @@
  * is rejected: python-stdnum treats it as an unknown day, but the IBZ rules
  * only use 00 for that.
  *
+ * Check digit:
+ *
+ * The check number is the last 2 digits. Read the first 9 digits as one number.
+ * For a birth year of 2000 or later, write a 2 in front of the 9 digits first.
+ * Divide the number by 97 and take the remainder. Subtract the remainder from
+ * 97. The result is the check number, so it is always between 01 and 97.
+ *
+ * The number holds only the last 2 digits of the birth year, so both centuries
+ * are tried. The number is valid when one of them gives the check number.
+ *
+ * - The calculation without the 2 is tried when the first 6 digits are a
+ *   calendar date in the 1900s.
+ * - The calculation with the 2 is tried when the first 6 digits are a calendar
+ *   date in the 2000s that is not after tomorrow.
+ * - When the month or the day is 00, the date is not checked. The calculation
+ *   without the 2 is always tried. The calculation with the 2 is tried when the
+ *   year in the 2000s has already started.
+ *
  * Source
  *  https://nl.wikipedia.org/wiki/Rijksregisternummer
  *  https://fr.wikipedia.org/wiki/Numéro_de_registre_national

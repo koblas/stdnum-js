@@ -5,6 +5,21 @@
  * identification number. It has 10 digits for companies and 12 digits for
  * persons.
  *
+ * Check digit:
+ *
+ * A number of 10 digits has one check digit, the last digit. Multiply the
+ * first 9 digits, in order, by the weights 2, 4, 10, 3, 5, 9, 4, 6 and 8. Add
+ * the results. Divide the sum by 11 and take the remainder. A remainder from 0
+ * to 9 is the check digit. A remainder of 10 gives the check digit 0.
+ *
+ * A number of 12 digits has two check digits, the 11th and the 12th digit.
+ * Both are worked out like the one above, with other weights. For the 11th
+ * digit, multiply the first 10 digits by the weights 7, 2, 4, 10, 3, 5, 9, 4,
+ * 6 and 8. For the 12th digit, multiply the first 11 digits, so the 11th digit
+ * is included, by the weights 3, 7, 2, 4, 10, 3, 5, 9, 4, 6 and 8. Each time,
+ * add the results, divide the sum by 11 and take the remainder. A remainder of
+ * 10 gives 0.
+ *
  * More information:
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/RussianFederation-TIN.pdf
  *

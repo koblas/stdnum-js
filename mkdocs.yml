@@ -93,6 +93,8 @@ nav:
           - How to add a validator: guides/add-a-validator.md
           - How to write documentation: guides/write-documentation.md
           - How to release a version: guides/release.md
+  - Countries:
+      - reference/countries/index.md
   - Reference:
       - reference/index.md
       - API: reference/api.md
@@ -101,5 +103,3 @@ nav:
       - VAT numbers: reference/vat-numbers.md
       - Passports: reference/passports.md
       - Differences from python-stdnum: reference/differences.md
-      - Countries:
-          - reference/countries/index.md

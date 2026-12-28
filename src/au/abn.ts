@@ -5,6 +5,14 @@
  * Australian Business Register (ABR). The number has 11 digits. The first two
  * are check digits.
  *
+ * Check digit:
+ *
+ * The first two digits are the check digits. They are worked out from the
+ * other 9 digits. Multiply the 3rd to the 11th digit, in order, by the weights
+ * 3, 5, 7, 9, 11, 13, 15, 17 and 19. Add the 9 results. Divide the sum by 89
+ * and take the remainder. Subtract the remainder from 99. The result is a
+ * number from 11 to 99, and it must equal the first two digits.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Australian_Business_Number
  *   https://abr.business.gov.au/

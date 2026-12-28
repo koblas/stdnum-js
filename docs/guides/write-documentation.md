@@ -9,6 +9,7 @@ The pages for countries and numbers, [All numbers](../reference/numbers.md), [VA
 | To change | Edit |
 | --- | --- |
 | The description or the sources of a number | The comment at the top of `src/<country>/<number>.ts` |
+| How the check digit is calculated | A `Check digit:` section in that comment. The weighted sum table and the "What is checked" table are made by running the validator |
 | Its name, examples or pattern | The `name`, `localName`, `abbreviation`, `examples` or `formats` property |
 | The python-stdnum section | `DIFFERENCES.md` |
 | The layout of these pages | `tools/docs/generate.mjs` |

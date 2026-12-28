@@ -4,6 +4,18 @@
  * The NIE is an identification number for foreigners. It has 9 characters. The
  * first is X, Y or Z and the last is a check letter.
  *
+ * Check digit:
+ *
+ * The check letter is the last character. Replace the first letter with a
+ * digit: X becomes 0, Y becomes 1 and Z becomes 2. With the 7 digits that
+ * follow, this makes a number of 8 digits. Divide that number by 23 and take
+ * the remainder. The remainder picks the check letter from this row, where 0 is
+ * the first letter and 22 is the last:
+ *
+ *   T R W A G M Y F P D X B N J Z S Q V H L C K E
+ *
+ * The DNI (es/dni) uses the same row of letters.
+ *
  * Sources:
  *    https://es.wikipedia.org/wiki/N%C3%BAmero_de_identidad_de_extranjero
  *

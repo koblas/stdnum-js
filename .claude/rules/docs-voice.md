@@ -63,6 +63,7 @@ The opening comment of a validator is prose for the site, not notes for the next
 - Then what the number is for, who gets it, its length and parts, and whether it has a check digit. Only what a source or the code supports.
 - No history of the code or of the research: not "the previous regex", "the project's guess", "no Purview SIT exists". When a format is unconfirmed, say "No official source for this format was found."
 - A paragraph is separated by a blank line. Lines indented two spaces or more become a code block: use that for layouts and tables of prefixes, never for prose. Lines starting with `- ` are a list.
+- How the check digit is calculated goes under a `Check digit:` line, before the sources. A reader must be able to do the sum by hand from it: which characters, each weight, the divisor, how the remainder becomes the check digit, and every special case. It describes what the code does, and it is tested against the code before it is committed.
 - Sources go under a `Sources:` line, one URL per line, official ones first.
 - Rewording must not change a fact. Keep every number, range, date and name.
 

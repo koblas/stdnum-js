@@ -7,6 +7,23 @@
  * branch identifier, a check digit, a 13 digit account identifier and another
  * check digit.
  *
+ * Check digit:
+ *
+ * The number has two check digits. The 8th digit checks the first 7 digits.
+ * The 22nd digit, the last one, checks the 13 digits before it (digits 9 to
+ * 21). Both are found the same way.
+ *
+ * Start at the right end of the group of digits and move left. Multiply the
+ * digits by the weights 3, 1, 7, 9, and then 3, 1, 7, 9 again, until every
+ * digit of the group has a weight. Read from left to right, the weights are:
+ *
+ *   first 7 digits:   7, 1, 3, 9, 7, 1, 3
+ *   digits 9 to 21:   3, 9, 7, 1, 3, 9, 7, 1, 3, 9, 7, 1, 3
+ *
+ * Add the results. Divide the sum by 10 and take the remainder. Subtract the
+ * remainder from 10. The result is the check digit. When the result is 10, the
+ * check digit is 0.
+ *
  * Sources:
  *   https://es.wikipedia.org/wiki/Clave_Bancaria_Uniforme
  *
