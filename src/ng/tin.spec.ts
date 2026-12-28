@@ -8,19 +8,22 @@ describe('ng/tin', () => {
     expect(result).toEqual('1234567890');
   });
 
-  test.each(['1234567890', '0123456789'])('validate:%s', value => {
-    const result = validate(value);
+  test.each(['1234567890', '0123456789', '1234567890123'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.isValid).toBeTruthy();
-  });
+      expect(result.isValid).toBeTruthy();
+    },
+  );
 
-  test.each(['A234567890'])('validate:%s', value => {
+  test.each(['A234567890', 'A234567890123'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.error).toBeInstanceOf(InvalidFormat);
   });
 
-  test.each(['123456789', '12345678901', '123456780001'])(
+  test.each(['123456789', '12345678901', '123456780001', '12345678901234'])(
     'validate:%s',
     value => {
       const result = validate(value);
