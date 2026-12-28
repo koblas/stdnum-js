@@ -20,7 +20,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Estonian VAT Number',
+  name: 'Estronian VAT Number',
   localName: 'Käibemaksukohuslase',
   abbreviation: 'KMKR',
   examples: ['100931558'],

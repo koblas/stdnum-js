@@ -18,7 +18,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Hungarian VAT Number',
+  name: 'Hugarian VAT Number',
   localName: 'Közösségi Adószám',
   abbreviation: 'ANUM',
   examples: ['12892312'],
