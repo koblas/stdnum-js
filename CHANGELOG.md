@@ -10,6 +10,15 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.18.2](https://github.com/koblas/stdnum-js/compare/v1.18.1...v1.18.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **co/nit:** don't throw a TypeError when formatting an empty value ([#325](https://github.com/koblas/stdnum-js/issues/325)) ([197e922](https://github.com/koblas/stdnum-js/commit/197e92291e078f099281ec919218ad25fbba0e10))
+* correct the names of five validators ([#329](https://github.com/koblas/stdnum-js/issues/329)) ([9f3a258](https://github.com/koblas/stdnum-js/commit/9f3a2589cf45302c6b470e57db0569ee244002ab))
+* **pt/cc:** report a citizen card number as a person ([#328](https://github.com/koblas/stdnum-js/issues/328)) ([a76daee](https://github.com/koblas/stdnum-js/commit/a76daee04edae257867c07295071be4bd7362842))
+
 ## [1.18.1](https://github.com/koblas/stdnum-js/compare/v1.18.0...v1.18.1) (2026-12-28)
 
 
