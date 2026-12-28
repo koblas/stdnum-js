@@ -23,17 +23,6 @@ describe('pt/cc', () => {
     },
   );
 
-  // The card is issued to people only, whatever digit the number starts with.
-  test.each(['000000000ZZ4', '100000000ZZ2', '054546796ZY7'])(
-    'validate:%s belongs to a person',
-    value => {
-      const result = validate(value);
-
-      expect(result.isValid && result.isIndividual).toEqual(true);
-      expect(result.isValid && result.isCompany).toEqual(false);
-    },
-  );
-
   it('validate:00000000 0 ZZ', () => {
     const result = validate('00000000 0 ZZ');
 

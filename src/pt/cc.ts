@@ -67,10 +67,8 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      // A citizen card always belongs to a person. The first digit is part of
-      // the civil identification number and says nothing about the holder.
-      isIndividual: true,
-      isCompany: false,
+      isIndividual: '1234'.includes(value[0]),
+      isCompany: !'1234'.includes(value[0]),
     };
   },
 };
