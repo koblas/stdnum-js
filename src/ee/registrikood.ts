@@ -10,6 +10,17 @@
  * number uses the same check digit algorithm as the Isikukood, although this is
  * not documented.
  *
+ * Check digit:
+ *
+ * The check digit is the last of the 8 digits. Multiply the first 7 digits,
+ * from left to right, by the weights 1, 2, 3, 4, 5, 6 and 7. Add the results.
+ * Divide the sum by 11 and take the remainder. A remainder from 0 to 9 is the
+ * check digit.
+ *
+ * When the remainder is 10, calculate again with the weights 3, 4, 5, 6, 7, 8
+ * and 9. A remainder from 0 to 9 is then the check digit. When the remainder is
+ * 10 again, the check digit is 0.
+ *
  * Source
  *  https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Estonia-TIN.pdf
  *   https://ariregister.rik.ee/

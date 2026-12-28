@@ -4,6 +4,14 @@
  * The NIP (Numer Identyfikacji Podatkowej) has 10 digits and includes a check
  * digit based on a weighted sum.
  *
+ * Check digit:
+ *
+ * The last digit, the 10th, is the check digit. Multiply the first 9 digits by
+ * the weights 6, 5, 7, 2, 3, 4, 5, 6, 7 and add the results. Divide the sum by
+ * 11 and take the remainder. The remainder is the check digit.
+ *
+ * When the remainder is 10, no check digit fits. Such a number is never valid.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Poland-TIN.pdf
  *

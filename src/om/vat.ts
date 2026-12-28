@@ -13,6 +13,18 @@
  * python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * Check digit:
+ *
+ * The check character is the last character, after "OM" and nine digits. The
+ * library checks it only when the 3rd and 4th of the nine digits are both 0.
+ * Any other number passes without a check.
+ *
+ * Start with 0. For each of the 5th to 9th digits, from left to right, add the
+ * digit to the running number, double the result, divide it by 11 and keep the
+ * remainder. After the last digit, subtract the running number from 12. Divide
+ * the result by 11 and take the remainder. A remainder from 0 to 9 is the check
+ * character. A remainder of 10 gives X.
+ *
  * Source
  *   https://docs.peppol.eu/poac/om/pint-om/trn-invoice/rule/PINT-jurisdiction-aligned-rules/
  *     (IBR-003-OM: "OM" and 10 digits; it doesn't mention X)

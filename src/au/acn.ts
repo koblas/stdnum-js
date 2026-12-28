@@ -4,6 +4,14 @@
  * The Australian Company Number (ACN) is a company identifier issued by the
  * Australian Securities and Investments Commission.
  *
+ * Check digit:
+ *
+ * The check digit is the last of the 9 digits. Multiply the first 8 digits,
+ * from left to right, by the weights 8, 7, 6, 5, 4, 3, 2 and 1. Add the
+ * results. Divide the sum by 10 and take the remainder. Subtract the remainder
+ * from 10. The result is the check digit. A result of 10 gives the check digit
+ * 0.
+ *
  * Source:
  *    https://en.wikipedia.org/wiki/Australian_Company_Number
  *

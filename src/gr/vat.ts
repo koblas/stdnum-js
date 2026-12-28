@@ -3,6 +3,14 @@
  *
  * The FPA has 9 digits and includes a check digit.
  *
+ * Check digit:
+ *
+ * The last digit is the check digit. An old number of 8 digits first gets a 0
+ * in front. Multiply the first 8 digits, in order, by the weights 256, 128,
+ * 64, 32, 16, 8, 4 and 2. Add the results. Divide the sum by 11 and take the
+ * remainder. A remainder from 0 to 9 is the check digit. A remainder of 10
+ * gives the check digit 0.
+ *
  * ENTITY
  */
 

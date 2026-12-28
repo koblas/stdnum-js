@@ -8,6 +8,20 @@
  * Birth dates in the future are rejected; python-stdnum only checks that the
  * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * Check digit:
+ *
+ * The last digit, the 11th, is the check digit. It is checked the same way as
+ * ee/ik.
+ *
+ * Multiply the first 10 digits by the weights 1, 2, 3, 4, 5, 6, 7, 8, 9, 1 and
+ * add the results. Divide the sum by 11 and take the remainder. When the
+ * remainder is less than 10, it is the check digit.
+ *
+ * When the remainder is 10, do the sum again with the weights 3, 4, 5, 6, 7,
+ * 8, 9, 1, 2, 3. Divide the new sum by 11 and take the remainder. When this
+ * remainder is less than 10, it is the check digit. When it is 10 again, the
+ * check digit is 0.
+ *
  * Source:
  *   https://lt.wikipedia.org/wiki/Asmens_kodas
  *   https://en.wikipedia.org/wiki/National_identification_number#Lithuania

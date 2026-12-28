@@ -5,10 +5,13 @@
  * identification number. It is assigned to individuals and legal entities for
  * tax purposes. It has 9 digits: 8 base digits and 1 check digit.
  *
- * The check digit is calculated with a modulo 11 algorithm, using the weights
- * 8, 9, 4, 5, 6, 7, 8, 9 (left to right). The result is mapped as:
- *   check = sum % 11
- *   digit = '01234567891'[check]  (so 10 -> 1)
+ * Check digit:
+ *
+ * The check digit is the last digit. It is calculated from the first 8 digits.
+ * Multiply each of those digits by its weight, from left to right. The weights
+ * are 8, 9, 4, 5, 6, 7, 8, 9. Add the products. Divide the sum by 11 and take
+ * the remainder. A remainder from 0 to 9 is the check digit. A remainder of 10
+ * gives the check digit 1.
  *
  * Source:
  *     https://www.at.gov.mz/ (Autoridade Tributária de Moçambique)

@@ -6,6 +6,22 @@
  * second one the account. It is also the part of a Spanish IBAN after the first
  * four characters. Whether the bank exists isn't checked.
  *
+ * Check digit:
+ *
+ * The check digits are the 9th and 10th digits. Both are calculated the same
+ * way, from 10 digits and these weights:
+ *
+ *   1, 2, 4, 8, 5, 10, 9, 7, 3, 6
+ *
+ * Multiply each digit, from left to right, by its weight. Add the products.
+ * Divide the sum by 11 and take the remainder. Subtract the remainder from 11.
+ * The result is the check digit, but a result of 11 gives 0 and a result of 10
+ * gives 1.
+ *
+ * The first check digit uses two zeros followed by the first 8 digits (the
+ * bank and the branch). The second check digit uses the last 10 digits (the
+ * account).
+ *
  * Source
  *   https://www.caixabank.cat/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/q56.pdf
  *     (banking standard 56, section 2.3)

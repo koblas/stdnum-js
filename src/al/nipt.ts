@@ -15,6 +15,22 @@
  * - Characters 7-9: a serial number.
  * - Character 10: the check letter. python-stdnum does not check it.
  *
+ * Check digit:
+ *
+ * The check letter is the 10th character. Each letter has a value: W is 0, A
+ * is 1, B is 2 and so on up to V, which is 22. Take the value of the first
+ * letter. Multiply the 8 digits, from left to right, by the weights 1, 2, 3,
+ * 4, 5, 6, 7, 8. Add the first letter's value and the 8 products. Divide the
+ * sum by 23 and take the remainder. The check letter is the letter with that
+ * value.
+ *
+ * Two other letters are also accepted:
+ *
+ * - When the remainder is 0, the check letter can be A as well as W.
+ * - When characters 3-4 can be a person's month (1-12, 31-42, 51-62 or
+ *   81-92), the check letter can also come from the same calculation with the
+ *   weights 2, 3, 4, 5, 6, 7, 8, 9.
+ *
  * Sources:
  *
  * Decision 827 of 2003 of the Council of Ministers, as amended in 2019

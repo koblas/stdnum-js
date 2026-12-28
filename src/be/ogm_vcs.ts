@@ -2,8 +2,14 @@
  * OGM-VCS (Belgian structured communication for bank transfers).
  *
  * The OGM-VCS (gestructureerde mededeling, communication structurée) is a
- * 12-digit payment reference, printed as +++010/8068/17183+++. The last two
- * digits are the first ten modulo 97, or 97 if the remainder is 0.
+ * 12-digit payment reference, printed as +++010/8068/17183+++.
+ *
+ * Check digit:
+ *
+ * The last two digits are the check digits. Read the first 10 digits as one
+ * number. Divide it by 97 and take the remainder. The remainder, written with
+ * two digits, is the check digits: 7 is written 07. When the remainder is 0,
+ * the check digits are 97.
  *
  * Source
  *   https://febelfin.be/en/publications/2023/febelfin-banking-standards-for-online-banking

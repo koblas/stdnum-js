@@ -3,6 +3,19 @@
  *
  * The CI is a 10 digit number used to identify Ecuadorian citizens.
  *
+ * Check digit:
+ *
+ * The last digit, the 10th, is the check digit. Multiply the 1st, 3rd, 5th,
+ * 7th and 9th digits by 2. When a result is more than 9, subtract 9 from it.
+ * The 2nd, 4th, 6th and 8th digits stay as they are.
+ *
+ * Add these 9 values. Divide the sum by 10 and take the remainder. Subtract
+ * the remainder from 10. The result is the check digit. When the remainder is
+ * 0, the check digit is 0.
+ *
+ * The library checks this in one step: it adds the check digit to the sum, and
+ * the total must divide by 10 with no remainder.
+ *
  * Source
  *
  * PERSON

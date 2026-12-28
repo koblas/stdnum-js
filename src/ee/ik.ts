@@ -9,6 +9,18 @@
  * date exists. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * Check digit:
+ *
+ * The last digit is the check digit. Multiply the first 10 digits, in order,
+ * by the weights 1, 2, 3, 4, 5, 6, 7, 8, 9 and 1. Add the results. Divide the
+ * sum by 11 and take the remainder. A remainder from 0 to 9 is the check
+ * digit.
+ *
+ * A remainder of 10 needs a second pass. Multiply the same 10 digits by the
+ * weights 3, 4, 5, 6, 7, 8, 9, 1, 2 and 3. Add the results, divide the sum by
+ * 11 and take the remainder. A remainder from 0 to 9 is the check digit. When
+ * the remainder is 10 again, the check digit is 0.
+ *
  * Source
  *    https://www.riigiteataja.ee/akt/106032012004
  *

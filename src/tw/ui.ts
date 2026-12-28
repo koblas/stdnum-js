@@ -17,6 +17,26 @@
  * county or city that issued the UI Number. The first digit shows gender: “8”
  * for males and “9” for females. The last digit is a check digit.
  *
+ * Check digit:
+ *
+ * The check digit is the last digit. All ten characters take part. A digit
+ * counts as its own value. A letter stands for a two-digit number:
+ *
+ *   A 10   B 11   C 12   D 13   E 14   F 15   G 16   H 17   I 34
+ *   J 18   K 19   L 20   M 21   N 22   O 35   P 23   Q 24   R 25
+ *   S 26   T 27   U 28   V 29   W 32   X 30   Y 31   Z 33
+ *
+ * Split the number of the first letter into its two digits. Multiply the first
+ * of them by 1 and the second by 9. Multiply the second character by 8. If the
+ * second character is a letter, use its whole number from the table. Multiply
+ * the next seven digits by 7, 6, 5, 4, 3, 2 and 1, from left to right.
+ * Multiply the check digit by 1.
+ *
+ * Add the products. The number passes when the sum can be divided by 10 with
+ * no remainder. To find the check digit, add the products without the check
+ * digit, divide the sum by 10 and take the remainder. Subtract the remainder
+ * from 10. A result of 10 gives the check digit 0.
+ *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968
  *   https://en.wikipedia.org/wiki/National_identification_card_(Taiwan)

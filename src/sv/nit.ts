@@ -19,6 +19,23 @@
  * The last digit is the check digit, which is used to verify that the number
  * was typed correctly.
  *
+ * Check digit:
+ *
+ * The check digit is the last digit. It is calculated from the first 13
+ * digits. Multiply each of those digits by its weight, from left to right, and
+ * add the products. The 3-digit sequential number (digits 11 to 13) decides
+ * which weights are used.
+ *
+ * If the sequential number is 100 or lower, the weights are 14, 13, 12, 11,
+ * 10, 9, 8, 7, 6, 5, 4, 3, 2. Divide the sum by 11 and take the remainder. A
+ * remainder from 0 to 9 is the check digit. A remainder of 10 gives the check
+ * digit 0.
+ *
+ * If the sequential number is higher than 100, the weights are 2, 7, 6, 5, 4,
+ * 3, 2, 7, 6, 5, 4, 3, 2. Divide the sum by 11 and take the remainder.
+ * Subtract the remainder from 11. A result from 1 to 9 is the check digit. A
+ * result of 10 or 11 gives the check digit 0.
+ *
  * Source
  *    https://es.wikipedia.org/wiki/Identificaci%C3%B3n_tributaria
  *    https://www.listasal.info/articulos/nit-el-salvador.shtml

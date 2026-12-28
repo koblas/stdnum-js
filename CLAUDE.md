@@ -22,7 +22,7 @@ Correctness over speed. A validator that wrongly accepts or rejects real numbers
 
 `mkdocs.yml` plus `docs/`, published to <https://koblas.github.io/stdnum-js/> from `main`. Use the `/docs` skill to write a page; `.claude/rules/docs-voice.md` is how it should read: a 10th-grade reading level, for the pages and for validator doc comments alike.
 
-- The pages for countries and numbers, and the tables, are generated from the validators by `tools/docs/generate.mjs` and not committed. The doc comment at the top of `src/<cc>/<name>.ts` is published, so write it for a reader of the site.
+- The pages for countries and numbers, and the tables, are generated from the validators by `tools/docs/generate.mjs` and not committed. The doc comment at the top of `src/<cc>/<name>.ts` is published, so write it for a reader of the site. A `Check digit:` section in it explains the calculation in words.
 - Every `ts` fence in `docs/` is type checked and run by `src/docs.spec.ts`, and `// => value` is compared with the real result.
 - `README.md` is a short pointer to the site, also shown on npm: keep detail on the site, and use full URLs in it.
 - A new export or error class needs an entry on `docs/reference/api.md` or `errors.md`; the same spec fails without it.

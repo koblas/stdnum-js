@@ -5,6 +5,14 @@
  * each Dutch national. The number has up to nine digits, because leading zeros
  * are often left out, and it includes a check digit.
  *
+ * Check digit:
+ *
+ * The last digit is the check digit. A number of 8 digits first gets a 0 in
+ * front, so that it has 9 digits. Multiply the first 8 digits, in order, by
+ * the weights 9, 8, 7, 6, 5, 4, 3 and 2. Add the results. Divide the sum by 11
+ * and take the remainder. The remainder must equal the last digit. A remainder
+ * of 10 cannot be written as one digit, so no such number passes.
+ *
  * Source:
  *   https://en.wikipedia.org/wiki/National_identification_number#Netherlands
  *   https://nl.wikipedia.org/wiki/Burgerservicenummer

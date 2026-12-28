@@ -6,6 +6,20 @@
  * alphanumeric characters. They hold certain letters from the person's name,
  * their gender, their birth date and a check digit.
  *
+ * Check digit:
+ *
+ * The last character, the 18th, is the check digit. It is found from the 17
+ * characters before it.
+ *
+ * A digit counts as its own value. The letters A to N count as 10 to 23. The
+ * letters O to Z count as 25 to 36. No letter counts as 24.
+ *
+ * Multiply the 1st character's value by 18, the 2nd by 17, and so on. Each
+ * weight is 1 less than the one before, so the 17th value is multiplied by 2.
+ * Add the results. Divide the sum by 10 and take the remainder. Subtract the
+ * remainder from 10. The result is the check digit. When the remainder is 0,
+ * the check digit is 0.
+ *
  * More information:
  *   https://en.wikipedia.org/wiki/CURP
  *   https://www.gob.mx/curp/

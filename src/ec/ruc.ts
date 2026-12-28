@@ -12,6 +12,20 @@
  * private/juridical) only get structural checks. Cedula-based RUCs (third digit
  * 0-5) still carry the cedula's check digit.
  *
+ * Check digit:
+ *
+ * The third digit decides how the number is checked.
+ *
+ * If the third digit is 6 or 9, no check digit is calculated.
+ *
+ * If the third digit is 0 to 5, the first 10 digits are checked the same way
+ * as ec/ci. The check digit is the 10th digit. Count the positions from the
+ * left, starting at 1. Each digit in positions 1, 3, 5, 7 and 9 is doubled. If
+ * the doubled value is more than 9, subtract 9 from it. The digits in
+ * positions 2, 4, 6, 8 and 10 are used as they are. Add the 10 results. The
+ * number passes when the sum can be divided by 10 with no remainder. The last
+ * 3 digits take no part in the calculation.
+ *
  * Sources
  *   https://www.sri.gob.ec/web/intersri/facturacion-electronica
  *   https://minka.gob.ec/mintel/ge/rutr/gobec_forms/-/issues/32

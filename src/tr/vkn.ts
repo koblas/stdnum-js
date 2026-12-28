@@ -5,6 +5,25 @@
  * businesses. The number has 10 digits, and the first digit is derived from the
  * company name.
  *
+ * Check digit:
+ *
+ * The check digit is the last of the 10 digits. Each of the first 9 digits is
+ * changed in two steps, and each has its own number to add and to multiply by:
+ *
+ *   Position:  1    2    3    4   5   6   7  8  9
+ *   Add:       9    8    7    6   5   4   3  2  1
+ *   Multiply:  512  256  128  64  32  16  8  4  2
+ *
+ * First add the number in the "Add" row to the digit and keep only the last
+ * digit of the result. When this gives 0, the value for the position is 0.
+ * Otherwise multiply it by the number in the "Multiply" row, divide by 9 and
+ * take the remainder. A remainder of 0 counts as 9. This is the value for the
+ * position.
+ *
+ * Add the 9 values. Divide the sum by 10 and take the remainder. Subtract the
+ * remainder from 10. The result is the check digit. A result of 10 gives the
+ * check digit 0.
+ *
  * Source:
  *    https://www.turkiye.gov.tr/gib-intvrg-vergi-kimlik-numarasi-dogrulama
  *

@@ -7,6 +7,13 @@
  * 2 for natural persons). A 9 digit number is taken to have lost its leading
  * 0, as python-stdnum does.
  *
+ * Check digit:
+ *
+ * The check digit is the 9th digit of the 10 digit number. Multiply the first
+ * 8 digits, from left to right, by the weights 4, 1, 8, 6, 2, 7, 5, 3. Add the
+ * products. Divide the sum by 11 and take the remainder. The remainder is the
+ * check digit. A number with a remainder of 10 is never valid.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Azerbaijan-TIN.pdf
  *   https://www.currentschoolnews.com/az/articles/tax-identification-number-application/

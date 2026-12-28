@@ -7,8 +7,32 @@
  *
  * Starting July 2026, new CNPJs may be alphanumeric: the first 12 positions
  * can contain A-Z and 0-9, while the last 2 remain numeric check digits.
- * Legacy numeric-only CNPJs remain valid. The check digit algorithm (mod 11)
- * is unchanged; letters use their ASCII code minus 48 (A=17 … Z=42).
+ * Legacy numeric-only CNPJs remain valid.
+ *
+ * Check digit:
+ *
+ * The 13th and the 14th character are the check digits. Both are calculated
+ * the same way, and the way is the same for numbers with and without letters.
+ *
+ * Each character has a value. A digit counts as itself. A letter counts as its
+ * ASCII code minus 48: A is 17, B is 18, and so on up to Z, which is 42.
+ *
+ * For the first check digit, take the first 12 characters. Start at the last
+ * of them and move to the left. Multiply the values by the weights 2, 3, 4, 5,
+ * 6, 7, 8, 9, and then by 2, 3, 4, 5 again. Read from left to right, the
+ * weights are:
+ *
+ *   5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2
+ *
+ * Add the results. Divide the sum by 11 and take the remainder. Subtract the
+ * remainder from 11. A result of 10 or 11 gives the check digit 0. Any other
+ * result is the check digit.
+ *
+ * For the second check digit, take the first 13 characters, so the first check
+ * digit is included. Do the same calculation. From left to right, the weights
+ * are:
+ *
+ *   6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2
  *
  * Sources:
  *

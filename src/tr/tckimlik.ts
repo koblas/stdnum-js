@@ -5,6 +5,19 @@
  * unique personal identification number assigned to every citizen of Turkey.
  * The number has 11 digits, and the last two are check digits.
  *
+ * Check digit:
+ *
+ * The 10th and the 11th digit are the check digits. Both are worked out from
+ * the first 9 digits.
+ *
+ * For the 10th digit, multiply the 1st, 3rd, 5th, 7th and 9th digit by 3.
+ * Leave the 2nd, 4th, 6th and 8th digit as they are. Add the 9 results. Divide
+ * the sum by 10 and take the remainder. A remainder of 0 gives the check digit
+ * 0. For any other remainder, the check digit is 10 minus the remainder.
+ *
+ * For the 11th digit, add the first 9 digits and the 10th digit. Divide the
+ * sum by 10. The remainder is the check digit.
+ *
  * Source:
  *   https://en.wikipedia.org/wiki/Turkish_Identification_Number
  *   https://tckimlik.nvi.gov.tr/

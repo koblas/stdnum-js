@@ -12,6 +12,19 @@
  * Birth dates in the future are rejected; python-stdnum only checks that the
  * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * Check digit:
+ *
+ * The last character is the check character. It can be a digit or a letter.
+ * Take the 6 digits of the birth date and the 3 digits of the individual
+ * number. Leave out the century character between them. Read the 9 digits as
+ * one number. Divide it by 31 and take the remainder. The remainder, from 0 to
+ * 30, picks the check character from this row, counting from 0:
+ *
+ *   0123456789ABCDEFHJKLMNPRSTUVWXY
+ *
+ * A remainder of 0 to 9 gives that digit. A remainder of 10 gives A, 16 gives
+ * H and 30 gives Y. The letters G, I, O, Q and Z are not used.
+ *
  * Source
  *   https://dvv.fi/en/personal-identity-code
  *   https://vero.fi/en/positivecreditregister/for-software-developers/stakeholder-testing/instructions-on-the-anonymisation-of-test-data

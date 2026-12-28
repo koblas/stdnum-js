@@ -102,27 +102,34 @@ function escapeProse(text) {
 
 const TAG = /^[A-Z][A-Z/ ()]{2,}$/;
 const SOURCE = /^(sources?|references?|see also|more information):?$/i;
+const CHECK = /^check digits?:$/i;
 
 /** The module doc comment as prose blocks and a list of source lines. */
 function docComment(file) {
   const text = readFileSync(file, 'utf8');
   const match = /^\s*\/\*\*([\s\S]*?)\*\//.exec(text);
-  if (!match) return { prose: '', sources: [] };
+  if (!match) return { prose: '', check: '', sources: [] };
 
   const lines = match[1]
     .split('\n')
     .map(l => l.replace(/^\s*\* ?/, '').trimEnd());
-  const prose = [];
-  const sources = [];
-  let inSources = false;
+  // "Check digit:" and "Sources:" on a line of their own start a section, and
+  // an all-caps tag line ends it.
+  const parts = { prose: [], check: [], sources: [] };
+  let part = 'prose';
   for (const line of lines) {
     const trimmed = line.trim();
-    if (SOURCE.test(trimmed)) inSources = true;
-    else if (TAG.test(trimmed) && !/\d/.test(trimmed)) inSources = false;
-    else (inSources ? sources : prose).push(line);
+    if (SOURCE.test(trimmed)) part = 'sources';
+    else if (CHECK.test(trimmed)) part = 'check';
+    else if (TAG.test(trimmed) && !/\d/.test(trimmed)) part = 'prose';
+    else parts[part].push(line);
   }
 
-  return { prose: proseBlocks(prose), sources: sourceList(sources) };
+  return {
+    prose: proseBlocks(parts.prose),
+    check: proseBlocks(parts.check),
+    sources: sourceList(parts.sources),
+  };
 }
 
 function proseBlocks(lines) {
@@ -257,7 +264,8 @@ const ALGORITHMS = {
   iso7064mod10x11validate: ['ISO 7064 Mod 11, 10', 'iso-7064-mod-11-10'],
 };
 
-function weightedSumTable([value, options]) {
+/** The sum one weightedSum call makes, or null when a table can't show it. */
+function sumOf([value, options]) {
   const {
     alphabet = DIGITS + LETTERS,
     reverse = false,
@@ -276,13 +284,21 @@ function weightedSumTable([value, options]) {
   const digitSum = n => [...String(n)].reduce((a, d) => a + Number(d), 0);
   const terms = sumByDigit ? products.map(digitSum) : products;
   const total = terms.reduce((a, b) => a + b, 0);
+  return { chars, values, used, products, terms, total, modulus, reverse };
+}
+
+function weightedSumTable(args) {
+  const sum = sumOf(args);
+  if (!sum) return null;
+  const { chars, values, used, products, terms, total, modulus, reverse } = sum;
   const differs = values.some((v, i) => String(v) !== chars[i]);
+  const byDigit = terms.some((term, i) => term !== products[i]);
 
   const rows = [
     ...(differs ? [['Value', ...values]] : []),
     ['Weight', ...used],
     ['Product', ...products],
-    ...(sumByDigit ? [['Digits of product added', ...terms]] : []),
+    ...(byDigit ? [['Digits of product added', ...terms]] : []),
   ];
   return [
     sumBlock,
@@ -295,7 +311,143 @@ function weightedSumTable([value, options]) {
   ].join('\n\n');
 }
 
-function workedExample(validator, source) {
+// How the remainder becomes the check digit is not read from the source. It is
+// found by trying: many numbers that differ from the example in one character,
+// each with every possible check character, and a note of which ones pass.
+
+/** What checking a value gives, and the one weighted sum it makes, if any. */
+function probe(validator, value) {
+  let result;
+  const made = record(() => {
+    result = check(validator, value);
+  });
+  const sums = new Map(
+    made
+      .filter(c => c.name === 'weightedSum')
+      .map(c => [JSON.stringify(c.args), c.args]),
+  );
+  const sum = sums.size === 1 ? sumOf([...sums.values()][0]) : null;
+  return { valid: result.isValid, sum, summed: sum && sum.chars.join('') };
+}
+
+const replace = (value, i, c) => value.slice(0, i) + c + value.slice(i + 1);
+const others = c =>
+  [...([DIGITS, LETTERS].find(s => s.includes(c)) ?? '')].filter(x => x !== c);
+
+function finalStep(validator, example, source) {
+  const value = validator.compact(example);
+  const base = probe(validator, value);
+  if (!base.valid || !base.sum) return null;
+  const { modulus } = base.sum;
+
+  // A position is outside the sum when changing it leaves the summed
+  // characters alone. One such position is the check character.
+  const outside = [];
+  const inside = [];
+  for (let i = 0; i < value.length; i += 1) {
+    const seen = others(value[i])
+      .slice(0, 3)
+      .map(c => probe(validator, replace(value, i, c)).summed)
+      .filter(Boolean);
+    if (seen.length && seen.every(s => s === base.summed)) outside.push(i);
+    else if (seen.length) inside.push(i);
+  }
+  const bodies = [
+    value,
+    ...inside.flatMap(i => others(value[i]).map(c => replace(value, i, c))),
+  ];
+
+  if (outside.length === 0) {
+    // The check character is part of the sum: every valid number gives the
+    // same remainder.
+    const remainders = new Set();
+    let valid = 0;
+    for (const body of bodies) {
+      for (const p of [value.length - 1, 0]) {
+        for (const c of DIGITS + LETTERS) {
+          const tried = probe(validator, replace(body, p, c));
+          if (tried.valid && tried.sum) {
+            valid += 1;
+            remainders.add(tried.sum.total % modulus);
+          }
+        }
+      }
+    }
+    if (valid < 20 || remainders.size !== 1) return null;
+    return `The sum covers every character, the check digit included. A number passes when the remainder is ${[...remainders][0]}.`;
+  }
+  if (outside.length !== 1) return null;
+
+  const [p] = outside;
+  const found = new Map();
+  const reached = new Set();
+  for (const body of bodies) {
+    const sum = probe(validator, body).sum;
+    if (!sum) continue;
+    reached.add(sum.total % modulus);
+    for (const c of DIGITS + LETTERS) {
+      const tried = probe(validator, replace(body, p, c));
+      if (tried.valid && tried.sum) {
+        const r = tried.sum.total % modulus;
+        found.set(r, (found.get(r) ?? new Set()).add(c));
+      }
+    }
+  }
+  const remainders = [...reached].sort((a, b) => a - b);
+  if (remainders.length < Math.min(modulus, 8)) return null;
+  if ([...found.values()].some(set => set.size !== 1)) return null;
+  const digit = r => (found.has(r) ? [...found.get(r)][0] : null);
+  const passing = remainders.filter(r => found.has(r));
+  const failing = remainders.filter(r => !found.has(r));
+  if (!passing.length) return null;
+
+  const where =
+    p === value.length - 1
+      ? 'the last character'
+      : `character ${p + 1} of the number`;
+  const first = Number(digit(passing[0])) + passing[0];
+  let rule;
+  if (passing.every(r => digit(r) === String(r))) {
+    rule = `The check digit is the remainder. It is ${where}.`;
+  } else if (passing.every(r => digit(r) === String((modulus - r) % modulus))) {
+    rule = `The check digit is ${modulus} minus the remainder${passing.includes(0) ? `, and a remainder of 0 gives ${code('0')}` : ''}. It is ${where}.`;
+  } else if (
+    passing.length > 3 &&
+    passing.every(r => digit(r) === String(first - r))
+  ) {
+    rule = `The check digit is ${first} minus the remainder. It is ${where}.`;
+  } else {
+    rule = [
+      `The check digit is ${where}. Each remainder gives this check digit:`,
+      table(
+        ['Remainder', ...passing],
+        [['Check digit', ...passing.map(r => code(digit(r)))]],
+      ),
+    ].join('\n\n');
+  }
+  const unreached = [...Array(modulus).keys()].filter(r => !reached.has(r));
+  const none = [
+    failing.length
+      ? `No check digit passes for a remainder of ${failing.join(' or ')}, so such a number is never valid.`
+      : '',
+    // A remainder that starts a second calculation is not reached here.
+    unreached.length && modulus <= 11
+      ? `A remainder of ${unreached.join(' or ')} is handled in another way: see ${source}.`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return [
+    rule,
+    none,
+    'This was found by running the validator on many numbers, not read from a specification.',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
+
+function workedExample(validator, n, source) {
+  const written = Boolean(n.doc.check);
   for (const example of validator.examples) {
     const made = record(() => check(validator, example));
     const seen = new Set();
@@ -314,8 +466,15 @@ function workedExample(validator, source) {
           ? `The weighted sum behind ${code(example)}:`
           : `The weighted sums computed for ${code(example)}, in order:`,
         ...tables,
-        `How the remainder becomes the check digit is in ${source}.`,
-      ].join('\n\n');
+        (tables.length === 1 &&
+          !written &&
+          finalStep(validator, example, source)) ||
+          (written
+            ? ''
+            : `How the remainder becomes the check digit is in ${source}.`),
+      ]
+        .filter(Boolean)
+        .join('\n\n');
     }
     if (named.length) {
       const links = [...new Map(named.map(([n, a]) => [a, n]))]
@@ -324,7 +483,9 @@ function workedExample(validator, source) {
       return `The check uses the ${links} algorithm. The code is in ${source}.`;
     }
   }
-  return `The calculation is in ${source}.`;
+  return written
+    ? `The code is in ${source}.`
+    : `The calculation is in ${source}.`;
 }
 
 // ---------------------------------------------------------------------------
@@ -484,7 +645,11 @@ function numberPage(country, n) {
     n.doc.prose,
     '## Examples',
     table(['Input', 'Result', 'Detail'], [...accepted, ...rejected]),
-    ...(n.checkDigit ? ['## Check digit', workedExample(v, n.source)] : []),
+    '## What is checked',
+    checkedList(n),
+    ...(n.checkDigit
+      ? ['## Check digit', n.doc.check, workedExample(v, n, n.source)]
+      : []),
     ...(entry
       ? ['## Differs from python-stdnum', linkNames(entry, '../')]
       : []),
@@ -495,6 +660,35 @@ function numberPage(country, n) {
   ]
     .filter(Boolean)
     .join('\n\n');
+}
+
+/** The kinds of error the validator can report, from its source and a run. */
+function checkedList(n) {
+  const text = readFileSync(join(root, 'src', `${n.path}.ts`), 'utf8');
+  const used = text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
+  const can = name =>
+    name === 'InvalidChecksum'
+      ? n.checkDigit
+      : used.includes(name) || n.rejected.has(name);
+  const row = (label, name, link) =>
+    `| ${label} | ${can(name) ? `Yes: [\`${name}\`](../../errors.md#${link})` : 'No'} |`;
+  return [
+    '| Check | Done |',
+    '| --- | --- |',
+    row('The length', 'InvalidLength', 'invalidlength'),
+    row(
+      'Which characters are allowed, and where',
+      'InvalidFormat',
+      'invalidformat',
+    ),
+    row('The check digit', 'InvalidChecksum', 'invalidchecksum'),
+    row(
+      'Parts with a meaning, such as a date or a region code',
+      'InvalidComponent',
+      'invalidcomponent',
+    ),
+    '| Whether the number was issued | No: see [What a valid number means](../../../concepts/what-valid-means.md) |',
+  ].join('\n');
 }
 
 const summary = n => [

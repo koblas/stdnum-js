@@ -5,6 +5,20 @@
  * assigned to individuals for tax purposes. The number has 11 digits, including
  * two check digits.
  *
+ * Check digit:
+ *
+ * The two check digits are the 10th and 11th digits. Each is calculated the
+ * same way, one after the other.
+ *
+ * For the first check digit, multiply the first 9 digits, from left to right,
+ * by the weights 10, 9, 8, 7, 6, 5, 4, 3 and 2. Add the results. Divide the sum
+ * by 11 and take the remainder. A remainder of 0 or 1 gives the check digit 0.
+ * For any other remainder, the check digit is 11 minus the remainder.
+ *
+ * For the second check digit, do the same with the first 10 digits, which
+ * include the first check digit. The weights are 11, 10, 9, 8, 7, 6, 5, 4, 3
+ * and 2.
+ *
  * Source
  *     https://en.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas
  *

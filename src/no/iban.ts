@@ -7,6 +7,24 @@
  * Check digits 00, 01 and 99 are rejected, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * Check digit:
+ *
+ * The number has two checks. Both must pass.
+ *
+ * The first check is on the two IBAN check digits, the 3rd and 4th characters.
+ * Take the 11 digits of the account number. Write 2324 after them, which
+ * stands for the letters NO (N is 23 and O is 24). Then write 00. Read the 17
+ * digits as one number. Divide the number by 97 and take the remainder.
+ * Subtract the remainder from 98. The result, written with two digits, is the
+ * check digits. For example, 5 is written as 05.
+ *
+ * The second check is on the account number, the same way as no/kontonr. Its
+ * check digit is the last digit of the IBAN. Multiply each of the first 10
+ * digits of the account number by its weight, from left to right. The weights
+ * are 6, 7, 8, 9, 4, 5, 6, 7, 8, 9. Add the products. Divide the sum by 11 and
+ * take the remainder. A remainder from 0 to 9 is the check digit. An account
+ * number with a remainder of 10 is never valid.
+ *
  * Source
  *   https://bits.no/document/standard-for-account-number-in-the-norwegian-banking-community-ver10
  *

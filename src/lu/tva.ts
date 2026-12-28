@@ -5,6 +5,13 @@
  * used for tax purposes in Luxembourg. The number has 8 digits. The last two
  * are check digits.
  *
+ * Check digit:
+ *
+ * The last two digits are the check digits. Read the first 6 digits as one
+ * number. Divide it by 89 and take the remainder. The remainder, written with
+ * two digits, must equal the check digits. The check digits are always from 00
+ * to 88.
+ *
  * ENTITY
  */
 

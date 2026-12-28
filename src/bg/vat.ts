@@ -8,6 +8,19 @@
  * agency publishes no check digit algorithm for it, so only its length is
  * checked.
  *
+ * Check digit:
+ *
+ * Only a 9-digit number has a check digit. It is the last digit. It is
+ * calculated from the first 8 digits.
+ *
+ * Multiply each of the first 8 digits by its weight, from left to right. The
+ * weights are 1, 2, 3, 4, 5, 6, 7, 8. Add the products. Divide the sum by 11
+ * and take the remainder. A remainder from 0 to 9 is the check digit.
+ *
+ * A remainder of 10 needs a second pass. Do the same again with the weights 3,
+ * 4, 5, 6, 7, 8, 9, 10. A remainder from 0 to 9 is the check digit. If the
+ * remainder is 10 again, the check digit is 0.
+ *
  * PERSON/ENTITY
  */
 

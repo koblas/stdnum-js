@@ -4,6 +4,24 @@
  * The Fødselsnummer has eleven digits. They are the person's date of birth, a
  * serial number and two check digits.
  *
+ * Check digit:
+ *
+ * The 10th and 11th digits are the check digits.
+ *
+ * For the 10th digit, multiply the first 9 digits by the weights 3, 7, 6, 1,
+ * 8, 9, 4, 5, 2 and add the results. Divide the sum by 11 and take the
+ * remainder. Subtract the remainder from 11. The result is the check digit.
+ * When the remainder is 0, the check digit is 0.
+ *
+ * For the 11th digit, multiply the first 10 digits by the weights 5, 4, 3, 2,
+ * 7, 6, 5, 4, 3, 2 and add the results. The 10th digit, the first check digit,
+ * is one of them. Then go on as for the 10th digit: divide the sum by 11, take
+ * the remainder and subtract it from 11. When the remainder is 0, the check
+ * digit is 0.
+ *
+ * When a remainder is 1, the result is 10, which is not a single digit. Such
+ * a number is never valid.
+ *
  * Source:
  *   https://no.wikipedia.org/wiki/F%C3%B8dselsnummer
  *   https://en.wikipedia.org/wiki/National_identification_number#Norway

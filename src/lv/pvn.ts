@@ -7,6 +7,29 @@
  * Personal codes start with 6 digits that give the birth date in the form
  * ddmmyy.
  *
+ * Check digit:
+ *
+ * The rule depends on the first digit.
+ *
+ * A number that starts with 0, 1, 2 or 3 is a personal code. The check digit is
+ * the last digit. Multiply the first 10 digits, from left to right, by these
+ * weights:
+ *
+ *   10, 5, 8, 4, 2, 1, 6, 3, 7, 9
+ *
+ * Add the results and add 1. Divide the sum by 11 and take the remainder. A
+ * remainder from 0 to 9 is the check digit. A remainder of 10 gives the check
+ * digit 0.
+ *
+ * A number that starts with 4 or more belongs to a legal entity. It has no
+ * separate check digit: all 11 digits take part. Multiply them, from left to
+ * right, by these weights:
+ *
+ *   9, 1, 4, 8, 3, 10, 2, 5, 7, 6, 1
+ *
+ * Add the results. Divide the sum by 11 and take the remainder. The number is
+ * valid when the remainder is 3.
+ *
  * PERSON/ENTITY
  */
 

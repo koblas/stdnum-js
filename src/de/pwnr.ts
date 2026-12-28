@@ -6,6 +6,28 @@
  * authority responsible for the main residence issues it when the citizen asks
  * for it.
  *
+ * Check digit:
+ *
+ * Every check digit is calculated the same way. A digit counts as its own
+ * value. A letter counts as A = 10, B = 11 and so on up to Z = 35. Multiply
+ * the characters, from left to right, by the weights 7, 3, 1, then 7, 3, 1
+ * again, until the last character. Add the products. Divide the sum by 10 and
+ * take the remainder. The remainder is the check digit.
+ *
+ * A number with 10 or 11 characters has one check digit. It is the 10th
+ * character and covers the first 9 characters. An 11th character is not
+ * checked.
+ *
+ * A number with 26 characters has four check digits. The nationality letter
+ * can be written as the 11th character. It is then moved to the 25th place
+ * before the check, which gives this layout:
+ *
+ * - The 10th character covers characters 1 to 9 (the card number).
+ * - The 17th character covers characters 11 to 16 (the date of birth).
+ * - The 24th character covers characters 18 to 23 (the date of expiry).
+ * - The 26th character covers characters 1 to 24, with the three check digits
+ *   among them. The 25th character, the nationality letter, is left out.
+ *
  * Source
  *   https://de.wikipedia.org/wiki/Personalausweis_(Deutschland)
  *   http://www.pruefziffernberechnung.de/P/Personalausweis-DE.shtml

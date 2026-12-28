@@ -5,6 +5,26 @@
  * and 1 letter (optionally followed by a W for married women), 7 digits and 2
  * letters, or 6 digits and 2 letters or symbols (in second and last position).
  *
+ * Check digit:
+ *
+ * The 8th character is the check letter. It is found from a sum. Divide the
+ * sum by 23 and take the remainder. The remainder gives the check letter: 0 is
+ * W, 1 is A, 2 is B, and so on to 22, which is V.
+ *
+ * The sum depends on the form of the number.
+ *
+ * When the first 7 characters are all digits, multiply them by the weights 8,
+ * 7, 6, 5, 4, 3, 2 and add the results. When the number has a 9th character,
+ * that letter also takes part. It counts as its place in the same list: W is
+ * 0, A is 1, and so on to V, which is 22. Multiply that value by 9 and add it
+ * to the sum.
+ *
+ * When the 2nd character is a letter, + or *, the number has the older form.
+ * Multiply the 3rd to 7th characters, which are digits, by the weights 7, 6,
+ * 5, 4, 3. Multiply the 1st character, also a digit, by 2. Add the results. The
+ * 2nd character does not take part. A 9th character, if there is one, does not
+ * take part in this form.
+ *
  * ENTITY
  */
 

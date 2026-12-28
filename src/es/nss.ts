@@ -5,8 +5,13 @@
  * digits. The first 2 digits give the province. Then come 8 digits and 2 check
  * digits.
  *
- * The check digits are the first 10 digits modulo 97. If the 8 digits start
- * with 0, that 0 is left out: 28 01234567 is calculated as 28 1234567.
+ * Check digit:
+ *
+ * The last two digits are the check digits. Read the first 10 digits as one
+ * number. If the 3rd digit is 0, leave that one 0 out first: 28 01234567 is
+ * calculated as 28 1234567. Divide the number by 97 and take the remainder.
+ * The remainder, written with two digits, is the check digits: 7 is written
+ * 07.
  *
  * Sources:
  *   https://intervia.com/doc/validar-numeros-de-la-seguridad-social/ (checksum)

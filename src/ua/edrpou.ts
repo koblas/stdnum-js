@@ -6,6 +6,23 @@
  * unique identification number of a legal entity in Ukraine. The number has 8
  * digits, and the last is a check digit.
  *
+ * Check digit:
+ *
+ * The last digit is the check digit. The weights depend on the first digit of
+ * the number. When the first digit is 3, 4 or 5, the weights are 7, 1, 2, 3,
+ * 4, 5 and 6. For any other first digit, the weights are 1, 2, 3, 4, 5, 6 and
+ * 7.
+ *
+ * Multiply the first 7 digits, in order, by the weights. Add the results.
+ * Divide the sum by 11 and take the remainder. A remainder from 0 to 9 is the
+ * check digit.
+ *
+ * A remainder of 10 needs a second pass. Add 2 to each weight, which gives 9,
+ * 3, 4, 5, 6, 7 and 8, or 3, 4, 5, 6, 7, 8 and 9. Multiply the same 7 digits
+ * by these weights. Add the results, divide the sum by 11 and take the
+ * remainder. A remainder from 0 to 9 is the check digit. When the remainder is
+ * 10 again, the check digit is 0.
+ *
  * Source:
  *   https://uk.wikipedia.org/wiki/Код_ЄДРПОУ
  *   https://1cinfo.com.ua/Articles/Proverka_koda_po_EDRPOU.aspx

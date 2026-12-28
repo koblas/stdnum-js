@@ -5,6 +5,30 @@
  * the prefix QZ, nine characters that identify the product and a check character
  * (ISO 7064 MOD 31,30). Vowels and the letter Y aren't used.
  *
+ * Check digit:
+ *
+ * The check character is the last character. All 12 characters take part,
+ * from left to right. Each character has a value. A digit counts as its own
+ * value. The letters count as:
+ *
+ *   B 10   C 11   D 12   F 13   G 14   H 15   J 16   K 17   L 18   M 19
+ *   N 20   P 21   Q 22   R 23   S 24   T 25   V 26   W 27   X 28   Z 29
+ *
+ * Start with a running value of 15. For each character, do these steps:
+ *
+ * - If the running value is 0, change it to 30.
+ * - Double the running value.
+ * - Divide the result by 31 and take the remainder.
+ * - Add the value of the character.
+ * - Divide the result by 30 and take the remainder. This is the new running
+ *   value.
+ *
+ * The number passes when the running value after the last character is 1.
+ *
+ * To find the check character, do the steps for the first 11 characters. Then
+ * do the first three steps once more. Subtract the result from 31. If that
+ * gives 30, use 0. The check character is the one with this value.
+ *
  * Source
  *   https://www.iso.org/standard/80506.html
  *   https://www.anna-dsb.com/upi-/

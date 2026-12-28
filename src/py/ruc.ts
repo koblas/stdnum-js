@@ -9,6 +9,17 @@
  * Numbers for residents and foreigners have up to 9 digits. The last digit is a
  * check digit.
  *
+ * Check digit:
+ *
+ * The check digit is the last digit. It is calculated from all the digits
+ * before it. Start with the digit next to the check digit and move to the
+ * left. Multiply the first digit by 2, the next by 3, the next by 4, and so
+ * on. The weight goes up by 1 for each digit and does not start over.
+ *
+ * Add the products. Divide the sum by 11 and take the remainder. Subtract the
+ * remainder from 11. A result from 1 to 9 is the check digit. A result of 10 or
+ * 11 gives the check digit 0.
+ *
  * Sources:
  *   https://www.ruc.com.py/
  *

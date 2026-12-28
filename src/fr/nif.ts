@@ -7,6 +7,13 @@
  * known as numéro fiscal de référence or SPI (Simplification des Procédures
  * d'Identification).
  *
+ * Check digit:
+ *
+ * The last 3 digits are the check number. Read the first 10 digits as one
+ * number. Divide it by 511 and take the remainder. Write the remainder with 3
+ * digits, with zeros in front when it is shorter. The result is the check
+ * number.
+ *
  * Source
  *   https://ec.europa.eu/taxation_customs/tin/tinByCountry.html
  *   https://fr.wikipedia.org/wiki/Numéro_d%27Immatriculation_Fiscale#France

@@ -6,6 +6,18 @@
  * identification number given to individuals in Ukraine. The number has 10
  * digits, and the last is a check digit.
  *
+ * Check digit:
+ *
+ * The check digit is the last of the 10 digits. Multiply the first 9 digits,
+ * from left to right, by these weights:
+ *
+ *   -1, 5, 7, 9, 4, 6, 10, 5, 7
+ *
+ * The first weight is negative, so the first digit is subtracted. Add the
+ * results. When the sum is below 0, add 11 until it is 0 or more. Divide the
+ * sum by 11 and take the remainder. A remainder from 0 to 9 is the check digit.
+ * A remainder of 10 gives the check digit 0.
+ *
  * More information:
  *    https://uk.wikipedia.org/wiki/РНОКПП
  *

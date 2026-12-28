@@ -13,6 +13,23 @@
  * English page only 8; both are accepted here. The English page also says that
  * the change, planned for 1 November 2021, was postponed indefinitely.
  *
+ * Check digit:
+ *
+ * The 9th digit is the check digit. It is only tested for organizations. Those
+ * are the numbers where the first two digits, the day plus 40, are more than
+ * 40 and the first digit is not 8 or 9. Personal numbers and system IDs are
+ * not tested.
+ *
+ * Multiply the first 8 digits, in order, by the weights 3, 2, 7, 6, 5, 4, 3
+ * and 2. Add the results, and add the 9th digit to the sum. Divide the total
+ * by 11. The number passes when the remainder is 0. The last digit, the
+ * century, takes no part.
+ *
+ * To work out the check digit, divide the sum of the first 8 results by 11 and
+ * take the remainder. A remainder of 0 gives the check digit 0. For a
+ * remainder from 2 to 10, the check digit is 11 minus the remainder. A
+ * remainder of 1 would need a check digit of 10, so no such number passes.
+ *
  * Source
  *   https://www.skra.is/library/Samnyttar-skrar-/Folk/eg-i-thjodskra/Kynning_uppl%C3%BDsingafundur_mai2021.pdf
  *   https://www.skra.is/english/people/my-registration/id-numbers/system-id-number/

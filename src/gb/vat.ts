@@ -13,6 +13,26 @@
  * The 9-digit and 12-digit forms include a check digit based on a weighted
  * sum.
  *
+ * Check digit:
+ *
+ * In the 9-digit form, the 8th and 9th digits are the check digits. Multiply
+ * the first 7 digits by the weights 8, 7, 6, 5, 4, 3, 2 and add the results.
+ * Then add the 2-digit number that the 8th and 9th digits make. Divide the
+ * total by 97 and take the remainder.
+ *
+ * - The number passes when the remainder is 0.
+ * - When the first 3 digits make a number of 100 or more, the number also
+ *   passes when the remainder is 42 or 55.
+ *
+ * The 12-digit form is checked the same way on its first 9 digits. The 3-digit
+ * branch identifier is not part of the check.
+ *
+ * In the 11-character form, the last 2 digits are the check digits. Read the
+ * 3 digits after 8888 as one number. Divide it by 97 and take the remainder.
+ * The remainder, written with 2 digits, is the check digits.
+ *
+ * The 5-character forms have no check digit.
+ *
  * ENTITY
  */
 

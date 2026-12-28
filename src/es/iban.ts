@@ -8,6 +8,31 @@
  * Check digits 00, 01 and 99 are rejected, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * Check digit:
+ *
+ * The number has two sets of check digits, and both must be right.
+ *
+ * The 3rd and 4th characters are the check digits of the IBAN. Take the 20
+ * digits of the account number. Write 1428 after them, which stands for the
+ * letters ES (E is 14 and S is 28). Then write 00 after that. Read the 26
+ * digits as one number. Divide it by 97 and take the remainder. Subtract the
+ * remainder from 98. The result, written with two digits, must equal the check
+ * digits. The result is always from 02 to 98.
+ *
+ * The 20 digits of the account number are checked the same way as es/ccc. They
+ * are the bank (4 digits), the branch (4), two check digits and the account
+ * (10). Both check digits use these 10 weights, from left to right:
+ *
+ *   1, 2, 4, 8, 5, 10, 9, 7, 3, 6
+ *
+ * For the first check digit, write 00 in front of the 8 digits of the bank and
+ * the branch. Multiply the 10 digits by the weights and add the results.
+ * Divide the sum by 11 and take the remainder. A remainder of 0 gives the
+ * check digit 0, and a remainder of 1 gives 1. For any other remainder, the
+ * check digit is 11 minus the remainder.
+ *
+ * For the second check digit, do the same with the 10 digits of the account.
+ *
  * Source
  *   https://www.caixabank.cat/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/q56.pdf
  *     (banking standard 56, sections 1 and 2.3)

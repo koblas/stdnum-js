@@ -12,6 +12,24 @@
  * has a similar format, but its check digit is calculated differently and it
  * does not contain the BSN.
  *
+ * Check digit:
+ *
+ * A number is valid when it passes one of two checks. The number is first
+ * written as 9 digits, the letter B and 2 digits, with zeros added in front
+ * when it is shorter.
+ *
+ * The first check is the one for the btw-nummer. The check digit is the 9th
+ * digit. Multiply the first 8 digits, from left to right, by the weights 9, 8,
+ * 7, 6, 5, 4, 3 and 2. Add the results. Divide the sum by 11 and take the
+ * remainder. The remainder is the check digit. A number with a remainder of 10
+ * does not pass this check.
+ *
+ * The second check is the one for the btw-identificatienummer. It has no single
+ * check digit. Write NL in front of the 12 characters. Replace each letter with
+ * a number of two digits: N becomes 23, L becomes 21 and B becomes 11. This
+ * gives one long number of 17 digits. Divide it by 97 and take the remainder.
+ * The number passes when the remainder is 1.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/VAT_identification_number
  *   https://nl.wikipedia.org/wiki/Btw-nummer_(Nederland)

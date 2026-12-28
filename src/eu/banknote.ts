@@ -2,11 +2,24 @@
  * Euro banknote serial number.
  *
  * The number has 12 characters: a letter and 11 digits on the first series, two
- * letters and 10 digits on the Europa series. The last digit is a check digit:
- * with the ASCII code for each letter, all characters add up to a multiple of 9.
+ * letters and 10 digits on the Europa series. The last digit is a check digit.
  *
  * The first letter gives the central bank or the printing works. A, I, K, O and
  * Q are not accepted there.
+ *
+ * Check digit:
+ *
+ * The check digit is the last digit. All 12 characters take part. A digit
+ * counts as its own value. A letter counts as its ASCII code: A is 65, B is 66,
+ * C is 67, and so on to Z, which is 90.
+ *
+ * Add the 12 values. The number passes when the sum can be divided by 9 with
+ * no remainder. To find the check digit, add the first 11 values, divide the
+ * sum by 9 and take the remainder. Subtract the remainder from 9. The result is
+ * the check digit.
+ *
+ * When that remainder is 0, the result is 9. The library also accepts 0 as the
+ * last digit in that case, because the sum is still a multiple of 9.
  *
  * Source
  *   https://www.ecb.europa.eu/euro/banknotes/current/design/html/index.en.html

@@ -10,7 +10,7 @@ There are three separate questions about a number on a form. A validator in this
 
 ## Shape
 
-Every validator checks the length and which characters may appear where. For some numbers that is all there is: a passport number usually has no public rule beyond its pattern. Their pages say "Not checked: format only".
+Every validator checks the length and which characters may appear where. For some numbers that is all there is: a passport number usually has no public rule beyond its pattern. Their pages say "Not checked: format only". Each number's page has a "What is checked" table that lists the checks its validator makes.
 
 ## Parts that must agree
 

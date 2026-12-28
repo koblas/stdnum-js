@@ -10,6 +10,21 @@
  * 150,000,000 to 200,000,000. python-stdnum still uses 150,000,000 as the upper
  * limit, so this module deliberately differs from it there.
  *
+ * Check digit:
+ *
+ * The last digit is the check digit. Take the digits before it. A number of 8
+ * digits has 7 of them, so write a 0 in front to get 8 digits. Multiply the 8
+ * digits, in order, by the weights 3, 2, 7, 6, 5, 4, 3 and 2. Add the results.
+ * Divide the sum by 11 and take the remainder. A remainder of 0 gives the
+ * check digit 0. For a remainder from 2 to 10, the check digit is 11 minus the
+ * remainder.
+ *
+ * A remainder of 1 would give 10, so it needs a second pass. Multiply the same
+ * 8 digits by the weights 7, 4, 3, 2, 5, 2, 7 and 6. Add the results, divide
+ * the sum by 11 and take the remainder. Again, a remainder of 0 gives 0, and a
+ * remainder from 2 to 10 gives 11 minus the remainder. When the remainder is 1
+ * again, no check digit fits and the number is not valid.
+ *
  * Source
  *   https://www.ird.govt.nz/updates/news-folder/2026/increase-to-ird-number-validation-upper-limit
  *   https://www.ird.govt.nz/
