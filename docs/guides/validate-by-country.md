@@ -1,6 +1,6 @@
 # How to validate by country code
 
-Use this when the country comes from a form or a database, so it isn't known when you write the code.
+Use this guide when the country comes from a form or a database, so you don't know it when you write the code.
 
 ## 1. Pick the function
 
@@ -21,7 +21,7 @@ result.isValid; // => true
 result.matchedValidators?.map(v => v.abbreviation); // => ['CPF']
 ```
 
-`checked` is `false` when the library has no validator for that country. `isValid` is then missing, so testing `isValid` alone treats every unknown country as an error:
+`checked` is `false` when the library has no validator for that country. `isValid` is then missing. Code that tests only `isValid` rejects every country the library doesn't cover, so test `checked` too:
 
 ```ts
 import { validatePerson } from 'stdnum';

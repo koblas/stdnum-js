@@ -17,11 +17,11 @@ typed.map(value => {
 }); // => ['39053344705', '39053344705', '39053344705']
 ```
 
-Store it as text, not as a number: leading zeros matter, and some numbers contain letters.
+Store it as text, not as a number. Leading zeros matter, and some numbers contain letters.
 
 ## 2. Store the country and the kind of number too
 
-The compact form can lose the country prefix, so two countries can share a value:
+The compact form can drop the country prefix, so numbers from two countries can look the same:
 
 ```ts
 import { stdnum } from 'stdnum';

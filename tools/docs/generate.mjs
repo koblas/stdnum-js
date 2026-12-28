@@ -291,7 +291,7 @@ function weightedSumTable([value, options]) {
       rows,
     ),
     '</div>',
-    `Sum ${total}. ${total} mod ${modulus} = **${total % modulus}**.`,
+    `The last row adds up to ${total}. Dividing ${total} by ${modulus} leaves a remainder of **${total % modulus}** (${total} mod ${modulus}).`,
   ].join('\n\n');
 }
 
@@ -455,7 +455,7 @@ function numberPage(country, n) {
         .join(', ') || 'Called directly only',
     ],
     ['Written as', v.formats.map(code).join(' or ')],
-    ['Check digit', n.checkDigit ? 'Verified' : 'Not checked: format only'],
+    ['Check digit', n.checkDigit ? 'Checked' : 'Not checked: format only'],
   ];
 
   const accepted = v.examples.flatMap(example => {
@@ -502,7 +502,7 @@ const summary = n => [
   n.validator.name,
   n.uses.join(', ') || 'Other',
   code(n.validator.format(n.validator.examples[0])),
-  n.checkDigit ? 'Verified' : 'Not checked',
+  n.checkDigit ? 'Checked' : 'Not checked',
 ];
 
 function countryPage(country) {
@@ -567,7 +567,7 @@ const listing = (title, lead, list) =>
         n.uses.join(', ') || 'Other',
         code(n.validator.format(n.validator.examples[0])),
         n.validator.formats.map(code).join(' or '),
-        n.checkDigit ? 'Verified' : 'Not checked',
+        n.checkDigit ? 'Checked' : 'Not checked',
       ]),
     ),
     '</div>',

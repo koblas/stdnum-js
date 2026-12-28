@@ -1,5 +1,5 @@
 /**
- * CNIC (Pakistan Computerize National Identiy Card)
+ * CNIC (Pakistan Computerized National Identity Card)
  *
  * Pakastan National Identification Number (CNIC) is issued to individuals and legal entities for
  * tax purposes. The number consists of 13 digits.

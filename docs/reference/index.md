@@ -8,4 +8,4 @@
 - [Passports](passports.md): the countries `validatePassport()` covers.
 - [Differences from python-stdnum](differences.md): the validators that give a different answer on purpose.
 
-These pages, and the tables, are generated from the code of the `main` branch. A number added since the last release appears there first: see the [changelog](https://github.com/koblas/stdnum-js/blob/main/CHANGELOG.md).
+The country pages, the number pages and the tables are generated from the code on the `main` branch. They can include a number that is not in a release yet. To see what each release has, read the [changelog](https://github.com/koblas/stdnum-js/blob/main/CHANGELOG.md).

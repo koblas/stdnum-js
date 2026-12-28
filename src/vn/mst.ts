@@ -6,7 +6,7 @@
  *
  * The first two digits is the province code where the business was
  * established. If an enterprise relocates its head office from one
- * province to another, ths MST will remain unchanged. Codes start at 01, so 00
+ * province to another, the MST will remain unchanged. Codes start at 01, so 00
  * is rejected. This differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *

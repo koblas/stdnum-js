@@ -1,6 +1,6 @@
 # How to write documentation
 
-The site is built by [Zensical](https://zensical.org) from `mkdocs.yml` and `docs/`. It follows the [Divio documentation system](https://docs.divio.com/documentation-system/): each page is a tutorial, a concept, a how-to guide or reference, never a mix.
+The site is built by [Zensical](https://zensical.org) from `mkdocs.yml` and `docs/`. It follows the [Divio documentation system](https://docs.divio.com/documentation-system/): each page is a tutorial, a concept, a how-to guide or reference, never a mix of them.
 
 ## 1. Decide whether to write by hand
 
@@ -36,18 +36,16 @@ BR.cpf.format('39053344705'); // => '390.533.447-05'
 
 ## 4. Preview and check
 
-You need [uv](https://docs.astral.sh/uv/).
+You need [uv](https://docs.astral.sh/uv/). Preview the site at <http://localhost:8000>:
 
 ```bash
 npm run docs:serve
 ```
 
-shows the site at <http://localhost:8000>.
+Then build it to `out/site`. The build fails on a broken link:
 
 ```bash
 npm run docs
 ```
-
-builds it to `out/site` and fails on a broken link.
 
 With Claude Code, `/docs` applies these rules and `/docs-audit` reports pages that break them.

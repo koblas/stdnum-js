@@ -25,12 +25,12 @@ explain('390.533.447-0'); // => 'Check that you typed the whole number.'
 explain('390.533.447-06'); // => 'One of the digits looks wrong.'
 ```
 
-Keep the fallback: it covers an error added later. [Errors](../reference/errors.md) describes each one.
+Keep the fallback message. It covers any error added in a later version. [Errors](../reference/errors.md) describes each one.
 
 ## 2. Show an example next to it
 
-The right shape helps more than the name of the error. [How to show input hints](input-hints.md) has the code.
+An example of the right shape helps more than the name of the error. [How to show input hints](input-hints.md) has the code.
 
-## 3. Leave a way through
+## 3. Let the person continue
 
-Rules change before libraries do. When a wrong rejection would lock someone out, show the message as a warning and let the person continue. If a real number is rejected, [open an issue](https://github.com/koblas/stdnum-js/issues) with the rule or its source. Don't post the number.
+A country can change a rule before this library catches up. When a wrong rejection would lock someone out, show the message as a warning and let the person continue. If a real number is rejected, [open an issue](https://github.com/koblas/stdnum-js/issues) with the rule or its source. Don't post the number.

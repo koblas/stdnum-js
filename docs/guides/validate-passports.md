@@ -20,11 +20,11 @@ import { validatePassport } from 'stdnum';
 validatePassport('XK', 'AB123456'); // => { checked: false }
 ```
 
-Store the value as the person typed it. There is nothing to check it against.
+The library has no rule for these countries. Store the value as the person typed it.
 
 ## 3. Don't promise more than a format check
 
-Most countries publish no check digit for the passport number, so a wrong digit often passes. The table's last column shows which ones are verified. The check digits in the lines at the bottom of a passport's photo page are separate, and this library doesn't read them.
+Most countries publish no check digit for the passport number, so a wrong digit often passes. The last column of [Passports](../reference/passports.md) shows which numbers have their check digit checked. The two lines of machine-readable text at the bottom of a passport's photo page have their own check digits. This library doesn't read those lines.
 
 ## 4. Expect old and new formats
 

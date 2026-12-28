@@ -17,6 +17,9 @@ Applies to every page of the documentation site. Which kind of page a sentence b
 ## Sentences
 
 - Plain words and short sentences. A reader who isn't a programmer, or whose first language isn't English, can follow a concept page.
+- No idioms or figures of speech ("gives itself away", "a handful", "stays loose"). They are hard for a reader who uses a translator.
+- Say the arithmetic in words the first time: "dividing 221 by 11 leaves a remainder of 1", not only "221 mod 11 is 1".
+- One idea per sentence. Split a sentence that needs a colon and a comma to hold together.
 - Lead with the fact or the action; the condition follows.
 - Present tense. No "will" for normal behavior.
 - No filler: "simply", "just", "easily", "of course", "note that", "please". No "we" or "our".

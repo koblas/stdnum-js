@@ -14,7 +14,7 @@ The number has too few or too many characters.
 
 ## `InvalidFormat` {#invalidformat}
 
-A character is in a place where it isn't allowed, such as a letter in a number that has only digits.
+A character is in a place where it isn't allowed, such as a letter in a number made only of digits.
 
 ## `InvalidChecksum` {#invalidchecksum}
 
@@ -22,4 +22,4 @@ The check digit doesn't match the rest of the number.
 
 ## `InvalidComponent` {#invalidcomponent}
 
-A part of the number has a meaning, and its value doesn't exist: a birth date of 31 February, or an unknown region code.
+A part of the number that has a meaning holds a value that isn't possible, such as a birth date of 31 February or an unknown region code.

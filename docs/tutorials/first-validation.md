@@ -1,6 +1,6 @@
 # Your first validation
 
-You install stdnum, check a Brazilian tax number, and read why a mistyped one is rejected. It takes five minutes. You need Node.js 22.18 or later, which runs TypeScript files directly.
+In this tutorial you install stdnum, check a Brazilian tax number, and see why a mistyped one is rejected. It takes about five minutes. You need Node.js 22.18 or later, which runs TypeScript files directly.
 
 ## 1. Install
 
@@ -37,7 +37,7 @@ It prints the result:
 }
 ```
 
-`BR` is the country code and `cpf` is the number. `compact` is the number without its punctuation.
+`BR` is the country code. `cpf` is the kind of number: the CPF is Brazil's tax number for a person. In the result, `compact` is the number without its punctuation, and `isIndividual` says that it belongs to a person.
 
 ## 3. Mistype it
 
@@ -67,6 +67,8 @@ A different mistake gives a different error, so your form can say what went wron
 
 ## 5. Print it the usual way
 
+`format()` adds the punctuation that people in Brazil expect:
+
 ```ts
 import { stdnum } from 'stdnum';
 
@@ -76,5 +78,5 @@ stdnum.BR.cpf.format('39053344705'); // => '390.533.447-05'
 ## Next
 
 - [Countries](../reference/countries/index.md) lists the numbers of each country.
-- [How to validate by country code](../guides/validate-by-country.md) is for when you only know the country at run time.
+- [How to validate by country code](../guides/validate-by-country.md) is for when the country comes from a form or a database.
 - [What a valid number means](../concepts/what-valid-means.md) explains what this check can't tell you.

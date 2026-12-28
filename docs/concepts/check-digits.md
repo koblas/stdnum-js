@@ -1,6 +1,6 @@
 # Check digits
 
-A check digit is calculated from the other digits of a number. Anyone can repeat the calculation, so a mistyped number usually gives itself away without a lookup.
+A check digit is calculated from the other digits of a number. Anyone can repeat the calculation. So most typing mistakes can be caught on the spot, without looking the number up anywhere.
 
 ## A worked example
 
@@ -15,7 +15,7 @@ The Brazilian CPF `390.533.447-05` ends in two check digits, `0` and `5`. The fi
 
 </div>
 
-The products add up to 221, and 221 mod 11 is 1. A remainder of 0 or 1 gives the check digit `0`. Any other remainder is taken away from 11.
+The products add up to 221. Dividing 221 by 11 leaves a remainder of 1. A remainder of 0 or 1 gives the check digit `0`. Any other remainder is subtracted from 11.
 
 The second one covers the first nine digits and the first check digit:
 
@@ -28,36 +28,36 @@ The second one covers the first nine digits and the first check digit:
 
 </div>
 
-These add up to 259, and 259 mod 11 is 6. The check digit is 11 − 6 = `5`.
+These add up to 259. Dividing 259 by 11 leaves a remainder of 6, so the check digit is 11 − 6 = `5`.
 
-Change any single digit and one of the two no longer matches.
+Change one digit, and in most cases one of the two check digits no longer matches. A few changes do slip through, because the remainders 0 and 1 both give `0`.
 
-The page of a number shows this table if it uses a weighted sum. It is made by running the validator on its own example.
+Many number pages show a table like this one. Each table is made by running the validator on its own example. "221 mod 11" is the short way to write the remainder of 221 divided by 11.
 
 ## The common algorithms
 
-Countries choose their own weights, but most numbers use one of a few methods.
+Each country chooses its own weights, but most numbers use one of a few methods.
 
 ### Weighted sum
 
-Each digit is multiplied by a weight, the products are added, and the remainder after division gives the check digit. The modulus is most often 11 or 10. With 11 the remainder can be 10, which doesn't fit in one digit. Each country has its own answer: some write `0`, some write `X` or another letter, and some never issue those numbers.
+Each digit is multiplied by a weight, and the products are added. The sum is divided, most often by 11 or 10, and the remainder gives the check digit. Dividing by 11 can leave a remainder of 10, which doesn't fit in one digit. Countries handle this in different ways: some write `0`, some write `X` or another letter, and some never issue those numbers.
 
 ### Luhn
 
-Every second digit, counted from the right, is doubled. If that gives two digits, they are added together. The total must be a multiple of 10. Luhn catches every single wrong digit and nearly every swap of two neighbors: it misses `09` and `90`. It is also used on payment cards.
+Every second digit, counted from the right, is doubled. If that gives two digits, they are added together. The total must be a multiple of 10. Luhn catches every single wrong digit. It also catches two neighboring digits typed in the wrong order, except `09` and `90`. Payment cards use it too.
 
 ### Verhoeff
 
-Verhoeff uses lookup tables instead of a sum. It catches every single wrong digit and every swap of two neighbors. India's Aadhaar number uses it.
+Verhoeff uses lookup tables instead of a sum. It catches every single wrong digit, and every pair of neighboring digits typed in the wrong order. India's Aadhaar number uses it.
 
 ### ISO 7064 Mod 97, 10
 
-Letters become numbers (`A` is 10, `Z` is 35), the result is read as one long number, and it must leave 1 when divided by 97. There are two check digits. Bank account numbers in the IBAN format use it.
+Letters become numbers (`A` is 10, `Z` is 35), the result is read as one long number, and dividing it by 97 must leave a remainder of 1. There are two check digits. Bank account numbers in the IBAN format use it.
 
 ### ISO 7064 Mod 11, 10
 
-The digits are folded in one at a time, starting from 10: add the digit, take the remainder by 10 (a remainder of 0 becomes 10), double it, take the remainder by 11. It gives one check digit that is always 0 to 9. German VAT numbers use it.
+The calculation keeps a running value that starts at 10. For each digit, it adds the digit and keeps the remainder after dividing by 10, using 10 when that is 0. Then it doubles the value and keeps the remainder after dividing by 11. The check digit is always a digit from 0 to 9, never a letter. German VAT numbers use it.
 
 ## What a check digit can't do
 
-One number in ten passes a one-digit check by chance. A check digit catches mistakes, not made-up numbers: anyone can calculate a correct one. [What a valid number means](what-valid-means.md) covers what is left to check.
+A random number passes a one-digit check about one time in ten. A check digit catches mistakes. It doesn't catch made-up numbers, because anyone can calculate a correct one. [What a valid number means](what-valid-means.md) covers what is left to check.

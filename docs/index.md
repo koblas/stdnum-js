@@ -13,7 +13,7 @@ hide:
 
 # Check a tax number before you send it anywhere. {: .landing-title }
 
-<p class="landing-lead">stdnum validates national IDs, tax numbers, VAT numbers and passports from more than 140 countries. It checks the length, the format and the check digit, and says which one is wrong.</p>
+<p class="landing-lead">stdnum validates national IDs, tax numbers, VAT numbers and passports from more than 140 countries. It checks the length, the format and the check digit, and tells you which one is wrong.</p>
 
 [Your first validation](tutorials/first-validation.md){ .md-button .md-button--primary }
 [Find a country](reference/countries/index.md){ .md-button }
@@ -50,7 +50,7 @@ cpf.format('39053344705'); // => '390.533.447-05'
 
     ---
 
-    Too short, a letter where a digit belongs, a wrong check digit, an impossible date: each has its own error.
+    Too short, a letter where a digit belongs, a wrong check digit, an impossible date: each one has its own error.
 
     [How to explain a rejected number](guides/explain-errors.md)
 
@@ -74,13 +74,13 @@ cpf.format('39053344705'); // => '390.533.447-05'
 
 ## What it doesn't do {: .landing-h2 }
 
-It can't tell whether a number was issued, or to whom. Only the authority that issues it knows. [What a valid number means](concepts/what-valid-means.md) explains the difference.
+It can't tell whether a number was issued, or to whom. Only the office that issues the number knows that. [What a valid number means](concepts/what-valid-means.md) explains the difference.
 
 ## Find what you need {: .landing-h2 }
 
 | You want to | Go to |
 | --- | --- |
-| Check a number when the country is only known at run time | [How to validate by country code](guides/validate-by-country.md) |
+| Check a number when the country comes from a form or a database | [How to validate by country code](guides/validate-by-country.md) |
 | Check a VAT number | [How to validate a VAT number](guides/validate-vat.md) |
 | Look up a country's numbers and formats | [Countries](reference/countries/index.md) |
 | Search every number in one table | [All numbers](reference/numbers.md) |

@@ -15,7 +15,7 @@ A validator is the object for one kind of number, such as `stdnum.BR.cpf`.
 | `compact(value)` | `string` | Removes the separators. Doesn't check the number. |
 | `format(value)` | `string` | Adds the usual punctuation. Doesn't check the number. |
 
-`format()` throws a [`ValidationError`](errors.md#validationerror) for a value of the wrong length in some validators, and returns it as it is in others.
+For a value of the wrong length, `format()` throws a [`ValidationError`](errors.md#validationerror) in some validators and returns the value unchanged in others.
 
 ### `ValidateReturn` {#validatereturn}
 
@@ -38,8 +38,6 @@ An invalid number:
 ```ts
 import { stdnum } from 'stdnum';
 
-stdnum.BR.cpf.validate('390.533.447-05');
-// The same call, compared with its result:
 stdnum.BR.cpf.validate('390.533.447-05'); // => { isValid: true, compact: '39053344705', isIndividual: true, isCompany: false }
 ```
 

@@ -5,12 +5,12 @@
  * using hyphens to make it easier to read, like XXXX-XXXXXX-XXX-X.
  *
  * The first four digits indicate the code for the municipality of birth
- * for natural persons or the municipality of stablishment for juridical
+ * for natural persons or the municipality of establishment for juridical
  * persons. NIT for El Salvador nationals begins with either 0 or 1, and
  * for foreigners it begins with 9.
  *
  * The following six digits indicate the date of birth for the natural
- * person, or the stablishment date for the juridical person, using the
+ * person, or the establishment date for the juridical person, using the
  * format DDMMYY, where DD is the day, MM is the month, and YY is the
  * year. For example XXXX-051180-XXX-X is (November 5 1980)
  *

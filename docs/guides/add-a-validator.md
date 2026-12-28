@@ -22,9 +22,9 @@ This writes `src/br/cpf.ts` and `src/br/cpf.spec.ts`, and adds the validator to 
 
 ## 4. Write the tests
 
-Cover a valid number, the wrong length, a wrong check digit, and the case where the check digit is 0: that is where most mistakes are.
+Cover a valid number, a wrong length, a wrong check digit, and a number whose check digit is 0. Most bugs are in that last case.
 
-If python-stdnum has the same number, compare the two over many changed digits. When the answers differ on purpose, add an entry to `DIFFERENCES.md`.
+If python-stdnum has the same number, run both on many altered numbers and compare the answers. When they differ on purpose, add an entry to `DIFFERENCES.md`.
 
 ## 5. Register it
 
@@ -42,4 +42,4 @@ npm test
 npm run lint
 ```
 
-The number gets its page on this site on its own. [How to write documentation](write-documentation.md) shows how to preview it.
+The site builds the number's page for you. [How to write documentation](write-documentation.md) shows how to preview it.

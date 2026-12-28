@@ -1,6 +1,6 @@
 # How to show input hints
 
-Every validator carries example numbers and the pattern of its formatted output.
+Every validator comes with example numbers and the pattern of its formatted output. Use them to show people what to type.
 
 ## Label and placeholder
 
@@ -29,4 +29,4 @@ mask; // => ['999.999.999-99']
 ```
 
 !!! warning "Don't block typing on the mask alone"
-    Some numbers come in several shapes, so use a mask only when `formats` has one pattern. The pattern also describes the output of `format()`: `validate()` accepts the same number without the punctuation.
+    Some numbers come in several shapes, so use a mask only when `formats` has one pattern. The pattern describes what `format()` returns. `validate()` also accepts the number without punctuation, so don't reject input only because it doesn't fit the mask.

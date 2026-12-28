@@ -1,6 +1,6 @@
 # How to keep the bundle small
 
-The whole library is about 400 KB minified. Import only what the page needs.
+The whole library is about 400 KB minified. Import only the parts your page needs.
 
 | Import | Minified | Gzipped |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ The whole library is about 400 KB minified. Import only what the page needs.
 | `import { BR } from 'stdnum'` | 7.6 KB | 2.6 KB |
 | `import { validate } from 'stdnum/br/cpf'` | 5.5 KB | 2.0 KB |
 
-Measured with version 1.18.1 and esbuild. Other bundlers differ: Rolldown keeps more of the tables, 178 KB for `validateVat`.
+Measured with version 1.18.1 and esbuild. Other bundlers give other sizes. Rolldown removes less unused code: with it, `validateVat` is 178 KB.
 
 ## You know the country
 

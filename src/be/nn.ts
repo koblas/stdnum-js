@@ -8,7 +8,7 @@
  * The number consists of 11 digits and includes the person's date of birth and
  * gender. It encodes the date of birth in the first 6 digits in the format
  * YYMMDD. The following 3 digits represent a counter of people born on the same
- * date, seperated by sex (odd for male and even for females respectively). The
+ * date, separated by sex (odd for male and even for females respectively). The
  * final 2 digits form a check number based on the 9 preceding digits.
  *
  * A month or day that was not known when the number was assigned is written

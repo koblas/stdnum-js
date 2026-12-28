@@ -10,7 +10,7 @@
 :   The two-letter ISO 3166-1 code, such as `BR`. The library also uses `EU` for numbers that belong to the European Union.
 
 **Entity**
-:   A company or other organization, as opposed to a person.
+:   A company or other organization. Not a person.
 
 **Formatted form**
 :   The number with its usual punctuation, as `format()` returns it: `390.533.447-05`.
