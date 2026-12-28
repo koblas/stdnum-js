@@ -79,7 +79,7 @@ function record(run) {
 // ---------------------------------------------------------------------------
 // Markdown helpers
 
-const cell = text => String(text).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = text => String(text).replace(/[\\|]/g, '\\$&').replace(/\n/g, ' ');
 const code = text => `\`${text}\``;
 const row = cells => `| ${cells.map(cell).join(' | ')} |`;
 const table = (head, rows) =>

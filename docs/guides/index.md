@@ -23,3 +23,4 @@ Each guide gets one task done. The [API](../reference/api.md) and [Countries](..
 
 - [How to add a validator](add-a-validator.md)
 - [How to write documentation](write-documentation.md)
+- [How to release a version](release.md)

@@ -90,6 +90,7 @@ nav:
       - Contribute:
           - How to add a validator: guides/add-a-validator.md
           - How to write documentation: guides/write-documentation.md
+          - How to release a version: guides/release.md
   - Reference:
       - reference/index.md
       - API: reference/api.md

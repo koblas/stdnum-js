@@ -31,7 +31,7 @@ const pages = readdirSync(docs, { recursive: true, encoding: 'utf8' })
   .filter(p => p.endsWith('.md') && !isGenerated(p));
 const read = (page: string) => readFileSync(join(docs, page), 'utf8');
 
-const snippets = [...pages, 'llms.txt'].flatMap(page =>
+const snippets = [...pages, 'llms.txt', '../README.md'].flatMap(page =>
   [...read(page).matchAll(/^( *)```ts\b[^\n]*\n([\s\S]*?)^\1```$/gm)].map(
     ({ index, 1: indent, 2: body }) => ({
       name: `${relative(root, join(docs, page))}:${
