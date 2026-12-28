@@ -4,8 +4,13 @@
  * The Código Único de Identificación (CUI) is an identifier for persons
  * that appears on the Documento Nacional de Identidad (DNI).
  *
+ * It has 8 assigned digits, a check digit, 2 digits for the department of birth
+ * and 2 for the municipality of birth. There are 340 municipalities, including
+ * the newer ones Sipacate (0514) and Petatán (1333).
  *
  * Source
+ *    https://www.renap.gob.gt/sites/default/files/informacion-publica/1_decreto_39-2010_reformas_a_la_ley_del_registro_nacional.pdf (structure, article 1)
+ *    https://www.soy502.com/sites/default/files/reporte_de_covid-19_del_10_de_junio_al_23_de_junio_del_2022-a_0.pdf (health report with the code of every municipality)
  *    https://knowledge.sayari.com/hc/en-us/articles/360033290312-Guatemala-Interpreting-Guatemalan-National-ID-Numbers
  *
  * PERSON
@@ -24,7 +29,7 @@ const citiesPerRegion: Record<string, number> = {
   /* El Progreso */ '02': 8,
   /* Sacatepéquez */ '03': 16,
   /* Chimaltenango */ '04': 16,
-  /* Escuintla */ '05': 13,
+  /* Escuintla */ '05': 14,
   /* Santa Rosa */ '06': 14,
   /* Sololá */ '07': 19,
   /* Totonicapán */ '08': 8,
@@ -32,7 +37,7 @@ const citiesPerRegion: Record<string, number> = {
   /* Suchitepéquez */ '10': 21,
   /* Retalhuleu */ '11': 9,
   /* San Marcos */ '12': 30,
-  /* Huehuetenango */ '13': 32,
+  /* Huehuetenango */ '13': 33,
   /* Quiché */ '14': 21,
   /* Baja Verapaz */ '15': 8,
   /* Alta Verapaz */ '16': 17,
