@@ -3,7 +3,7 @@
 # .github/workflows/docs.yml. Build locally with `npm run docs`.
 #
 # The site follows the Divio documentation system: Start here (tutorial),
-# Concepts, Guides (how-to) and Reference. The country pages and tables under
+# Concepts, Guides (how-to) and Reference. The country and number pages and the tables under
 # Reference are written by tools/docs/generate.mjs, which also adds the country
 # pages to nav: the site is built from its output, mkdocs.gen.yml, not from
 # this file. .claude/skills/docs/SKILL.md says where a change belongs.
@@ -27,6 +27,8 @@ theme:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.indexes
+    - navigation.path # breadcrumbs, for the pages under a country
+    - navigation.prune # the sidebar has over 500 pages
     - navigation.top
     - navigation.footer
     - content.code.copy

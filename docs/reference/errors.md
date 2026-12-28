@@ -2,7 +2,7 @@
 
 `validate()` returns one of these in `error`. Each has a `name`, equal to the heading below, and a `message` in English.
 
-The country pages show a number that causes each error.
+The page of each number shows inputs that cause these errors.
 
 ## `ValidationError` {#validationerror}
 

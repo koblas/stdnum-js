@@ -27,7 +27,7 @@ Read the diff or the code, and list what changed for a user: an export, a field,
 | "The calculation is in …" instead of a table | The validator does its own arithmetic. It gets a table if it uses `weightedSum()`, but don't change a validator only for that |
 | The layout | `tools/docs/generate.mjs` |
 
-A new validator or country needs no page: it gets one. The doc comment is published text, so read the result: `npm run docs:generate`, then the country's file. Lines after `Source`, `Sources:` or `More information:` become the source list. Lines indented under a paragraph become a code block, and `- ` starts a list.
+A new validator or country needs no work here: it gets one. The doc comment is published text, so read the result: `npm run docs:generate`, then `docs/reference/countries/<cc>/<number>.md`. Lines after `Source`, `Sources:` or `More information:` become the source list. Lines indented under a paragraph become a code block, and `- ` starts a list.
 
 ## 3. Pick the kind of page
 

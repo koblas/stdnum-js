@@ -32,7 +32,7 @@ Import the country, or the one validator:
     validate('390.533.447-05').isValid; // => true
     ```
 
-The path is `stdnum/<country>/<number>`, and each country page shows it. `stdnum/br` gives all of a country's validators.
+The path is `stdnum/<country>/<number>`, and the page of each number shows it. `stdnum/br` gives all of a country's validators.
 
 ## You support a few countries
 

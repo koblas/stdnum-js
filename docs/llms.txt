@@ -29,7 +29,7 @@ BR.cpf.validate('390.533.447-06').error?.name; // => 'InvalidChecksum'
 ## Links
 
 - [All numbers](https://koblas.github.io/stdnum-js/reference/numbers/): every validator name, with an example and a pattern
-- [Countries](https://koblas.github.io/stdnum-js/reference/countries/): one page per country
+- [Countries](https://koblas.github.io/stdnum-js/reference/countries/): an overview of each country, and a page per number, such as https://koblas.github.io/stdnum-js/reference/countries/br/cpf/
 - [API](https://koblas.github.io/stdnum-js/reference/api/)
 - [Errors](https://koblas.github.io/stdnum-js/reference/errors/)
 - [Guides](https://koblas.github.io/stdnum-js/guides/)

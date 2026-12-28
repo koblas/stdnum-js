@@ -32,7 +32,7 @@ These add up to 259, and 259 mod 11 is 6. The check digit is 11 − 6 = `5`.
 
 Change any single digit and one of the two no longer matches.
 
-The country pages show this table for each number that uses a weighted sum. They are made by running the validator on its own example.
+The page of a number shows this table if it uses a weighted sum. It is made by running the validator on its own example.
 
 ## The common algorithms
 

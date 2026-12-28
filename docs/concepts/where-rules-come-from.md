@@ -17,7 +17,7 @@ Some sources are behind a login, and some check digit methods are not published.
 - The validator accepts the number when the rule is unclear. The Spanish CAE has a control letter, but its method is not public, so the letter is not checked.
 - The page says so. An entry in the list of differences has a "Not verified" line for anything that could not be confirmed.
 
-The Sources section on a country page lists what the validator's author used. Where it says "None recorded", the source code names no source.
+The Sources section on a number's page lists what the validator's author used. Where it says "None recorded", the source code names no source.
 
 ## The examples
 

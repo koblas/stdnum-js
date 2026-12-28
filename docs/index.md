@@ -42,7 +42,7 @@ cpf.format('39053344705'); // => '390.533.447-05'
 
     ---
 
-    When a country publishes how its check digit is calculated, the validator calculates it. The country pages show the sum.
+    When a country publishes how its check digit is calculated, the validator calculates it. The number's page shows the sum.
 
     [Check digits](concepts/check-digits.md)
 
@@ -58,7 +58,7 @@ cpf.format('39053344705'); // => '390.533.447-05'
 
     ---
 
-    Each country page links the law, tax authority or other document behind the rule, and says when none is recorded.
+    Each number's page links the law, tax authority or other document behind the rule, and says when none is recorded.
 
     [Where the rules come from](concepts/where-rules-come-from.md)
 

@@ -4,7 +4,7 @@ The site is built by [Zensical](https://zensical.org) from `mkdocs.yml` and `doc
 
 ## 1. Decide whether to write by hand
 
-The country pages, [All numbers](../reference/numbers.md), [VAT numbers](../reference/vat-numbers.md), [Passports](../reference/passports.md) and [Differences from python-stdnum](../reference/differences.md) are generated. To change one, change its source:
+The pages for countries and numbers, [All numbers](../reference/numbers.md), [VAT numbers](../reference/vat-numbers.md), [Passports](../reference/passports.md) and [Differences from python-stdnum](../reference/differences.md) are generated. To change one, change its source:
 
 | To change | Edit |
 | --- | --- |

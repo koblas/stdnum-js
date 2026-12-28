@@ -26,9 +26,9 @@ Classify each section of each page:
 - Behavior a user meets with no guide: read the last ten entries of `CHANGELOG.md`.
 - `README.md` and `docs/llms.txt` agree with the site.
 
-## 3. Country pages
+## 3. Country and number pages
 
-Generate them, then sample at least ten countries and any in scope:
+Generate them, then sample the numbers of at least ten countries and any in scope:
 
 - Prose cut in the wrong place, a list run together, a heading with no text.
 - A description that contradicts the examples or the check digit row.
