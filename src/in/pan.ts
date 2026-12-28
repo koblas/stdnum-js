@@ -1,20 +1,21 @@
 /**
  * PAN (Permanent Account Number, Indian income tax identifier).
  *
- * The Permanent Account Number (PAN) is a 10 digit alphanumeric identifier for
- * Indian individuals, families and corporates for income tax purposes. It is
- * also issued to foreign nationals subject to a valid visa.
+ * The Permanent Account Number (PAN) is an identifier of 10 letters and digits
+ * for Indian individuals, families and corporates for income tax purposes. It
+ * is also issued to foreign nationals subject to a valid visa.
  *
- * PAN is made up of 5 letters, 4 digits and 1 alphabetic check digit. The 4th
- * character indicates the type of holder, the 5th character is either 1st
- * letter of the holder's name or holder's surname in case of 'Individual' PAN,
- * next 4 digits are serial numbers running from 0001 to 9999 and the last
- * character is a check digit computed by an undocumented checksum algorithm
+ * A PAN has 5 letters, 4 digits and 1 check letter. The 4th character gives the
+ * type of holder. The 5th character is the 1st letter of the holder's name, or
+ * of the holder's surname in case of an 'Individual' PAN. The next 4 digits are
+ * serial numbers running from 0001 to 9999. The last character is the check
+ * letter. The algorithm that computes it is not documented, so it is not
+ * checked.
  *
  * More information:
  *   https://en.wikipedia.org/wiki/Permanent_account_number
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';

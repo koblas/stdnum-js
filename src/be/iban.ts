@@ -1,9 +1,9 @@
 /**
  * IBAN (Belgian International Bank Account Number).
  *
- * The number has BE, two check digits, the bank (3 digits), the account (7) and
- * two national check digits. Those are the 10 digits before them modulo 97, or
- * 97 when that is 0.
+ * The number has BE, two check digits, the bank (3 digits), the account (7
+ * digits) and two national check digits. The national check digits are the 10
+ * digits before them modulo 97, or 97 when that is 0.
  *
  * Whether the bank exists isn't checked, unlike in python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.

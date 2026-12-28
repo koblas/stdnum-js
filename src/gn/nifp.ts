@@ -1,13 +1,13 @@
 /**
  * NIFp (Numéro d'Identification Fiscale Permanent, Guinea tax number).
- * 
- * This number consists of 9 digits, usually separated into three groups using
- * hyphens to make it easier to read. The first eight digits are assigned in a
- * pseudorandom manner. The last digit is the check digit.
- * 
+ *
+ * The number has 9 digits. It is usually written in three groups separated by
+ * hyphens, which makes it easier to read. The first eight digits are assigned
+ * in a pseudorandom way. The last digit is the check digit.
+ *
  * Source
  *   https://dgi.gov.gn/wp-content/uploads/2022/09/N%C2%B0-12-Cahier-de-Charges-NIF-p.pdf
-
+ *
  * ENTITY/PERSON
  */
 

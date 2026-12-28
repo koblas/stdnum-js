@@ -1,8 +1,7 @@
 /**
- * NTN (Pakistan Tax Identification Number)
+ * NTN (National Tax Number, Pakistani tax number).
  *
- * Pakastan National Identification Number (CNIC) is issued to individuals and legal entities for
- * tax purposes. The number consists of 11 digits.
+ * The number has 7 digits. Only the length and the digits are checked.
  *
  * Source
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Pakistan-TIN.pdf

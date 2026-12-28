@@ -1,7 +1,8 @@
 /**
  * Fijian Passport Number (Fijian passport).
  *
- * Format: Numeric only, 6 or 7 digits. Older passports used 6 digits; modern machine-readable passports use 7 digits.
+ * The number has 6 or 7 digits and no letters. Older passports used 6 digits.
+ * Modern machine-readable passports use 7 digits.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Fijian_passport

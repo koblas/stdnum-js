@@ -1,10 +1,10 @@
 /**
  * SIRET (a French company establishment identification number).
  *
- * The SIRET (Système d'Identification du Répertoire des Établissements)
- * is a 14 digit number used to identify French companies' establishments
- * and facilities. The Luhn checksum is used to validate the numbers (except
- * for La Poste).
+ * The SIRET (Système d'Identification du Répertoire des Établissements) is a 14
+ * digit number that identifies an establishment or facility of a French
+ * company. The numbers are checked with the Luhn algorithm, except those of La
+ * Poste.
  *
  * Sources:
  *   https://fr.wikipedia.org/wiki/Système_d'identification_du_répertoire_des_établissements

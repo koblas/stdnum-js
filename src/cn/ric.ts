@@ -1,21 +1,22 @@
 /**
  * RIC No. (Chinese Resident Identity Card Number).
  *
- * The RIC No. is the unique identifier for issued to China (PRC) residents.
+ * The RIC No. is the unique identifier issued to residents of China (PRC).
  *
- * The number consist of 18 digits in four sections. The first 6 digits refers to
- * the resident's location, followed by 8 digits represeting the resident's birth
- * day in the form YYYY-MM-DD. The next 3 digits is the order code which is the
- * code used to disambiguate people with the same date of birth and address code.
- * Men are assigned to odd numbers, women assigned to even numbers. The final
- * digit is the checksum.
+ * The number has 18 characters in four sections. The first 6 digits give the
+ * resident's location. The next 8 digits give the resident's date of birth in
+ * the form YYYYMMDD. The next 3 digits are the order code, which tells apart
+ * people with the same date of birth and address code. Men get odd numbers and
+ * women get even numbers. The final
+ * character is the check digit, which can be X.
  *
  * Only the province (first 2 digits) of the location code is checked, against
  * the GB/T 2260 province codes. python-stdnum also checks the full 6 digit
  * county code against a dated list.
  *
  * Birth dates in the future are rejected; python-stdnum only checks that the
- * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ * date exists. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/cn/ric.py

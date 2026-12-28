@@ -1,16 +1,15 @@
 /**
  * EIN (U.S. Employer Identification Number).
  *
- * The Employer Identification Number, also known as Federal Employer
- * Identification Number (FEIN), is used to identify a business entity in the
- * United States. It is issued to anyone that has to pay withholding taxes on
- * employees.
+ * The Employer Identification Number, also known as the Federal Employer
+ * Identification Number (FEIN), identifies a business entity in the United
+ * States. It is issued to anyone who has to pay withholding taxes on employees.
  *
  * Sources:
  *    https://en.wikipedia.org/wiki/Social_Security_number
  *    https://www.ssa.gov/employer/verifySSN.htm
  *
- * INDIVIDUAL
+ * ENTITY
  */
 
 import * as exceptions from '../exceptions';

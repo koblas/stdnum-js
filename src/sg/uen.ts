@@ -1,18 +1,17 @@
 /**
  * UEN (Singapore's Unique Entity Number).
  *
- * The Unique Entity Number (UEN) is a 9 or 10 digit identification issued by
- * the government of Singapore to businesses that operate within Singapore.
- * Accounting and Corporate Regulatory Authority (ACRA)
+ * The Unique Entity Number (UEN) is an identifier of 9 or 10 characters. The
+ * government of Singapore issues it to businesses that operate within
+ * Singapore.
  *
  * There are three different formats:
- * * Business (ROB): It consists of 8 digits followed by a check letter.
- * * Local Company (ROC): It consists of 9 digits (the 4 leftmost digits
- *   represent the year of issuance) followed by a check letter.
- * * Others: Consists of 10 characters, begins with either the R letter, or the
- *   S letter or the T letter followed by 2 digits representing the last two
- *   digits of the issuance year, followed by two letters representing the
- *   entity type, 4 digits and finally a check letter.
+ * * Business (ROB): 8 digits followed by a check letter.
+ * * Local Company (ROC): 9 digits followed by a check letter. The 4 leftmost
+ *   digits are the year of issue.
+ * * Others: 10 characters. The first is the letter R, S or T. Next come 2
+ *   digits, which are the last two digits of the year of issue. Then come two
+ *   letters for the entity type, 4 digits and a check letter.
  *
  * python-stdnum does not know the entity types EC, FS, HC, PW and VC. They are
  * all used in the UEN register.

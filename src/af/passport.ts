@@ -1,7 +1,10 @@
 /**
  * Afghan Passport Number (د تذکره افغانستان).
  *
- * Format: One uppercase letter followed by 8 digits (9 alphanumeric characters total). The leading letter is 'O' on older ordinary passports and 'P' on passports issued in Afghanistan since January 2018; consular offices may still issue 'O' versions.
+ * The number has one uppercase letter followed by 8 digits (9 alphanumeric
+ * characters in total). The first letter is 'O' on older ordinary passports and
+ * 'P' on passports issued in Afghanistan since January 2018. Consular offices
+ * may still issue 'O' versions.
  *
  * Source
  *   https://www.consilium.europa.eu/prado/en/prado-documents/afg/a/docs-per-category.html

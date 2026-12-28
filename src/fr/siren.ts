@@ -2,8 +2,8 @@
  * SIREN (a French company identification number).
  *
  * The SIREN (Système d'Identification du Répertoire des Entreprises) is a 9
- * digit number used to identify French companies. The Luhn checksum is used
- * to validate the numbers.
+ * digit number that identifies a French company. The numbers are checked with
+ * the Luhn algorithm.
  *
  * ENTITY
  */

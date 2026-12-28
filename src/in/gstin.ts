@@ -1,17 +1,15 @@
 /**
  * GSTIN (Goods and Services Tax identification number, Indian VAT number).
  *
- * The Goods and Services Tax identification number (GSTIN) is a 15 digit unique
- * identifier assigned to all business entities in India registered under the
- * Goods and Services Tax (GST) Act, 2017.
+ * The Goods and Services Tax identification number (GSTIN) is a unique
+ * identifier of 15 characters. It is assigned to all business entities in India
+ * registered under the Goods and Services Tax (GST) Act, 2017.
  *
- * Each GSTIN begins with a 2 digit state code, the next 10 characters are the
- * holder's PAN, the 13th character is an alphanumeric digit that represents the
- * number of GSTIN registrations made in a state or union territory for same the
- * PAN, the 14th character is 'Z' and the last character is an alphanumeric
- * check digit calculated using Luhn mod 36 algorithm.
- *
- * DESCRIPTION
+ * Each GSTIN begins with a 2 digit state code. The next 10 characters are the
+ * holder's PAN. The 13th character is a letter or digit that represents the
+ * number of GSTIN registrations made in a state or union territory for the same
+ * PAN. The 14th character is 'Z'. The last character is a check character, a
+ * letter or digit calculated with the Luhn mod 36 algorithm.
  *
  * Source
  *   https://bajajfinserv.in/insights/what-is-goods-and-service-tax-identification-number

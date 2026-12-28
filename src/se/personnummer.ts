@@ -1,18 +1,18 @@
 /**
  * Personnummer (Swedish personal identity number).
  *
- * The Swedish Personnummer is assigned at birth to all Swedish nationals and to
- * immigrants for tax and identification purposes. The number consists of 10 or
- * 12 digits and starts with the birth date, followed by a serial and a check
- * digit.
+ * The Swedish Personnummer is assigned at birth to all Swedish nationals, and
+ * to immigrants, for tax and identification purposes. The number has 10 or 12
+ * digits. It starts with the birth date, followed by a serial number and a
+ * check digit.
  *
- * The 10 digit form (YYMMDD-NNNN) leaves out the century: the separator is '-'
- * until the year someone turns 100 and '+' from then on (Folkbokföringslagen
- * 1991:481 §18). Because that sign depends on when the number was written down,
- * the 12 digit form (YYYYMMDDNNNN) is recommended for storage. compact()
- * returns the 12 digit form; format() returns the 10 digit form for display.
- * When a 12 digit number is given, its 4 digit year is authoritative and any
- * separator is ignored.
+ * The 10 digit form (YYMMDD-NNNN) leaves out the century. The separator is '-'
+ * until the year the person turns 100 and '+' from then on (Folkbokföringslagen
+ * 1991:481 §18). That sign depends on when the number was written down, so the
+ * 12 digit form (YYYYMMDDNNNN) is recommended for storage. compact() returns
+ * the 12 digit form and format() returns the 10 digit form for display. When a
+ * 12 digit number is given, its 4 digit year is used and any separator is
+ * ignored.
  *
  * Source:
  *    https://en.wikipedia.org/wiki/Personal_identity_number_(Sweden)

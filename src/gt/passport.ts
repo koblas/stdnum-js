@@ -1,7 +1,9 @@
 /**
  * Guatemalan Passport Number (Pasaporte guatemalteco).
  *
- * Format: Guatemalan passport number is nine digits, no letters, per the ICAO standard adopted by the Guatemalan Migration Institute (IGM) in 2024 (previously 15 digits).
+ * The number has nine digits and no letters. This follows the ICAO standard,
+ * which the Guatemalan Migration Institute (IGM) adopted in 2024. Before that,
+ * the number had 15 digits.
  *
  * Source
  *   https://www.copaair.com/assets/Update-in-the-numbering-of-Guatemalan-passports.pdf

@@ -1,7 +1,10 @@
 /**
  * Russian Passport Number (Российский паспорт).
  *
- * Format: Russian international (foreign-travel / zagranichny) passport number: a nine-digit number, typically written as two digits + space/hyphen + seven digits (e.g. '12 3456789'). After removing spaces/dashes it is 9 consecutive digits. No letters.
+ * This is the Russian international (foreign-travel / zagranichny) passport
+ * number. It has nine digits, typically written as two digits, a space or
+ * hyphen, and seven digits (e.g. '12 3456789'). With spaces and dashes removed,
+ * it is 9 digits in a row. It has no letters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-russia-passport-number-international

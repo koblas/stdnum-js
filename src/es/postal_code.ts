@@ -1,8 +1,8 @@
 /**
  * Código Postal (Spanish postal code).
  *
- * Five digits. The first two are the province, 01 to 50, or 51 for Ceuta and 52
- * for Melilla. Whether the code is in use isn't checked.
+ * The code has five digits. The first two are the province, 01 to 50, or 51 for
+ * Ceuta and 52 for Melilla. Whether the code is in use isn't checked.
  *
  * Source
  *   https://www.boe.es/eli/es/o/1984/01/23/(3) (article 2)

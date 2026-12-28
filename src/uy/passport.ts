@@ -1,7 +1,13 @@
 /**
  * Uruguayan Passport Number (Pasaporte uruguayo).
  *
- * Format: Uruguayan passport (booklet) number per DNIC: since Decreto 232/014 the passport number is the 'numero y serie de libreta' (booklet number and series) rather than the holder's cedula de identidad. In practice the booklet number is a letter-series prefix followed by six digits. Older booklets are reported as one letter + six digits (e.g. A123456); newer electronic passports as three letters + six digits (e.g. ABC123456). Total length 7-9 characters.
+ * According to the DNIC, since Decreto 232/014 the passport number is the
+ * 'numero y serie de libreta' (booklet number and series) and no longer the
+ * holder's cedula de identidad. In practice the booklet number is a series of
+ * letters followed by six digits. Older booklets are reported to have one
+ * letter and six digits (e.g. A123456). Newer electronic passports are reported
+ * to have three letters and six digits (e.g. ABC123456). The number has 7-9
+ * characters in total.
  *
  * Source
  *   https://www.nacionalidad.uy/downloads/DNIC-MANUAL-DE-DOCUMENTO-DE-IDENTIDAD-Y-PASAPORTE-ELECTRNICO-160119.pdf

@@ -1,15 +1,11 @@
 /**
- * CNIC (Pakistan Computerize National Identiy Card)
- *
- * Pakastan National Identification Number (CNIC) is issued to individuals and legal entities for
- * tax purposes. The number consists of 13 digits.
+ * CNIC (Pakistan Computerized National Identity Card)
  *
  * The CNIC (Computerised National Identity Card, قومی شناختی کارڈ) or SNIC
- * (Smart National Identity Card) is issued by by Pakistan's NADRA (National
- * Database and Registration Authority) to citizens of 18 years or older.
- * The number consists of 13 digits and encodes the person's locality (5
- * digits), followed by 7 digit serial number an a single digit indicating
- * gender.
+ * (Smart National Identity Card) is issued by Pakistan's NADRA (National
+ * Database and Registration Authority) to citizens aged 18 or older. The number
+ * has 13 digits: the person's locality (5 digits), then a 7 digit serial number
+ * and a single digit that shows gender.
  *
  * Sources
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Pakistan-TIN.pdf

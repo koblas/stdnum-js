@@ -1,12 +1,12 @@
 /**
  * NRT (Número de Registre Tributari, Andorra tax number).
  *
- * The Número de Registre Tributari (NRT) is an identifier of legal and natural
- * entities for tax purposes.
+ * The Número de Registre Tributari (NRT) identifies legal and natural entities
+ * for tax purposes.
  *
- * This number consists of one letter indicating the type of entity, then 6
- * digits, followed by a check letter. Numbers starting with F must be below
- * 700000 and numbers starting with A or L must be between 700000 and 799999.
+ * The number has one letter that shows the type of entity, then 6 digits,
+ * followed by a check letter. Numbers starting with F must be below 700000 and
+ * numbers starting with A or L must be between 700000 and 799999.
  *
  * More information:
  * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Andorra-TIN.pdf

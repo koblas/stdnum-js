@@ -1,12 +1,11 @@
 /**
  * Enotna matična številka občana (Unique Master Citizen Number).
  *
- * The EMŠO is used for uniquely identify persons including foreign citizens
- * living in Slovenia, It is issued by Centralni Register Prebivalstva CRP
- * (Central Citizen Registry).
- * The number consists of 13 digits and includes the person's date of birth, a
- * political region of birth and a unique number that encodes a person's gender
- * followed by a check digit.
+ * The EMŠO uniquely identifies people, including foreign citizens living in
+ * Slovenia. It is issued by Centralni Register Prebivalstva CRP (Central
+ * Citizen Registry). The number has 13 digits. It includes the person's date of
+ * birth, a political region of birth and a unique number that encodes the
+ * person's gender, followed by a check digit.
  *
  * Source:
  *   https://en.wikipedia.org/wiki/Unique_Master_Citizen_Number

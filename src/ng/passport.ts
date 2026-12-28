@@ -1,7 +1,11 @@
 /**
  * Nigerian Passport Number (Nigerian passport).
  *
- * Format: Nigerian e-passport number is one letter followed by eight digits (e.g. A12345678), total 9 characters. Confirmed by the QoreID identity-verification API documentation, which shows passportNo examples like A10000001, and by general format descriptions citing 'eight digits and one letter'.
+ * The Nigerian e-passport number has one letter followed by eight digits (e.g.
+ * A12345678), 9 characters in total. The QoreID identity-verification API
+ * documentation confirms this format. It shows passportNo examples like
+ * A10000001. General descriptions of the format also say 'eight digits and one
+ * letter'.
  *
  * Source
  *   https://docs.qoreid.com/docs/international-passport

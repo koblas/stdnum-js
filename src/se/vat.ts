@@ -1,9 +1,9 @@
 /**
  * VAT (Moms, Mervärdesskatt, Swedish VAT number).
  *
- * The Momsregistreringsnummer is used for VAT (Moms, Mervärdesskatt) purposes
- * and consists of 12 digits of which the last two should be 01. The first 10
- * digits should have a valid Luhn checksum.
+ * The Momsregistreringsnummer is used for VAT (Moms, Mervärdesskatt). It has 12
+ * digits, and the last two should be 01. The first 10 digits should pass the
+ * Luhn check.
  *
  * ENTITY
  */

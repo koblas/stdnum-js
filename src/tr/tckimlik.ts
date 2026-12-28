@@ -1,9 +1,9 @@
 /**
- * T.C. Kimlik No. (Turkish personal identification number)
+ * T.C. Kimlik No. (Turkish personal identification number).
  *
  * The Turkish Identification Number (Türkiye Cumhuriyeti Kimlik Numarası) is a
  * unique personal identification number assigned to every citizen of Turkey.
- * The number consists of 11 digits and the last two digits are check digits.
+ * The number has 11 digits, and the last two are check digits.
  *
  * Source:
  *   https://en.wikipedia.org/wiki/Turkish_Identification_Number

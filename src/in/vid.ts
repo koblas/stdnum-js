@@ -1,12 +1,13 @@
 /**
  * VID (Indian personal virtual identity number).
  *
- * VID is a temporary, revocable 16-digit random number mapped with the Aadhaar number.
- * VID is used in lieu of Aadhaar number whenever authentication or e-KYC services
- * are performed.
- * VID is made up of 16 digits where the last digits is a check digit
- * calculated using the Verhoeff algorithm. The numbers are generated in a
- * random, non-repeating sequence and do not begin with 0 or 1.
+ * VID is a temporary, revocable 16-digit random number mapped to the Aadhaar
+ * number. VID is used instead of the Aadhaar number whenever authentication or
+ * e-KYC services are performed.
+ *
+ * VID has 16 digits. The last digit is a check digit calculated with the
+ * Verhoeff algorithm. The numbers are generated in a random, non-repeating
+ * sequence and do not begin with 0 or 1.
  *
  * Source:
  *   https://uidai.gov.in/en/contact-support/have-any-question/284-faqs/aadhaar-online-services/virtual-id-vid.html

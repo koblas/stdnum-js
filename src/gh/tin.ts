@@ -1,10 +1,10 @@
 /**
  * TIN (Taxpayer Identification Number, Ghana tax number).
- * 
- * This number is issued by the Ghana Revenue Authority (GRA) to individuals who
- * are not eligible for the Ghanacard PIN and other entities.
- * This number consists of 11 alpha-numeric characters. It begins with one of the
- * following prefixes:
+ *
+ * The Ghana Revenue Authority (GRA) issues this number to individuals who are
+ * not eligible for the Ghanacard PIN and to other entities. The number has 11
+ * letters and digits. It begins with one of these prefixes:
+ *
  *   P00 For Individuals.
  *   C00 For Companies limited by guarantee, shares, Unlimited (i.e organisation
  *       required to register with the RGD).
@@ -12,12 +12,12 @@
  *   Q00 Foreign Missions, Employees of foreign missions.
  *   V00 Public Institutions, Trusts, Co-operatives, Foreign Shareholder
  *       (Offshore), (Entities not registered by RGD).
- * 
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Ghana-TIN.pdf
  *   https://gra.gov.gh/tin/
  *   https://gra.gov.gh/tin/tin-faq/
-
+ *
  * ENTITY/PERSON
  */
 

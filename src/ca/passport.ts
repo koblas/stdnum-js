@@ -1,7 +1,10 @@
 /**
  * Canadian Passport Number (Passeport canadien).
  *
- * Format: Older/standard format is two uppercase letters followed by six digits (e.g. AB123456, 8 chars). Newer passports (next-generation series) use one letter, six digits, then two letters (e.g. A123456BC, 9 chars). Both forms are in circulation and valid.
+ * The older, standard format has two uppercase letters followed by six digits
+ * (e.g. AB123456, 8 characters). Newer passports (next-generation series) have
+ * one letter, six digits, then two letters (e.g. A123456BC, 9 characters). Both
+ * forms are in use and valid.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-canada-passport-number

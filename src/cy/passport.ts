@@ -1,7 +1,10 @@
 /**
  * Cypriot Passport Number (Κυπριακό διαβατήριο).
  *
- * Format: One uppercase letter followed by 6 to 8 digits, no spaces or delimiters (per Microsoft Purview Cyprus passport SIT). Current passport series begin with letters such as K then L.
+ * The number has one uppercase letter followed by 6 to 8 digits, with no spaces
+ * or delimiters. This follows the Microsoft Purview definition of the Cyprus
+ * passport number. Current passport series begin with letters such as K, then
+ * L.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-cyprus-passport-number

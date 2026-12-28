@@ -1,7 +1,7 @@
 /**
  * Bulgarian Passport Number (Български паспорт).
  *
- * Format: Nine digits without spaces or delimiters (e.g. 123456789).
+ * The number has nine digits without spaces or delimiters (e.g. 123456789).
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-bulgaria-passport-number

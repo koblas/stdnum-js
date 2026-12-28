@@ -1,12 +1,13 @@
 /**
  * Isikukood (Estonian Personal ID number).
  *
- * The number consists of 11 digits: the first indicates the gender and century
- * the person was born in, the following 6 digits the birth date, followed by a
- * 3 digit serial and a check digit.
+ * The number has 11 digits. The first digit gives the gender and the century
+ * the person was born in. The next 6 digits are the birth date. Then come a 3
+ * digit serial and a check digit.
  *
  * Birth dates in the future are rejected; python-stdnum only checks that the
- * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ * date exists. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source
  *    https://www.riigiteataja.ee/akt/106032012004

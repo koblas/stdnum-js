@@ -1,7 +1,10 @@
 /**
  * Turkmen Passport Number (Türkmen pasporty).
  *
- * Format: 2 letters followed by 7 digits (9 chars). Turkmenistan biometric/ICAO MRPs (issued since 2008). Composition not authoritatively documented; a search summary cited a related 'personal number' as 2 letters + 8 digits, which differs from the passport serial.
+ * The number has 9 characters: 2 letters followed by 7 digits. This is for
+ * Turkmenistan biometric/ICAO MRPs, issued since 2008. No official source for
+ * this format was found. One unofficial summary describes a related 'personal
+ * number' as 2 letters and 8 digits, which differs from the passport number.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Turkmen_passport

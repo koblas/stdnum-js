@@ -1,8 +1,8 @@
 /**
  * COE (Codice operatore economico, San Marino national tax number).
  *
- * The COE is a tax identification number of up to 5-digits used in San Marino.
- * Leading zeroes are commonly dropped.
+ * The COE is a tax identification number used in San Marino. It has up to 5
+ * digits. Leading zeros are often dropped.
  *
  * ENTITY
  */

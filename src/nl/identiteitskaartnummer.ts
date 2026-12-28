@@ -1,9 +1,10 @@
 /**
  * Identiteitskaartnummer (Dutch identity card number).
  *
- * The number identifies the card, not the holder: that is the BSN, see nl/bsn.
- * It has 9 characters: two letters, six letters or digits, and a digit. The
- * letter O is never used. The digit 0 is only found on older cards. There is no check digit. Passports use the same format.
+ * The number identifies the card, not the holder. The holder is identified by
+ * the BSN, see nl/bsn. The number has 9 characters: two letters, six letters or
+ * digits, and a digit. The letter O is never used. The digit 0 is only found on
+ * older cards. There is no check digit. Passports use the same format.
  *
  * Source
  *   https://www.rvig.nl/sites/default/files/2023-02/Kenmerkenbrochure%20identiteitskaart%20model%202021.pdf

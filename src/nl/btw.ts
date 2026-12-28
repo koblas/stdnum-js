@@ -2,15 +2,15 @@
  * Btw-identificatienummer (Omzetbelastingnummer, the Dutch VAT number).
  *
  * The btw-identificatienummer (previously the btw-nummer) is the Dutch number
- * for identifying parties in a transaction for which VAT is due. The btw-nummer
- * is used in communication with the tax agency while the
+ * that identifies the parties in a transaction for which VAT is due. The
+ * btw-nummer is used when dealing with the tax agency. The
  * btw-identificatienummer (EORI-nummer) can be used when dealing with other
- * companies though they are used interchangeably.
+ * companies. However, the two are used interchangeably.
  *
- * The btw-nummer consists of a RSIN or BSN followed by the letter B and two
- * digits that identify the number of the company created. The
- * btw-identificatienummer has a similar format but different checksum and does
- * not contain the BSN.
+ * The btw-nummer has an RSIN or BSN followed by the letter B and two digits
+ * that identify the number of the company created. The btw-identificatienummer
+ * has a similar format, but its check digit is calculated differently and it
+ * does not contain the BSN.
  *
  * Source
  *   https://en.wikipedia.org/wiki/VAT_identification_number

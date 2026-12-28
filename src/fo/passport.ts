@@ -1,7 +1,8 @@
 /**
  * Faroe Islands Passport Number (Føroyskt pass).
  *
- * Format: Nine digits, no letters (Faroe Islands holders carry Danish passports, which use a nine-digit numeric serial).
+ * The number has nine digits and no letters. Faroe Islands holders carry Danish
+ * passports, which use a nine-digit numeric serial.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-denmark-passport-number

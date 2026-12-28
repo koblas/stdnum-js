@@ -1,7 +1,9 @@
 /**
  * Hungarian Passport Number (Magyar útlevél).
  *
- * Format: Two uppercase letters followed by six digits (older blue passport) or seven digits (newer burgundy/biometric passport), no spaces or delimiters.
+ * The number has two uppercase letters followed by six digits (older blue
+ * passport) or seven digits (newer burgundy/biometric passport), with no spaces
+ * or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-hungary-passport-number

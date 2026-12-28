@@ -1,7 +1,7 @@
 /**
  * Croatian Passport Number (Hrvatski putovnica).
  *
- * Format: Nine digits, no letters, no spaces or delimiters.
+ * The number has nine digits, with no letters, spaces or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-croatia-passport-number

@@ -1,7 +1,9 @@
 /**
  * Belizean Passport Number (Belize Passport).
  *
- * Format: Two uppercase letters followed by six digits (e.g. PA123456). Note: this is the project's existing guess; no authoritative source was found confirming it, and one secondary source suggested a single-letter + 7-digit (8-char) format instead. Kept as-is pending an authoritative source.
+ * The number has two uppercase letters followed by six digits (e.g. PA123456).
+ * No official source for this format was found. One secondary source gives one
+ * letter and seven digits instead.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Belizean_passport

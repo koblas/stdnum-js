@@ -1,7 +1,8 @@
 /**
  * Belgian Passport Number (Belgisch paspoort).
  *
- * Format: Two uppercase letters followed by six digits with no spaces or delimiters (e.g. EM123456).
+ * The number has two uppercase letters followed by six digits, with no spaces
+ * or delimiters (e.g. EM123456).
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-belgium-passport-number

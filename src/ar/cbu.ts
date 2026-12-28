@@ -2,10 +2,10 @@
  *
  * CBU (Clave Bancaria Uniforme, Argentine bank account number).
  *
- * CBU it s a code of the Banks of Argentina to identify customer accounts. The
- * number consists of 22 digits and consists of a 3 digit bank identifier,
- * followed by a 4 digit branch identifier, a check digit, a 13 digit account
- * identifier and another check digit.
+ * The CBU is a code that the banks of Argentina use to identify customer
+ * accounts. The number has 22 digits: a 3 digit bank identifier, a 4 digit
+ * branch identifier, a check digit, a 13 digit account identifier and another
+ * check digit.
  *
  * Sources:
  *   https://es.wikipedia.org/wiki/Clave_Bancaria_Uniforme

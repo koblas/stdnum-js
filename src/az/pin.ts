@@ -1,5 +1,6 @@
 /**
- *  PIN - Fərdi İdentifikasiya Nömrəsidir (Azerbaijani Personal Identification Number).
+ * PIN (Fərdi İdentifikasiya Nömrəsidir, Azerbaijani Personal Identification
+ * Number).
  *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Azerbaijan-TIN.pdf

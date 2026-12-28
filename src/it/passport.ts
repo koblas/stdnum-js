@@ -1,7 +1,10 @@
 /**
  * Italian Passport Number (Passaporto italiano).
  *
- * Format: Two characters that may each be a letter or digit, followed by seven digits, total nine characters, no spaces or delimiters (e.g. AA1234567, YA1234567). Matches Microsoft Purview's Italy passport definition exactly.
+ * The number has two characters that may each be a letter or digit, followed by
+ * seven digits. That makes nine characters in total, with no spaces or
+ * delimiters (e.g. AA1234567, YA1234567). This matches Microsoft Purview's
+ * Italy passport definition exactly.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-italy-passport-number

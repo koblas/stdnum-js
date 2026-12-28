@@ -2,7 +2,7 @@
  * BI (Bilhete de Identidade, Angola Identity Card).
  *
  * The Angolan BI is a national identification document.
- * The number consists of 14 characters:
+ * The number has 14 characters:
  * - 9 digits
  * - 2 letters
  * - 3 digits

@@ -1,8 +1,8 @@
 /**
  * Tax Registration Number (الرقم الضريبي, Egypt tax number).
  *
- * This number consists of 9 digits, usually separated into three groups
- * using hyphens to make it easier to read, like XXX-XXX-XXX.
+ * This number has 9 digits. They are usually split into three groups with
+ * hyphens to make the number easier to read, like XXX-XXX-XXX.
  *
  * Source
  *   https://emsp.mts.gov.eg:8181/EMDB-web/faces/authoritiesandcompanies/authority/website/SearchAuthority.xhtml?lang=en

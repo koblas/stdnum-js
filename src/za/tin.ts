@@ -2,8 +2,8 @@
  * TIN (South African Tax Identification Number).
  *
  * The South African Tax Identification Number (TIN or Tax Reference Number) is
- * issued to individuals and legal entities for tax purposes. The number
- * consists of 10 digits.
+ * issued to individuals and legal entities for tax purposes. The number has 10
+ * digits.
  *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/South-Africa-TIN.pdf

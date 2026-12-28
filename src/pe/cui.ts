@@ -1,10 +1,9 @@
 /**
  * CUI (Cédula Única de Identidad, Peruvian Personal Identification Card).
  *
- * The Cédula Única de Identidad is the unique identifier for persons that
+ * The Cédula Única de Identidad is the unique identifier for a person. It
  * appears on the Documento Nacional de Identidad (DNI), the national identity
- * document of Peru. The number consists of 8 digits and an optional extra check
- * digit.
+ * document of Peru. The number has 8 digits and an optional extra check digit.
  *
  * Source
  *    https://www.gob.pe/235-documento-nacional-de-identidad-dni

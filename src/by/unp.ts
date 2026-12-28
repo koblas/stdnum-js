@@ -2,9 +2,9 @@
  * УНП, UNP (Учетный номер плательщика, the Belarus VAT number).
  *
  * The УНП (UNP) or Учетный номер плательщика (Uchetniy nomer platel'shika,
- * Payer account number) is issued to organisations and individuals for tax
- * purposes. The number consists of 9 digits (numeric for organisations,
- * alphanumeric for individuals) and contains a region identifier, a serial per
+ * Payer account number) is issued to organizations and individuals for tax
+ * purposes. The number has 9 characters (all digits for organizations, letters
+ * and digits for individuals) and contains a region identifier, a serial per
  * region and a check digit.
  *
  * Source

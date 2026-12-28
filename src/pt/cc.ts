@@ -2,7 +2,8 @@
  * CC (Número de Cartão de Cidadão, Portuguese Identity number).
  *
  * The Portuguese Identity Number is alphanumeric and consists of the numeric
- * Número de Identificação Civil, a two-letter version and a check digit.
+ * Número de Identificação Civil, a version of two characters (letters or digits) and a
+ * check digit.
  *
  * Source
  *   https://pt.wikipedia.org/wiki/Cartão_de_cidadão

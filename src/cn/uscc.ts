@@ -1,20 +1,20 @@
 /**
  * USCC (Unified Social Credit Code, 统一社会信用代码, China tax number).
  *
- * This number consists of 18 digits or uppercase English letters (excluding the
- * letters I, O, Z, S, V). The number is comprised of several parts:
+ * This number has 18 digits or uppercase English letters (excluding the letters
+ * I, O, Z, S, V). It has several parts:
  *
  *   Digit 1 represents the registering authority,
  *   Digit 2 represents the registered entity type,
  *   Digits 3 through 8 represent the registering region code,
- *   Digits 9 through 17 represent the organisation code,
+ *   Digits 9 through 17 represent the organization code,
  *   Digit 18 is a check digit (either a number or letter).
  *
- * The registering authority digit most often is a 9, which represents the State
- * Administration for Industry and Commerce (SAIC) as the registering authority.
+ * The registering authority digit is most often a 9, which stands for the State
+ * Administration for Industry and Commerce (SAIC).
  *
- * The registered entity type indicates the type of business (or entity). The
- * most common entity types in China are:
+ * The registered entity type shows the type of business (or entity). The most
+ * common entity types in China are:
  *
  *   Wholly Foreign-Owned Enterprises (WFOE): 外商独资企业
  *   Joint Ventures (JV): 合资
@@ -23,12 +23,11 @@
  *   Private Enterprise: 民营企业
  *   Individually-Owned: 个体户
  *
- * The registering region code, sometimes referred to as the "administrative
- * division code", is a string of six numbers that indicates where the company
- * is registered. It roughly follows the organisation of the official Chinese
- * regions.
+ * The registering region code, sometimes called the "administrative division
+ * code", is a string of six numbers that shows where the company is registered.
+ * It roughly follows the organization of the official Chinese regions.
  *
- * The organisation code comes directly from the China Organization Code
+ * The organization code comes directly from the China Organization Code
  * certificate, an alternative document to the China Business License. It can
  * contain letters or digits.
  *

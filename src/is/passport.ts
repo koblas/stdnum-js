@@ -1,7 +1,8 @@
 /**
  * Icelandic Passport Number (Íslenskt vegabref).
  *
- * Format: Guessed format: letter 'A' followed by seven digits. NOT confirmed by any authoritative source.
+ * The number has the letter 'A' followed by seven digits. No official source
+ * for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Icelandic_passport

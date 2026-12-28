@@ -1,7 +1,8 @@
 /**
  * Vincentian Passport Number (Saint Vincentian passport).
  *
- * Format: Two letters followed by eight digits (e.g. RA01234567), total 10 characters.
+ * The number has 10 characters: two letters followed by eight digits (e.g.
+ * RA01234567).
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

@@ -1,7 +1,12 @@
 /**
  * Ukrainian Passport Number (Український паспорт).
  *
- * Format: Modern Ukrainian international (biometric) passport: passport series of two Latin letters followed by a six-digit number (8 characters total), e.g. FC123456. Microsoft Purview defines the Ukraine international passport as an eight-character alphanumeric pattern: 'two letters or digits' followed by 'six digits', so the leading two positions may also appear as digits in some records; the all-digit 8-character variant is included to cover that.
+ * The modern Ukrainian international (biometric) passport number has 8
+ * characters: a series of two Latin letters followed by a six-digit number,
+ * e.g. FC123456. Microsoft Purview defines the Ukraine international passport
+ * number as eight characters: 'two letters or digits' followed by 'six digits'.
+ * So the first two positions may be digits in some records, and a number with 8
+ * digits is also accepted.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-ukraine-passport-international

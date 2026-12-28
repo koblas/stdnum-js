@@ -1,7 +1,9 @@
 /**
  * Dominican Passport Number (Pasaporte dominicano).
  *
- * Format: Two uppercase letters (place-of-issue prefix such as SD, PP, SP, RD, TO) followed by seven digits; nine characters total.
+ * The number has two uppercase letters followed by seven digits, nine
+ * characters in total. The letters are a place-of-issue prefix such as SD, PP,
+ * SP, RD, TO.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Dominican_Republic_passport

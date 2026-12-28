@@ -1,11 +1,12 @@
 /**
  * VAT (Идентификационен номер по ДДС, Bulgarian VAT number).
  *
- * The Bulgarian VAT (Данък върху добавената стойност) number is either 9
- * (for legal entities) or 10 digits (for physical persons, foreigners and
- * others) long. A 9-digit number carries a check digit. A 10-digit number is,
- * since 2024, an official number issued by the National Revenue Agency, which
- * publishes no check digit algorithm for it, so only its length is checked.
+ * The Bulgarian VAT (Данък върху добавената стойност) number has either 9
+ * digits (for legal entities) or 10 digits (for physical persons, foreigners
+ * and others). A 9-digit number has a check digit. Since 2024, a 10-digit
+ * number is an official number issued by the National Revenue Agency. The
+ * agency publishes no check digit algorithm for it, so only its length is
+ * checked.
  *
  * PERSON/ENTITY
  */

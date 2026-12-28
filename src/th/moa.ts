@@ -1,12 +1,12 @@
 /**
  * MOA (Thailand Memorandum of Association Number).
  *
- * Memorandum of Association Number (aka Company's Taxpayer Identification
- * Number) are numbers issued by the Department of Business Development.
- * The number consists of 13 digits of which the last is a check digit following
- * the same algorithm as in the Personal Identity Number (PIN). It uses a
- * different grouping format and always starts with zero to indicate that the
- * number issued by DBD.
+ * The Memorandum of Association Number (also known as the Company's Taxpayer
+ * Identification Number) is issued by the Department of Business Development
+ * (DBD). The number has 13 digits. The last is a check digit, calculated the
+ * same way as in the Personal Identity Number (PIN). The number uses a
+ * different grouping format and always starts with zero to show that the DBD
+ * issued it.
  *
  * Source
  *   https://www.dbd.go.th/download/pdf_kc/s09/busin_2542-48.pdf

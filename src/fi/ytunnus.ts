@@ -1,7 +1,7 @@
 /**
  * Y-tunnus (Finnish business identifier).
  *
- *  The number is an 8-digit code with a weighted checksum.
+ * The number has 8 digits and includes a check digit based on a weighted sum.
  *
  * ENTITY
  */

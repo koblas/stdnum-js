@@ -1,7 +1,10 @@
 /**
  * Brazilian Passport Number (Passaporte brasileiro).
  *
- * Format: Brazilian passport number: 2 uppercase letters (series identifier) followed by 6 digits, e.g. FA123456. The two letters denote the issuance series and the six digits are the sequential number within that series. This matches the current passport book format issued by the Policia Federal.
+ * The Brazilian passport number has 2 uppercase letters (series identifier)
+ * followed by 6 digits, e.g. FA123456. The two letters show the issuance
+ * series. The six digits are the sequential number within that series. This
+ * matches the current passport book format issued by the Policia Federal.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Brazilian_passport

@@ -1,0 +1,52 @@
+/* The landing page (docs/index.md). Everything is scoped to .landing so no
+   other page changes. Colors come from the theme's variables, so light and
+   dark both work. */
+
+.landing {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.landing-hero {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.landing-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  margin: 0 0 0.75rem;
+}
+
+.md-typeset h1.landing-title {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0 0 1rem;
+  color: var(--md-default-fg-color);
+}
+
+.landing-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 38rem;
+  margin: 0 auto 1.5rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.landing-hero .md-button {
+  margin: 0.25rem 0.35rem;
+}
+
+.md-typeset h2.landing-h2 {
+  margin-top: 2.5rem;
+  font-weight: 700;
+}
+
+/* The hidden permalink would push the centered title to the left. */
+.landing-title .headerlink {
+  display: none;
+}

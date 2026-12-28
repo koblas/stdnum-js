@@ -1,7 +1,8 @@
 /**
  * Senegalese Passport Number (Passeport sénégalais).
  *
- * Format: Senegalese passport number: nine digits, or one letter followed by eight digits (e.g. A12345678).
+ * The number has nine digits, or one letter followed by eight digits (e.g.
+ * A12345678).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

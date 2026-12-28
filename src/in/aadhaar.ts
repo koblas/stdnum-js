@@ -1,18 +1,14 @@
 /**
  * Aadhaar (Indian digital resident personal identity number)
  *
- * Aadhaar is a 12 digit identification number that can be obtained by Indian
- * citizens, non-residents passport holders of India and resident foreign
- * nationals. The number is issued by the Unique Identification Authority of
- * India (UIDAI).
+ * Aadhaar is a unique 12 digit identity number.
+ * Indian citizens, non-residents passport holders of India and resident foreign
+ * nationals can get one. The Unique Identification Authority of India (UIDAI)
+ * issues the number.
  *
- * Aadhaar is made up of 12 digits where the last digits is a check digit
- * calculated using the Verhoeff algorithm. The numbers are generated in a
- * random, non-repeating sequence and do not begin with 0 or 1.
- *
- * Aadhaar is a 12 digit unique identity number issued to all Indian residents.
- * The number is assigned by the Unique Identification Authority of India
- * (UIDAI).
+ * Aadhaar has 12 digits. The last digit is a check digit calculated with the
+ * Verhoeff algorithm. The numbers are generated in a random, non-repeating
+ * sequence and do not begin with 0 or 1.
  *
  * Source
  *   https://web.archive.org/web/20140611025606/http://uidai.gov.in/UID_PDF/Working_Papers/A_UID_Numbering_Scheme.pdf

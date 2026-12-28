@@ -1,10 +1,7 @@
 /**
- * Kennitala (Icelandic personal and organisation identity code).
+ * Kennitala (Icelandic personal and organization identity code).
  *
- * Module for handling Icelandic personal and organisation identity codes
- * (kennitala).
- *
- * The number is DDMMYY (40 is added to the day for organisations), two
+ * The number is DDMMYY (40 is added to the day for organizations), two
  * random digits, a check digit and a century digit (9 for 1900-1999, 0 for
  * 2000-2099).
  *

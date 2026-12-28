@@ -1,10 +1,9 @@
 /**
  * HETU (Henkilötunnus, Finnish personal identity code).
  *
- * Module for handling Finnish personal identity codes (HETU, Henkilötunnus).
- * See https://www.vaestorekisterikeskus.fi/default.aspx?id=45 for checksum
- * calculation details and https://tarkistusmerkit.teppovuori.fi/tarkmerk.htm#hetu1
- * for historical details.
+ * See https://www.vaestorekisterikeskus.fi/default.aspx?id=45 for how the check
+ * character is calculated. See
+ * https://tarkistusmerkit.teppovuori.fi/tarkmerk.htm#hetu1 for the history.
  *
  * Individual numbers run from 002 to 899. Numbers from 900 to 999 are used for
  * test data and temporary codes, which aren't real identity codes, so they are

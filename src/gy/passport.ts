@@ -1,7 +1,8 @@
 /**
  * Guyanese Passport Number (Guyanese passport).
  *
- * Format: One uppercase letter followed by seven digits (e.g. R-prefixed machine-readable passport serial). Total 8 characters.
+ * The number has one uppercase letter followed by seven digits (e.g. R-prefixed
+ * machine-readable passport serial), 8 characters in total.
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

@@ -1,9 +1,8 @@
 /**
  * Company Number (מספר חברה, or short ח.פ. Israeli company number).
  *
- * It consists of nine digits and includes a check digit. For companies
- * the first digit is a 5. The first two digits identify the type of
- * company.
+ * The number has nine digits and includes a check digit. For companies the
+ * first digit is a 5. The first two digits identify the type of company.
  *
  * Source
  *   https://he.wikipedia.org/wiki/תאגיד#מספר_רישום_התאגיד

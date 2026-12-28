@@ -1,7 +1,10 @@
 /**
  * Andorran Passport Number (Passaport andorrà).
  *
- * Format: One uppercase letter followed by 7 digits. The official Andorran passport number is documented as a capital 'O' plus seven digits (e.g. O1234567); the regex generalizes the prefix to any letter to tolerate variants and older issues.
+ * The number has one uppercase letter followed by 7 digits. Official documents
+ * give the Andorran passport number as a capital 'O' plus seven digits (e.g.
+ * O1234567). Any letter is accepted as the prefix, to allow for variants and
+ * older issues.
  *
  * Source
  *   https://www.morabanc.ad/en/morablog/the-andorran-passport-the-most-secure-passport-in-the-world/

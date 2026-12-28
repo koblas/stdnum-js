@@ -2,8 +2,8 @@
  * CPF (Cadastro de Pessoas Físicas, Brazilian national identifier).
  *
  * The Cadastro de Pessoas Físicas is the Brazilian identification number
- * assigned to individuals for tax purposes. The number consists of 11 digits
- * and includes two check digits.
+ * assigned to individuals for tax purposes. The number has 11 digits, including
+ * two check digits.
  *
  * Source
  *     https://en.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas

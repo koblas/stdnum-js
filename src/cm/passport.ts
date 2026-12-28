@@ -1,7 +1,10 @@
 /**
  * Cameroonian Passport Number (Passeport camerounais).
  *
- * Format: Cameroon biometric passport. Multiple ID-processing/MRZ references describe the document number as 9 alphanumeric characters (letters A-Z and digits), consistent with the ICAO MRP 9-character document-number field. Older numbers were often all-numeric, but the field is alphanumeric.
+ * Several ID-processing and MRZ references describe the document number of the
+ * Cameroon biometric passport as 9 alphanumeric characters (letters A-Z and
+ * digits). This matches the 9-character document-number field of the ICAO MRP.
+ * Older numbers often had only digits, but the field allows letters too.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Cameroonian_passport

@@ -3,8 +3,8 @@
  *
  * The РНОКПП (Реєстраційний номер облікової картки платника податків,
  * registration number of the taxpayer's registration card) is a unique
- * identification number that is provided to individuals within Ukraine. The
- * number consists of 10 digits, the last being a check digit.
+ * identification number given to individuals in Ukraine. The number has 10
+ * digits, and the last is a check digit.
  *
  * More information:
  *    https://uk.wikipedia.org/wiki/РНОКПП

@@ -1,8 +1,8 @@
 /**
  * CNP (Cod Numeric Personal, Romanian Numerical Personal Code).
  *
- * The CNP is a 13 digit number that includes information on the person's
- * gender, birth date and country zone.
+ * The CNP has 13 digits. It includes information on the person's gender, birth
+ * date and county.
  *
  * Source:
  * https://ro.wikipedia.org/wiki/Cod_numeric_personal

@@ -1,10 +1,13 @@
 /**
- * The National Insurance Number (NINO) is a nine character identifier used in
- * the United Kingdom.
+ * NINO (United Kingdom National Insurance Number).
  *
- * The first two characters are all valid except for a few rules described in the source document,
- * the next six characters are numbers issued sequentially, and the final character is
- * a letter A-D. The suffix may be omitted if it is not known.
+ * The National Insurance Number (NINO) has nine characters and is used in the
+ * United Kingdom.
+ *
+ * The first two characters are letters. All pairs are valid except for a few
+ * rules described in the source document. The next six characters are digits
+ * issued in sequence. The last character is a letter A-D. This suffix may be
+ * left out if it is not known.
  *
  * Source
  *  https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110

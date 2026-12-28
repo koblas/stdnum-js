@@ -2,8 +2,8 @@
  * REGON (Rejestr Gospodarki Narodowej, Polish register of economic units).
  *
  * The REGON (Rejestr Gospodarki Narodowej) is a statistical identification
- * number for businesses. National entities are assigned a 9-digit number, while
- * local units append 5 digits to form a 14-digit number.
+ * number for businesses. National entities get a 9-digit number. Local units
+ * add 5 digits to make a 14-digit number.
  *
  * Source:
  *    https://bip.stat.gov.pl/en/regon/

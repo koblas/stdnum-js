@@ -1,13 +1,13 @@
 /**
  * NRIC No. (Malaysian National Registration Identity Card Number).
  *
- * The NRIC No. is the unique identifier for issued to Malaysian citizens and
+ * The NRIC No. is the unique identifier issued to Malaysian citizens and
  * permanent residents.
  *
- * The number consist of 12 digits in three sections. The first 6 digits
- * represent the birth date, followed by two digits represeting the birth
- * place and finally four digits. The gender of a person can be derived from
- * the last digit: odd numbers for males and even numbers for females.
+ * The number has 12 digits in three sections. The first 6 digits are the birth
+ * date. The next two digits are the birth place, and four more digits follow.
+ * The last digit shows the person's gender: odd numbers for males and even
+ * numbers for females.
  *
  * PERSON
  */

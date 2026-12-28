@@ -1,16 +1,13 @@
 /**
- *
- * Paraguay RUC numbers
- *
  * RUC number (Registro Único del Contribuyentes, Paraguay tax number).
  *
- * The Registro Único del Contribuyente (RUC) is the unique taxpayer registry
- * that maintains identification numbers for all persons (national or foreign)
- * and legal entities in Paraguay.
+ * The Registro Único del Contribuyente (RUC) is the unique taxpayer registry.
+ * It keeps identification numbers for all persons (national or foreign) and
+ * legal entities in Paraguay.
  *
- * The RUC number for legal entities consists of 8 digits starting after
- * 80000000. Number for residents and foreigners are up to 9 digits. The last
- * digit is a check digit.
+ * The RUC number for legal entities has 8 digits starting after 80000000.
+ * Numbers for residents and foreigners have up to 9 digits. The last digit is a
+ * check digit.
  *
  * Sources:
  *   https://www.ruc.com.py/

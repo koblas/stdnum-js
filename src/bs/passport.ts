@@ -1,7 +1,12 @@
 /**
  * Bahamian Passport Number (Bahamian passport).
  *
- * Format: Bahamian passport number. Multiple secondary sources describe it as a 9-character alphanumeric number, but the exact split between letters and digits is not authoritatively documented. The current project guess (1 letter + 6 digits = 7 chars) is plausible for older books but conflicts with the repeatedly cited '9-character' figure for the modern e-passport. Widened to allow 1-2 leading letters plus 6-7 digits to cover both observed possibilities.
+ * No official source for this format was found. Several secondary sources
+ * describe the number as a 9-character alphanumeric number, but the exact
+ * split between letters and digits is not officially documented. Older books
+ * may have 1 letter + 6 digits (7 chars). That conflicts with the '9-character'
+ * figure often cited for the modern e-passport. To cover both, 1-2 leading
+ * letters plus 6-7 digits are accepted.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Bahamian_passport

@@ -1,10 +1,11 @@
 /**
  * eID number (Belgian electronic identity card number).
  *
- * The number identifies the card, not the holder: that is the national number,
- * see be/nn. It has 12 digits, printed as 000-0011032-71. The last two digits
- * are the first ten modulo 97, or 97 if the remainder is 0. Cards for foreign
- * residents have other formats, which aren't covered.
+ * The number identifies the card, not the holder. The holder is identified by
+ * the national number, see be/nn. The eID number has 12 digits, printed as
+ * 000-0011032-71. The last two digits are the first ten modulo 97, or 97 if the
+ * remainder is 0. Cards for foreign residents have other formats, which aren't
+ * covered.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Belgian_identity_card

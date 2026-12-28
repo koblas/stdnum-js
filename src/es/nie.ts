@@ -1,9 +1,8 @@
 /**
  * NIE (Número de Identificación de Extranjero, Spanish foreigner number).
  *
- * The NIE is an identification number for foreigners. It is a 9 digit number
- * where the first digit is either X, Y or Z and last digit is a checksum
- * letter.
+ * The NIE is an identification number for foreigners. It has 9 characters. The
+ * first is X, Y or Z and the last is a check letter.
  *
  * Sources:
  *    https://es.wikipedia.org/wiki/N%C3%BAmero_de_identidad_de_extranjero

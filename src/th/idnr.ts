@@ -1,8 +1,8 @@
 /**
- * IDNR (Thai identity card)
+ * IDNR (Thai identity card).
  *
- * The Thai identity card (Thai: บัตรประจำตัวประชาชนไทย)
- * is an official identity document issued to Thai nationals between the age of 7 and 70 years.
+ * The Thai identity card (Thai: บัตรประจำตัวประชาชนไทย) is an official identity
+ * document issued to Thai nationals between the ages of 7 and 70.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Thai_identity_card

@@ -1,7 +1,8 @@
 /**
  * Hong Kong Passport Number (香港特區護照).
  *
- * Format: One or two uppercase letters, followed by six digits, ending with one or two letters or digits. Total 8 to 10 characters.
+ * The number has one or two uppercase letters, then six digits, then one or two
+ * letters or digits. It has 8 to 10 characters in total.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Hong_Kong_Special_Administrative_Region_passport

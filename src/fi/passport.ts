@@ -1,7 +1,7 @@
 /**
  * Finnish Passport Number (Suomalainen passi).
  *
- * Format: Two letters followed by seven digits (e.g. AB1234567).
+ * The number has two letters followed by seven digits (e.g. AB1234567).
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-finland-passport-number

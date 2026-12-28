@@ -1,17 +1,17 @@
 /**
  * VAT account number (Bahrain VAT account number).
  *
- * Bahrain has no general taxpayer identification number; the VAT account
- * number issued by the National Bureau for Revenue (NBR) on the VAT
- * registration certificate is the tax number in use. It has 15 digits and
- * starts with 2. VAT group account numbers start with 21.
+ * Bahrain has no general taxpayer identification number. The tax number in use
+ * is the VAT account number, which the National Bureau for Revenue (NBR) issues
+ * on the VAT registration certificate. It has 15 digits and starts with 2. VAT
+ * group account numbers start with 21.
  *
- * The NBR doesn't publish a check digit. Every published individual account
- * number starting with 20 that we could find (16, from registration
- * certificates published by banks, telecoms and other companies) has a valid
- * Luhn check digit in position 10, so that is checked for numbers starting
- * with 20. Group numbers (21) and the 22 series don't follow it consistently,
- * so for those only the length and prefix are checked.
+ * The NBR doesn't publish a check digit. All 16 published individual account
+ * numbers starting with 20 that were found (from registration certificates
+ * published by banks, telecoms and other companies) have a valid Luhn check
+ * digit in position 10. That digit is checked for numbers starting with 20.
+ * Group numbers (21) and the 22 series don't follow it consistently, so for
+ * those only the length and prefix are checked.
  *
  * Sources
  *   https://www.nbr.gov.bh/vat_faqs/2

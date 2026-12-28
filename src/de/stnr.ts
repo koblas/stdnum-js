@@ -1,16 +1,15 @@
 /**
  * St.-Nr. (Steuernummer, German tax number).
  *
- * The Steuernummer (St.-Nr.) is a tax number assigned by regional tax offices
- * to taxable individuals and organisations. The number is being replaced by the
- * Steuerliche Identifikationsnummer (IdNr).
- * The number has 10 or 11 digits for the regional form (per Bundesland) and 13
- * digits for the number that is unique within Germany. The number consists of
- * (part of) the Bundesfinanzamtsnummer (BUFA-Nr.), a district number, a serial
- * number and a check digit.
+ * The Steuernummer (St.-Nr.) is a tax number that regional tax offices assign
+ * to taxable individuals and organizations. The Steuerliche
+ * Identifikationsnummer (IdNr) is replacing it. The regional form (per
+ * Bundesland) has 10 or 11 digits. The form that is unique within Germany has
+ * 13 digits. The number is made up of (part of) the Bundesfinanzamtsnummer
+ * (BUFA-Nr.), a district number, a serial number and a check digit.
  *
- * There is no check digit that can be verified without knowing the tax
- * office, so only the length and the regional formats are checked. (The
+ * There is no check digit that can be verified without knowing the tax office,
+ * so only the length and the regional formats are checked. (The
  * digit-repetition rule of the IdNr does not apply to this number.)
  *
  * Source

@@ -1,7 +1,10 @@
 /**
  * United States Passport Number (United States Passport).
  *
- * Format: Pre-2021 U.S. passport books use a purely numeric nine-digit number. The Next Generation Passport (NGP), issued since 2021, uses one Latin letter followed by eight digits (9 characters total). Both formats remain valid and in circulation.
+ * U.S. passport books from before 2021 have a nine-digit number with no
+ * letters. The Next Generation Passport (NGP), issued since 2021, has one Latin
+ * letter followed by eight digits (9 characters in total). Both formats are
+ * still valid and in use.
  *
  * Source
  *   https://travel.state.gov/content/travel/en/passports/passport-help/next-generation-passport.html

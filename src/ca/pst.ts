@@ -1,8 +1,7 @@
 /**
  * PST (Canadian BC Provincial Sales Tax)
  *
- * 3 alphanumeric (PST)
- * 8 digits
+ * The number has 3 alphanumeric characters (PST) followed by 8 digits.
  *
  * Source
  *   https://wiki.scn.sap.com/wiki/display/CRM/Canada

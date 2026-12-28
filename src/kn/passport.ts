@@ -1,7 +1,8 @@
 /**
  * Kittitian and Nevisian Passport Number (Saint Kitts and Nevis passport).
  *
- * Format: Saint Kitts and Nevis passport number: one or two letters followed by six or seven digits (e.g. RE1234567, RE123456).
+ * The Saint Kitts and Nevis passport number has one or two letters followed
+ * by six or seven digits (e.g. RE1234567, RE123456).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

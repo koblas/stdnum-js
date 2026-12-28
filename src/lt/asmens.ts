@@ -1,9 +1,9 @@
 /**
  * Asmens kodas (Lithuanian, personal numbers).
  *
- * The Asmens kodas consists of 11 digits. The first digits denotes the gender
- * and birth century, the second through seventh denotes the birth date,
- * followed by a three-digit serial and a check digit.
+ * The Asmens kodas has 11 digits. The first digit gives the gender and birth
+ * century. The second through seventh digits give the birth date. A
+ * three-digit serial and a check digit follow.
  *
  * Birth dates in the future are rejected; python-stdnum only checks that the
  * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.

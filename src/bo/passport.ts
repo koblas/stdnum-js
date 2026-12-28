@@ -1,7 +1,11 @@
 /**
  * Bolivian Passport Number (Pasaporte boliviano).
  *
- * Format: Bolivian passport number. No authoritative published spec for the exact letter/digit layout could be found. Bolivian e-passports (MRP, 32 pages) carry a document number in the MRZ, but neither ICAO, the Bolivian Direccion General de Migracion, Microsoft Purview (no SIT exists), nor Wikipedia document the precise structure. The current project guess of 2 letters + 6 digits is undocumented. Replaced with a broad alphanumeric 6-9 character pattern reflecting the general uncertainty rather than asserting an unverified specific shape.
+ * No official source for this format was found. Bolivian e-passports (MRP, 32
+ * pages) carry a document number in the MRZ. ICAO, the Bolivian Direccion
+ * General de Migracion and Wikipedia do not document its exact layout of
+ * letters and digits. Because of that, any 6-9 alphanumeric characters are
+ * accepted.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Bolivian_passport

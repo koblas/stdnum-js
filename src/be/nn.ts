@@ -2,14 +2,14 @@
  * NN, NISS, RRN (Belgian national number).
  *
  * The national registration number (Rijksregisternummer, Numéro de registre
- * national, Nationalregisternummer) is a unique identification number of
+ * national, Nationalregisternummer) is a unique identification number for
  * natural persons who are registered in Belgium.
  *
- * The number consists of 11 digits and includes the person's date of birth and
- * gender. It encodes the date of birth in the first 6 digits in the format
- * YYMMDD. The following 3 digits represent a counter of people born on the same
- * date, seperated by sex (odd for male and even for females respectively). The
- * final 2 digits form a check number based on the 9 preceding digits.
+ * The number has 11 digits and includes the person's date of birth and gender.
+ * The first 6 digits are the date of birth in the format YYMMDD. The next 3
+ * digits count the people born on the same date, separated by sex (odd for
+ * males and even for females). The final 2 digits are a check number based on
+ * the 9 preceding digits.
  *
  * A month or day that was not known when the number was assigned is written
  * as 00. Unlike python-stdnum, a day past the end of the month (such as 02-30)

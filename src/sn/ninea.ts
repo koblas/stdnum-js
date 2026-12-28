@@ -4,7 +4,7 @@
  *
  * The NINEA has 7 or 9 digits, the last one a check digit. It is often followed
  * by a three-character tax code (COFI): the tax status (0 to 2), a letter for
- * the tax centre and a digit for the legal form, where 1 is an individual.
+ * the tax center and a digit for the legal form, where 1 is an individual.
  *
  * No official description of the check digit was found. The rule comes from
  * python-stdnum, and all the numbers in its tests follow it.

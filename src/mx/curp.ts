@@ -1,10 +1,10 @@
 /**
  * CURP (Clave Única de Registro de Población, Mexican personal ID).
  *
- * The Clave Única de Registro de Población (Population Registry Code) is unique
- * identifier for both citizens and residents of Mexico. The is an 18-character
- * alphanumeric that contains certain letters from the person's name, their
- * gender and birth date and a check digit.
+ * The Clave Única de Registro de Población (Population Registry Code) is a
+ * unique identifier for both citizens and residents of Mexico. It has 18
+ * alphanumeric characters. They hold certain letters from the person's name,
+ * their gender, their birth date and a check digit.
  *
  * More information:
  *   https://en.wikipedia.org/wiki/CURP

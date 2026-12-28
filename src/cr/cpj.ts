@@ -1,13 +1,13 @@
 /**
  * CPJ (Cédula de Persona Jurídica, Costa Rica tax number).
  *
- * The Cédula de Persona Jurídica (CPJ) is an identifier of legal entities for
- * tax purposes.
+ * The Cédula de Persona Jurídica (CPJ) identifies a legal entity for tax
+ * purposes.
  *
- * This number consists of 10 digits, the first indicates the class of juridical
- * person, followed by a 3 digit sequence number identifying the type of
- * juridical person, followed by 6 digits sequence number assigned by Registro
- * Nacional de la República de Costa Rica.
+ * This number has 10 digits. The first digit gives the class of juridical
+ * person. The next 3 digits are a sequence number that identifies the type of
+ * juridical person. The last 6 digits are a sequence number assigned by the
+ * Registro Nacional de la República de Costa Rica.
  *
  * Source
  *   https://www.hacienda.go.cr/consultapagos/ayuda_cedulas.htm

@@ -1,7 +1,8 @@
 /**
  * Mozambican Passport Number (Passaporte moçambicano).
  *
- * Format: Mozambican passport number: two letters followed by six digits (documented, e.g. AC123456) or seven digits. The biometric series format is not published.
+ * The number has two letters followed by six digits (documented, e.g. AC123456)
+ * or seven digits. The format of the biometric series is not published.
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

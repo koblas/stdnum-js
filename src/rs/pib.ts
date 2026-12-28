@@ -1,8 +1,8 @@
 /**
  * PIB (Poreski Identifikacioni Broj, Serbian tax identification number).
  *
- * The Serbian tax identification number consists of 9 digits where the last
- * digit is a check digit.
+ * The Serbian tax identification number has 9 digits. The last digit is a check
+ * digit.
  *
  * Source
  *    https://en.wikipedia.org/wiki/VAT_identification_number

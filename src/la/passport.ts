@@ -1,7 +1,8 @@
 /**
  * Laotian Passport Number (ພັດທະນາລາວ).
  *
- * Format: Eight characters: one letter followed by seven digits (e.g. X9999999).
+ * The number has eight characters: one letter followed by seven digits (e.g.
+ * X9999999).
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

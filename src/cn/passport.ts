@@ -1,7 +1,12 @@
 /**
  * Chinese Passport Number (中国护照).
  *
- * Format: Chinese passport, 9 characters. Ordinary: 'G' + 8 digits, or electronic 'E' + 8 digits and, since April 2017, 'E' + a letter (excluding I and O) + 7 digits (e.g. EA1234567). Official/diplomatic/service: 'P', 'D' or 'S' + 8 digits, and electronic 'PE', 'DE' or 'SE' + 7 digits (e.g. PE1234567).
+ * The number has 9 characters. An ordinary passport has 'G' followed by 8
+ * digits. An ordinary electronic passport has 'E' followed by 8 digits or,
+ * since April 2017, 'E' followed by a letter (not I or O) and 7 digits (e.g.
+ * EA1234567). Official, diplomatic and service passports have 'P', 'D' or 'S'
+ * followed by 8 digits. Their electronic versions have 'PE', 'DE' or 'SE'
+ * followed by 7 digits (e.g. PE1234567).
  *
  * Source
  *   https://www.thepaper.cn/newsDetail_forward_4186634

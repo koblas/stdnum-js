@@ -1,16 +1,13 @@
 /**
  * PPS No (Personal Public Service Number, Irish personal number).
  *
- * The Personal Public Service number consists of 7 digits, and one or
- * two letters. The first letter is a check character.
- * When present (which should be the case for new numbers as of 2013),
- * the second letter can be 'A' (for individuals) or 'H' (for
- * non-individuals, such as limited companies, trusts, partnerships
- * and unincorporated bodies). As of 2024, 'B' was accepted as a
- * second letter on all new PPS numbers. Pre-2013 values may have
- * 'W', 'T', or 'X' as the second letter ; it is ignored by the check.
- *
- * Source
+ * The Personal Public Service number has 7 digits and one or two letters. The
+ * first letter is a check character. A second letter should be present on new
+ * numbers as of 2013. It can be 'A' (for individuals) or 'H' (for
+ * non-individuals, such as limited companies, trusts, partnerships and
+ * unincorporated bodies). As of 2024, 'B' was accepted as a second letter on
+ * all new PPS numbers. Pre-2013 values may have 'W', 'T', or 'X' as the second
+ * letter; the check ignores it.
  *
  * PERSON
  */

@@ -1,9 +1,9 @@
 /**
  * Mauritian Passport Number (Passeport mauricien).
  *
- * Format: one letter followed by seven digits (8 characters), e.g. A1234567.
- * Some descriptions mention nine characters; no authoritative specification
- * was found.
+ * The number has one letter followed by seven digits (8 characters), e.g.
+ * A1234567. Some descriptions mention nine characters. No official
+ * specification was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Mauritian_passport

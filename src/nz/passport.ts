@@ -1,7 +1,9 @@
 /**
  * New Zealand Passport Number (New Zealand Passport).
  *
- * Format: 2 uppercase letters followed by 6 digits. The leading two letters denote the issuance series (e.g. EA series from 2005, LA series from 2009, later L* /R* series). Example LA123456.
+ * The number has 2 uppercase letters followed by 6 digits. The two letters show
+ * the issuance series (e.g. EA series from 2005, LA series from 2009, later L*
+ * /R* series). Example: LA123456.
  *
  * Source
  *   https://www.microfocus.com/documentation/idol/IDOL_24_3/EductionGrammars_24.3_Documentation/PII/Content/PII/PII_Examples_Passport.htm

@@ -1,7 +1,9 @@
 /**
  * Omani Passport Number (جواز سفر عماني).
  *
- * Format: 1 uppercase letter followed by 7 digits (most commonly cited third-party format for Omani biometric passports, issued from 2014). Not confirmed against a primary/government source.
+ * The number has 1 uppercase letter followed by 7 digits. Third-party sources
+ * cite this format most often for Omani biometric passports, issued from 2014.
+ * No official source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Omani_passport

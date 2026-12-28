@@ -1,7 +1,11 @@
 /**
  * Serbian Passport Number (Српски пасош).
  *
- * Format: Serbian biometric passport: the passport (serial) number is nine characters. Sources describe it as 'nine alphanumeric characters', but in practice the human-entered passport number on Serbian biometric passports is a 9-digit numeric serial. Kept numeric-only to match observed documents.
+ * The passport (serial) number of the Serbian biometric passport has nine
+ * characters. Sources describe it as 'nine alphanumeric characters'. In
+ * practice, the passport number that people enter from Serbian biometric
+ * passports is a 9-digit numeric serial. Only digits are accepted, to match the
+ * documents that were observed.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Serbian_passport

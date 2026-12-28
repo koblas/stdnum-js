@@ -1,7 +1,8 @@
 /**
  * Moroccan Passport Number (جواز سفر مغربي).
  *
- * Format: Moroccan passport number: one or two letters followed by six or seven digits (e.g. UZ1234567, AB123456).
+ * The Moroccan passport number has one or two letters followed by six or
+ * seven digits (e.g. UZ1234567, AB123456).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

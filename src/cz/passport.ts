@@ -1,7 +1,8 @@
 /**
  * Czech Passport Number (Cestovní pas).
  *
- * Format: Eight digits without spaces or delimiters (per Microsoft Purview Czech passport SIT).
+ * The number has eight digits, with no spaces or delimiters. This follows the
+ * Microsoft Purview definition of the Czech passport number.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-czech-passport-number

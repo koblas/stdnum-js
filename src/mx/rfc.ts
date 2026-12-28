@@ -3,18 +3,22 @@
  *
  * This number is used to identify individuals and companies for tax purposes.
  *
- * The company number is 12 digits where the first 3 letters or digits are
- * derived from the name of the company, the following 6 contain the date of
- * incorporation, followed by 3 check digits.
+ * The company number has 12 characters. The first 3 letters or digits come
+ * from the name of the company. The next 6 hold the date of incorporation.
+ * The last 3 are check digits.
  *
- * Personal numbers consist of 13 digits where the first 4 characters from the
- * person's name, followed by their birth date and 3 check digits.
+ * Personal numbers have 13 characters. The first 4 characters come from the
+ * person's name. The person's birth date and 3 check digits follow.
  *
- * The first two check digits are calculated based on the person's or company's
+ * The first two check digits are calculated from the person's or company's
  * full name. The last check digit is calculated over all the preceding digits
  * in the number. However, it seems a lot of numbers (estimated at around 1.5%
- * of all numbers) are in use with invalid check digits so this test is disabled
- * by default.
+ * of all numbers)
+ * are in use with invalid check digits, so the check
+ * digits are not checked.
+ *
+ * A personal number is also accepted without its 3 check digits, as 10
+ * characters.
  *
  * More information:
  *

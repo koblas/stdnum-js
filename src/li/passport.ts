@@ -1,7 +1,8 @@
 /**
  * Liechtenstein Passport Number (Liechtenstein Pass).
  *
- * Format: One uppercase letter followed by 5 digits (6 characters total), e.g. R12345.
+ * The number has one uppercase letter followed by 5 digits (6 characters in
+ * total), e.g. R12345.
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

@@ -1,16 +1,15 @@
 /**
  * CPF (Cédula de Persona Física, Costa Rica physical person ID number).
  *
- * The Cédula de Persona Física (CPF), also known as Cédula de Identidad is an
- * identifier of physical persons.
+ * The Cédula de Persona Física (CPF), also known as Cédula de Identidad,
+ * identifies a physical person.
  *
- * The number consists of 10 digits in the form 0P-TTTT-AAAA where P represents
- * the province, TTTT represents the volume (tomo) padded with zeroes on the
- * left, and AAAA represents the entry (asiento) also padded with zeroes on the
- * left.
+ * The number has 10 digits in the form 0P-TTTT-AAAA. P is the province. TTTT is
+ * the volume (tomo), padded with zeros on the left. AAAA is the entry
+ * (asiento), also padded with zeros on the left.
  *
- * It seems to be usual for the leading zeroes in each of the three parts to be
- * omitted.
+ * It seems to be usual to leave out the leading zeros in each of the three
+ * parts.
  *
  * Source
  *    https://www.hacienda.go.cr/consultapagos/ayuda_cedulas.htm

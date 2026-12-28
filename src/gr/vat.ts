@@ -1,7 +1,7 @@
 /**
  * FPA, ΦΠΑ, ΑΦΜ (Αριθμός Φορολογικού Μητρώου, the Greek VAT number).
  *
- * The FPA is a 9-digit number with a simple checksum.
+ * The FPA has 9 digits and includes a check digit.
  *
  * ENTITY
  */

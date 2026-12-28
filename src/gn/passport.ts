@@ -1,9 +1,10 @@
 /**
  * Guinean Passport Number (Passeport guinéen).
  *
- * Format: 9 characters, one letter (or digit) followed by eight digits (e.g. D12345678).
- * The PRADO specimens show the passport number (O00000000) apart from the 15-digit
- * personal number (Numéro Personnel, 9YYMMDD99999999), which is not the passport number.
+ * The number has 9 characters: one letter (or digit) followed by eight digits
+ * (e.g. D12345678). The PRADO specimens show the passport number (O00000000)
+ * and, apart from it, a 15-digit personal number (Numéro Personnel,
+ * 9YYMMDD99999999). The personal number is not the passport number.
  *
  * Source
  *   https://www.consilium.europa.eu/prado/en/GIN-AO-03001/index.html (specimen, 2018)

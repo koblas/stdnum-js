@@ -1,6 +1,8 @@
 /**
  * NID (Personal Number).
  *
+ * The number has 11 digits. Only the length and the digits are checked.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/National_identification_number
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/georgia-tin.pdf

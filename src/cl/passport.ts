@@ -1,7 +1,11 @@
 /**
  * Chilean Passport Number (Pasaporte chileno).
  *
- * Format: Chilean passport. Historically (until 2013) the passport number equaled the RUN national ID: 7-8 digits plus a check digit (0-9 or K). Modern biometric passports (since 2013) are commonly seen as an optional letter prefix followed by digits. No authoritative source publishes an exact fixed pattern, so the regex is permissive: an optional leading letter, 6-9 digits, optional trailing check char.
+ * Until 2013 the passport number was the same as the RUN national ID: 7-8
+ * digits plus a check digit (0-9 or K). Biometric passports (since 2013) often
+ * have an optional letter prefix followed by digits. No official source gives
+ * an exact fixed pattern, so the validator accepts a wide range: an optional
+ * leading letter, 6-9 digits and an optional trailing check character.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Chilean_passport

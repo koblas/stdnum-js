@@ -1,12 +1,14 @@
 /**
  * HKID (Hong Kong Identity Card).
  *
- * The standard format of HKID number is @ 123456(#).
+ * The standard format of the HKID number is @ 123456(#).
+ *
  *   (a) @ represents any one or two capital letters of the alphabet.
  *   (b) # is the check digit which has 11 possible values from 0 to 9 and A.
  *
- * All the letters and numerals of the HKID number, including the check digit without the bracket, are used
- * as the identifier equivalent to TIN for individuals.
+ * All the letters and digits of the HKID number, including the check digit but
+ * not the brackets, are used as the identifier equivalent to a TIN for
+ * individuals.
  *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Hong-Kong-TIN.pdf

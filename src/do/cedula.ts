@@ -1,10 +1,10 @@
 /**
  * Cedula (Dominican Republic national identification number).
  *
- * A cedula is is an 11-digit number issues by the Dominican Republic government
- * to citizens or residents for identification purposes. The last digit is a
- * Luhn check digit, but some numbers were issued that do not match it; those
- * are accepted from a list copied from python-stdnum.
+ * A cedula is an 11-digit number issued by the Dominican Republic government to
+ * citizens or residents for identification. The last digit is a Luhn check
+ * digit. Some numbers were issued that do not match it. Those are accepted from
+ * a list copied from python-stdnum.
  *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/do/cedula.py

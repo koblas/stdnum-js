@@ -2,14 +2,14 @@
  * NIR (French personal identification number).
  *
  * The NIR (Numero d'Inscription au Repertoire national d'identification des
- * personnes physiques) is used to identify persons in France. It is popularly
- * known as the "social security number" and sometimes referred to as an INSEE
- * number. All persons born in France are registered in the Repertoire national
+ * personnes physiques) identifies a person in France. It is popularly known as
+ * the "social security number" and is sometimes called an INSEE number. All
+ * persons born in France are registered in the Repertoire national
  * d'identification des personnes physiques (RNIPP) and assigned a NIR.
  *
- * The number consists of 15 digits: the first digit indicates the gender,
- * followed by 2 digits for the year or birth, 2 for the month of birth, 5 for
- * the location of birth (COG), 3 for a serial and 2 check digits.
+ * The number has 15 digits. The first digit gives the gender. Then come 2
+ * digits for the year of birth, 2 for the month of birth, 5 for the place of
+ * birth (COG), 3 for a serial number and 2 check digits.
  *
  * More information:
  *   https://www.insee.fr/en/metadonnees/definition/c1409

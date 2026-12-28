@@ -1,14 +1,15 @@
 /**
  * UBN (Unified Business Number, 統一編號, Taiwanese tax number).
  *
- * The Unified Business Number (UBN, 統一編號) is the number assigned to businesses
- * within Taiwan for tax (VAT) purposes. The number consists of 8 digits, the
- * last being a check digit.
+ * The Unified Business Number (UBN, 統一編號) is assigned to businesses in Taiwan
+ * for tax (VAT) purposes. The number has 8 digits, and the last is a check
+ * digit.
  *
- * Since 2023-04-01 the Ministry of Finance relaxed the check-digit logic from
- * "the weighted digit sum is divisible by 10" to "divisible by 5", so that the
- * number space can be expanded while staying compatible with existing numbers
- * (every old, divisible-by-10 number is also divisible by 5).
+ * Since 2023-04-01 the Ministry of Finance uses a looser check digit rule: the
+ * weighted digit sum must be "divisible by 5", where before it had to be
+ * "divisible by 10". This makes room for more numbers and keeps existing
+ * numbers valid, because every old, divisible-by-10 number is also divisible by
+ * 5.
  *
  * Source
  *    https://zh.wikipedia.org/wiki/統一編號

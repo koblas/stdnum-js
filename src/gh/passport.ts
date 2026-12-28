@@ -1,7 +1,10 @@
 /**
  * Ghanaian Passport Number (Ghana Passport).
  *
- * Format: Ghana passport number is 8 characters: either one letter followed by 7 digits (X9999999), or two letters followed by 6 digits (XX999999). The leading letter denotes passport category (e.g. 'A' for ordinary citizen, 'G' on biometric series).
+ * The number has 8 characters: either one letter followed by 7 digits
+ * (X9999999), or two letters followed by 6 digits (XX999999). The leading
+ * letter gives the passport category (e.g. 'A' for ordinary citizen, 'G' on
+ * biometric series).
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

@@ -1,0 +1,33 @@
+/* The filter box on the generated tables (docs/javascripts/table-filter.js),
+   and number examples that don't break in the middle. */
+
+.md-typeset table:not([class]) td code {
+  white-space: nowrap;
+}
+
+.table-filter-input {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+  font: inherit;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.25rem;
+}
+
+.table-filter-count {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset table:not([class]) th {
+  min-width: 0;
+}
+
+/* The rows of a weighted sum: one narrow column per character. */
+.md-typeset .check-sum table:not([class]) :is(th, td):not(:first-child) {
+  padding: 0.5rem 0.4rem;
+  text-align: right;
+}

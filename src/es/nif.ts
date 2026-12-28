@@ -1,13 +1,12 @@
 /**
  * NIF (Número de Identificación Fiscal, Spanish VAT number).
  *
- * The Spanish VAT number is a 9-digit number where either the first, last
- * digits or both can be letters.
- * The number is either a DNI (Documento Nacional de Identidad, for
+ * The Spanish VAT number has 9 characters. The first, the last or both can be
+ * letters.
  *
- * Spaniards), a NIE (Número de Identificación de Extranjero, for
- * foreigners) or a CIF (Código de Identificación Fiscal, for legal
- * entities and others).
+ * The number is either a DNI (Documento Nacional de Identidad, for Spaniards),
+ * a NIE (Número de Identificación de Extranjero, for foreigners) or a CIF
+ * (Código de Identificación Fiscal, for legal entities and others).
  *
  * VAT (PERSON/ENTITY)
  */

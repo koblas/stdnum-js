@@ -1,7 +1,10 @@
 /**
  * Armenian Passport Number (Հայաստան անձնագիր).
  *
- * Format: Armenian biometric (ordinary) passport number: typically two uppercase letters (commonly the 'AN' prefix for ordinary passports) followed by seven digits. The MRZ document-number field is 9 alphanumeric characters, consistent with a 2-letter + 7-digit serial.
+ * The Armenian biometric (ordinary) passport number usually has two uppercase
+ * letters followed by seven digits. Ordinary passports commonly use the 'AN'
+ * prefix. The MRZ document-number field has 9 alphanumeric characters, which
+ * fits a serial of 2 letters and 7 digits.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Armenian_passport

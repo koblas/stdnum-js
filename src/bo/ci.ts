@@ -1,8 +1,8 @@
 /**
- * CI - Cédula de Identidad (Bolivia)
+ * CI (Cédula de Identidad, Bolivian national identity card).
  *
  * The Bolivian CI is a national identity document.
- * It consists of 7-8 digits followed by a department code and an optional extension.
+ * It has 7-8 digits followed by a department code and an optional extension.
  *
  * Format: XXXXXXX-DD-E or XXXXXXXX-DD-E
  * Where:

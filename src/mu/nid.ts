@@ -1,11 +1,11 @@
 /**
  * ID number (Mauritian national identifier).
  *
- * The Mauritian national ID number is a unique 14 alphanumeric identifier
- * assigned at birth to identify individuals. It is displayed on the National
- * Identity Card.
+ * The Mauritian national ID number is a unique identifier of 14 alphanumeric
+ * characters. It is assigned at birth to identify individuals. It is shown
+ * on the National Identity Card.
  *
- * The number consists of one alphabetic character and thirteen digits:
+ * The number has one letter and thirteen digits:
  *  - the first character of the person's surname at birth
  *  - 2 digits for day of birth
  *  - 2 digits for month of birth
@@ -16,7 +16,7 @@
  * Source
  *     https://mnis.govmu.org/English/ID%20Card/Pages/default.aspx
  *
- * PERSONENTITY
+ * PERSON
  */
 
 import * as exceptions from '../exceptions';

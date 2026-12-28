@@ -1,8 +1,8 @@
 /**
  * CVR (Momsregistreringsnummer, Danish VAT number).
  *
- * The CVR (Momsregistreringsnummer, VAT) is an 8 digit number with a
- * straightforward check mechanism
+ * The CVR (Momsregistreringsnummer, VAT) is an 8 digit number with a simple
+ * check digit.
  *
  * ENTITY
  */

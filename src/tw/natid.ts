@@ -4,14 +4,13 @@
  * The National ID Card Number is shown on the ID card of the R.O.C., the
  * household certificate, and the passport.
  *
- * A ten-digit code with the first an alphabetic letter followed by a
- * nine-digit numeric string. The alphabetic letter is the area code
- * of the municipality/county/city in which the individual applies
- * for household registration. The leading number represents gender:
- * “1” for males and “2” for females. The last number is a check
- * digit.
+ * The number has ten characters: one letter followed by nine digits. The letter
+ * is the area code of the municipality, county or city where the person applies
+ * for household registration. The first digit shows gender: “1” for males and
+ * “2” for females. The last digit is a check digit.
  *
- * Note: NATID and UI only differ by gender coding
+ * A UI Number issued from January 2, 2021 has the same layout. It differs only
+ * in how it codes gender.
  *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968

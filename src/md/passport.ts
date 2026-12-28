@@ -1,7 +1,8 @@
 /**
  * Moldovan Passport Number (Pașaport moldovenesc).
  *
- * Format: Moldovan passport number: one or two letters followed by six or seven digits (e.g. AB1234567, A1234567, AB123456).
+ * The Moldovan passport number has one or two letters followed by six or
+ * seven digits (e.g. AB1234567, A1234567, AB123456).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

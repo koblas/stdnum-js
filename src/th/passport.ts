@@ -1,7 +1,9 @@
 /**
  * Thai Passport Number (หนังสือเดินทางไทย).
  *
- * Format: Two letters followed by 7 digits (e.g., 'AA1234567'), totaling 9 characters, matching the ICAO MRZ document-number field for modern Thai e-passports.
+ * The number has 9 characters: two letters followed by 7 digits (e.g.,
+ * 'AA1234567'). This matches the ICAO MRZ document-number field for modern Thai
+ * e-passports.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Thai_passport

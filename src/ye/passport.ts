@@ -1,7 +1,7 @@
 /**
  * Yemeni Passport Number (جواز سفر يمني).
  *
- * Format: 8 digits (numeric serial). No authoritative published spec for the Yemeni passport number layout was found.
+ * The number has 8 digits. No official source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Yemeni_passport

@@ -1,7 +1,7 @@
 /**
  * ЕДБ (Едниствен Даночен Број, North Macedonia tax number).
  *
- * This number consists of 13 digits, sometimes with an additional "MK" prefix.
+ * The number has 13 digits, sometimes with an added "MK" prefix.
  *
  * Source
  *   http://www.ujp.gov.mk/en

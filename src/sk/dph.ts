@@ -2,9 +2,8 @@
  * IČ DPH (IČ pre daň z pridanej hodnoty, Slovak VAT number).
  *
  * The IČ DPH (Identifikačné číslo pre daň z pridanej hodnoty) is a 10-digit
- * number used for VAT purposes. It has a straightforward checksum: the number
- * is divisible by 11. The first digit is not 0 and the third digit is one of
- * 2, 3, 4, 7, 8 or 9.
+ * number used for VAT. Its check is that the number is divisible by 11. The
+ * first digit is not 0 and the third digit is one of 2, 3, 4, 7, 8 or 9.
  *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/sk/dph.py

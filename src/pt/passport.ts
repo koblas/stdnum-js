@@ -1,7 +1,9 @@
 /**
  * Portuguese Passport Number (Passaporte português).
  *
- * Format: Two letters followed by six digits (e.g. CB123456) for passports issued since 15 March 2018 (DL 19/2018); the previous series used one letter followed by six digits (e.g. A123456).
+ * Passports issued since 15 March 2018 (DL 19/2018) have two letters followed
+ * by six digits (e.g. CB123456). The previous series used one letter followed
+ * by six digits (e.g. A123456).
  *
  * Source
  *   https://files.diariodarepublica.pt/1s/2018/03/05200/0127501284.pdf

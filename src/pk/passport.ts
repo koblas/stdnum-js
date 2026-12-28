@@ -1,7 +1,10 @@
 /**
  * Pakistani Passport Number (پاکستانی پاسپورٹ).
  *
- * Format: Modern Pakistani machine-readable/biometric passport numbers are 9 characters: 2 letters followed by 7 digits (e.g. MRZ document number 'AB1234567'). Multiple sources confirm 2 letters + 7 digits = 9 alphanumeric characters.
+ * Modern Pakistani machine-readable/biometric passport numbers have 9
+ * characters: 2 letters followed by 7 digits (e.g. MRZ document number
+ * 'AB1234567'). Multiple sources confirm 2 letters + 7 digits = 9 alphanumeric
+ * characters.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Pakistani_passport

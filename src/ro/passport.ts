@@ -1,7 +1,8 @@
 /**
  * Romanian Passport Number (Pașaport românesc).
  *
- * Format: Eight or nine digits (e.g. 12345678 or 123456789). No spaces or delimiters.
+ * The number has eight or nine digits (e.g. 12345678 or 123456789), with no
+ * spaces or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-romania-passport-number

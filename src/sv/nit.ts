@@ -1,23 +1,23 @@
 /**
  * NIT (Número de Identificación Tributaria, El Salvador tax number).
  *
- * This number consists of 14 digits, usually separated into four groups
- * using hyphens to make it easier to read, like XXXX-XXXXXX-XXX-X.
+ * The number has 14 digits. It is usually written in four groups separated by
+ * hyphens to make it easier to read, like XXXX-XXXXXX-XXX-X.
  *
- * The first four digits indicate the code for the municipality of birth
- * for natural persons or the municipality of stablishment for juridical
- * persons. NIT for El Salvador nationals begins with either 0 or 1, and
- * for foreigners it begins with 9.
+ * The first four digits are the code of a municipality. For natural persons it
+ * is the municipality of birth. For juridical persons it is the municipality of
+ * establishment. The NIT of an El Salvador national begins with either 0 or 1,
+ * and the NIT of a foreigner begins with 9.
  *
- * The following six digits indicate the date of birth for the natural
- * person, or the stablishment date for the juridical person, using the
- * format DDMMYY, where DD is the day, MM is the month, and YY is the
- * year. For example XXXX-051180-XXX-X is (November 5 1980)
+ * The following six digits are a date in the format DDMMYY, where DD is the
+ * day, MM is the month, and YY is the year. For a natural person it is the date
+ * of birth. For a juridical person it is the establishment date. For example,
+ * XXXX-051180-XXX-X is November 5 1980.
  *
  * The next 3 digits are a sequential number.
  *
- * The last digit is the check digit, which is used to verify the number
- * was correctly typed.
+ * The last digit is the check digit, which is used to verify that the number
+ * was typed correctly.
  *
  * Source
  *    https://es.wikipedia.org/wiki/Identificaci%C3%B3n_tributaria

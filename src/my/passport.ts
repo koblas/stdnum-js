@@ -1,7 +1,8 @@
 /**
  * Malaysian Passport Number (Pasport Malaysia).
  *
- * Format: Nine alphanumeric characters: one letter from the set A, H, or K, followed by eight digits.
+ * The number has nine characters: one letter, which is A, H or K, followed by
+ * eight digits.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-malaysia-passport-number

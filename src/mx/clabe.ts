@@ -1,10 +1,10 @@
 /**
+ * CLABE (Clave Bancaria Estandarizada, Mexican standardized bank code).
  *
- * The CLABE (Clave Bancaria Estandarizada)
- *
- * Spanish for "standardized banking cipher" or "standardized bank code") is a banking standard for the numbering of
- * bank accounts in Mexico. This standard is a requirement for the sending and receiving of domestic inter-bank
- * electronic funds transfer since June 1, 2004.
+ * The CLABE (Clave Bancaria Estandarizada, Spanish for "standardized banking
+ * cipher" or "standardized bank code") is a banking standard for numbering
+ * bank accounts in Mexico. Since June 1, 2004, this standard has been required
+ * for sending and receiving domestic electronic funds transfers between banks.
  *
  * Sources:
  *   https://www.banxico.org.mx/cep-scl/listaInstituciones.do (institutions)

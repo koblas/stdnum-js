@@ -1,16 +1,16 @@
 /**
  * PIN (Personal Identification Number, Kenya tax number).
  *
- * The Personal Identification Number (KRA PIN) is an 11 digit unique number that
- * is issued by Kenya Revenue Authority (KRA) for purposes of transacting business
- * with KRA, other Government agencies and service providers. It can be issued for
- * individuals and non-individuals like companies, schools, organisations, etc.
+ * The Personal Identification Number (KRA PIN) is a unique number of 11
+ * characters.
+ * The Kenya Revenue Authority (KRA) issues it for doing business with KRA,
+ * other Government agencies and service providers. It can be issued to
+ * individuals and to non-individuals like companies, schools, organizations,
+ * etc.
  *
- * The number consists of 11 characters, where the first one is an A (for
- * individuals) or a P (for non-individuals), the last one is a letter, and the
- * rest are digits.
- *
- * DESCRIPTION
+ * The number has 11 characters. The first one is an A (for individuals) or a
+ * P (for non-individuals), the last one is a letter, and the rest are
+ * digits.
  *
  * Source
  *   https://www.kra.go.ke/individual/individual-pin-registration/learn-about-pin/about-pin

@@ -1,6 +1,5 @@
 /**
- *  Konto nr. (Bank Account Number) IBAN?
- *
+ * Konto nr. (Kontonummer, Norwegian bank account number).
  */
 
 import * as exceptions from '../exceptions';

@@ -1,7 +1,9 @@
 /**
  * North Macedonian Passport Number (Македонски пасош).
  *
- * Format: North Macedonian biometric passport serials are commonly a single letter prefix followed by 7 digits (e.g. A1234567), consistent with regional ex-Yugoslav passport conventions. The project's current ^\d{9}$ (9 plain digits) is likely incorrect.
+ * North Macedonian biometric passport numbers commonly have a single letter
+ * prefix followed by 7 digits (e.g. A1234567). This matches the passport
+ * conventions of the former Yugoslav region.
  *
  * Source
  *   https://en.wikipedia.org/wiki/North_Macedonian_passport

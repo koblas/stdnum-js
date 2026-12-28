@@ -1,7 +1,9 @@
 /**
  * Vietnamese Passport Number (Hộ chiếu Việt Nam).
  *
- * Format: Modern machine-readable passport: one letter prefix (e.g. B, C, N, P) followed by 7 digits (e.g. C1234567). Older serials were 9 all-numeric digits.
+ * The modern machine-readable passport number has one letter (e.g. B, C, N, P)
+ * followed by 7 digits (e.g. C1234567). Older numbers have 9 digits and no
+ * letters.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Vietnamese_passport

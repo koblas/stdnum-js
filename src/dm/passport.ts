@@ -1,7 +1,8 @@
 /**
  * Dominican Passport Number (Dominican passport).
  *
- * Format: Dominican (Commonwealth of Dominica) passport number: one or two letters followed by six or seven digits (e.g. RA123456, A1234567).
+ * The Dominican (Commonwealth of Dominica) passport number has one or two
+ * letters followed by six or seven digits (e.g. RA123456, A1234567).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
