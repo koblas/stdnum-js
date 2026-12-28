@@ -39,6 +39,11 @@ const impl: Validator = {
   format(input: string): string {
     const [value] = clean(input);
 
+    // Too short to have both a number and a check digit
+    if (value.length < 2) {
+      return value;
+    }
+
     const [front, check] = strings.splitAt(value, -1);
 
     // Group the digits before the check digit in threes, from the right

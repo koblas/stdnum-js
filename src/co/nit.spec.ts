@@ -26,6 +26,15 @@ describe('co/nit', () => {
     expect(result).toEqual('1.234.567-8');
   });
 
+  test.each([
+    ['', ''],
+    [' .-', ''],
+    ['1', '1'],
+    ['12', '1-2'],
+  ])('format of short value:%j', (input, expected) => {
+    expect(format(input)).toEqual(expected);
+  });
+
   it('validate:213.123.432-1', () => {
     const result = validate('213.123.432-1');
 
