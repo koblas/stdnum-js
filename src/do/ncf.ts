@@ -3,19 +3,19 @@
  *
  * The NCF is used to number invoices and other documents for tax filing. The
  * e-CF (Comprobante Fiscal Electrónico) is used together with a digital
- * certificate for the same purpose. The number is either 19, 11 or 13 (e-CF)
- * digits long.
+ * certificate for the same purpose. The number has 19, 11 or 13 (e-CF)
+ * characters.
  *
- * The 19 digit number starts with a letter (A or P) that shows that the number
+ * The 19 character number starts with a letter (A or P) that shows that the number
  * was assigned by the taxpayer or the DGII. Then come a 2-digit business unit
  * number, a 3-digit location number, a 3-digit mechanism identifier, a 2-digit
  * document type and an 8-digit serial number.
  *
- * The 11 digit number always starts with a B followed a 2-digit document type
- * and a 7-digit serial number.
+ * The 11 character number always starts with a B, followed by a 2-digit
+ * document type and an 8-digit serial number.
  *
- * The 13 digit e-CF starts with an E followed a 2-digit document type and an
- * 8-digit serial number.
+ * The 13 character e-CF starts with an E, followed by a 2-digit document type
+ * and a 10-digit serial number.
  *
  * Source
  *    https://www.dgii.gov.do/

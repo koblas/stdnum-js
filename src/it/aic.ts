@@ -4,7 +4,9 @@
  * AIC codes are used to identify drugs allowed to be sold in Italy. Codes are
  * issued by the Italian Drugs Agency (AIFA, Agenzia Italiana del Farmaco), the
  * government authority responsible for drugs regulation in Italy.
- * The number consists of 9 digits and includes a check digit.
+ *
+ * The number has 9 digits and includes a check digit. It can also be written
+ * as 6 characters in base 32, and both forms are accepted.
  *
  * More information:
  *   https://www.gazzettaufficiale.it/do/atto/serie_generale/caricaPdf?cdimg=14A0566800100010110001&dgu=2014-07-18&art.dataPubblicazioneGazzetta=2014-07-18&art.codiceRedazionale=14A05668&art.num=1&art.tiposerie=SG

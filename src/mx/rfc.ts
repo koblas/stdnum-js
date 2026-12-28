@@ -13,8 +13,12 @@
  * The first two check digits are calculated from the person's or company's
  * full name. The last check digit is calculated over all the preceding digits
  * in the number. However, it seems a lot of numbers (estimated at around 1.5%
- * of all numbers) are in use with invalid check digits so this test is disabled
- * by default.
+ * of all numbers)
+ * are in use with invalid check digits, so the check
+ * digits are not checked.
+ *
+ * A personal number is also accepted without its 3 check digits, as 10
+ * characters.
  *
  * More information:
  *

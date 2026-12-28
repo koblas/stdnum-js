@@ -1,10 +1,12 @@
 /**
  * QST (Quebec Sales Tax Number).
  *
- * DESCRIPTION
- *   10 digits - Business number to identify the business. It is the Business Number.
- *   2 alpha - QT / TQ (unclear)
- *   4 digits - Serial number
+ * The number has 16 characters:
+ *
+ *   10 digits - A number that identifies the business.
+ *   2 letters - QT or TQ. The sources are not clear, so any two letters are
+ *               accepted.
+ *   4 digits  - A serial number.
  *
  * Source
  *    https://www5.services.mrq.gouv.qc.ca/mrqanonyme/g1/g1c/g1c1a_I_ValidationNoTVQ/PageIdentificationNoTVQ.aspx

@@ -4,7 +4,7 @@
  * The Swiss VAT number is based on the UID but is followed by either "MWST"
  * (Mehrwertsteuer, the German abbreviation for VAT), "TVA" (Taxe sur la valeur
  * ajoutée in French), "IVA" (Imposta sul valore aggiunto in Italian) or "TPV"
- * (Taglia sin la plivalur in Romanian).
+ * (Taglia sin la plivalur in Romansh).
  *
  * This module only supports the "new" format. It was introduced in 2011 and
  * completely replaced the "old" 6-digit format in 2014.

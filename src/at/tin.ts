@@ -2,10 +2,9 @@
  *
  * Abgabenkontonummer (Austrian tax identification number).
  *
- * The Austrian tax identification number (Abgabenkontonummer) consists of 2
- * digits for the issuing tax office (Finanzamtsnummer) and 7 digits for the
- * subject and a check digit (Steuernummer).
- *
+ * The Austrian tax identification number (Abgabenkontonummer) has 9 digits:
+ * 2 digits for the issuing tax office (Finanzamtsnummer) and 7 digits for the
+ * subject (Steuernummer). The last of those 7 digits is a check digit.
  *
  * Sources:
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Austria-TIN.pdf

@@ -1,11 +1,17 @@
 /**
  * VAT (United Kingdom (and Isle of Man) VAT registration number).
  *
- * The VAT number can either be a 9-digit standard number, a 12-digit standard
- * number followed by a 3-digit branch identifier, a 5-digit number for
- * government departments (first two digits are GD) or a 5-digit number for
- * health authorities (first two digits are HA). The 9-digit variants use a
- * weighted checksum.
+ * The VAT number has one of these forms:
+ *
+ * - A standard number of 9 digits.
+ * - A 12-digit number: the standard number followed by a 3-digit branch
+ *   identifier.
+ * - A 5-character number for government departments: GD and 3 digits.
+ * - A 5-character number for health authorities: HA and 3 digits.
+ * - An 11-character number: GD or HA, then 8888 and 5 digits.
+ *
+ * The 9-digit and 12-digit forms include a check digit based on a weighted
+ * sum.
  *
  * ENTITY
  */

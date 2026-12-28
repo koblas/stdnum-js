@@ -9,7 +9,7 @@
  *    https://en.wikipedia.org/wiki/Social_Security_number
  *    https://www.ssa.gov/employer/verifySSN.htm
  *
- * INDIVIDUAL
+ * ENTITY
  */
 
 import * as exceptions from '../exceptions';

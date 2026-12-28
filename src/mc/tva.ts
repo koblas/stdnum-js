@@ -5,8 +5,6 @@
  * also checked the same way as the French TVA, except that it is not based
  * on a French SIREN.
  *
- * Source
- *
  * ENTITY
  */
 

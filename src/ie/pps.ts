@@ -9,8 +9,6 @@
  * all new PPS numbers. Pre-2013 values may have 'W', 'T', or 'X' as the second
  * letter; the check ignores it.
  *
- * Source
- *
  * PERSON
  */
 

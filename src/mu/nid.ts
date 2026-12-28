@@ -16,7 +16,7 @@
  * Source
  *     https://mnis.govmu.org/English/ID%20Card/Pages/default.aspx
  *
- * PERSONENTITY
+ * PERSON
  */
 
 import * as exceptions from '../exceptions';

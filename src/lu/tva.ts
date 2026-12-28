@@ -5,8 +5,6 @@
  * used for tax purposes in Luxembourg. The number has 8 digits. The last two
  * are check digits.
  *
- * Source
- *
  * ENTITY
  */
 

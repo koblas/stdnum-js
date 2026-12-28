@@ -1,4 +1,6 @@
 /**
+ * NIC (Sri Lankan National Identity Card number).
+ *
  * The National Identity Card (abbreviation: NIC) is the identity document in
  * use in Sri Lanka. All Sri Lankan citizens who are fifteen years of age and
  * older must have an NIC. The Department for Registration of Persons issues
@@ -6,6 +8,7 @@
  * 28 and 37 of 1971 and Act No.11 of 1981, sets the rules for issuing and
  * using NICs.
  *
+ * The number has 9 digits followed by the letter V or X, or 12 digits.
  *
  * source:
  * https://en.wikipedia.org/wiki/National_identity_card_(Sri_Lanka)

@@ -9,7 +9,8 @@
  * for household registration. The first digit shows gender: “1” for males and
  * “2” for females. The last digit is a check digit.
  *
- * NATID and UI differ only in how they code gender.
+ * A UI Number issued from January 2, 2021 has the same layout. It differs only
+ * in how it codes gender.
  *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968

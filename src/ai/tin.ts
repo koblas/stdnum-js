@@ -4,10 +4,11 @@
  * The Anguilla Tax Identification Number is issued to individuals and entities
  * for tax purposes. The number has 10 digits in the format XXXXX-XXXXX. The
  * first 5 digits represent the taxpayer's registration number and the last 5
- * digits are a sequence number (including prefix and check digit).
+ * digits are a sequence number.
  *
  * TINs are unique numbers that the tax administration system generates
- * automatically. They have 10 digits, including prefix digit and check digit.
+ * automatically. They have 10 digits, including a prefix digit and a check digit. The
+ * check digit is not checked.
  *   - Individual TINs start with prefix 1
  *   - Non-Individual (business) TINs start with prefix 2
  *

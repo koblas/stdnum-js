@@ -1,7 +1,7 @@
 /**
  * NSS (El número de Seguridad Social, Social Security Number).
  *
- * The SSN is a tax identification number for individuals entities. It has 12
+ * The NSS is the Spanish social security number of a person. It has 12
  * digits. The first 2 digits give the province. Then come 8 digits and 2 check
  * digits.
  *

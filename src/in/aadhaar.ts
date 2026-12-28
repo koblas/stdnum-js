@@ -1,7 +1,7 @@
 /**
  * Aadhaar (Indian digital resident personal identity number)
  *
- * Aadhaar is a unique 12 digit identity number issued to all Indian residents.
+ * Aadhaar is a unique 12 digit identity number.
  * Indian citizens, non-residents passport holders of India and resident foreign
  * nationals can get one. The Unique Identification Authority of India (UIDAI)
  * issues the number.

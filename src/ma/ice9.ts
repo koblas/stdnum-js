@@ -1,10 +1,11 @@
 /**
- * ICE (a Moroccan company establishment identification number).
+ * ICE (the company part of the Moroccan company identification number).
  *
- * The ICE (Identifiant Commun de l'Entreprise)
- * is a 15 (9 positions for the company, 4 positions for the establishment and 2 control digits), digit number used to identify Moroccan companies' establishments
- * and facilities. The validation checksum is unknown
- *
+ * The ICE (Identifiant Commun de l'Entreprise) has 15 digits: 9 for the
+ * company, 4 for the establishment and 2 check digits. This validator checks
+ * the first 9 digits alone, which identify the company. They have no check
+ * digit of their own, so only the length and the digits are checked. For the
+ * full number, see ma/ice.
  *
  * ENTITY
  */

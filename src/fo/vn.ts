@@ -25,7 +25,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Vinnutal',
-  localName: 'NAME',
+  localName: 'Vinnutal',
   abbreviation: 'VN',
   examples: ['623857'],
   formats: ['nnnnnn'],

@@ -3,8 +3,8 @@
  * insurance number).
  *
  * The SVNR (or RVNR) is the German social security / pension insurance number.
- * It is also called a social insurance number. The number consists of 12
- * digits.
+ * It is also called a social insurance number. The number has 12 characters:
+ * 11 digits and one letter, which is the 9th character.
  *
  * Source
  *   https://de.wikipedia.org/wiki/Versicherungsnummer

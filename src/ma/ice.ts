@@ -4,7 +4,8 @@
  * The ICE (Identifiant Commun de l'Entreprises) is a 15 digit number used to
  * identify Moroccan companies' establishments and facilities. It has 9
  * positions for the company, 4 positions for the establishment and 2 check
- * digits. The validation checksum is unknown
+ * digits. The number is valid when dividing it by 97 leaves a remainder of 0,
+ * the same check that python-stdnum uses.
  *
  * Sources
  *   https://www.ice.gov.ma/

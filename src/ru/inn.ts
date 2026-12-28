@@ -1,7 +1,7 @@
 /**
  * ИНН (Идентификационный номер налогоплательщика, Russian tax identifier). (aka INN)
  *
- * The Indentifikatzionny nomer nalogoplatel'shchika is a Russian tax
+ * The Identifikatzionny nomer nalogoplatel'shchika is a Russian tax
  * identification number. It has 10 digits for companies and 12 digits for
  * persons.
  *

@@ -9,12 +9,13 @@
  * type of holder. The 5th character is the 1st letter of the holder's name, or
  * of the holder's surname in case of an 'Individual' PAN. The next 4 digits are
  * serial numbers running from 0001 to 9999. The last character is the check
- * letter. The algorithm that computes it is not documented.
+ * letter. The algorithm that computes it is not documented, so it is not
+ * checked.
  *
  * More information:
  *   https://en.wikipedia.org/wiki/Permanent_account_number
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';

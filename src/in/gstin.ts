@@ -11,8 +11,6 @@
  * PAN. The 14th character is 'Z'. The last character is a check character, a
  * letter or digit calculated with the Luhn mod 36 algorithm.
  *
- * DESCRIPTION
- *
  * Source
  *   https://bajajfinserv.in/insights/what-is-goods-and-service-tax-identification-number
  *   https://ddvat.gov.in/docs/List%20of%20State%20Code.pdf

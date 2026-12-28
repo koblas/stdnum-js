@@ -7,8 +7,6 @@
  * Personal codes start with 6 digits that give the birth date in the form
  * ddmmyy.
  *
- * Source
- *
  * PERSON/ENTITY
  */
 

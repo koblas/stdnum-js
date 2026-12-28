@@ -5,7 +5,7 @@
  * Pass 10 (2010) has the letter 'X' followed by 7 digits (e.g. X1234567). The
  * new Pass 22 (since Oct 2022) uses a scheme that is not public: 8 characters,
  * a leading letter and then a mix of digits and letters (e.g. S0A00A00). The
- * letters O and I are not used.
+ * letters O and I are not used, but this validator does not reject them.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Swiss_passport

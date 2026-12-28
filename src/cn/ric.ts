@@ -3,11 +3,12 @@
  *
  * The RIC No. is the unique identifier issued to residents of China (PRC).
  *
- * The number has 18 digits in four sections. The first 6 digits give the
+ * The number has 18 characters in four sections. The first 6 digits give the
  * resident's location. The next 8 digits give the resident's date of birth in
- * the form YYYY-MM-DD. The next 3 digits are the order code, which tells apart
+ * the form YYYYMMDD. The next 3 digits are the order code, which tells apart
  * people with the same date of birth and address code. Men get odd numbers and
- * women get even numbers. The final digit is the check digit.
+ * women get even numbers. The final
+ * character is the check digit, which can be X.
  *
  * Only the province (first 2 digits) of the location code is checked, against
  * the GB/T 2260 province codes. python-stdnum also checks the full 6 digit

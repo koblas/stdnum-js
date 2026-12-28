@@ -2,8 +2,8 @@
  * RUT (Rol Único Tributario, the Chilean national tax number).
  *
  * The RUT is the same number as the RUN (Rol Único Nacional), the Chilean
- * national identification number. The number has 8 digits followed by a check
- * digit.
+ * national identification number. The number has 7 or 8 digits followed by a check
+ * digit, which can be the letter K.
  *
  * PERSON/ENTITY
  */

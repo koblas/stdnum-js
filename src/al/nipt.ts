@@ -2,8 +2,7 @@
  *
  * NIPT (Numri i Identifikimit për Personin e Tatueshëm, Albanian VAT number)
  *
- * The Albanian NIPT is a 10-digit number with the first and last character
- * being letters. People use their personal number (NUP), which has the same
+ * The Albanian NIPT has 10 characters: a letter, 8 digits and a letter. People use their personal number (NUP), which has the same
  * structure.
  *
  * - Characters 1-2: the year of birth or registration. The letter is the

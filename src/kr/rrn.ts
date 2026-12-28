@@ -8,8 +8,9 @@
  *
  * The first six digits code the date of birth. The seventh digit encodes the
  * century and gender. The next four digits encode the place of birth for
- * Koreans or the issuing agency for foreigners, followed by two digits for the
- * community center number, one serial number and a check digit.
+ * Koreans or the issuing agency for foreigners: two digits for the regional
+ * government and two for the community center. Then come one serial digit and
+ * a check digit.
  *
  * Since October 2020 the six digits after the century/gender digit of a newly
  * issued (or changed) number are random, so they carry no place of birth and

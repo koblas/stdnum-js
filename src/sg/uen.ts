@@ -1,9 +1,9 @@
 /**
  * UEN (Singapore's Unique Entity Number).
  *
- * The Unique Entity Number (UEN) is a 9 or 10 digit identification issued by
- * the government of Singapore to businesses that operate within Singapore.
- * Accounting and Corporate Regulatory Authority (ACRA)
+ * The Unique Entity Number (UEN) is an identifier of 9 or 10 characters. The
+ * government of Singapore issues it to businesses that operate within
+ * Singapore.
  *
  * There are three different formats:
  * * Business (ROB): 8 digits followed by a check letter.

@@ -2,11 +2,8 @@
  *
  * UID (Umsatzsteuer-Identifikationsnummer, Austrian VAT number).
  *
- * The Austrian UID is a 9-digit number that starts with a U (optionally
- * preceded with AT). The last digit is a check digit.
- *
- * Sources:
- *   https://www.ruc.com.py/
+ * The Austrian UID has 9 characters: the letter U followed by 8 digits. AT may
+ * come before it. The last digit is a check digit.
  *
  * ENTITY
  */
