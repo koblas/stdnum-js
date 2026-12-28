@@ -1,7 +1,8 @@
 /**
  * Singaporean Passport Number (Singapore Passport).
  *
- * Format: Nine alphanumeric characters: a leading letter E or K, then seven digits, then one trailing letter.
+ * The number has nine characters: the letter E or K, then seven digits, then
+ * one letter.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-singapore-passport-number

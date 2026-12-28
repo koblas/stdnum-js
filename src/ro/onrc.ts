@@ -1,11 +1,10 @@
 /**
  * NRC (Ordine din Registrul Comerţului, Romanian Trade Register identifier).
  *
- * All businesses in Romania have the to register with the National Trade
- * Register Office to receive a registration number. The number contains
- * information about the type of company, county, a sequence number and
- * registration year. This number can change when registration information
- * changes.
+ * All businesses in Romania have to register with the National Trade Register
+ * Office to receive a registration number. The number contains information
+ * about the type of company, the county, a sequence number and the registration
+ * year. This number can change when registration information changes.
  *
  * On 2024-07-26 a new 14 character format without slashes was introduced:
  * the register letter, the registration year, a 6 digit serial number, the

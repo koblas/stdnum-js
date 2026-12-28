@@ -2,8 +2,8 @@
  * n° TVA (taxe sur la valeur ajoutée, Monacan VAT number).
  *
  * For VAT purposes Monaco is treated as territory of France. The number is
- * also validated the same as the French TVA, except that it is not based on
- * a French SIREN.
+ * also checked the same way as the French TVA, except that it is not based
+ * on a French SIREN.
  *
  * Source
  *

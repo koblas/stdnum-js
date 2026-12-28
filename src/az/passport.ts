@@ -1,7 +1,9 @@
 /**
  * Azerbaijani Passport Number (Azərbaycan pasportu).
  *
- * Format: Nine-character alphanumeric. Commonly one letter followed by eight digits (e.g. X12345678), or two letters followed by seven digits (e.g. AZE/AA series for diplomatic/service).
+ * The number has nine alphanumeric characters. It is commonly one letter
+ * followed by eight digits (e.g. X12345678), or two letters followed by seven
+ * digits (e.g. AZE/AA series for diplomatic/service).
  *
  * Source
  *   https://en.wikipedia.org/wiki/Azerbaijani_passport

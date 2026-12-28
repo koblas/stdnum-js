@@ -1,7 +1,8 @@
 /**
  * French Passport Number (Passeport français).
  *
- * Format: Nine characters: two digits, followed by two letters, followed by five digits.
+ * The number has nine characters: two digits, followed by two letters, followed
+ * by five digits.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-france-passport-number

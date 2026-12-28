@@ -1,7 +1,7 @@
 /**
  * Qatari Passport Number (جواز سفر قطري).
  *
- * Format: Eight digits (e.g. 12345678). No spaces or delimiters.
+ * The number has eight digits (e.g. 12345678), with no spaces or delimiters.
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

@@ -1,7 +1,7 @@
 /**
  * RIF (Registro Único de Información Fiscal, Venezuelan VAT number).
  *
- * The Registro Único de Información Fiscal  (RIF) is the Venezuelan fiscal
+ * The Registro Único de Información Fiscal (RIF) is the Venezuelan fiscal
  * registration number. The number consists of 10 digits where the first digit
  * denotes the type of number (person, company or government) and the last digit
  * is a check digit.

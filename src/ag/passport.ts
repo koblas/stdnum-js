@@ -1,7 +1,8 @@
 /**
  * Antiguan and Barbudan Passport Number (Antigua and Barbuda passport).
  *
- * Format: One uppercase letter followed by 6 digits (e.g. B123456). Antigua and Barbuda issues ICAO-compliant CARICOM biometric passports.
+ * The number has one uppercase letter followed by 6 digits (e.g. B123456).
+ * Antigua and Barbuda issues ICAO-compliant CARICOM biometric passports.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Antiguan_and_Barbudan_passport

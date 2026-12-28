@@ -1,7 +1,9 @@
 /**
  * Egyptian Passport Number (جواز سفر مصري).
  *
- * Format: Egyptian machine-readable passport number: one letter followed by eight digits (e.g. A12345678), introduced with MRPs from 2008.
+ * The number of the Egyptian machine-readable passport has one letter followed
+ * by eight digits (e.g. A12345678). This format was introduced with MRPs from
+ * 2008.
  *
  * Source
  *   https://www.ecoi.net/en/document/2064764.html

@@ -1,7 +1,10 @@
 /**
  * Ethiopian Passport Number (የኢትዮጵያ ፓስፖርት).
  *
- * Format: Letter E (optionally followed by a second letter such as P on modern e-passports) followed by 6 or 7 digits. Historically: E + 6 digits (post-1990); modern biometric e-passports commonly EP + 7 digits.
+ * The number has the letter E, then an optional second letter (such as P on
+ * modern e-passports), then 6 or 7 digits. Older passports (post-1990) have E
+ * followed by 6 digits. Modern biometric e-passports often have EP followed by
+ * 7 digits.
  *
  * Source
  *   https://www.ecoi.net/en/document/1254536.html

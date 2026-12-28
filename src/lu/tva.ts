@@ -2,8 +2,8 @@
  * TVA (taxe sur la valeur ajoutée, Luxembourgian VAT number).
  *
  * The n° TVA (Numéro d'identification à la taxe sur la valeur ajoutée) is
- * used for tax purposes in Luxembourg. The number consists of 8 digits of
- * which the last two are check digits.
+ * used for tax purposes in Luxembourg. The number has 8 digits. The last two
+ * are check digits.
  *
  * Source
  *

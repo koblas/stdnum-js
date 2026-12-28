@@ -1,7 +1,8 @@
 /**
  * Israeli Passport Number (דרכון ישראלי).
  *
- * Format: Eight numeric digits, no letters, no spaces or delimiters (modern biometric Darkon passport).
+ * The number has eight digits, with no letters, spaces or delimiters (modern
+ * biometric Darkon passport).
  *
  * Source
  *   https://en.wikipedia.org/wiki/Israeli_passport

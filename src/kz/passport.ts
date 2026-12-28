@@ -1,7 +1,10 @@
 /**
  * Kazakhstani Passport Number (Қазақстан паспорты).
  *
- * Format: One letter followed by 7 or 8 digits. Modern Kazakhstani (biometric, ICAO Doc 9303) passports are widely reported to use an 'N' prefix followed by 8 digits (9 characters total, e.g. N12345678); older/other series use a letter + 7 digits.
+ * The number has one letter followed by 7 or 8 digits. Modern Kazakhstani
+ * passports (biometric, ICAO Doc 9303) are widely reported to use the prefix
+ * 'N' followed by 8 digits (9 characters in total, e.g. N12345678). Older
+ * and other series use a letter and 7 digits.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Kazakhstani_passport

@@ -1,7 +1,9 @@
 /**
  * Bangladeshi Passport Number (বাংলাদেশী পাসপোর্ট).
  *
- * Format: Bangladeshi passport number: two letters followed by seven digits (e.g. AB1234567), or one letter followed by eight digits for e-passports (e.g. B12345678).
+ * The Bangladeshi passport number has two letters followed by seven digits
+ * (e.g. AB1234567). E-passports have one letter followed by eight digits (e.g.
+ * B12345678).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

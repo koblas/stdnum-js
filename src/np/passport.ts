@@ -1,7 +1,10 @@
 /**
  * Nepalese Passport Number (नेपाली राहदानी).
  *
- * Format: 8 numeric digits. Both the older Machine-Readable Passport (MRP) and the newer IDEMIA e-passport (issued from 17 Nov 2021) use an 8-digit serial. Older MRP serials begin 06/07/08; e-passport serials seen beginning 11 (e.g. 11234567).
+ * The number has 8 digits. Both the older Machine-Readable Passport (MRP) and
+ * the newer IDEMIA e-passport (issued from 17 Nov 2021) use an 8-digit serial.
+ * Older MRP serials begin with 06, 07 or 08. E-passport serials have been seen
+ * that begin with 11 (e.g. 11234567).
  *
  * Source
  *   https://giwmscdntwo.gov.np/media/pdf_upload/Passport%20List%2013%20Feb_1mzczns.pdf

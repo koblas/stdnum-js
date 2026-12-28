@@ -1,7 +1,9 @@
 /**
  * Austrian Passport Number (Reisepass).
  *
- * Format: Austrian passport number: two letters followed by seven digits (e.g. AP1234567) for passports issued since 1 December 2023; older passports use one letter followed by seven digits (e.g. A1234567).
+ * Passports issued since 1 December 2023 have two letters followed by seven
+ * digits (e.g. AP1234567). Older passports have one letter followed by seven
+ * digits (e.g. A1234567).
  *
  * Source
  *   https://www.wien.gv.at/politik/wahlkartenantraege-hinweise-dokumentnummern

@@ -1,9 +1,9 @@
 /**
  * Swiss social security number ("Sozialversicherungsnummer").
  *
- * Also known as "Neue AHV Nummer". The Swiss Sozialversicherungsnummer is used
- * to identify individuals for taxation and pension purposes.
- * The number is validated using EAN-13, though dashes are substituted for dots.
+ * It is also known as "Neue AHV Nummer". The Swiss Sozialversicherungsnummer
+ * identifies individuals for taxation and pensions. The number is checked as an
+ * EAN-13, but it is written with dots instead of dashes.
  *
  * Source
  *   https://en.wikipedia.org/wiki/National_identification_number#Switzerland

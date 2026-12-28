@@ -1,7 +1,7 @@
 /**
  * British Passport Number (British Passport).
  *
- * Format: Nine numeric digits.
+ * The number has nine digits.
  *
  * Source
  *   https://www.gov.uk/government/publications/basic-passport-checks/basic-passport-checks-accessible

@@ -1,9 +1,10 @@
 /**
  * Passport (German passport number).
  *
- * Format: Reisepass: 9 characters starting with C, F, G, H, J or K, followed by letters or digits
- * (optionally with the MRZ check digit and a trailing letter). Provisional passport (vorläufiger Reisepass):
- * 8 characters, A or B followed by seven digits.
+ * The number of a Reisepass has 9 characters. It starts with C, F, G, H, J or
+ * K, followed by letters or digits. The MRZ check digit and a trailing letter
+ * may follow. The number of a provisional passport (vorläufiger Reisepass) has
+ * 8 characters: A or B followed by seven digits.
  *
  * Source
  *   https://www.marktflecken-Villmar.de/fileadmin/villmar/downloads/ausweisrecht/Seriennummer-des-Personalausweises.pdf

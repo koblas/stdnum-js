@@ -1,10 +1,10 @@
 /**
  * Orgnr (Organisationsnummer, Swedish company number).
  *
- * The Orgnr (Organisationsnummer) is the national number to identify Swedish
- * companies and consists of 10 digits. These are the first 10 digits in the
- * Swedish VAT number, i.e. it's the VAT number without the 'SE' in front and
- * the '01' at the end.
+ * The Orgnr (Organisationsnummer) is the national number that identifies
+ * Swedish companies. It has 10 digits. These are the first 10 digits of the
+ * Swedish VAT number: the VAT number without the 'SE' in front and the '01' at
+ * the end.
  *
  * ENTITY
  */

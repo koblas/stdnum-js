@@ -1,10 +1,9 @@
 /**
  * EGN (ЕГН, Единен граждански номер, Bulgarian personal identity codes).
  *
- * It is a 10-digit number of which the first 6 digits denote the person's
- * birth date, the next three digits represent a birth order number from
- * which the person's gender can be determined and the last digit is a check
- * digit.
+ * The number has 10 digits. The first 6 digits give the person's birth date.
+ * The next three digits are a birth order number, which also shows the
+ * person's gender. The last digit is a check digit.
  *
  * PERSON
  */

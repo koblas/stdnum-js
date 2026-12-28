@@ -1,7 +1,8 @@
 /**
  * Latvian Passport Number (Latvijas pase).
  *
- * Format: Two letters or digits followed by seven digits (9 characters total), no spaces or delimiters.
+ * The number has two letters or digits followed by seven digits (9
+ * characters in total), with no spaces or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-latvia-passport-number

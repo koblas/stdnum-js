@@ -1,7 +1,15 @@
 /**
  * Philippine Passport Number (Pilipinas passport).
  *
- * Format: Philippine passport numbers have evolved through several formats: brown passports = 1 letter + 6 digits; green pre-2005 = 2 letters + 6 digits; 2005 to Aug 2016 (machine-readable/early biometric) = 2 letters + 7 digits; post-Aug 15 2016 e-passports = 1 letter + 7 digits + 1 trailing letter. Microsoft Purview's pattern matches all four. Total length ranges 7 to 9 characters.
+ * Philippine passport numbers have had four formats over time:
+ *
+ * - brown passports: 1 letter + 6 digits
+ * - green passports before 2005: 2 letters + 6 digits
+ * - 2005 to Aug 2016 (machine-readable/early biometric): 2 letters + 7 digits
+ * - e-passports after Aug 15 2016: 1 letter + 7 digits + 1 trailing letter
+ *
+ * Microsoft Purview's pattern matches all four. The total length is 7 to 9
+ * characters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-philippines-passport-number

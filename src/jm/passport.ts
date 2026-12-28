@@ -1,7 +1,10 @@
 /**
  * Jamaican Passport Number (Jamaican passport).
  *
- * Format: One uppercase letter followed by seven digits (e.g. A1234567). Current machine-readable / e-passports use serials beginning with 'A'; regex allows any leading uppercase letter to accommodate future series.
+ * The number has one uppercase letter followed by seven digits (e.g.
+ * A1234567). Current machine-readable passports and e-passports use numbers
+ * that begin with 'A'. Any uppercase first letter is accepted, to allow for
+ * future series.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Jamaican_passport

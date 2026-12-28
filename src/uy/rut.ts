@@ -1,12 +1,11 @@
 /**
  * RUT (Registro Único Tributario, Uruguay tax number).
  *
- * The Registro Único Tributario (RUT) is an identifier of legal entities for
- * tax purposes.
+ * The Registro Único Tributario (RUT) identifies legal entities for tax
+ * purposes.
  *
- * This number consists of 12 digits, the first two indicate the registration
- * number (01 to 22), followed by a 6 digit sequence number, followed by 001
- * and a check digit.
+ * The number has 12 digits. The first two are the registration number (01 to
+ * 22). Then come a 6 digit sequence number, the digits 001 and a check digit.
  *
  * Source
  *    https://www.agesic.gub.uy/innovaportal/file/1634/1/modelo_de_datos.pdf (page 71)

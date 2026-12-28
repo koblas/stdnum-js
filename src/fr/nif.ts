@@ -1,10 +1,11 @@
 /**
  * NIF (Numéro d'Immatriculation Fiscale, French tax identification number).
  *
- * The NIF (Numéro d'Immatriculation Fiscale, Numéro d'Identité Fiscale or
- * Numéro d'Identification Fiscale) also known as numéro fiscal de référence or
- * SPI (Simplification des Procédures d'Identification) is a 13-digit number
- * issued by the French tax authorities to people for tax reporting purposes.
+ * The NIF is a 13-digit number. The French tax authorities issue it to people
+ * for tax reporting. NIF stands for Numéro d'Immatriculation Fiscale, Numéro
+ * d'Identité Fiscale or Numéro d'Identification Fiscale. The number is also
+ * known as numéro fiscal de référence or SPI (Simplification des Procédures
+ * d'Identification).
  *
  * Source
  *   https://ec.europa.eu/taxation_customs/tin/tinByCountry.html

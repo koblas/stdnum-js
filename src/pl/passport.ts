@@ -1,7 +1,9 @@
 /**
  * Polish Passport Number (Polski paszport).
  *
- * Format: Polish passport (paszport) document numbers are 9 characters: 2 letters followed by 7 digits (e.g. AB1234567). The number embeds a check digit computed per ICAO standards.
+ * Polish passport (paszport) document numbers have 9 characters: 2 letters
+ * followed by 7 digits (e.g. AB1234567). The number embeds a check digit
+ * computed per ICAO standards.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-poland-passport-number

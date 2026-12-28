@@ -1,9 +1,9 @@
 /**
  * IDNO (Moldavian company identification number).
  *
- * The IDNO is used in Moldavia as unique identifier for legal entities. The
- * number consists of 13 digits. The first digit identifies the registry,
- * followed by three digits for the year the code was assigned. The number ends
+ * The IDNO is used in Moldavia as a unique identifier for legal entities.
+ * The number has 13 digits. The first digit identifies the registry. The
+ * next three digits give the year the code was assigned. The number ends
  * with five identifier digits and a check digit.
  *
  * Source

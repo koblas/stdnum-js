@@ -1,5 +1,8 @@
 /**
+ * P.IVA (Partita Imposta sul Valore Aggiunto, Italian VAT number).
  *
+ * The number has 11 digits and includes a check digit, which is checked with
+ * the Luhn algorithm.
  */
 
 import * as exceptions from '../exceptions';

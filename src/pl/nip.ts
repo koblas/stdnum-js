@@ -1,8 +1,8 @@
 /**
  * NIP (Numer Identyfikacji Podatkowej, Polish VAT number).
  *
- * The NIP (Numer Identyfikacji Podatkowej) number consists of 10 digit with
- * a straightforward weighted checksum.
+ * The NIP (Numer Identyfikacji Podatkowej) has 10 digits and includes a check
+ * digit based on a weighted sum.
  *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Poland-TIN.pdf

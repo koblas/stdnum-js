@@ -1,8 +1,8 @@
 /**
  * V-number (Vinnutal, Faroe Islands tax number).
  *
- * In the Faroe Islands the legal persons TIN equals the V number issued by the
- * Faroese Tax Administration. It is a consecutive number.
+ * In the Faroe Islands, the TIN of a legal person is the V number issued by the
+ * Faroese Tax Administration. The numbers are issued one after another.
  *
  * Source
  *   https://www.taks.fo/fo/borgari/bolkar/at-stovna-virki/

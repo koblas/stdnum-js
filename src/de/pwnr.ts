@@ -1,9 +1,10 @@
 /**
  * PwNr (Personalausweisnummer, German personal identity card number).
  *
- * The identity card of the Federal Republic of Germany is an official document as proof of
- * identity for German nationals. In principle, the identity card authority responsible for
- * the main residence assigns it at the request of the citizen.
+ * The identity card of the Federal Republic of Germany is an official document
+ * that proves the identity of German nationals. In principle, the identity card
+ * authority responsible for the main residence issues it when the citizen asks
+ * for it.
  *
  * Source
  *   https://de.wikipedia.org/wiki/Personalausweis_(Deutschland)

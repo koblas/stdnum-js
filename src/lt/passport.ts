@@ -1,7 +1,8 @@
 /**
  * Lithuanian Passport Number (Lietuvos pasas).
  *
- * Format: Eight characters, each a digit or an uppercase letter, with no spaces or delimiters.
+ * The number has eight characters. Each one is a digit or an uppercase
+ * letter. It has no spaces or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-lithuania-passport-number

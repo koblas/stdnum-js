@@ -1,14 +1,14 @@
 /**
  * CUI or CIF (Codul Unic de Înregistrare, Romanian company identifier).
  *
- * The CUI (Codul Unic de Înregistrare) is assigned to companies that are
- * required to register with the Romanian Trade Register. The CIF (Codul de
- * identificare fiscală) is identical but assigned to entities that have no such
- * requirement. The names seem to be used interchangeably and some sources
- * suggest that CIF is the new name for CUI.
+ * The CUI (Codul Unic de Înregistrare) is assigned to companies that must
+ * register with the Romanian Trade Register. The CIF (Codul de identificare
+ * fiscală) is identical but is assigned to entities that do not have to
+ * register. The names seem to be used interchangeably, and some sources suggest
+ * that CIF is the new name for CUI.
  *
- * This number can change under some conditions. The number can be prefixed with
- * RO to indicate that the entity has been registered for VAT.
+ * This number can change under some conditions. The prefix RO can be added to
+ * the number to show that the entity is registered for VAT.
  *
  * Source:
  *     https://ro.wikipedia.org/wiki/Cod_de_identificare_fiscală

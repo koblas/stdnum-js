@@ -1,9 +1,9 @@
 /**
  * Onderwijsnummer (the Dutch student identification number).
  *
- * The onderwijsnummers (education number) is very similar to the BSN (Dutch
- * citizen identification number), but is for students without a BSN. It uses a
- * checksum mechanism similar to the BSN.
+ * The onderwijsnummer (education number) is very similar to the BSN (Dutch
+ * citizen identification number), but it is for students without a BSN. Its
+ * check digit works in a similar way to the check digit of the BSN.
  *
  * Source:
  *   https://nl.wikipedia.org/wiki/Onderwijsnummer

@@ -1,7 +1,8 @@
 /**
  * Slovak Passport Number (Slovenský pas).
  *
- * Format: Eight or nine character alphanumeric: one letter followed by seven digits, OR two letters followed by six or seven digits.
+ * The number has eight or nine characters. It is one letter followed by seven
+ * digits, or two letters followed by six or seven digits.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-slovakia-passport-number

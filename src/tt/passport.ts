@@ -1,7 +1,8 @@
 /**
  * Trinidadian and Tobagonian Passport Number (Trinidad and Tobago passport).
  *
- * Format: Two uppercase letters followed by six digits (e.g. TA123456). This is the machine-readable passport (MRP) number introduced in 2007.
+ * The number has two uppercase letters followed by six digits (e.g. TA123456).
+ * This is the machine-readable passport (MRP) number introduced in 2007.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Trinidad_and_Tobago_passport

@@ -1,9 +1,9 @@
 /**
  * ID number (South African Identity Document number).
  *
- * The South African ID number is issued to individuals within South Africa. The
- * number consists of 13 digits and contains information about a person's date
- * of birth, gender and whether the person is a citizen or permanent resident.
+ * The South African ID number is issued to individuals in South Africa. The
+ * number has 13 digits. It holds the person's date of birth and gender, and
+ * whether the person is a citizen or permanent resident.
  *
  * Source
  *   https://en.wikipedia.org/wiki/South_African_identity_card

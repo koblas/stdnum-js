@@ -1,7 +1,10 @@
 /**
  * Kenyan Passport Number (Kenyan Passport).
  *
- * Format: One or two uppercase letters followed by 6 to 8 digits. The common ordinary passport is the 'A' series (single letter A + digits); the EAC e-passport (since 2017) also uses an alphanumeric serial. Exact digit count is not authoritatively published.
+ * The number has one or two uppercase letters followed by 6 to 8 digits. The
+ * common ordinary passport is the 'A' series (the single letter A and
+ * digits). The EAC e-passport (since 2017) also uses an alphanumeric serial.
+ * No official source gives the exact number of digits.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Kenyan_passport

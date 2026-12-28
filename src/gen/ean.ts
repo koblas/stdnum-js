@@ -1,8 +1,8 @@
 /**
  * EAN (International Article Number).
  *
- * This handles numbers EAN-13, EAN-8, UPC (12-digit)
- * and GTIN (EAN-14) format.
+ * This validator handles EAN-13, EAN-8, UPC (12-digit) and GTIN (EAN-14)
+ * numbers.
  */
 
 import * as exceptions from '../exceptions';

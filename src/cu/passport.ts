@@ -1,7 +1,10 @@
 /**
  * Cuban Passport Number (Pasaporte cubano).
  *
- * Format: One uppercase letter followed by six digits (format X999999), total 7 characters. Cuban passports are not ICAO/EU compliant and there is no Microsoft Purview SIT for Cuba; the letter+6-digit pattern comes from secondary identifier/passport-format references rather than a primary government source.
+ * The number has one uppercase letter followed by six digits (format X999999),
+ * 7 characters in total. Cuban passports do not follow the ICAO or EU
+ * standards. This pattern of a letter and 6 digits comes from secondary
+ * references. No official source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Cuban_passport

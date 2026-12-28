@@ -1,7 +1,8 @@
 /**
  * Luxembourgish Passport Number (Lëtzebuerger Pass).
  *
- * Format: Seven or eight alphanumeric characters (letters and/or digits), no spaces or delimiters.
+ * The number has seven or eight alphanumeric characters (letters, digits or
+ * both), with no spaces or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-luxemburg-passport-number

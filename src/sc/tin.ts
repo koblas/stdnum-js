@@ -1,12 +1,12 @@
 /**
  * TIN (Seychelles Tax Identification Number).
  *
- * The Seychelles TIN is issued by the Seychelles Revenue Commission to anyone
- * liable for revenue. It is a randomly generated 9 digit number that meets a
- * checksum requirement.
+ * The Seychelles Revenue Commission (SRC) issues the TIN to anyone liable for
+ * revenue. It is a randomly generated 9 digit number, and its last digit is a
+ * check digit.
  *
- * The SRC does not publish the checksum. The one used here was derived from
- * TINs in the SRC's public register of businesses: the last digit is the
+ * The SRC does not publish the check digit rule. The one used here was derived
+ * from TINs in the SRC's public register of businesses: the last digit is the
  * weighted sum of the first 8 digits, with weights 1, 4, 3, 7, 5, 8, 6, 9,
  * modulo 11. Numbers where that sum is 10 are not issued. The rule matched
  * 1,241 of the 1,242 TINs in the register search results.

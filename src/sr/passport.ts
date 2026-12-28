@@ -1,7 +1,9 @@
 /**
  * Surinamese Passport Number (Surinaams paspoort).
  *
- * Format: One letter prefix followed by 6 to 7 digits. The U.S. Department of State reciprocity page states that the regular Suriname passport number 'starts with R' (single-letter prefix), with other prefixes for service/diplomatic/emergency booklets, contradicting the current two-letter guess.
+ * The number has one letter followed by 6 to 7 digits. The U.S. Department of
+ * State reciprocity page says that the regular Suriname passport number 'starts
+ * with R'. Service, diplomatic and emergency booklets have other prefixes.
  *
  * Source
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Suriname.html

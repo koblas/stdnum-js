@@ -1,8 +1,10 @@
 /**
- * The National Identity Card (abbreviation: NIC) is the identity document in use in Sri Lanka.
- * It is compulsory for all Sri Lankan citizens who are fifteen years of age and older to have their NICs.
- * NICs are issued by the Department for Registration of Persons.
- * The Registration of Persons Act No.32 of 1968 as amended by Act Nos 28 and 37 of 1971 and Act No.11 of 1981 legislates the issuance and usage of NICs.
+ * The National Identity Card (abbreviation: NIC) is the identity document in
+ * use in Sri Lanka. All Sri Lankan citizens who are fifteen years of age and
+ * older must have an NIC. The Department for Registration of Persons issues
+ * NICs. The Registration of Persons Act No.32 of 1968, as amended by Act Nos
+ * 28 and 37 of 1971 and Act No.11 of 1981, sets the rules for issuing and
+ * using NICs.
  *
  *
  * source:

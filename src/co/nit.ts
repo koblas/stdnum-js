@@ -1,10 +1,9 @@
 /**
+ * NIT (Número de Identificación Tributaria, Colombian tax number).
  *
- * Columbian Número de Identificación Tributaria
- *
- * The Tax Identification Number (NIT) is a unique Colombian number, assigned by the DIAN (Dirección
- * de Impuestos y Aduanas Nacionales de Colombia) when the entity is registered in the
- * RUT (Registro Único Tributario).
+ * The Tax Identification Number (NIT) is a unique Colombian number. The DIAN
+ * (Dirección de Impuestos y Aduanas Nacionales de Colombia) assigns it when the
+ * entity is registered in the RUT (Registro Único Tributario).
  *
  * Sources:
  *   https://es.wikipedia.org/wiki/N%C3%BAmero_de_Identificaci%C3%B3n_Tributaria

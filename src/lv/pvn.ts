@@ -1,10 +1,11 @@
 /**
- * VN (Pievienotās vērtības nodokļa, Latvian VAT number).
+ * PVN (Pievienotās vērtības nodokļa, Latvian VAT number).
  *
- * The PVN is a 11-digit number that can either be a reference to a legal
- * entity (in which case the first digit > 3) or a natural person (in which
- * case it should be the same as the personal code (personas kods)). Personal
- * codes start with 6 digits to denote the birth date in the form ddmmyy.
+ * The PVN is an 11-digit number. It refers to either a legal entity or a
+ * natural person. For a legal entity, the first digit is > 3. For a natural
+ * person, it should be the same as the personal code (personas kods).
+ * Personal codes start with 6 digits that give the birth date in the form
+ * ddmmyy.
  *
  * Source
  *

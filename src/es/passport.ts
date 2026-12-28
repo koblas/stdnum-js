@@ -1,7 +1,8 @@
 /**
  * Spanish Passport Number (Pasaporte español).
  *
- * Format: Spanish passport number: an 8- or 9-character combination of letters/numbers — two digits or letters, one optional digit or letter, then six digits (no spaces or delimiters).
+ * The number has 8 or 9 letters and digits: two digits or letters, one optional
+ * digit or letter, then six digits. It has no spaces or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-spain-passport-number

@@ -1,10 +1,9 @@
 /**
  * IdNr (Steuerliche Identifikationsnummer, German personal tax number).
  *
- * The IdNr (or Steuer-IdNr) is a personal identification number that is
- * assigned to individuals in Germany for tax purposes and is meant to replace
- * the Steuernummer. The number consists of 11 digits and does not embed any
- * personal information.
+ * The IdNr (or Steuer-IdNr) is a personal identification number assigned to
+ * individuals in Germany for tax purposes. It is meant to replace the
+ * Steuernummer. The number has 11 digits and holds no personal information.
  *
  * Source
  *   https://de.wikipedia.org/wiki/Steuerliche_Identifikationsnummer

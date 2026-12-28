@@ -1,7 +1,12 @@
 /**
  * Belarusian Passport Number (Пашпарт Беларусі).
  *
- * Format: Belarusian biometric (foreign-travel) passport serial number: 2 uppercase letters (regional series) followed by 7 digits, e.g. MP1234567, total 9 characters. The two-letter series encodes the issuing region/authority: AB (Brest), BM (Vitebsk), HB (Gomel), KH (Grodno), MP (Minsk city), MC (Minsk region), KB (Mogilev), PP (Ministry of Foreign Affairs), among others.
+ * The Belarusian biometric (foreign-travel) passport serial number has 2
+ * uppercase letters (regional series) followed by 7 digits, e.g. MP1234567, for
+ * a total of 9 characters. The two-letter series shows the issuing region or
+ * authority: AB (Brest), BM (Vitebsk), HB (Gomel), KH (Grodno), MP (Minsk
+ * city), MC (Minsk region), KB (Mogilev), PP (Ministry of Foreign Affairs),
+ * among others.
  *
  * Source
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Belarus.html

@@ -1,7 +1,8 @@
 /**
  * Mexican Passport Number (Pasaporte mexicano).
  *
- * Format: One letter (series, e.g. G/J/N) followed by eight digits.
+ * The number has one letter followed by eight digits. The letter is the
+ * series (e.g. G/J/N).
  *
  * Source
  *   https://github.com/validatorjs/validator.js/issues/2641

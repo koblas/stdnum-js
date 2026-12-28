@@ -1,8 +1,10 @@
 /**
- * SVNR or RVNR (Sozialversicherungsnummer, German social security / pension insurance number).
+ * SVNR or RVNR (Sozialversicherungsnummer, German social security / pension
+ * insurance number).
  *
  * The SVNR (or RVNR) is the German social security / pension insurance number.
- * It's also called a social insuarance number. The number consists of 12 digits.
+ * It is also called a social insurance number. The number consists of 12
+ * digits.
  *
  * Source
  *   https://de.wikipedia.org/wiki/Versicherungsnummer

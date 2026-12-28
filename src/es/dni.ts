@@ -1,11 +1,11 @@
 /**
  * DNI (Documento Nacional de Identidad, Spanish personal identity codes).
  *
- * The DNI is a 9 digit number used to identify Spanish citizens. The last
- * digit is a checksum letter.
+ * The DNI is a 9 character number that identifies Spanish citizens. The last
+ * character is a check letter.
  *
- * Foreign nationals, since 2010 are issued an NIE (Número de Identificación
- * de Extranjeros, Foreigner's Identity Number) instead.
+ * Since 2010, foreign nationals are issued an NIE (Número de Identificación de
+ * Extranjeros, Foreigner's Identity Number) instead.
  *
  * Sources:
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/SPAIN-TIN.pdf

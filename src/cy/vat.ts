@@ -1,8 +1,8 @@
 /**
  * Αριθμός Εγγραφής Φ.Π.Α. (Cypriot VAT number).
  *
- * The Cypriot Αριθμός Εγγραφής Φ.Π.Α. (VAT) number consists of 9 digits
- * where the last one is a is a letter and functions as a check digit.
+ * The Cypriot Αριθμός Εγγραφής Φ.Π.Α. (VAT) number has 9 characters. The last
+ * one is a letter and is the check digit.
  *
  * ENTITY
  */

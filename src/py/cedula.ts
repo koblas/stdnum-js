@@ -1,12 +1,10 @@
 /**
+ * CI number (Cedula de la Identidad Civil, Paraguay identity card number).
  *
- * Paraguay Identity Card numbers
+ * The Cedula de la Identidad (CI) is issued by the National Police and is
+ * compulsory for all citizens.
  *
- * CI number (Cedula de la Identidad Civil).
- *
- * The Cedula de la Identidad (CI) is issued by the National Police and is compulsory for all citizens
- *
- * The CI number is 5-7 digits.
+ * The CI number has 5-7 digits.
  *
  * Sources:
  *     https://es.wikipedia.org/wiki/C%C3%A9dula_de_Identidad_(Paraguay)

@@ -1,7 +1,7 @@
 /**
  * Sammarinese Passport Number (Passaporto sammarinese).
  *
- * Format: Six digits, no letters.
+ * The number has six digits and no letters.
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

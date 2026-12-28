@@ -1,7 +1,8 @@
 /**
  * Grenadian Passport Number (Grenadian passport).
  *
- * Format: One letter followed by six digits (unconfirmed).
+ * The number has one letter followed by six digits. No official source for this
+ * format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Grenadian_passport

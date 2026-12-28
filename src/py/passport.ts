@@ -1,7 +1,9 @@
 /**
  * Paraguayan Passport Number (Pasaporte paraguayo).
  *
- * Format: Paraguayan passport number. No authoritative format is published; numbers seen in public sources range from 6 to 9 alphanumeric characters (e.g. 1234567, 001234567, D12345), so any 6 to 9 letters or digits are accepted.
+ * No authoritative format is published. Numbers seen in public sources have 6
+ * to 9 alphanumeric characters (e.g. 1234567, 001234567, D12345), so any 6 to 9
+ * letters or digits are accepted.
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

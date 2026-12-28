@@ -1,7 +1,7 @@
 /**
  * CIF (Cod de înregistrare în scopuri de TVA, Romanian VAT number).
  *
- * The Romanian CIF is used for VAT purposes and can be from 2 to 10 digits long.
+ * The Romanian CIF is used for VAT purposes and has 2 to 10 digits.
  *
  * PERSON/ENTITY
  */

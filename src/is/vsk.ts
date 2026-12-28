@@ -1,7 +1,7 @@
 /**
  * VSK number (Virðisaukaskattsnúmer, Icelandic VAT number).
  *
- * The Icelandic VAT number is five or six digits.
+ * The Icelandic VAT number has five or six digits.
  *
  * ENTITY
  */

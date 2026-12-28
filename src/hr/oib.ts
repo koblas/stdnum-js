@@ -1,9 +1,9 @@
 /**
  * OIB (Osobni identifikacijski broj, Croatian identification number).
  *
- * The personal identification number is used to identify persons and legal
- * entities in Croatia. It has 11 digits (sometimes prefixed by HR), contains
- * no personal information and uses the ISO 7064 Mod 11, 10 checksum algorithm.
+ * The personal identification number identifies persons and legal entities in
+ * Croatia. It has 11 digits (sometimes prefixed by HR) and contains no personal
+ * information. Its check digit uses the ISO 7064 Mod 11, 10 algorithm.
  *
  * PERSON
  */

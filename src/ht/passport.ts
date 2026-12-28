@@ -1,7 +1,8 @@
 /**
  * Haitian Passport Number (Passeport haïtien).
  *
- * Format: Haitian passport number: two letters followed by six or seven digits (e.g. RL123456, PP1234567), or one letter followed by eight digits (e.g. R12345678).
+ * The number has two letters followed by six or seven digits (e.g. RL123456,
+ * PP1234567), or one letter followed by eight digits (e.g. R12345678).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

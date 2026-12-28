@@ -1,8 +1,8 @@
 /**
  * Postleitzahl (Austrian postal code).
  *
- * Four digits. The first one is the region, from 1 (Vienna) to 9 (Carinthia and
- * East Tyrol).
+ * The code has four digits. The first digit is the region, from 1 (Vienna) to 9
+ * (Carinthia and East Tyrol).
  *
  * Whether the code is in use isn't checked, because the list changes over time.
  * python-stdnum does check it, see

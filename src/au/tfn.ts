@@ -2,11 +2,11 @@
  * TFN (Australian Tax File Number).
  *
  * The Tax File Number (TFN) is issued by the Australian Taxation Office (ATO)
- * to taxpaying individuals and organisations. A business has both a TFN and an
+ * to taxpaying individuals and organizations. A business has both a TFN and an
  * Australian Business Number (ABN).
  *
- * The number consists of 8 (older numbers) or 9 digits and includes a check
- * digit but otherwise without structure.
+ * The number has 8 (older numbers) or 9 digits. It includes a check digit but
+ * has no other structure.
  *
  * More information:
  *   https://en.wikipedia.org/wiki/Tax_file_number

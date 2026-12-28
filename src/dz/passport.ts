@@ -1,7 +1,7 @@
 /**
  * Algerian Passport Number (جواز سفر جزائري).
  *
- * Format: Nine digits, no letters.
+ * The number has nine digits and no letters.
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

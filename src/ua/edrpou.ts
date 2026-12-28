@@ -3,8 +3,8 @@
  *
  * The ЄДРПОУ (Єдиного державного реєстру підприємств та організацій України,
  * Unified State Register of Enterprises and Organizations of Ukraine) is a
- * unique identification number of a legal entities in Ukraine. Th number
- * consists of 8 digits, the last being a check digit.
+ * unique identification number of a legal entity in Ukraine. The number has 8
+ * digits, and the last is a check digit.
  *
  * Source:
  *   https://uk.wikipedia.org/wiki/Код_ЄДРПОУ

@@ -1,5 +1,5 @@
 /**
- * IČO (Identifikačné číslo organizácie, Slovak organisation identifier).
+ * IČO (Identifikačné číslo organizácie, Slovak organization identifier).
  *
  * The IČO is an 8-digit number that identifies companies, sole traders and
  * public bodies in the Slovak register of legal persons. Leading zeros are part

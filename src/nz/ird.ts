@@ -1,14 +1,14 @@
 /**
  * IRD number (New Zealand Inland Revenue Department (Te Tari Taake) number).
  *
- * The IRD number is used by the New Zealand Inland Revenue Department (Te Tari Taake)
- * to identify businesses and individuals for tax purposes. The number consists of 8 or 9 digits
- * where the last digit is a check digit. Valid numbers lie between 10-000-000
- * and 200-000-000.
+ * The New Zealand Inland Revenue Department (Te Tari Taake) uses the IRD number
+ * to identify businesses and individuals for tax purposes. The number has 8 or
+ * 9 digits, and the last digit is a check digit. Valid numbers lie between
+ * 10-000-000 and 200-000-000.
  *
  * In February 2026 Inland Revenue raised the maximum valid IRD number from
- * 150,000,000 to 200,000,000. python-stdnum still uses 150,000,000 as the
- * upper limit, so this module deliberately differs from it there.
+ * 150,000,000 to 200,000,000. python-stdnum still uses 150,000,000 as the upper
+ * limit, so this module deliberately differs from it there.
  *
  * Source
  *   https://www.ird.govt.nz/updates/news-folder/2026/increase-to-ird-number-validation-upper-limit

@@ -1,9 +1,9 @@
 /**
  * ABN (Australian Business Number).
  *
- * The Australian Business Number (ABN) is an identifier issued to entities
- * registered in the Australian Business Register (ABR). The number consists of
- * 11 digits of which the first two are check digits.
+ * The Australian Business Number (ABN) is issued to entities registered in the
+ * Australian Business Register (ABR). The number has 11 digits. The first two
+ * are check digits.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Australian_Business_Number

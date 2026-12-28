@@ -1,7 +1,7 @@
 /**
  * TIN (Taxpayer Identification Number).
  *
- * This number consists of 9 digits. A branch code of 3 to 5 digits may follow.
+ * The number has 9 digits. A branch code of 3 to 5 digits may follow.
  *
  * Source
  *   https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2036-2026%20Digest.pdf (3 and 5 digit branch codes)

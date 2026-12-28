@@ -1,8 +1,8 @@
 /**
  * PNF (ЛНЧ, Личен номер на чужденец, Bulgarian number of a foreigner).
  *
- * The personal number of a foreigner is a 10-digit number where the last digit
- * is the result of a weighted checksum.
+ * The personal number of a foreigner has 10 digits. The last digit is a check
+ * digit, the result of a weighted sum.
  *
  * PERSON
  */

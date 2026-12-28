@@ -1,8 +1,9 @@
 /**
  * ANUM (Közösségi adószám, Hungarian VAT number).
  *
- * The ANUM is the Hungarian VAT (Közösségi adószám) number. It is an 8-digit
- * taxpayer registration number that includes a weighted checksum.
+ * The ANUM is the Hungarian VAT (Közösségi adószám) number. It is a taxpayer
+ * registration number that has 8 digits and includes a check digit based on a
+ * weighted sum.
  *
  * PERSON/ENTITY
  */

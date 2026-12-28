@@ -2,9 +2,9 @@
  * n° TVA (taxe sur la valeur ajoutée, French VAT number).
  *
  * The n° TVA (Numéro d'identification à la taxe sur la valeur ajoutée) is the
- * SIREN (Système d’Identification du Répertoire des Entreprises) prefixed by
- * two digits. In old style numbers the two digits are numeric, with new
- * style numbers at least one is a alphabetic.
+ * SIREN (Système d’Identification du Répertoire des Entreprises) with two
+ * characters in front. In old style numbers both are digits. In new style
+ * numbers at least one is a letter.
  *
  * Source:
  *   https://wiki.scn.sap.com/wiki/display/CRM/France

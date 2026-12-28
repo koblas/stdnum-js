@@ -1,7 +1,9 @@
 /**
  * Japanese Passport Number (日本国旅券).
  *
- * Format: Two uppercase letters followed by seven digits (e.g. TR1234567). This is the standard machine-readable Japanese passport number.
+ * The number has two uppercase letters followed by seven digits (e.g.
+ * TR1234567). This is the standard machine-readable Japanese passport
+ * number.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-japan-passport-number

@@ -1,8 +1,7 @@
 /**
- * Orgnr (Organisasjonsnummer, Norwegian organisation number).
+ * Orgnr (Organisasjonsnummer, Norwegian organization number).
  *
- * The Organisasjonsnummer is a 9-digit number with a straightforward check
- * mechanism.
+ * The Organisasjonsnummer has 9 digits and includes a check digit.
  *
  * Source
  *   https://nn.wikipedia.org/wiki/Organisasjonsnummer

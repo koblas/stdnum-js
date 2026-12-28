@@ -1,7 +1,10 @@
 /**
  * Lebanese Passport Number (جواز سفر لبناني).
  *
- * Format: Modern biometric/machine-readable passports: two letters (LR for biometric, RL for the older navy-blue machine-readable series) followed by seven digits (9 chars, e.g. LR1234567). Older passports: a 6- or 7-digit number with no prefix.
+ * Modern biometric and machine-readable passports have two letters followed
+ * by seven digits (9 characters, e.g. LR1234567). The letters are LR for
+ * biometric passports and RL for the older navy-blue machine-readable
+ * series. Older passports have a 6- or 7-digit number with no prefix.
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

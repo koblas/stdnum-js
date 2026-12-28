@@ -1,7 +1,11 @@
 /**
  * Ecuadorian Passport Number (Pasaporte ecuatoriano).
  *
- * Format: Modern Ecuadorian e-passport (biometric, introduced Sept 2020) uses a 9-character alphanumeric code (book number) printed in the 'Número de pasaporte' field, distinct from the cédula. Letter/digit positions are not officially documented, so an alphanumeric 9-char pattern is used.
+ * The modern Ecuadorian e-passport (biometric, introduced Sept 2020) uses a
+ * 9-character alphanumeric code (book number). It is printed in the 'Número de
+ * pasaporte' field and is not the same as the cédula. No official source says
+ * which positions hold letters or digits, so any 9 letters or digits are
+ * accepted.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Ecuadorian_passport

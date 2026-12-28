@@ -1,12 +1,12 @@
 /**
  * NSS (El número de Seguridad Social, Social Security Number).
  *
- * The SSN is a tax identification number for individuals entities. It has 12 digits
- * where where the first 2 digits indicate province, followed by 8 digits and
- * a 2 digit checksum
+ * The SSN is a tax identification number for individuals entities. It has 12
+ * digits. The first 2 digits give the province. Then come 8 digits and 2 check
+ * digits.
  *
- * The checksum is the first 10 digits modulo 97. If the 8 digits start with 0,
- * that 0 is left out: 28 01234567 is calculated as 28 1234567.
+ * The check digits are the first 10 digits modulo 97. If the 8 digits start
+ * with 0, that 0 is left out: 28 01234567 is calculated as 28 1234567.
  *
  * Sources:
  *   https://intervia.com/doc/validar-numeros-de-la-seguridad-social/ (checksum)

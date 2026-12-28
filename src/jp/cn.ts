@@ -1,10 +1,10 @@
 /**
  * CN (法人番号, hōjin bangō, Japanese Corporate Number).
  *
- * The Corporate Number is assigned by the Japanese National Tax Agency to
- * identify government organs, public entities, registered corporations and
- * other organisations. The number consists of 13 digits where the first digit
- * is a non-zero check digit.
+ * The Japanese National Tax Agency assigns the Corporate Number to identify
+ * government organs, public entities, registered corporations and other
+ * organizations. The number has 13 digits. The first digit is a check digit
+ * and is never zero.
  *
  * More information:
  * https://en.wikipedia.org/wiki/Corporate_Number

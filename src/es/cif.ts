@@ -1,9 +1,9 @@
 /**
  * CIF (Código de Identificación Fiscal, Spanish company tax number).
  *
- * The CIF is a tax identification number for legal entities. It has 9 digits
- * where the first digit is a letter (denoting the type of entity) and the
- * last is a check digit (which may also be a letter).
+ * The CIF is a tax identification number for legal entities. It has 9
+ * characters. The first is a letter that gives the type of entity. The last is
+ * a check digit, which may also be a letter.
  *
  * Sources:
  *   https://es.wikipedia.org/wiki/Código_de_identificación_fiscal

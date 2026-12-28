@@ -1,7 +1,9 @@
 /**
  * Bosnian Passport Number (Bosanski pasoš).
  *
- * Format: Nine alphanumeric characters. Modern biometric passports use a single letter prefix followed by eight digits; older forms appear as nine digits.
+ * The number has nine alphanumeric characters. Modern biometric passports use a
+ * single letter prefix followed by eight digits. Older forms appear as nine
+ * digits.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina_passport

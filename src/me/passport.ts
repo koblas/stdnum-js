@@ -1,7 +1,9 @@
 /**
  * Montenegrin Passport Number (Crnogorski pasoš).
  *
- * Format: Montenegrin passport serial reported as a numeric string (the project currently uses 9 digits). Some references suggest 8 digits, but no authoritative source confirms the exact length.
+ * The Montenegrin passport number is reported to have digits only. This
+ * validator accepts 9 digits. Some references suggest 8 digits. No official
+ * source confirms the exact length.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Montenegrin_passport

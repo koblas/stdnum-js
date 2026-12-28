@@ -1,7 +1,10 @@
 /**
  * Tanzanian Passport Number (Pasipoti ya Tanzania).
  *
- * Format: Two commonly documented forms: a letter + 7 digits (older 5-year passport, e.g. A1234567) and 2 letters + 6 digits (10-year passport, e.g. AB123456). Both are 8 characters total.
+ * There are two commonly documented forms. The older 5-year passport has a
+ * letter followed by 7 digits (e.g. A1234567). The 10-year passport has 2
+ * letters followed by 6 digits (e.g. AB123456). Both have 8 characters in
+ * total.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Tanzanian_passport

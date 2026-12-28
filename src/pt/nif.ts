@@ -2,9 +2,9 @@
  * NIF (Número de identificação fiscal, Portuguese VAT number).
  *
  * The NIF (Número de identificação fiscal, NIPC, Número de Identificação de
- * Pessoa Colectiva) is used for VAT purposes. It is a 9-digit number with a
- * simple checksum. The first digit depends on what the number refers to,
- * e.g.: 1-3 are regular people, 5 are companies.
+ * Pessoa Colectiva) is used for VAT purposes. It has 9 digits and includes a
+ * check digit. The first digit depends on what the number refers to, e.g.: 1-3
+ * are regular people, 5 are companies.
  *
  * Source
  * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Portugal-TIN.pdf

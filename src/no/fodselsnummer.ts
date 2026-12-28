@@ -1,8 +1,8 @@
 /**
  * Fødselsnummer (Norwegian birth number, the national identity number).
  *
- * The Fødselsnummer is an eleven-digit number that is built up of the date of
- * birth of the person, a serial number and two check digits.
+ * The Fødselsnummer has eleven digits. They are the person's date of birth, a
+ * serial number and two check digits.
  *
  * Source:
  *   https://no.wikipedia.org/wiki/F%C3%B8dselsnummer

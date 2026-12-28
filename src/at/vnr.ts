@@ -2,11 +2,11 @@
  *
  * VNR, SVNR, VSNR (Versicherungsnummer, Austrian social security number).
  *
- * The Austian Versicherungsnummer is a personal identification number used for
- * social security. The number is 10 digits long and consists of a 3 digit
- * serial, a check digit and 6 digits that usually specify the person's birth
- * date. When a day's numbers run out, days above 31 and months above 12 are
- * used, so the date is not checked.
+ * The Austrian Versicherungsnummer is a personal identification number used for
+ * social security. The number has 10 digits: a 3 digit serial, a check digit
+ * and 6 digits that usually give the person's birth date. When a day's numbers
+ * run out, days above 31 and months above 12 are used, so the date is not
+ * checked.
  *
  * Sources:
  *   https://de.wikipedia.org/wiki/Sozialversicherungsnummer#Österreich

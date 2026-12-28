@@ -1,7 +1,8 @@
 /**
  * South African Passport Number (South African Passport).
  *
- * Format: One letter followed by 8 digits. The leading letter indicates passport type: A = ordinary/normal, M = maxi, D = diplomatic, T = travel document.
+ * The number has one letter followed by 8 digits. The letter shows the passport
+ * type: A = ordinary/normal, M = maxi, D = diplomatic, T = travel document.
  *
  * Source
  *   https://en.wikipedia.org/wiki/South_African_passport

@@ -2,10 +2,10 @@
  * NUIT (Número Único de Identificação Tributária, Mozambican tax identifier).
  *
  * The Número Único de Identificação Tributária is the Mozambican tax
- * identification number assigned to individuals and legal entities for
- * fiscal purposes. It consists of 9 digits: 8 base digits and 1 check digit.
+ * identification number. It is assigned to individuals and legal entities for
+ * tax purposes. It has 9 digits: 8 base digits and 1 check digit.
  *
- * The check digit is calculated using a modulo 11 algorithm with weights
+ * The check digit is calculated with a modulo 11 algorithm, using the weights
  * 8, 9, 4, 5, 6, 7, 8, 9 (left to right). The result is mapped as:
  *   check = sum % 11
  *   digit = '01234567891'[check]  (so 10 -> 1)

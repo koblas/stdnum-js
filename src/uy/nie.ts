@@ -1,11 +1,13 @@
 /**
- * NIE (Uruguay Foreigners Identification Number Número de Identidad de Extranjero).
+ * NIE (Número de Identidad de Extranjero, Uruguay Foreigners Identification
+ * Number).
  *
- * This number is formed by 9 digits, with the following definition:
- *   - 9NNNNNNN: is formed by eight digits containing a unique number.
- *   - D: is formed by one digit containing the verification digit for the full number.
+ * The number has 9 digits, in two parts:
+ *   - 9NNNNNNN: eight digits that hold a unique number.
+ *   - D: one digit that is the check digit for the full number.
  *
- * NOTE: Unable to find a checksum algorithm, assuming it's the same as Cedula
+ * No official source for the check digit rule was found. The validator uses the
+ * same rule as for the Cedula.
  *
  * Source
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Uruguay-TIN.pdf

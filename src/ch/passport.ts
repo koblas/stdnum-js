@@ -1,7 +1,11 @@
 /**
  * Swiss Passport Number (Schweizer Pass).
  *
- * Format: Eight characters beginning with an uppercase letter. Old Pass 10 (2010): the letter 'X' followed by 7 digits (e.g. X1234567). New Pass 22 (since Oct 2022): a non-public mixed alphanumeric scheme, 8 characters, leading letter then a mix of digits and letters (e.g. S0A00A00). Letters O and I are not used.
+ * The number has eight characters and begins with an uppercase letter. The old
+ * Pass 10 (2010) has the letter 'X' followed by 7 digits (e.g. X1234567). The
+ * new Pass 22 (since Oct 2022) uses a scheme that is not public: 8 characters,
+ * a leading letter and then a mix of digits and letters (e.g. S0A00A00). The
+ * letters O and I are not used.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Swiss_passport

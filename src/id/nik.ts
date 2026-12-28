@@ -5,10 +5,10 @@
  * sometimes known as Nomor Kartu Tanda Penduduk or Nomor KTP) is issued to
  * Indonesian citizens.
  *
- * The number consists of 16 digits in the format PPRRSSDDMMYYXXXX where PPRRSS
- * (province, city/regency, district) indicates the place of residence when
- * the number was issued. It is followed by a DDMMYY date of birth (for women
- * 40 is added to the day). The last 4 digits make the number unique.
+ * The number has 16 digits in the format PPRRSSDDMMYYXXXX. PPRRSS (province,
+ * city/regency, district) gives the place of residence when the number was
+ * issued. It is followed by the date of birth as DDMMYY (for women 40 is added
+ * to the day). The last 4 digits make the number unique.
  *
  * Unlike python-stdnum, only the province code is checked, against the 38
  * Kemendagri province codes. python-stdnum checks the first 4 digits against

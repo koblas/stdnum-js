@@ -1,17 +1,17 @@
 /**
  * EPIC (Electoral Photo Identity Card, Indian Voter ID).
  *
- * The Electoral Photo Identity Card (EPIC) is an identity document issued by
- * the Election Commission of India (ECI) only to the India citizens who have
+ * The Electoral Photo Identity Card (EPIC) is an identity document. The
+ * Election Commission of India (ECI) issues it only to Indian citizens who have
  * reached the age of 18.
  *
- * Each EPIC contains an unique 10 digit alphanumeric identifier known as EPIC
+ * Each EPIC has a unique identifier of 10 letters and digits, known as the EPIC
  * number or Voter ID number.
  *
  * Every EPIC number begins with a Functional Unique Serial Number (FUSN), a 3
- * letter unique identifier for each Assembly Constituency. FUSN is followed by
- * a 6 digit serial number and 1 check digit of the serial number calculated
- * using Luhn algorithm.
+ * letter code that is unique to each Assembly Constituency. The FUSN is
+ * followed by a 6 digit serial number and 1 check digit. The check digit is
+ * calculated from the serial number with the Luhn algorithm.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Voter_ID_(India)

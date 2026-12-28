@@ -1,7 +1,8 @@
 /**
  * Tongan Passport Number (Tongan passport).
  *
- * Format: 6 digits. Tongan MRPs are lodged via the Tonga Consulate General. No authoritative source publishes the serial composition; 6 digits is an unverified guess.
+ * The number has 6 digits. No official source for this format was found. Tongan
+ * MRPs are lodged via the Tonga Consulate General.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Tongan_passport

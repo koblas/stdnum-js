@@ -2,11 +2,10 @@
  * RČ (Rodné číslo, the Czech birth number).
  *
  * The birth number (RČ, Rodné číslo) is the Czech national identifier. The
- * number can be 9 or 10 digits long. Numbers given out after January 1st
- * 1954 should have 10 digits. The number includes the birth date of the
- * person and their gender.
+ * number has 9 or 10 digits. Numbers given out after January 1st 1954 should
+ * have 10 digits. The number includes the person's birth date and gender.
  *
- * This number is identical to the Slovak counterpart.
+ * This number is the same as its Slovak counterpart.
  *
  * Differences from python-stdnum (see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):

@@ -1,7 +1,7 @@
 /**
  * PIB (Poreski Identifikacioni Broj, Montenegro tax number).
  *
- * This number consists of 8 digits.
+ * The number has 8 digits.
  *
  * Source
  *   http://www.pretraga.crps.me:8083/

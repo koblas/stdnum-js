@@ -1,9 +1,10 @@
 /**
  * Tunisian Passport Number (جواز سفر تونسي).
  *
- * Format: 1 letter followed by 6 digits (7 chars), e.g. Y777777 in the PRADO specimen,
- * the same shape as the Tunisian passports on the OFAC SDN list. 1 letter followed
- * by 7 digits (8 chars) is also accepted, as documented by older sources.
+ * The number has 1 letter followed by 6 digits (7 characters), e.g. Y777777 in
+ * the PRADO specimen. The Tunisian passports on the OFAC SDN list have the same
+ * shape. 1 letter followed by 7 digits (8 characters) is also accepted, as
+ * older sources describe.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Tunisian_passport

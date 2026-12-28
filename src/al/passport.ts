@@ -1,7 +1,9 @@
 /**
  * Albanian Passport Number (Pasaportë shqiptar).
  *
- * Format: Albanian biometric passport number: two uppercase letters followed by seven digits (e.g. the serial printed in the 'Passport No.' field). No official source for this format was found. It matches common use.
+ * The Albanian biometric passport number has two uppercase letters followed by
+ * seven digits (e.g. the serial printed in the 'Passport No.' field). No
+ * official source for this format was found. It matches common use.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Albanian_passport

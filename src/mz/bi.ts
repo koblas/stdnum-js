@@ -2,10 +2,10 @@
  * BI (Bilhete de Identidade, Mozambican national identity document).
  *
  * The Bilhete de Identidade is the official national identity document issued
- * to Mozambican citizens aged 12 and above. The traditional paper-based BI
- * consists of 13 digits, first 12 numeric and last a letter. The newer biometric BI uses an alphanumeric
- * format, but public validation rules (including checksums) are not officially
- * documented.
+ * to Mozambican citizens aged 12 and above. The traditional paper-based BI has
+ * 13 characters: 12 digits and then a letter. The newer biometric BI uses an
+ * alphanumeric format, but its public validation rules (including check digits)
+ * are not officially documented.
  *
  * This validator supports only the 13-character alphanumeric format.
  *

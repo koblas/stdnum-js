@@ -1,7 +1,8 @@
 /**
  * Monégasque Passport Number (Passeport monégasque).
  *
- * Format: Project uses two letters followed by six digits; no authoritative source found documenting the exact letter/digit composition of the human-entered Monegasque passport number.
+ * This validator accepts two letters followed by six digits. No official
+ * source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Mon%C3%A9gasque_passport

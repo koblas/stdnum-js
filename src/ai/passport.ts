@@ -1,7 +1,10 @@
 /**
  * Anguillan Passport Number (Anguilla Passport).
  *
- * Format: Modern Anguilla passports are British Overseas Territory passports issued since 2015 by HM Passport Office (UK), using the UK format of 9 digits. An older British-territory format of two letters followed by six digits is retained via alternation.
+ * Modern Anguilla passports are British Overseas Territory passports. HM
+ * Passport Office (UK) has issued them since 2015, and they use the UK format
+ * of 9 digits. An older British-territory format of two letters followed by
+ * six digits is also accepted.
  *
  * Source
  *   https://en.wikipedia.org/wiki/British_passport_(Anguilla)

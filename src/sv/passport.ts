@@ -1,7 +1,8 @@
 /**
  * Salvadoran Passport Number (Pasaporte salvadoreño).
  *
- * Format: Salvadoran passport number: one letter followed by six to eight digits (e.g. A123456, C12345678).
+ * The number has one letter followed by six to eight digits (e.g. A123456,
+ * C12345678).
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

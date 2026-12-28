@@ -1,7 +1,8 @@
 /**
  * Indonesian Passport Number (Paspor Indonesia).
  *
- * Format: One or two uppercase letters followed by six or seven digits (7 to 9 alphanumeric characters total), no spaces or delimiters.
+ * The number has one or two uppercase letters followed by six or seven digits
+ * (7 to 9 letters and digits in total), with no spaces or delimiters.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-indonesia-passport-number

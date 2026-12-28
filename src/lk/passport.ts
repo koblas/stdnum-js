@@ -1,7 +1,12 @@
 /**
  * Sri Lankan Passport Number (ශ්රී ලංකා ගුවන් බලපත්රය).
  *
- * Format: A letter prefix followed by digits, 8 characters in total. Ordinary passports use a single-letter prefix (currently 'N', historically 'M'; the immigration site also references a 'P' series) followed by 7 digits, e.g. N1234567. Official passports use the 'OL' two-letter prefix followed by 6 digits; diplomatic passports use 'D'. The alternation covers both 1-letter+7-digit and 2-letter+6-digit forms.
+ * The number has a letter prefix followed by digits, 8 characters in total.
+ * Ordinary passports use a single-letter prefix followed by 7 digits, e.g.
+ * N1234567. The prefix is currently 'N' and was 'M' in the past. The
+ * immigration site also mentions a 'P' series. Official passports use the
+ * two-letter prefix 'OL' followed by 6 digits. Diplomatic passports use 'D'.
+ * Both forms are accepted: 1 letter and 7 digits, or 2 letters and 6 digits.
  *
  * Source
  *   https://www.immigration.gov.lk/pages_e.php?id=7

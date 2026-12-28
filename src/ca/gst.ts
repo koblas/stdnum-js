@@ -1,7 +1,7 @@
 /**
  * GST (Canadian Sales Tax Number)
  *
- * It is the BN in a extensive form.
+ * It is the long form of the BN.
  *   9 digits - Business number to identify the business. It is the Business Number.
  *   2 alpha - A reference number to identify each account a business may have within a program type.
  *   4 digits - A reference number to identify each account a business may have within a program type.

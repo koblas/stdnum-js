@@ -1,7 +1,7 @@
 /**
- * Vergi identifikasiya nömrəsi (VÖEN) - Azerbaijani Tax Identification Number
+ * VÖEN (Vergi identifikasiya nömrəsi, Azerbaijani Tax Identification Number).
  *
- * The number consists of 10 digits. The first two digits are the code of the
+ * The number has 10 digits. The first two digits are the code of the
  * territorial administrative unit, followed by a six digit serial number, a
  * check digit, and a final digit for the legal status (1 for legal persons,
  * 2 for natural persons). A 9 digit number is taken to have lost its leading

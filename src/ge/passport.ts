@@ -1,7 +1,8 @@
 /**
  * Georgian Passport Number (საქართველოს პასპორტი).
  *
- * Format: Georgian passport number: two digits, two letters and five digits (e.g. 12AB34567), or the older numeric serial of 8 digits with an optional ninth character.
+ * The number has two digits, two letters and five digits (e.g. 12AB34567). The
+ * older form is a numeric serial of 8 digits with an optional ninth character.
  *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

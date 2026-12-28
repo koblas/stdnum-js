@@ -1,16 +1,16 @@
 /**
  * RUC (Registro Único de Contribuyentes, Ecuadorian company tax number).
  *
- * The RUC is a tax identification number for legal entities. It has 13 digits
- * where the third digit is a number denoting the type of entity.
+ * The RUC is a tax identification number for legal entities. It has 13 digits,
+ * and the third digit gives the type of entity.
  *
  * The SRI states that RUCs issued to private companies, public entities and
  * foreign natural persons without a cedula have no specific validation
- * algorithm. The historical mod-11 check digit stopped applying to company
- * RUCs once their sequence number grew past 6 digits, and it rejects real,
- * registered numbers, so company RUCs (third digit 6 = public, 9 =
- * private/juridical) only get structural checks. Cedula-based RUCs (third
- * digit 0-5) still carry the cedula's check digit.
+ * algorithm. The historical mod-11 check digit stopped applying to company RUCs
+ * once their sequence number grew past 6 digits. It also rejects real,
+ * registered numbers. So company RUCs (third digit 6 = public, 9 =
+ * private/juridical) only get structural checks. Cedula-based RUCs (third digit
+ * 0-5) still carry the cedula's check digit.
  *
  * Sources
  *   https://www.sri.gob.ec/web/intersri/facturacion-electronica

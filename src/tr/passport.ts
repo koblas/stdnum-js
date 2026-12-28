@@ -1,7 +1,9 @@
 /**
  * Turkish Passport Number (Türk pasaportu).
  *
- * Format: One uppercase letter followed by eight digits (e.g. U12345678). This is the standard Turkish machine-readable/biometric passport serial.
+ * The number has one uppercase letter followed by eight digits (e.g.
+ * U12345678). This is the standard serial number of a Turkish
+ * machine-readable/biometric passport.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Turkish_passport

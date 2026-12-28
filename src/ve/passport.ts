@@ -1,7 +1,8 @@
 /**
  * Venezuelan Passport Number (Pasaporte venezolano).
  *
- * Format: All-numeric serial, 8 or 9 digits (commonly 9 digits, e.g. 123456789).
+ * The number has 8 or 9 digits and no letters. It commonly has 9 digits (e.g.
+ * 123456789).
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

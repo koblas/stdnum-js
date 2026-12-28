@@ -1,7 +1,7 @@
 /**
  * Maltese Passport Number (Passaport Malti).
  *
- * Format: Seven digits, no letters, no checksum.
+ * The number has seven digits, with no letters and no check digit.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-malta-passport-number

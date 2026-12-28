@@ -1,7 +1,10 @@
 /**
  * Papua New Guinean Passport Number (Papua New Guinean passport).
  *
- * Format: No authoritative public documentation of the Papua New Guinea passport serial-number format was found. The official issuer (ICA.gov.pg) and Wikipedia refer only to a 'serial number' without specifying composition. Papua New Guinean MRPs (ICAO Doc 9303 compliant) commonly use an 8-character numeric serial. The format used here is unverified.
+ * No official source for this format was found. The official issuer
+ * (ICA.gov.pg) and Wikipedia mention only a 'serial number' and do not say what
+ * it is made of. Papua New Guinean MRPs (ICAO Doc 9303 compliant) commonly use
+ * an 8-character numeric serial, so the number is checked as 8 digits.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Papua_New_Guinean_passport

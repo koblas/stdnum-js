@@ -1,10 +1,9 @@
 /**
  *
- * DNI (Documento Nacional de Identidad, Argentinian national identity nr.).
+ * DNI (Documento Nacional de Identidad, Argentinian national identity number).
  *
- * The DNI number is the number that appears on the Argentinian national
- * identity document and is used to identify citizen and foreigners residing in
- * the country.
+ * The DNI number appears on the Argentinian national identity document. It
+ * identifies citizens and foreigners who live in the country.
  *
  * Sources:
  *   https://en.wikipedia.org/wiki/Documento_Nacional_de_Identidad_(Argentina)

@@ -1,10 +1,9 @@
 /**
  * BSN (Burgerservicenummer, the Dutch citizen identification number).
  *
- * The BSN is a unique personal identifier and has been introduced as the
- * successor to the sofinummer. It is issued to each Dutch national. The number
- * consists of up to nine digits (the leading zeros are commonly omitted) and
- * contains a simple checksum.
+ * The BSN identifies one person. It replaced the sofinummer and is issued to
+ * each Dutch national. The number has up to nine digits, because leading zeros
+ * are often left out, and it includes a check digit.
  *
  * Source:
  *   https://en.wikipedia.org/wiki/National_identification_number#Netherlands

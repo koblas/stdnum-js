@@ -1,7 +1,9 @@
 /**
  * Estonian Passport Number (Eesti pass).
  *
- * Format: Estonian passport number: two-letter prefix followed by seven digits (e.g. KG1234567) for documents issued since 16 March 2026 (PPA notice 15.1-1/2-1 of 20.02.2026); older passports use one letter followed by seven digits (e.g. K1234567).
+ * Documents issued since 16 March 2026 have a two-letter prefix followed by
+ * seven digits (e.g. KG1234567), as set by PPA notice 15.1-1/2-1 of 20.02.2026.
+ * Older passports have one letter followed by seven digits (e.g. K1234567).
  *
  * Source
  *   https://www.politsei.ee/en

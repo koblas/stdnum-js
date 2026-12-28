@@ -1,10 +1,10 @@
 /**
  * TIN (Thailand Taxpayer Identification Number).
  *
- * The Taxpayer Identification Number is used for tax purposes in the Thailand.
- * This number consists of 13 digits which the last is a check digit.
- * Personal income taxpayers use Personal Identification Number (IDNR) while
- * companies use Memorandum of Association (MOA).
+ * The Taxpayer Identification Number is used for tax purposes in Thailand. The
+ * number has 13 digits, and the last is a check digit. Personal income
+ * taxpayers use the Personal Identification Number (IDNR), while companies use
+ * the Memorandum of Association (MOA).
  *
  * Source
  *

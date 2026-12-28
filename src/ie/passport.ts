@@ -1,7 +1,8 @@
 /**
  * Irish Passport Number (Passeport Éireannach).
  *
- * Format: Two characters that may each be a letter or digit, followed by seven digits, no spaces or delimiters (9 characters total).
+ * The number has two characters that may each be a letter or digit, followed by
+ * seven digits, with no spaces or delimiters (9 characters in total).
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-ireland-passport-number

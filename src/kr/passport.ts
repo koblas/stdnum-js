@@ -1,7 +1,11 @@
 /**
  * South Korean Passport Number (대한민국 여권).
  *
- * Format: Nine alphanumeric characters. Either a letter (M, S, R, O, or D) followed by eight digits; OR a letter (M, S, R, O, or D) followed by three digits, one letter, and four digits (the newer 2021 'Next-Generation' format with an embedded letter).
+ * The number has nine alphanumeric characters, in one of two forms. The
+ * first form is a letter (M, S, R, O, or D) followed by eight digits. The
+ * second form is a letter (M, S, R, O, or D) followed by three digits, one
+ * letter, and four digits. The second form is the newer 2021
+ * 'Next-Generation' format with an embedded letter.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-south-korea-passport-number

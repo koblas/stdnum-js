@@ -2,9 +2,8 @@
  * AMKA (Αριθμός Μητρώου Κοινωνικής Ασφάλισης, Greek social security number).
  *
  * The Αριθμός Μητρώου Κοινωνικής Ασφάλισης (AMKA or Arithmos Mitroou Koinonikis
- * Asfalisis) is the personal identifier that is used for social security
- * purposes in Greece. The number consists of 11 digits and includes the
- * person's date of birth and gender.
+ * Asfalisis) is the personal identifier used for social security in Greece. The
+ * number has 11 digits and includes the person's date of birth and gender.
  *
  * Source
  *    https://www.amka.gr/tieinai_en.html

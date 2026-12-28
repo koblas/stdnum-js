@@ -1,7 +1,8 @@
 /**
  * Costa Rican Passport Number (Pasaporte costarricense).
  *
- * Format: Two uppercase letters followed by six digits. No official source for this format was found. Wikipedia and PRADO don't describe it.
+ * The number has two uppercase letters followed by six digits. No official
+ * source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Costa_Rican_passport

@@ -1,7 +1,7 @@
 /**
  * RTN (ABA routing transit number).
  *
- * The number identifies a bank or another organisation in US payments. It has
+ * The number identifies a bank or another organization in US payments. It has
  * nine digits, the last of which is a check digit. The first two digits must be
  * in a series that the American Bankers Association has given out:
  *

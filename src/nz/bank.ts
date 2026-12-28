@@ -1,11 +1,10 @@
 /**
- * New Zealand Bank account number
+ * New Zealand bank account number.
  *
- * In the real bank account format for country - New Zealand is in this format.
- * As per the standards bank account number should be as the format
- * BB-RRRR-AAAAAAA-SSS (B- Bank, R-Branch, A-Account,S-Suffix).
- * BBRRRR is captured as the National bank Code and it is expected to enter a
- * 10 digit account number, like so: AAAAAAASSS.
+ * The standard format for a New Zealand bank account number is
+ * BB-RRRR-AAAAAAA-SSS (B is the bank, R the branch, A the account and S the
+ * suffix). BBRRRR is the national bank code. The rest is a 10 digit account
+ * number, written as AAAAAAASSS.
  *
  * Source
  *   http://www.paymentsnz.co.nz/clearing-systems/bulk-electronic-clearing-system

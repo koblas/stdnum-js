@@ -1,7 +1,10 @@
 /**
  * Indian Passport Number (भारतीय पासपोर्ट).
  *
- * Format: One uppercase letter followed by seven digits (e.g. K1234567). This is the standard machine-readable passport serial. Multiple sources note the first and last digits are conventionally non-zero, but this is not strictly enforced as a documented validation rule, so the regex permits any digits.
+ * The number has one uppercase letter followed by seven digits (e.g. K1234567).
+ * This is the standard machine-readable passport serial. Several sources say
+ * that the first and last digits are by convention not zero. No documented
+ * validation rule requires this, so any digits are accepted.
  *
  * Source
  *   https://thepassportagents.com/indian-passport-number-format/

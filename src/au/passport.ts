@@ -1,7 +1,10 @@
 /**
  * Australian Passport Number (Australian Passport).
  *
- * Format: Either one letter followed by seven digits, or two letters followed by seven digits. Microsoft Purview documents the specific allowed prefixes as single letters N,E,D,F,A,C,U,X and two-letter prefixes PA,PB,PC,PD,PE,PF,PU,PW,PX,PZ.
+ * The number has either one letter followed by seven digits, or two letters
+ * followed by seven digits. Microsoft Purview lists the allowed prefixes as the
+ * single letters N,E,D,F,A,C,U,X and the two-letter prefixes
+ * PA,PB,PC,PD,PE,PF,PU,PW,PX,PZ.
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-australia-passport-number

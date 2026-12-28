@@ -1,31 +1,30 @@
 /**
  * MST (Mã số thuế, Vietnam tax number).
  *
- * This number consists of 10 digits. Branches have a 13 digit number,
- * where the first ten digits are the same as the parent company's.
+ * The number has 10 digits. A branch has a 13 digit number, where the first ten
+ * digits are the same as the parent company's.
  *
- * The first two digits is the province code where the business was
- * established. If an enterprise relocates its head office from one
- * province to another, the MST will remain unchanged. Codes start at 01, so 00
- * is rejected. This differs from python-stdnum, see
+ * The first two digits are the code of the province where the business was
+ * established. If an enterprise moves its head office from one province to
+ * another, the MST stays the same. Codes start at 01, so 00 is rejected. This
+ * differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
- * The following seven digits are a sequential number from 0000001 to
- * 9999999.
+ * The following seven digits are a sequential number from 0000001 to 9999999.
  *
- * The tenth digit is the check digit for the first nine digits, which is
- * used to verify the number was correctly typed.
+ * The tenth digit is the check digit for the first nine digits. It is used to
+ * verify that the number was typed correctly.
  *
- * The last optional three digits are a sequence from 001 to 999
- * indicating branches of the enterprise. These digits are usually
- * separated from the first ten digits using a dash (-)
+ * The last three digits are optional. They are a sequence from 001 to 999 that
+ * shows the branch of the enterprise. They are usually separated from the first
+ * ten digits by a dash (-).
  *
  * Since 1 July 2025 the tax number of individuals, households and household
  * businesses is the 12 digit personal identification number (số định danh cá
  * nhân) of the individual or the head of the household or business. People who
  * have none, such as foreigners, still get a 10 digit number.
  *
- * Its digits are the province or country where the birth was registered (3),
+ * The 12 digits are the province or country where the birth was registered (3),
  * the century and sex (1: 0 and 1 for 1900-1999, 2 and 3 for 2000-2099, and so
  * on), the year of birth (2) and a random number (6). There is no check digit.
  * The layout comes from Decree 137/2015, repealed in 2024. No newer rule

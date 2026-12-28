@@ -1,23 +1,23 @@
 /**
  * MF (Matricule Fiscal, Tunisia tax number).
  *
- * The MF consists of 4 parts: the "identifiant fiscal", the "code TVA", the "code
+ * The MF has 4 parts: the "identifiant fiscal", the "code TVA", the "code
  * catégorie" and the "numéro d'etablissement secondaire".
  *
- * The "identifiant fiscal" consists of 2 parts: the "identifiant unique" and the
- * "clef de contrôle". The "identifiant unique" is composed of 7 digits. The "clef
- * de contrôle" is a letter, excluding "I", "O" and "U" because of their
- * similarity to "1", "0" and "4".
+ * The "identifiant fiscal" has 2 parts: the "identifiant unique" and the "clef
+ * de contrôle". The "identifiant unique" has 7 digits. The "clef de contrôle"
+ * is a letter. It is never "I", "O" or "U", because they look like "1", "0" and
+ * "4".
  *
- * The "code TVA" is a letter that tells which VAT regime is being used. The valid
+ * The "code TVA" is a letter that tells which VAT regime is used. The valid
  * values are "A", "P", "B", "D" and "N".
  *
- * The "code catégorie" is a letter that tells the category the contributor
+ * The "code catégorie" is a letter that tells which category the contributor
  * belongs to. The valid values are "M", "P", "C", "N" and "E".
  *
- * The "numéro d'etablissement secondaire" consists of 3 digits. It is usually
- * "000", but it can be "001", "002"... depending on the branches. If it is not
- * "000" then "code catégorie" must be "E".
+ * The "numéro d'etablissement secondaire" has 3 digits. It is usually "000",
+ * but it can be "001", "002" and so on, depending on the branches. If it is not
+ * "000" then the "code catégorie" must be "E".
  *
  * Source
  *   https://futurexpert.tn/2019/10/22/structure-et-utilite-du-matricule-fiscal/

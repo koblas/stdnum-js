@@ -1,14 +1,13 @@
 /**
  * NPWP (Nomor Pokok Wajib Pajak, Indonesian VAT Number).
  *
- * The Nomor Pokok Wajib Pajak (NPWP) is assigned to organisations and
- * individuals (families) by the Indonesian Tax Office after registration by the
- * tax payers.
+ * The Indonesian Tax Office assigns the Nomor Pokok Wajib Pajak (NPWP) to
+ * organizations and individuals (families) after the taxpayers register.
  *
- * The number consists of 15 digits of which the first 2 denote the type of
- * entity, 6 digits to identify the tax payer, a check digit over the first 8
- * digits followed by 3 digits to identify the local tax office and 3 digits for
- * branch code.
+ * The number has 15 digits. The first 2 give the type of entity and the next 6
+ * identify the taxpayer. Then comes a check digit over the first 8 digits,
+ * followed by 3 digits for the local tax office and 3 digits for the branch
+ * code.
  *
  * Since 2024 the NPWP has 16 digits: for Indonesian citizens it is their NIK
  * (Nomor Induk Kependudukan), for others it is the old 15 digit number with a

@@ -1,13 +1,13 @@
 /**
  * Codice Fiscale (Italian tax code for individuals).
  *
- * The Codice Fiscale is an alphanumeric code of 16 characters used to identify
- * individuals residing in Italy or 11 digits for non-individuals in which case
- * it matches the Imposta sul valore aggiunto.
+ * The Codice Fiscale identifies individuals residing in Italy with a code of 16
+ * letters and digits. For non-individuals it has 11 digits and matches the
+ * Imposta sul valore aggiunto.
  *
- * The 16 digit number consists of three characters derived from the person's
- * last name, three from the person's first name, five that hold information on
- * the person's gender and birth date, four that represent the person's place of
+ * The 16 character code has three characters derived from the person's last
+ * name and three from the person's first name. Then come five that hold the
+ * person's gender and birth date, four that represent the person's place of
  * birth and one check digit.
  *
  * Source

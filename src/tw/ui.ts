@@ -5,19 +5,17 @@
  * Entry Permit Taiwan Republic of China,” or the “R.O.C. (Taiwan) UI No. Basic
  * Information Form.”
  *
- * The UI Number issued by January 1, 2021 was a ten-digit code with
- * two alphabetic letters followed by an eight-digit numeric string.
- * The first alphabetic letter is the area code of the
- * municipality/county/city by which the UI Number was issued. The
- * second alphabetic letter represents gender: “A” or “C” for males,
- * and “B” or “D” for females. The last number is a check digit. This
- * kind of UI Number will be invalidated from January 1, 2031. The UI
- * Number issued from January 2, 2021 is a ten-digit code with the
- * first an alphabetic letter followed by a nine-digit numeric string.
- * The alphabetic letter is the area code of the municipality/county/city
- * by which the UI Number was issued. The leading number represents
- * gender: “8” for males and “9” for females. The last number is a
- * check digit.
+ * A UI Number issued by January 1, 2021 has ten characters: two letters
+ * followed by eight digits. The first letter is the area code of the
+ * municipality, county or city that issued the UI Number. The second letter
+ * shows gender: “A” or “C” for males, and “B” or “D” for females. The last
+ * digit is a check digit. This kind of UI Number will be invalidated from
+ * January 1, 2031.
+ *
+ * A UI Number issued from January 2, 2021 has ten characters: one letter
+ * followed by nine digits. The letter is the area code of the municipality,
+ * county or city that issued the UI Number. The first digit shows gender: “8”
+ * for males and “9” for females. The last digit is a check digit.
  *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968

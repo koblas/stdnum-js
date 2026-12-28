@@ -1,7 +1,8 @@
 /**
  * Tajik Passport Number (Паспортии Тоҷикистон).
  *
- * Format: 9 digits (no letters). Tajikistan biometric MRPs (issued since Feb 2010). No authoritative source publishes the exact serial composition; 9 digits is a plausible but unverified pattern.
+ * The number has 9 digits and no letters. This is for Tajikistan biometric
+ * MRPs, issued since Feb 2010. No official source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Tajik_passport
