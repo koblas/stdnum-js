@@ -1,7 +1,7 @@
 /**
  * Costa Rican Passport Number (Pasaporte costarricense).
  *
- * Format: Two uppercase letters followed by six digits (per project's existing implementation and test cases). No authoritative government/ICAO/Purview source documents the Costa Rican passport number serial format; Microsoft Purview has no Costa Rica passport SIT, and Wikipedia/PRADO do not describe the serial structure.
+ * Format: Two uppercase letters followed by six digits. No official source for this format was found. Wikipedia and PRADO don't describe it.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Costa_Rican_passport

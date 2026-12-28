@@ -1,0 +1,25 @@
+# Errors
+
+`validate()` returns one of these in `error`. Each has a `name`, equal to the heading below, and a `message` in English.
+
+The country pages show a number that causes each error.
+
+## `ValidationError` {#validationerror}
+
+The parent class of the others.
+
+## `InvalidLength` {#invalidlength}
+
+The number has too few or too many characters.
+
+## `InvalidFormat` {#invalidformat}
+
+A character is in a place where it isn't allowed, such as a letter in a number that has only digits.
+
+## `InvalidChecksum` {#invalidchecksum}
+
+The check digit doesn't match the rest of the number.
+
+## `InvalidComponent` {#invalidcomponent}
+
+A part of the number has a meaning, and its value doesn't exist: a birth date of 31 February, or an unknown region code.

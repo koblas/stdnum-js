@@ -1,0 +1,91 @@
+---
+title: stdnum
+hide:
+  - navigation
+  - toc
+---
+
+<div class="landing" markdown>
+
+<div class="landing-hero" markdown>
+
+<p class="landing-kicker">For JavaScript and TypeScript</p>
+
+# Check a tax number before you send it anywhere. {: .landing-title }
+
+<p class="landing-lead">stdnum validates national IDs, tax numbers, VAT numbers and passports from more than 140 countries. It checks the length, the format and the check digit, and says which one is wrong.</p>
+
+[Your first validation](tutorials/first-validation.md){ .md-button .md-button--primary }
+[Find a country](reference/countries/index.md){ .md-button }
+
+</div>
+
+```bash
+npm install stdnum
+```
+
+```ts
+import { stdnum } from 'stdnum';
+
+const { cpf } = stdnum.BR;
+
+cpf.validate('390.533.447-05').isValid; // => true
+cpf.validate('390.533.447-06').error?.name; // => 'InvalidChecksum'
+cpf.format('39053344705'); // => '390.533.447-05'
+```
+
+## What it does {: .landing-h2 }
+
+<div class="grid cards" markdown>
+
+-   **Checks the digits, not only the pattern**
+
+    ---
+
+    When a country publishes how its check digit is calculated, the validator calculates it. The country pages show the sum.
+
+    [Check digits](concepts/check-digits.md)
+
+-   **Says what is wrong**
+
+    ---
+
+    Too short, a letter where a digit belongs, a wrong check digit, an impossible date: each has its own error.
+
+    [How to explain a rejected number](guides/explain-errors.md)
+
+-   **Names its sources**
+
+    ---
+
+    Each country page links the law, tax authority or other document behind the rule, and says when none is recorded.
+
+    [Where the rules come from](concepts/where-rules-come-from.md)
+
+-   **Runs anywhere, offline**
+
+    ---
+
+    No dependencies and no network calls. One validator adds about 6 KB to a bundle.
+
+    [How to keep the bundle small](guides/bundle-size.md)
+
+</div>
+
+## What it doesn't do {: .landing-h2 }
+
+It can't tell whether a number was issued, or to whom. Only the authority that issues it knows. [What a valid number means](concepts/what-valid-means.md) explains the difference.
+
+## Find what you need {: .landing-h2 }
+
+| You want to | Go to |
+| --- | --- |
+| Check a number when the country is only known at run time | [How to validate by country code](guides/validate-by-country.md) |
+| Check a VAT number | [How to validate a VAT number](guides/validate-vat.md) |
+| Look up a country's numbers and formats | [Countries](reference/countries/index.md) |
+| Search every number in one table | [All numbers](reference/numbers.md) |
+| Look up a function | [API](reference/api.md) |
+| Move from the Python library | [How to move from python-stdnum](guides/from-python-stdnum.md) |
+| Add a country or fix a rule | [How to add a validator](guides/add-a-validator.md) |
+
+</div>

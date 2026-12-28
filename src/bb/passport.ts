@@ -1,7 +1,7 @@
 /**
  * Barbadian Passport Number (Barbadian passport).
  *
- * Format: One uppercase letter followed by six digits. NOTE: not confirmed by any authoritative source; this is the project's existing undocumented guess.
+ * Format: One uppercase letter followed by six digits. No official source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Barbados_passport

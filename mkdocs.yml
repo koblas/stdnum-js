@@ -1,0 +1,102 @@
+# The documentation site, built by Zensical (https://zensical.org), which reads
+# this MkDocs-format file, and published to GitHub Pages by
+# .github/workflows/docs.yml. Build locally with `npm run docs`.
+#
+# The site follows the Divio documentation system: Start here (tutorial),
+# Concepts, Guides (how-to) and Reference. The country pages and tables under
+# Reference are written by tools/docs/generate.mjs, which also adds the country
+# pages to nav: the site is built from its output, mkdocs.gen.yml, not from
+# this file. .claude/skills/docs/SKILL.md says where a change belongs.
+site_name: stdnum
+site_description: Validate national IDs, tax numbers, VAT numbers and passports in JavaScript and TypeScript.
+site_url: https://koblas.github.io/stdnum-js/
+repo_url: https://github.com/koblas/stdnum-js
+repo_name: koblas/stdnum-js
+docs_dir: docs
+site_dir: out/site
+extra_css:
+  - stylesheets/landing.css # the landing page only (docs/index.md)
+  - stylesheets/tables.css # the generated tables
+extra_javascript:
+  - javascripts/table-filter.js
+
+theme:
+  name: material
+  variant: modern
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.tabs.link
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+
+markdown_extensions:
+  - admonition
+  - def_list
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 2
+  - pymdownx.emoji:
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences
+
+plugins:
+  - search
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+nav:
+  - Start here:
+      - index.md
+      - Your first validation: tutorials/first-validation.md
+  - Concepts:
+      - concepts/index.md
+      - What a valid number means: concepts/what-valid-means.md
+      - Check digits: concepts/check-digits.md
+      - Where the rules come from: concepts/where-rules-come-from.md
+      - Glossary: concepts/glossary.md
+  - Guides:
+      - guides/index.md
+      - How to validate by country code: guides/validate-by-country.md
+      - How to validate a VAT number: guides/validate-vat.md
+      - How to validate a passport number: guides/validate-passports.md
+      - How to show input hints: guides/input-hints.md
+      - How to explain a rejected number: guides/explain-errors.md
+      - How to store and compare numbers: guides/store-numbers.md
+      - How to keep the bundle small: guides/bundle-size.md
+      - How to move from python-stdnum: guides/from-python-stdnum.md
+      - Contribute:
+          - How to add a validator: guides/add-a-validator.md
+          - How to write documentation: guides/write-documentation.md
+  - Reference:
+      - reference/index.md
+      - API: reference/api.md
+      - Errors: reference/errors.md
+      - All numbers: reference/numbers.md
+      - VAT numbers: reference/vat-numbers.md
+      - Passports: reference/passports.md
+      - Differences from python-stdnum: reference/differences.md
+      - Countries:
+          - reference/countries/index.md

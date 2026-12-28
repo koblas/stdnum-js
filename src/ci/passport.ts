@@ -1,7 +1,7 @@
 /**
  * Ivorian Passport Number (Passeport ivoirien).
  *
- * Format: Two uppercase letters followed by six digits (e.g. AB123456). This is the project's existing guess; no authoritative source confirming the passport serial format was found.
+ * Format: Two uppercase letters followed by six digits (e.g. AB123456). No official source for this format was found.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Ivorian_passport

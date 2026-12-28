@@ -1,0 +1,35 @@
+# stdnum
+
+> stdnum validates national IDs, tax numbers, VAT numbers and passport numbers for more than 140 countries, in JavaScript and TypeScript. It checks length, format and check digits offline. It can't tell whether a number was issued.
+
+## Before you write code
+
+1. Import from `stdnum`. Validators are grouped by uppercase ISO 3166-1 country code: `import { BR } from 'stdnum'`, then `BR.cpf`.
+2. `validate(value)` returns an object. It does not return a boolean, and it does not throw for a bad number. Test `result.isValid`.
+3. A valid result has `compact`, `isIndividual` and `isCompany`. There is no `isEntity`.
+4. An invalid result has `error`, whose `name` is `InvalidLength`, `InvalidFormat`, `InvalidChecksum` or `InvalidComponent`.
+5. When the country is only known at run time, call `validatePerson`, `validateEntity`, `validateVat` or `validatePassport` with `(country, value)`. Read `checked` first: it is `false` when the country isn't covered, and `isValid` is then missing.
+6. `validateVat` takes the country code, not the VAT prefix: `GR` for Greece, not `EL`. The United Kingdom is not covered: use `GB.vat`.
+7. Validate before you call `format()`. Some validators throw on a wrong length.
+8. In browser code import one country or one path, `stdnum/br/cpf`. The `stdnum` object adds the whole library to the bundle.
+9. Don't invent validator names. Look them up in the table of all numbers.
+
+## Example
+
+```ts
+import { BR } from 'stdnum';
+
+const result = BR.cpf.validate('390.533.447-05');
+if (result.isValid) {
+  result.compact; // => '39053344705'
+}
+BR.cpf.validate('390.533.447-06').error?.name; // => 'InvalidChecksum'
+```
+
+## Links
+
+- [All numbers](https://koblas.github.io/stdnum-js/reference/numbers/): every validator name, with an example and a pattern
+- [Countries](https://koblas.github.io/stdnum-js/reference/countries/): one page per country
+- [API](https://koblas.github.io/stdnum-js/reference/api/)
+- [Errors](https://koblas.github.io/stdnum-js/reference/errors/)
+- [Guides](https://koblas.github.io/stdnum-js/guides/)

@@ -5,6 +5,9 @@
 JavaScript (TypeScript) package to validate most all national numbers, with a focus on
 VAT, Person and Tax identifiers.
 
+**Documentation: <https://koblas.github.io/stdnum-js/>**, with a page for each
+country, guides and the API reference.
+
 ## Quick start
 
     import { stdnum } from 'stdnum';
@@ -22,7 +25,7 @@ VAT, Person and Tax identifiers.
         isValid, // true
         compact, // '39053344705'
         isIndividual, // true
-        isEntity, // false
+        isCompany, // false
     } = stdnum.BR.cpf.validate("390.533.447-05");
 
 All country validators are in the "namespace" of the ISO country code.
@@ -47,7 +50,7 @@ The patterns describe shape only: a number that fits a pattern can still fail
 ## Bundle size: tree-shakeable imports
 
 The `stdnum` object eagerly references every country, so importing it bundles
-all of them (~200KB minified). If you only need a few validators, use either of
+all of them (~400KB minified). If you only need a few validators, use either of
 these forms instead:
 
     // Named country exports — tree-shakeable, bundlers drop unused countries
@@ -112,7 +115,7 @@ How you can help! This library currently support about half the countries in the
 | Australia              | AU   | ACN             | Company            | Australian Company Number                                                                                                              |
 | Australia              | AU   | TFN             | Tax/Person/Company | Australian Tax File Number                                                                                                             |
 | Bosnia and Herzegovina | BA   | JMBG            | Person             | Unique Master Citizen Number                                                                                                           |
-| Belize                 | BZ   | TIN             | Person/Company     | Brazilian Tax ID ()                                                                                                                    |
+| Belize                 | BZ   | TIN             | Person/Company     | Belize Tax Identification Number                                                                                                       |
 | Belgium                | BE   | BIS             | Person             | Belgian Number for Foreigners                                                                                                          |
 | Belgium                | BE   | EID             | Person             | Electronic identity card number (the card, not the person)                                                                             |
 | Belgium                | BE   | IBAN            | Bank               | Belgian international bank account number                                                                                              |
@@ -531,7 +534,8 @@ Some countries have transitioned to new passport formats while old formats remai
 
 ### Examples
 
-TODO -- Usage examples
+The [guides](https://koblas.github.io/stdnum-js/guides/) show how to validate by
+country code, explain errors, build input hints and keep a bundle small.
 
 ### Credits
 

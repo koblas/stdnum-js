@@ -1,3 +1,10 @@
 node_modules
 lib
 coverage
+out
+mkdocs.gen.yml
+docs/reference/countries
+docs/reference/numbers.md
+docs/reference/vat-numbers.md
+docs/reference/passports.md
+docs/reference/differences.md

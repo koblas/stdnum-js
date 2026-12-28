@@ -1,0 +1,53 @@
+# How to write documentation
+
+The site is built by [Zensical](https://zensical.org) from `mkdocs.yml` and `docs/`. It follows the [Divio documentation system](https://docs.divio.com/documentation-system/): each page is a tutorial, a concept, a how-to guide or reference, never a mix.
+
+## 1. Decide whether to write by hand
+
+The country pages, [All numbers](../reference/numbers.md), [VAT numbers](../reference/vat-numbers.md), [Passports](../reference/passports.md) and [Differences from python-stdnum](../reference/differences.md) are generated. To change one, change its source:
+
+| To change | Edit |
+| --- | --- |
+| The description or the sources of a number | The comment at the top of `src/<country>/<number>.ts` |
+| Its name, examples or pattern | The `name`, `localName`, `abbreviation`, `examples` or `formats` property |
+| The python-stdnum section | `DIFFERENCES.md` |
+| The layout of these pages | `tools/docs/generate.mjs` |
+
+## 2. Pick the kind of page
+
+| The reader wants to | Kind | Where |
+| --- | --- | --- |
+| Learn by doing | Tutorial | `docs/tutorials/` |
+| Understand how or why | Concept | `docs/concepts/` |
+| Get one task done | How-to, titled "How to …" | `docs/guides/` |
+| Look something up | Reference | `docs/reference/` |
+
+Add a new page to `nav` in `mkdocs.yml`.
+
+## 3. Show code that runs
+
+Every `ts` block is type checked and run by `npm test`. Each block is a complete program, so it has its own imports. Write the value of an expression after `// =>` and the test compares it:
+
+```ts
+import { BR } from 'stdnum';
+
+BR.cpf.format('39053344705'); // => '390.533.447-05'
+```
+
+## 4. Preview and check
+
+You need [uv](https://docs.astral.sh/uv/).
+
+```bash
+npm run docs:serve
+```
+
+shows the site at <http://localhost:8000>.
+
+```bash
+npm run docs
+```
+
+builds it to `out/site` and fails on a broken link.
+
+With Claude Code, `/docs` applies these rules and `/docs-audit` reports pages that break them.

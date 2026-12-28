@@ -901,6 +901,9 @@
     "prepublishOnly": "npm run prepublishOnly:esm && npm run prepublishOnly:cjs",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
+    "docs:generate": "tsc -p tsconfig-cjs.json --outDir out/docs-lib && node tools/docs/generate.mjs",
+    "docs": "npm run docs:generate && uvx zensical==0.0.70 build --strict --clean -f mkdocs.gen.yml",
+    "docs:serve": "npm run docs:generate && uvx zensical==0.0.70 serve -f mkdocs.gen.yml",
     "lint:package": "publint --level error && attw --pack . --entrypoints . && attw --pack . --profile node16 --include-entrypoints gb/nino lib/cjs/gb/nino"
   },
   "publishConfig": {

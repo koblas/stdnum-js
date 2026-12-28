@@ -1,7 +1,7 @@
 /**
  * Mongolian Passport Number (Монголын паспорты).
  *
- * Format: Mongolian passport number is a 9-character alphanumeric serial: two uppercase letters followed by 7 digits (e.g. AB1234567). This matches the project's current regex.
+ * Format: Mongolian passport number is a 9-character alphanumeric serial: two uppercase letters followed by 7 digits (e.g. AB1234567).
  *
  * Source
  *   https://en.wikipedia.org/wiki/Mongolian_passport
