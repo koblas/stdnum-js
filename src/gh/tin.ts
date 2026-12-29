@@ -14,15 +14,15 @@
  *       (Offshore), (Entities not registered by RGD).
  *
  * Since 1 April 2021, the PIN on the Ghana Card is the TIN of individuals. It has
- * 3 letters and 10 digits. The letters are GHA, or the country code of a
- * foreigner. No rule for the last digit was found, so only the format is checked.
- * Companies and other legal entities keep the 11 characters.
+ * 3 letters, 8 or 9 digits, and a check character. The letters are GHA, or the
+ * country code of a foreigner. The check character is a digit or a letter. No
+ * rule for it was found, so only the format is checked. Companies and other
+ * legal entities keep the 11 characters.
  *
  * Source
- *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Ghana-TIN.pdf
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ghana-tin.pdf
  *   https://gra.gov.gh/tin/
  *   https://gra.gov.gh/tin/tin-faq/
- *   https://web.archive.org/web/20230201123653/https://nia.gov.gh/the-ghanacard-introduction/
  *
  * Differs from python-stdnum, which only accepts the 11 character TIN. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
@@ -41,7 +41,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 // The check digit covers digits only, so only the last character can be X
 const validRe = /^[PCGQV]00\d{7}[\dX]$/;
-const ghanaCardRe = /^[A-Z]{3}\d{10}$/;
+const ghanaCardRe = /^[A-Z]{3}\d{8,9}[\dA-Z]$/;
 
 const ALPHABET = '0123456789X';
 
@@ -50,7 +50,7 @@ const impl: Validator = {
   localName: '',
   abbreviation: 'TIN',
   examples: ['C0000803561', 'C001095242X', 'GHA0000000000'],
-  formats: ['annnnnnnnnc', 'aaa-nnnnnnnnn-n'],
+  formats: ['annnnnnnnnc', 'aaa-nnnnnnnnn-c', 'aaa-nnnnnnnn-c'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -66,7 +66,7 @@ const impl: Validator = {
     const [value] = clean(input);
 
     if (ghanaCardRe.test(value)) {
-      return strings.splitAt(value, 3, 12).join('-');
+      return strings.splitAt(value, 3, value.length - 1).join('-');
     }
 
     return value;
@@ -78,7 +78,7 @@ const impl: Validator = {
     if (error) {
       return { isValid: false, error };
     }
-    if (value.length === 13) {
+    if (value.length === 12 || value.length === 13) {
       if (!ghanaCardRe.test(value)) {
         return { isValid: false, error: new exceptions.InvalidFormat() };
       }

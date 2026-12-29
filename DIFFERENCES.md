@@ -228,11 +228,11 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 
 ### `gh/tin`: Ghana Card PINs are accepted
 
-- **Here:** the PIN on the Ghana Card is valid: `GHA` or another country code, and 10 digits. The 11 character TIN is checked as before.
+- **Here:** the PIN on the Ghana Card is valid: `GHA` or another country code, 8 or 9 digits, and a check character, which is a digit or a letter. The 11 character TIN is checked as before.
 - **python-stdnum:** accepts only the 11 character TIN.
 - **Why:** since 2021-04-01 the PIN is the tax number of individuals. Companies and other legal entities keep their TIN.
-- **Source:** the [Ghana Revenue Authority](https://gra.gov.gh/tin/) for the change, and the [National Identification Authority](https://web.archive.org/web/20230201123653/https://nia.gov.gh/the-ghanacard-introduction/) for the format and the country codes of foreigners.
-- **Not verified:** a rule for the last digit, so it is not checked. Any three letters are accepted as the country code.
+- **Source:** the [Ghana Revenue Authority](https://gra.gov.gh/tin/) for the change, and the [OECD sheet for Ghana](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ghana-tin.pdf) for the format and the country codes of foreigners.
+- **Not verified:** a rule for the check character, so it is not checked. Any three letters are accepted as the country code.
 
 ### `id/nik`: current province codes are used
 

@@ -53,6 +53,10 @@ describe('gh/tin', () => {
     expect(format('GHA0000000000')).toEqual('GHA-000000000-0');
   });
 
+  it('format:GHA00000000A', () => {
+    expect(format('GHA00000000A')).toEqual('GHA-00000000-A');
+  });
+
   it('validate:GHA-000000000-0', () => {
     expect(validate('GHA-000000000-0')).toEqual({
       isValid: true,
@@ -68,10 +72,18 @@ describe('gh/tin', () => {
   });
 
   it('validate:GHA-000000000-A', () => {
-    expect(validate('GHA-000000000-A').error).toBeInstanceOf(InvalidFormat);
+    expect(validate('GHA-000000000-A').isValid).toEqual(true);
   });
 
   it('validate:GHA-00000000-0', () => {
-    expect(validate('GHA-00000000-0').error).toBeInstanceOf(InvalidLength);
+    expect(validate('GHA-00000000-0').isValid).toEqual(true);
+  });
+
+  it('validate:GHA-00000000A-0', () => {
+    expect(validate('GHA-00000000A-0').error).toBeInstanceOf(InvalidFormat);
+  });
+
+  it('validate:GHA-0000000000-0', () => {
+    expect(validate('GHA-0000000000-0').error).toBeInstanceOf(InvalidLength);
   });
 });
