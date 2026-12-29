@@ -12,12 +12,12 @@
  * The ministry also gives numbers starting with 3, 5 or 6 to visitors and
  * pilgrims. Those are not national ID or residence permit numbers, so they are
  * rejected. Companies have numbers starting with 7, see
- * [Unified National Number](https://koblas.github.io/stdnum-js/reference/countries/sa/unn/).
+ * [Unified National Number](https://www.stdnum.com/reference/countries/sa/unn/).
  *
  * The ministry gives the calculation of the check digit only on request. The
- * Luhn check digit is what other software uses for this number. It also fits all
- * 17 company numbers of the same scheme that were tried. No numbers of people
- * were used to test it.
+ * Luhn check digit is what other software uses for this number. It also fits the
+ * company numbers of the same scheme: all 37 banks in the Saudi Central Bank's
+ * list pass. No numbers of people were used to test it.
  *
  * Check digit:
  *
