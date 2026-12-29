@@ -20,7 +20,7 @@ Correctness over speed. A validator that wrongly accepts or rejects real numbers
 
 ## Documentation site
 
-`mkdocs.yml` plus `docs/`, published to <https://koblas.github.io/stdnum-js/> from `main`. Use the `/docs` skill to write a page; `.claude/rules/docs-voice.md` is how it should read: a 10th-grade reading level, for the pages and for validator doc comments alike.
+`mkdocs.yml` plus `docs/`, published to <https://www.stdnum.com/> from `main`. Use the `/docs` skill to write a page; `.claude/rules/docs-voice.md` is how it should read: a 10th-grade reading level, for the pages and for validator doc comments alike.
 
 - The pages for countries and numbers, and the tables, are generated from the validators by `tools/docs/generate.mjs` and not committed. The doc comment at the top of `src/<cc>/<name>.ts` is published, so write it for a reader of the site. A `Check digit:` section in it explains the calculation in words.
 - Every `ts` fence in `docs/` is type checked and run by `src/docs.spec.ts`, and `// => value` is compared with the real result.
@@ -40,7 +40,7 @@ Module names mostly match (`src/cz/dic.ts` maps to `stdnum.cz.dic`). The excepti
 
 ### Other references
 
-- **Odoo `base_vat`** ([res_partner.py](https://github.com/odoo/odoo/blob/master/addons/base_vat/models/res_partner.py)): uses python-stdnum, but defines its own `check_vat_<cc>` methods where python-stdnum was wrong or incomplete. If Odoo overrides a country, treat that as a sign python-stdnum may be out of date there. The OCA `l10n_*` repositories cover national IDs.
+- **Odoo's VAT checks** ([res_partner.py](https://github.com/odoo/odoo/blob/master/odoo/addons/base/models/res_partner.py) in the `base` module; up to Odoo 19 this was the `base_vat` module): uses python-stdnum, but defines its own `check_vat_<cc>` methods where python-stdnum was wrong or incomplete. If Odoo overrides a country, treat that as a sign python-stdnum may be out of date there. The OCA `l10n_*` repositories cover national IDs.
 - **Microsoft Purview** sensitive information type definitions (`learn.microsoft.com/en-us/purview/sit-defn-*`): per-country formats. Built for detecting numbers in text, so they can be looser than the real rule.
 - **NetSuite SuiteTax** ([pre-defined formats](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1557742766.html)): lists which countries have a built-in tax registration format. Formats only, and known to accept invalid numbers, so use it for hints, not as proof.
 
