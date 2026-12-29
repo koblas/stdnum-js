@@ -11,8 +11,8 @@
  *
  * The ministry also gives numbers starting with 3, 5 or 6 to visitors and
  * pilgrims. Those are not national ID or residence permit numbers, so they are
- * rejected. Companies have numbers starting with 7, see
- * [Unified National Number](https://www.stdnum.com/reference/countries/sa/unn/).
+ * rejected. Companies have numbers starting with 7. That number is the Unified
+ * National Number (see sa/unn).
  *
  * The ministry gives the calculation of the check digit only on request. The
  * Luhn check digit is what other software uses for this number. It also fits the

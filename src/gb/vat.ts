@@ -10,6 +10,9 @@
  * - A 5-character number for health authorities: HA and 3 digits.
  * - An 11-character number: GD or HA, then 8888 and 5 digits.
  *
+ * Businesses in Northern Ireland that trade goods with the EU use the prefix XI
+ * instead of GB, followed by the same number.
+ *
  * The 9-digit and 12-digit forms include a check digit based on a weighted
  * sum.
  *
@@ -32,9 +35,6 @@
  * The remainder, written with 2 digits, is the check digits.
  *
  * The 5-character forms have no check digit.
- *
- * Businesses in Northern Ireland that trade goods with the EU use the prefix XI
- * instead of GB, followed by the same number.
  *
  * Sources:
  *   https://www.gov.uk/register-for-vat/selling-or-moving-goods-between-northern-ireland-and-the-eu
