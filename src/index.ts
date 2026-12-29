@@ -74,6 +74,7 @@ import * as KE from './ke';
 import * as KH from './kh';
 import * as KN from './kn';
 import * as KR from './kr';
+import * as KW from './kw';
 import * as KZ from './kz';
 import * as LA from './la';
 import * as LB from './lb';
@@ -227,6 +228,7 @@ export {
   KH,
   KN,
   KR,
+  KW,
   KZ,
   LA,
   LB,
@@ -375,6 +377,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
   KH,
   KN,
   KR,
+  KW,
   KZ,
   LA,
   LB,
@@ -504,6 +507,7 @@ export const personValidators: Record<string, Validator[]> = {
   JM: [JM.tin],
   JP: [JP.in_],
   KR: [KR.rrn],
+  KW: [KW.civilid],
   LI: [LI.peid],
   LT: [LT.asmens],
   LV: [LV.pvn],
@@ -598,6 +602,7 @@ export const entityValidators: Record<string, Validator[]> = {
   JM: [JM.tin],
   JP: [JP.cn],
   KR: [KR.brn],
+  KW: [KW.tin],
   LI: [LI.peid],
   LT: [LT.pvm],
   LU: [LU.tva],
