@@ -42,6 +42,28 @@ describe('gb/vat', () => {
     expect(result.isValid && result.compact).toEqual('980780684');
   });
 
+  // Northern Ireland: the same number with XI instead of GB
+  it.each(['XI 980 7806 84', 'XI980780684', 'xi980780684'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
+
+      expect(result.isValid && result.compact).toEqual('980780684');
+    },
+  );
+
+  it('format:XI 980 7806 84', () => {
+    const result = format('XI 980 7806 84');
+
+    expect(result).toEqual('980 7806 84');
+  });
+
+  it('validate:XI 802311781', () => {
+    const result = validate('XI 802311781');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
   it('validate:12345678', () => {
     const result = validate('12345678');
 

@@ -33,6 +33,12 @@
  *
  * The 5-character forms have no check digit.
  *
+ * Businesses in Northern Ireland that trade goods with the EU use the prefix XI
+ * instead of GB, followed by the same number.
+ *
+ * Sources:
+ *   https://www.gov.uk/register-for-vat/selling-or-moving-goods-between-northern-ireland-and-the-eu
+ *
  * ENTITY
  */
 
@@ -45,7 +51,8 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   if (err !== null) {
     return [value, err];
   }
-  if (value.startsWith('GB')) {
+  // XI replaces GB for Northern Ireland businesses that trade goods with the EU
+  if (value.startsWith('GB') || value.startsWith('XI')) {
     return [value.slice(2), null];
   }
   return [value, null];
