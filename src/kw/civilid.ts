@@ -11,9 +11,7 @@
  * month and day. Four serial digits follow. The last digit is a check digit.
  *
  * PACI doesn't publish how the check digit is calculated. The rule below is the
- * one that other software uses. It also fits all ten Kuwaiti numbers that were
- * found in the public sanctions lists of the United Nations, the United Kingdom
- * and the United States.
+ * one that other software uses.
  *
  * Check digit:
  *
