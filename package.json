@@ -922,7 +922,7 @@
     "type": "git",
     "url": "git+https://github.com/koblas/stdnum-js.git"
   },
-  "homepage": "https://koblas.github.io/stdnum-js/",
+  "homepage": "https://www.stdnum.com/",
   "license": "MIT",
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

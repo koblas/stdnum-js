@@ -5,7 +5,7 @@
 
 Validate national IDs, tax numbers, VAT numbers and passports from more than 140 countries, in JavaScript and TypeScript. The library checks the length, the format and the check digit. It has no dependencies and makes no network calls.
 
-**Read the documentation: <https://koblas.github.io/stdnum-js/>**
+**Read the documentation: <https://www.stdnum.com/>**
 
 ## Install
 
@@ -25,18 +25,18 @@ cpf.validate('390.533.447-06').error?.name; // => 'InvalidChecksum'
 cpf.format('39053344705'); // => '390.533.447-05'
 ```
 
-A valid number has the right shape and its parts agree. That doesn't mean it was ever issued to anyone. See [What a valid number means](https://koblas.github.io/stdnum-js/concepts/what-valid-means/).
+A valid number has the right shape and its parts agree. That doesn't mean it was ever issued to anyone. See [What a valid number means](https://www.stdnum.com/concepts/what-valid-means/).
 
 ## Documentation
 
-- [Your first validation](https://koblas.github.io/stdnum-js/tutorials/first-validation/)
-- [Countries and their numbers](https://koblas.github.io/stdnum-js/reference/countries/)
-- [Guides](https://koblas.github.io/stdnum-js/guides/): validate by country code, VAT numbers, passports, error messages, bundle size
-- [API](https://koblas.github.io/stdnum-js/reference/api/)
+- [Your first validation](https://www.stdnum.com/tutorials/first-validation/)
+- [Countries and their numbers](https://www.stdnum.com/reference/countries/)
+- [Guides](https://www.stdnum.com/guides/): validate by country code, VAT numbers, passports, error messages, bundle size
+- [API](https://www.stdnum.com/reference/api/)
 
 ## Contributing
 
-Is a country missing? Does the library reject a number you know is good? [Open an issue](https://github.com/koblas/stdnum-js/issues) with a link to the official rule. Don't post anyone's real number. To write the code yourself, see [How to add a validator](https://koblas.github.io/stdnum-js/guides/add-a-validator/).
+Is a country missing? Does the library reject a number you know is good? [Open an issue](https://github.com/koblas/stdnum-js/issues) with a link to the official rule. Don't post anyone's real number. To write the code yourself, see [How to add a validator](https://www.stdnum.com/guides/add-a-validator/).
 
 ## Credits
 

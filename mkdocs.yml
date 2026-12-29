@@ -9,7 +9,7 @@
 # this file. .claude/skills/docs/SKILL.md says where a change belongs.
 site_name: stdnum
 site_description: Validate national IDs, tax numbers, VAT numbers and passports in JavaScript and TypeScript.
-site_url: https://koblas.github.io/stdnum-js/
+site_url: https://www.stdnum.com/
 repo_url: https://github.com/koblas/stdnum-js
 repo_name: koblas/stdnum-js
 docs_dir: docs
