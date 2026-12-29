@@ -4,13 +4,13 @@ The whole library is about 400 KB minified. Import only the parts your page need
 
 | Import | Minified | Gzipped |
 | --- | --- | --- |
-| `import { stdnum } from 'stdnum'` | 418 KB | 97 KB |
-| `import { validateEntity } from 'stdnum'` | 132 KB | 30 KB |
+| `import { stdnum } from 'stdnum'` | 426 KB | 98 KB |
+| `import { validateEntity } from 'stdnum'` | 136 KB | 31 KB |
 | `import { validateVat } from 'stdnum'` | 44 KB | 11 KB |
 | `import { BR } from 'stdnum'` | 7.6 KB | 2.6 KB |
 | `import { validate } from 'stdnum/br/cpf'` | 5.5 KB | 2.0 KB |
 
-Measured with version 1.18.1 and esbuild. Other bundlers give other sizes. Rolldown removes less unused code: with it, `validateVat` is 178 KB.
+Measured with version 1.19.0 and esbuild. Other bundlers give other sizes. Rolldown removes less unused code: with it, `validateVat` is 178 KB.
 
 ## You know the country
 

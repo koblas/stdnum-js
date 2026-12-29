@@ -19,13 +19,23 @@
  * rule for it was found, so only the format is checked. Companies and other
  * legal entities keep the 11 characters.
  *
+ * Differs from python-stdnum, which only accepts the 11 character TIN. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
+ * Check digit:
+ *
+ * In the 11-character TIN, the last character is the check digit. Take the nine
+ * digits after the first letter. Multiply them by 1, 2, 3, 4, 5, 6, 7, 8 and 9,
+ * and add the results. Divide the sum by 11 and take the remainder. The
+ * remainder is the check digit. A remainder of 10 is written as X.
+ *
+ * The Ghana Card PIN ends with a check character. How it is calculated is not
+ * published, so it is not checked.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ghana-tin.pdf
  *   https://gra.gov.gh/tin/
  *   https://gra.gov.gh/tin/tin-faq/
- *
- * Differs from python-stdnum, which only accepts the 11 character TIN. See
- * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * ENTITY/PERSON
  */
