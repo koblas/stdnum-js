@@ -30,6 +30,9 @@
  * The layout comes from Decree 137/2015, repealed in 2024. No newer rule
  * defines it.
  *
+ * Differs from python-stdnum, which only accepts 10 and 13 digits. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
  * Source
  *   https://english.luatvietnam.vn/law-on-tax-administration-no-108-2025-qh15-dated-december-10-2025-of-the-national-assembly-421539-doc1.html (Article 11)
  *   https://en.baochinhphu.vn/id-numbers-to-be-used-as-personal-tax-code-from-july-2025-111241230102120542.htm
@@ -37,9 +40,6 @@
  *   https://vi.wikipedia.org/wiki/Thuế_Việt_Nam#Mã_số_thuế_(MST)_của_doanh_nghiệp
  *   https://easyinvoice.vn/ma-so-thue/
  *   https://ub.com.vn/threads/huong-dan-tra-cuu-ma-so-thue-doanh-nghiep-moi-nhat.261393/
- *
- * Differs from python-stdnum, which only accepts 10 and 13 digits. See
- * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * PERSON/ENTITY
  */
