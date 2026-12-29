@@ -111,6 +111,7 @@ import * as QA from './qa';
 import * as RO from './ro';
 import * as RS from './rs';
 import * as RU from './ru';
+import * as SA from './sa';
 import * as SB from './sb';
 import * as SC from './sc';
 import * as SE from './se';
@@ -263,6 +264,7 @@ export {
   RO,
   RS,
   RU,
+  SA,
   SB,
   SC,
   SE,
@@ -410,6 +412,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
   RO,
   RS,
   RU,
+  SA,
   SB,
   SC,
   SE,
@@ -523,6 +526,7 @@ export const personValidators: Record<string, Validator[]> = {
   RO: [RO.cnp],
   RS: [RS.jmbg],
   RU: [RU.inn],
+  SA: [SA.nin],
   SC: [SC.tin],
   SE: [SE.personnummer],
   SI: [SI.jmbg],
@@ -618,6 +622,7 @@ export const entityValidators: Record<string, Validator[]> = {
   RO: [RO.onrc, RO.cui],
   RS: [RS.pib],
   RU: [RU.inn, RU.ogrn],
+  SA: [SA.unn, SA.vat],
   SC: [SC.tin],
   SE: [SE.orgnr, SE.vat],
   SG: [SG.uen],
