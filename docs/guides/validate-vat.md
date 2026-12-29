@@ -32,7 +32,10 @@ import { validateVat, GB } from 'stdnum';
 
 validateVat('GB', 'GB980780684').checked; // => false
 GB.vat.validate('GB980780684').isValid; // => true
+GB.vat.validate('XI980780684').isValid; // => true
 ```
+
+Businesses in Northern Ireland that trade goods with the EU write `XI` instead of `GB`. `GB.vat` accepts both prefixes.
 
 ## 4. Confirm the registration
 
