@@ -27,6 +27,12 @@
       "import": "./lib/esm/ad/index.js",
       "default": "./lib/cjs/ad/index.js"
     },
+    "./ae": {
+      "types": "./lib/esm/ae/index.d.ts",
+      "node": "./lib/cjs/ae/index.js",
+      "import": "./lib/esm/ae/index.js",
+      "default": "./lib/cjs/ae/index.js"
+    },
     "./af": {
       "types": "./lib/esm/af/index.d.ts",
       "node": "./lib/cjs/af/index.js",

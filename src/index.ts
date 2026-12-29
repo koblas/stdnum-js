@@ -1,4 +1,5 @@
 import * as AD from './ad';
+import * as AE from './ae';
 import * as AF from './af';
 import * as AG from './ag';
 import * as AI from './ai';
@@ -152,6 +153,7 @@ export type { Validator } from './types';
 // countries entirely.
 export {
   AD,
+  AE,
   AF,
   AG,
   AI,
@@ -300,6 +302,7 @@ export {
 // Live an uppercase world, to prevent keyword collisions
 export const stdnum: Record<string, Record<string, Validator>> = {
   AD,
+  AE,
   AF,
   AG,
   AI,
@@ -447,6 +450,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
 
 export const personValidators: Record<string, Validator[]> = {
   AD: [AD.nrt],
+  AE: [AE.eid],
   AF: [AF.tin],
   AI: [AI.tin],
   AL: [AL.nipt],
@@ -546,6 +550,7 @@ export const personValidators: Record<string, Validator[]> = {
 
 export const entityValidators: Record<string, Validator[]> = {
   AD: [AD.nrt],
+  AE: [AE.tin, AE.vat],
   AF: [AF.tin],
   AI: [AI.tin],
   AL: [AL.nipt],
