@@ -595,6 +595,7 @@ export const entityValidators: Record<string, Validator[]> = {
   GB: [GB.vat],
   GD: [GD.tin],
   GE: [GE.tin],
+  GH: [GH.tin],
   GR: [GR.vat],
   GT: [GT.nit],
   HU: [HU.anum],

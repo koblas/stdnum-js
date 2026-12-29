@@ -76,3 +76,20 @@ describe('validateVat', () => {
     expect(lib.validateVat('US', '123-45-6789')).toEqual({ checked: false });
   });
 });
+
+describe('validateEntity', () => {
+  it('checks a Ghana TIN', () => {
+    // GH was once missing from entityValidators, so the result was
+    // { checked: false }. Values per src/gh/tin.spec.ts.
+    expect(lib.validateEntity('GH', 'C0000803561')).toEqual({
+      checked: true,
+      isValid: true,
+      matchedValidators: [lib.GH.tin],
+    });
+    expect(lib.validateEntity('GH', 'C0000803562')).toEqual({
+      checked: true,
+      isValid: false,
+      matchedValidators: [],
+    });
+  });
+});
