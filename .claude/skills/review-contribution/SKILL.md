@@ -35,7 +35,7 @@ List each factual claim in the description, doc comment and tests, such as a dat
 1. Open the cited source and find the passage. A search summary isn't proof.
 2. Look for a second official page, and for later changes to the rule or its date.
 3. Read what the source says **beyond** the PR: other kinds of number, exceptions, old numbers that stay valid.
-4. Compare with python-stdnum and Odoo `base_vat`. If they differ from the PR, the official source decides.
+4. Compare with python-stdnum and Odoo's VAT checks (linked in `CLAUDE.md`). If they differ from the PR, the official source decides.
 
 If a site is blocked, finish the other steps, then ask for access to that host. A claim you couldn't check is **not verified**, never confirmed.
 
