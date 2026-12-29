@@ -10,9 +10,9 @@
  * same scheme gives citizens and residents their numbers.
  *
  * The ministry doesn't publish how the check digit is calculated. The Luhn
- * check digit fits all 17 company numbers that were tried. They come from a list
- * of the Saudi Food and Drug Authority and from the websites of banks and other
- * companies.
+ * check digit fits the numbers of all 37 banks in the Saudi Central Bank's list,
+ * and every number that was tried from the list of the Saudi Food and Drug
+ * Authority.
  *
  * Check digit:
  *
@@ -24,7 +24,10 @@
  *   https://rulebook.sama.gov.sa/en/node/10194 (10 digits, starts with 7)
  *   https://rulebook.sama.gov.sa/en/node/2420
  *     (the scheme, where 7 is the type of companies and government bodies)
- *   https://www.sfda.gov.sa/en/licensed-establishments-list (company numbers)
+ *   https://www.sama.gov.sa/en-US/Supervision/LicenseEntities/Pages/LicensedBanks.aspx
+ *     (the numbers of the banks)
+ *   https://www.sfda.gov.sa/en/licensed-establishments-list
+ *     (the numbers of other companies)
  *
  * ENTITY
  */

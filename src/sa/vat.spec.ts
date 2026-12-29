@@ -41,7 +41,7 @@ describe('sa/vat', () => {
     ['300535787600001', InvalidComponent], // doesn't end with 3
     ['300535787700003', InvalidChecksum], // wrong check digit
     ['300353787600003', InvalidChecksum], // two digits swapped
-    ['399999999900003', InvalidChecksum], // ZATCA's test number
+    ['310122393500003', InvalidChecksum], // example in ZATCA's guideline
   ])('rejects %s', (value, error) => {
     expect(validate(value).error).toBeInstanceOf(error);
   });

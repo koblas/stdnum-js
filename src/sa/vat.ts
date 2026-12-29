@@ -15,7 +15,8 @@
  * mistake, and the other one looks like one.
  *
  * Made-up numbers in ZATCA's own guides and test tools, such as
- * 399999999900003, often have a wrong check digit. They are rejected.
+ * 310122393500003 in the guideline below, can have a wrong check digit. They are
+ * rejected.
  *
  * Check digit:
  *
