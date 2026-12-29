@@ -1,0 +1,17 @@
+// The documentation site on Cloudflare: a Worker with no code that serves the
+// files `npm run docs` builds. Deployed by .github/workflows/docs.yml.
+{
+  "name": "stdnum-docs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out/site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  // A deploy from CI points this hostname at the Worker, replacing any DNS
+  // record it already has.
+  "routes": [{ "pattern": "www.stdnum.com", "custom_domain": true }],
+  // Only www.stdnum.com, so that search engines do not find a second copy.
+  "workers_dev": false,
+  "preview_urls": false,
+}

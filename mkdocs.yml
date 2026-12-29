@@ -1,6 +1,6 @@
 # The documentation site, built by Zensical (https://zensical.org), which reads
-# this MkDocs-format file, and published to GitHub Pages by
-# .github/workflows/docs.yml. Build locally with `npm run docs`.
+# this MkDocs-format file, and published to Cloudflare by
+# .github/workflows/docs.yml (wrangler.jsonc). Build locally with `npm run docs`.
 #
 # The site follows the Divio documentation system: Start here (tutorial),
 # Concepts, Guides (how-to) and Reference. The country and number pages and the tables under
