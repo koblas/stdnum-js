@@ -699,6 +699,12 @@
       "import": "./lib/esm/ru/index.js",
       "default": "./lib/cjs/ru/index.js"
     },
+    "./sa": {
+      "types": "./lib/esm/sa/index.d.ts",
+      "node": "./lib/cjs/sa/index.js",
+      "import": "./lib/esm/sa/index.js",
+      "default": "./lib/cjs/sa/index.js"
+    },
     "./sb": {
       "types": "./lib/esm/sb/index.d.ts",
       "node": "./lib/cjs/sb/index.js",
