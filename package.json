@@ -27,6 +27,12 @@
       "import": "./lib/esm/ad/index.js",
       "default": "./lib/cjs/ad/index.js"
     },
+    "./ae": {
+      "types": "./lib/esm/ae/index.d.ts",
+      "node": "./lib/cjs/ae/index.js",
+      "import": "./lib/esm/ae/index.js",
+      "default": "./lib/cjs/ae/index.js"
+    },
     "./af": {
       "types": "./lib/esm/af/index.d.ts",
       "node": "./lib/cjs/af/index.js",
@@ -476,6 +482,12 @@
       "node": "./lib/cjs/kr/index.js",
       "import": "./lib/esm/kr/index.js",
       "default": "./lib/cjs/kr/index.js"
+    },
+    "./kw": {
+      "types": "./lib/esm/kw/index.d.ts",
+      "node": "./lib/cjs/kw/index.js",
+      "import": "./lib/esm/kw/index.js",
+      "default": "./lib/cjs/kw/index.js"
     },
     "./kz": {
       "types": "./lib/esm/kz/index.d.ts",

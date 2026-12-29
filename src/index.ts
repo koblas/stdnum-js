@@ -1,4 +1,5 @@
 import * as AD from './ad';
+import * as AE from './ae';
 import * as AF from './af';
 import * as AG from './ag';
 import * as AI from './ai';
@@ -74,6 +75,7 @@ import * as KE from './ke';
 import * as KH from './kh';
 import * as KN from './kn';
 import * as KR from './kr';
+import * as KW from './kw';
 import * as KZ from './kz';
 import * as LA from './la';
 import * as LB from './lb';
@@ -152,6 +154,7 @@ export type { Validator } from './types';
 // countries entirely.
 export {
   AD,
+  AE,
   AF,
   AG,
   AI,
@@ -227,6 +230,7 @@ export {
   KH,
   KN,
   KR,
+  KW,
   KZ,
   LA,
   LB,
@@ -300,6 +304,7 @@ export {
 // Live an uppercase world, to prevent keyword collisions
 export const stdnum: Record<string, Record<string, Validator>> = {
   AD,
+  AE,
   AF,
   AG,
   AI,
@@ -375,6 +380,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
   KH,
   KN,
   KR,
+  KW,
   KZ,
   LA,
   LB,
@@ -447,6 +453,7 @@ export const stdnum: Record<string, Record<string, Validator>> = {
 
 export const personValidators: Record<string, Validator[]> = {
   AD: [AD.nrt],
+  AE: [AE.eid],
   AF: [AF.tin],
   AI: [AI.tin],
   AL: [AL.nipt],
@@ -504,6 +511,7 @@ export const personValidators: Record<string, Validator[]> = {
   JM: [JM.tin],
   JP: [JP.in_],
   KR: [KR.rrn],
+  KW: [KW.civilid],
   LI: [LI.peid],
   LT: [LT.asmens],
   LV: [LV.pvn],
@@ -546,6 +554,7 @@ export const personValidators: Record<string, Validator[]> = {
 
 export const entityValidators: Record<string, Validator[]> = {
   AD: [AD.nrt],
+  AE: [AE.tin, AE.vat],
   AF: [AF.tin],
   AI: [AI.tin],
   AL: [AL.nipt],
@@ -598,6 +607,7 @@ export const entityValidators: Record<string, Validator[]> = {
   JM: [JM.tin],
   JP: [JP.cn],
   KR: [KR.brn],
+  KW: [KW.tin],
   LI: [LI.peid],
   LT: [LT.pvm],
   LU: [LU.tva],

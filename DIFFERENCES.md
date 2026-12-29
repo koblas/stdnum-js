@@ -226,6 +226,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Why:** that list has no Welsh codes and none of the English ones added since, such as 838 to 839 and 940 to 943, so real numbers are rejected. It also rejects the example in the official guide. A new list would soon be out of date too, as more councils change in April 2027. The check letter already catches any single wrong digit.
 - **Source:** the [UPN guide](https://www.gov.uk/government/publications/unique-pupil-numbers), which says that numbers from Welsh schools are kept, and the [current codes](https://get-information-schools.service.gov.uk/Guidance/LaNameCodes).
 
+### `gh/tin`: Ghana Card PINs are accepted
+
+- **Here:** the PIN on the Ghana Card is valid: `GHA` or another country code, 8 or 9 digits, and a check character, which is a digit or a letter. The 11 character TIN is checked as before.
+- **python-stdnum:** accepts only the 11 character TIN.
+- **Why:** since 2021-04-01 the PIN is the tax number of individuals. Companies and other legal entities keep their TIN.
+- **Source:** the [Ghana Revenue Authority](https://gra.gov.gh/tin/) for the change, and the [OECD sheet for Ghana](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ghana-tin.pdf) for the format and the country codes of foreigners.
+- **Not verified:** a rule for the check character, so it is not checked. Any three letters are accepted as the country code.
+
 ### `id/nik`: current province codes are used
 
 - **Here:** the first 2 digits must be one of the 38 current province codes, including 65 and 92 to 96.
