@@ -7,7 +7,8 @@ describe('ae/eid', () => {
   });
 
   // The examples in the UAE Design System and in the health data standard of Abu
-  // Dhabi. They are not numbers of people. The Luhn check digit fits neither.
+  // Dhabi. They are not numbers of people. The Luhn check digit fits only the
+  // second one.
   it.each([
     ['784-1945-1234567-0', '784194512345670'],
     ['784198012345678', '784198012345678'],
