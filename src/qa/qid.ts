@@ -10,8 +10,8 @@
  * the nationality follow, such as 634 for Qatar. They are the international
  * (ISO 3166-1) number of the country. The last five digits are a serial number.
  *
- * Some people from India who were born in 1988 say that their number starts with 9.
- * The reason isn't published. The library accepts these numbers too.
+ * Some numbers are reported to start with 9. The reason isn't published. The
+ * library accepts these numbers too.
  *
  * No check digit is known, so a number with a typing mistake can be valid here. The
  * nationality is not checked either, because there may be codes that aren't a

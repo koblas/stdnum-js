@@ -4,8 +4,8 @@ The whole library is about 400 KB minified. Import only the parts your page need
 
 | Import | Minified | Gzipped |
 | --- | --- | --- |
-| `import { stdnum } from 'stdnum'` | 426 KB | 98 KB |
-| `import { validateEntity } from 'stdnum'` | 136 KB | 31 KB |
+| `import { stdnum } from 'stdnum'` | 428 KB | 98 KB |
+| `import { validateEntity } from 'stdnum'` | 139 KB | 31 KB |
 | `import { validateVat } from 'stdnum'` | 44 KB | 11 KB |
 | `import { BR } from 'stdnum'` | 7.6 KB | 2.6 KB |
 | `import { validate } from 'stdnum/br/cpf'` | 5.5 KB | 2.0 KB |
