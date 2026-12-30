@@ -10,6 +10,7 @@
  * Source
  *   https://wiki.scn.sap.com/wiki/display/CRM/Canada
  *   https://www.canada.ca/en/revenue-agency/cra-canada.html
+ *   https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html
  *
  * ENTITY
  */
