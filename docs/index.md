@@ -20,6 +20,10 @@ hide:
 
 </div>
 
+!!! note "Looking for Python?"
+
+    stdnum is for JavaScript and TypeScript. For Python, use [python-stdnum](https://arthurdejong.org/python-stdnum/), the library that stdnum started from.
+
 ```bash
 npm install stdnum
 ```
