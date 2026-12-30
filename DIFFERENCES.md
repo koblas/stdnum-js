@@ -110,6 +110,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** none recorded. The module doc comment states the rule without a link.
 - **Not verified:** the 2024 change, against an official page.
 
+### `ca/bn`: more kinds of program account are accepted
+
+- **Here:** a 15-character number can have any of the 17 program identifiers found on the Canada Revenue Agency's pages, such as `RR` for registered charities.
+- **python-stdnum:** accepts `RC`, `RM`, `RP` and `RT`. Its master branch also accepts `RR` and `RZ`.
+- **Why:** businesses, charities and other organizations get numbers with the other identifiers too.
+- **Source:** [Program accounts you may need](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html) lists 13. [Direct deposit for businesses](https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit/business.html) adds `CT`, `DT`, `RA` and `ZA`.
+- **Not verified:** whether the agency has other identifiers. No page was found that says its list is complete.
+
 ### `cn/ric`: only the province code is checked
 
 - **Here:** the first 2 digits must be a province code.

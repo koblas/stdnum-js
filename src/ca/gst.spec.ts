@@ -1,5 +1,9 @@
 import { validate, format } from './gst';
-import { InvalidLength, InvalidChecksum } from '../exceptions';
+import {
+  InvalidLength,
+  InvalidChecksum,
+  InvalidComponent,
+} from '../exceptions';
 
 describe('ca/gst', () => {
   it('format:754039725 RT 0001', () => {
@@ -30,5 +34,11 @@ describe('ca/gst', () => {
     const result = validate('754039729 RT 0001');
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
+  it.each(['RC', 'RR'])('validate:754039725 %s 0001', identifier => {
+    const result = validate(`754039725 ${identifier} 0001`);
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
   });
 });
