@@ -16,6 +16,10 @@
  * The 9-digit and 12-digit forms include a check digit based on a weighted
  * sum.
  *
+ * Spaces, hyphens and slashes in the number are ignored. Differs from
+ * python-stdnum, which ignores a dot and not a slash. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
  * Check digit:
  *
  * In the 9-digit form, the 8th and 9th digits are the check digits. Multiply

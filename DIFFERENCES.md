@@ -226,6 +226,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Why:** that list has no Welsh codes and none of the English ones added since, such as 838 to 839 and 940 to 943, so real numbers are rejected. It also rejects the example in the official guide. A new list would soon be out of date too, as more councils change in April 2027. The check letter already catches any single wrong digit.
 - **Source:** the [UPN guide](https://www.gov.uk/government/publications/unique-pupil-numbers), which says that numbers from Welsh schools are kept, and the [current codes](https://get-information-schools.service.gov.uk/Guidance/LaNameCodes).
 
+### `gb/vat`: `/` is a separator and `.` is not
+
+- **Here:** a `/` in the number is removed before the check, like a space or a hyphen. A `.` is not removed, so `980/7806/84` is valid and `980.7806.84` fails with `InvalidLength`.
+- **python-stdnum:** removes `.` and not `/`. It accepts `980.7806.84` and rejects `980/7806/84`.
+- **Why:** no reason is recorded for either list of separators. Both libraries accept spaces and hyphens.
+- **Source:** none. [GOV.UK](https://www.gov.uk/register-for-vat/selling-or-moving-goods-between-northern-ireland-and-the-eu) writes the number with a space after the prefix and no other separator.
+- **Not verified:** whether VAT numbers are written with a `/` or a `.` anywhere.
+
 ### `gh/tin`: Ghana Card PINs are accepted
 
 - **Here:** the PIN on the Ghana Card is valid: `GHA` or another country code, 8 or 9 digits, and a check character, which is a digit or a letter. The 11 character TIN is checked as before.
