@@ -15,9 +15,9 @@
  * company's QFC licence, for example T00001. It has no check digit.
  *
  * The GTA says that the nine digits after the 5 include a check digit, but doesn't
- * publish where it is or how it is calculated. The rule below was worked out from
- * numbers that companies have published. It fits all eight of them, and the number
- * on the GTA's own sample certificate.
+ * publish where it is or how it is calculated. The rule below is not official. It
+ * fits the numbers that companies have published, and the number on the GTA's own
+ * sample certificate.
  *
  * Check digit:
  *
