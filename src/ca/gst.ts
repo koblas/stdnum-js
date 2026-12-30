@@ -4,7 +4,7 @@
  * It is the long form of the BN (see ca/bn).
  *
  *   9 digits - Business number to identify the business. It is the Business Number.
- *   2 letters - The program identifier.
+ *   2 letters - The program identifier, always RT for a GST/HST account.
  *   4 digits - A reference number to identify each account a business may have within a program type.
  *
  * Source
@@ -64,8 +64,14 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidFormat() };
     }
 
-    // The BN15 is the same as a GST
-    return bnValidate(value);
+    // A GST is a BN15 with the program identifier RT
+    const result = bnValidate(value);
+
+    if (result.isValid && value.slice(9, 11) !== 'RT') {
+      return { isValid: false, error: new exceptions.InvalidComponent() };
+    }
+
+    return result;
   },
 };
 

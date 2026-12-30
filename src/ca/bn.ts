@@ -6,8 +6,33 @@
  * be followed by two letters (program identifier) and 4 digits (reference
  * number) to form a program account (or BN15).
  *
+ * The program identifier shows the kind of account:
+ *
+ *   CT - Fuel charge
+ *   DT - Digital services tax
+ *   LT - Luxury tax
+ *   PT - Global minimum tax
+ *   RA - Children's special allowances
+ *   RC - Corporation income tax
+ *   RD - Excise duty
+ *   RE - Excise tax and special levies
+ *   RG - Air travellers security charge
+ *   RM - Import and export
+ *   RN - Insurance premium tax
+ *   RP - Payroll deductions
+ *   RR - Registered charities
+ *   RT - GST/HST
+ *   RU - Underused housing tax
+ *   RZ - Information returns
+ *   ZA - Canada emergency rent subsidy
+ *
+ * Differs from python-stdnum, which accepts fewer program identifiers. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
  * Source:
- *   https://www.canada.ca/en/services/taxes/business-number.html
+ *   https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html
+ *   https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit/business.html
+ *   https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/operating-a-registered-charity/registration-number.html
  *   https://www.ic.gc.ca/app/scr/cc/CorporationsCanada/fdrlCrpSrch.html?locale=en_CA/
  *
  *
@@ -22,6 +47,26 @@ import { luhnChecksumValidate } from '../util/checksum';
 function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -');
 }
+
+const PROGRAM_IDENTIFIERS = [
+  'CT',
+  'DT',
+  'LT',
+  'PT',
+  'RA',
+  'RC',
+  'RD',
+  'RE',
+  'RG',
+  'RM',
+  'RN',
+  'RP',
+  'RR',
+  'RT',
+  'RU',
+  'RZ',
+  'ZA',
+];
 
 const impl: Validator = {
   name: 'Canadian Business Number',
@@ -69,7 +114,7 @@ const impl: Validator = {
     if (rest) {
       const [a, b] = strings.splitAt(rest, 2);
 
-      if (!['RC', 'RM', 'RP', 'RT'].includes(a)) {
+      if (!PROGRAM_IDENTIFIERS.includes(a)) {
         return { isValid: false, error: new exceptions.InvalidComponent() };
       }
       if (!strings.isdigits(b)) {
