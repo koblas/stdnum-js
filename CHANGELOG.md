@@ -10,6 +10,13 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.19.1](https://github.com/koblas/stdnum-js/compare/v1.19.0...v1.19.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ca/bn, ca/gst:** accept charity and other program accounts, require RT for GST ([#349](https://github.com/koblas/stdnum-js/issues/349)) ([b33a5ec](https://github.com/koblas/stdnum-js/commit/b33a5ecf2cc04f3c3d2bb7a15371c7dae04235b6))
+
 ## [1.19.0](https://github.com/koblas/stdnum-js/compare/v1.18.2...v1.19.0) (2026-12-30)
 
 
