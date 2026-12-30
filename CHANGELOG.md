@@ -10,6 +10,23 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.19.0](https://github.com/koblas/stdnum-js/compare/v1.18.2...v1.19.0) (2026-12-30)
+
+
+### Features
+
+* **ae:** add the United Arab Emirates (eid, tin, vat) ([#339](https://github.com/koblas/stdnum-js/issues/339)) ([e2ee230](https://github.com/koblas/stdnum-js/commit/e2ee230e71b323191e6c20897941bdeed413f12f))
+* **kw:** add Kuwait (civilid, tin) ([#340](https://github.com/koblas/stdnum-js/issues/340)) ([98f8ea2](https://github.com/koblas/stdnum-js/commit/98f8ea242299c27ea27948ee7ec186d60082089c))
+* **qa:** add Qatar's tax identification number and QID (tin, qid) ([#345](https://github.com/koblas/stdnum-js/issues/345)) ([e2c2dde](https://github.com/koblas/stdnum-js/commit/e2c2dde1658e3dbcc799632b97aabaf755862eb1))
+* **sa:** add Saudi Arabia (nin, unn, vat) ([#334](https://github.com/koblas/stdnum-js/issues/334)) ([9dc8c64](https://github.com/koblas/stdnum-js/commit/9dc8c647f7e2433e3d249b1b2d5b3e5f855857e7))
+
+
+### Bug Fixes
+
+* **gb/vat:** accept the XI prefix of Northern Ireland VAT numbers ([#333](https://github.com/koblas/stdnum-js/issues/333)) ([c4946f9](https://github.com/koblas/stdnum-js/commit/c4946f989c2a0558c06e73634dc1c8b7a3c49c52))
+* **gh/tin:** accept Ghana Card PINs ([#337](https://github.com/koblas/stdnum-js/issues/337)) ([af30d88](https://github.com/koblas/stdnum-js/commit/af30d88a076226587b7b89b61f8dad63aa9de413))
+* **gh/tin:** check Ghana TINs in validateEntity ([#343](https://github.com/koblas/stdnum-js/issues/343)) ([539628d](https://github.com/koblas/stdnum-js/commit/539628d210b6bb264cbfdbf256ed8f9456d3bbd6))
+
 ## [1.18.2](https://github.com/koblas/stdnum-js/compare/v1.18.1...v1.18.2) (2026-12-28)
 
 
