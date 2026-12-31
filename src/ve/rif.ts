@@ -8,7 +8,7 @@
  * - V: a natural person born in Venezuela
  * - E: a foreign natural person
  * - J: a company
- * - P: a passport
+ * - P: a foreign natural person, registered with a passport
  * - G: government
  * - C: a commune or communal council
  *
@@ -32,7 +32,7 @@ const companyTypes: Record<string, number> = {
   V: 4, // natural person born in Venezuela
   E: 8, // foreign natural person
   J: 12, // company
-  P: 16, // passport
+  P: 16, // natural person with a passport
   G: 20, // government
   C: 12, // commune or communal council
 };
@@ -96,8 +96,8 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: ['V', 'E'].includes(ctype),
-      isCompany: ['J', 'G', 'P', 'C'].includes(ctype),
+      isIndividual: ['V', 'E', 'P'].includes(ctype),
+      isCompany: ['J', 'G', 'C'].includes(ctype),
     };
   },
 };

@@ -49,3 +49,16 @@ describe('ve/rif', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('ve/rif: person or company', () => {
+  test.each([
+    ['P123456780', true, false],
+    ['V114702834', true, false],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});
