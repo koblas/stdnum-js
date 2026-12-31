@@ -2,7 +2,19 @@
  * Fødselsnummer (Norwegian birth number, the national identity number).
  *
  * The Fødselsnummer has eleven digits. They are the person's date of birth, a
- * serial number and two check digits.
+ * serial number and two check digits. People who live in Norway for a short
+ * time can get a D-number instead, which has 4 added to the first digit.
+ *
+ * From 1 January 2032, new numbers follow wider rules, because the old ones
+ * leave too few numbers for each date of birth. The first check digit can then
+ * have up to four values, and the serial number no longer shows the century of
+ * birth. Nobody's number changes, and the new numbers can also go to people
+ * born before 2032. This validator uses the wider rules from that date on, by
+ * the clock of the computer it runs on.
+ *
+ * Differences from python-stdnum (see
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
+ *  - The wider rules are used from 2032 on.
  *
  * Check digit:
  *
@@ -11,7 +23,9 @@
  * For the 10th digit, multiply the first 9 digits by the weights 3, 7, 6, 1,
  * 8, 9, 4, 5, 2 and add the results. Divide the sum by 11 and take the
  * remainder. Subtract the remainder from 11. The result is the check digit.
- * When the remainder is 0, the check digit is 0.
+ * When the remainder is 0, the check digit is 0. From 2032 on, the digit can
+ * also be 1, 2 or 3 higher than this result. When that gives 11 or more,
+ * subtract 11.
  *
  * For the 11th digit, multiply the first 10 digits by the weights 5, 4, 3, 2,
  * 7, 6, 5, 4, 3, 2 and add the results. The 10th digit, the first check digit,
@@ -19,10 +33,10 @@
  * the remainder and subtract it from 11. When the remainder is 0, the check
  * digit is 0.
  *
- * When a remainder is 1, the result is 10, which is not a single digit. Such
- * a number is never valid.
+ * A result of 10 is not a single digit, so it can't be used.
  *
  * Source:
+ *   https://skatteetaten.github.io/folkeregisteret-api-dokumentasjon/nytt-fodselsnummer-fra-2032/ (rules from 2032)
  *   https://no.wikipedia.org/wiki/F%C3%B8dselsnummer
  *   https://en.wikipedia.org/wiki/National_identification_number#Norway
  *
@@ -38,7 +52,11 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -:');
 }
 
-function checkBirthdate(value: string) {
+// 1 January 2032 in Norway, when the first numbers with the wider rules are
+// given out
+const WIDER_RULES_START = Date.parse('2032-01-01T00:00:00+01:00');
+
+function checkBirthdate(value: string, widerRules: boolean) {
   // eslint-disable-next-line prefer-const
   let [dd, mm, yy, rest] = strings
     .splitAt(value, 2, 4, 6, 9)
@@ -54,6 +72,14 @@ function checkBirthdate(value: string) {
   if (mm > 40) {
     mm -= 40;
   }
+
+  // The serial number of a new number says nothing about the century
+  if (widerRules) {
+    return [1900, 2000].some(century =>
+      isValidDate(String(century + yy), String(mm), String(dd), true),
+    );
+  }
+
   if (rest < 500) {
     yy += 1900;
   } else if (rest < 750 && yy > 54) {
@@ -102,7 +128,10 @@ const impl: Validator = {
     if (!strings.isdigits(value)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
     }
-    if (!checkBirthdate(value)) {
+
+    const widerRules = Date.now() >= WIDER_RULES_START;
+
+    if (!checkBirthdate(value, widerRules)) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
@@ -118,8 +147,11 @@ const impl: Validator = {
       modulus: 11,
     });
 
+    // 0 under the old rules, and 0 to 3 under the wider ones
+    const remainder1 = (sum1 + parseInt(check1, 10)) % 11;
+
     if (
-      String((11 - sum1) % 11) !== check1 ||
+      remainder1 > (widerRules ? 3 : 0) ||
       String((11 - sum2) % 11) !== check2
     ) {
       return { isValid: false, error: new exceptions.InvalidChecksum() };
