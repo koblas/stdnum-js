@@ -1173,11 +1173,13 @@ function related(country, n) {
 const examplesNote =
   'By the rule of this project, a valid example is an official sample or a made-up value that passes the checks, never the number of a real person. A made-up number can still match an issued one by chance. Each rejected input is a valid example with the one change that the Detail column names. [Where the rules come from](../../../concepts/where-rules-come-from.md#the-examples) has more.';
 
-// A table whose cells are already Markdown: only the column separator is
-// escaped.
+// A table whose cells are already Markdown. A column separator inside a cell
+// is written as its HTML entity, which leaves the Markdown of the cell alone.
 const markdownTable = (head, rows) =>
   [head, head.map(() => '---'), ...rows]
-    .map(cells => `| ${cells.map(c => c.replace(/\|/g, '\\|')).join(' | ')} |`)
+    .map(
+      cells => `| ${cells.map(c => c.replace(/\|/g, '&#124;')).join(' | ')} |`,
+    )
     .join('\n');
 
 /** How the validator came to be what it is, newest change first. */
