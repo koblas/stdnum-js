@@ -356,6 +356,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [Staatscourant 2025, 13802](https://zoek.officielebekendmakingen.nl/stcrt-2025-13802.pdf), article 2.
 - **Not verified:** whether the codes are in use yet. No official page was found for the letters SA, SD and SS.
 
+### `no/fodselsnummer`: wider rules from 2032 on
+
+- **Here:** from 1 January 2032, the first check digit can have up to four values, and the serial number is not used to find the century of birth. The date comes from the computer's clock. Until then the old rules apply.
+- **python-stdnum:** uses the old rules only.
+- **Why:** Norway gives out numbers with the wider rules from that date, also to people born earlier. Before that date nobody can hold one.
+- **Source:** the Norwegian Tax Administration's page on [the new number from 2032](https://skatteetaten.github.io/folkeregisteret-api-dokumentasjon/nytt-fodselsnummer-fra-2032/).
+
 ### `nz/bank`: branches use allocated ranges, and more check digits are verified
 
 - **Here:** any branch inside a bank's allocated range is accepted. The check digit is verified for banks 05 and 88. For banks 09, 26, 28 and 29, the digits of each product are added, so 27 counts as 9.
