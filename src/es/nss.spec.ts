@@ -18,6 +18,13 @@ describe('es/nss', () => {
     expect(value).toEqual(result.isValid && result.compact);
   });
 
+  // Made-up numbers from Ceuta (51) and Melilla (52)
+  it.each(['511000000036', '521000000020'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
   it('validate:77 12345678 40', () => {
     const result = validate('77 12345678 40');
 
