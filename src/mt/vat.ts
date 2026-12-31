@@ -1,9 +1,11 @@
 /**
- * Maltese VAT Number
+ * Vat No. (Maltese VAT number).
  *
- * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Malta-TIN.pdf
- * https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/395616/ESL-Foreign-Language-Letter-Malta.pdf
+ * The number has 8 digits and does not start with 0. The last 2 are check digits.
  *
+ * Sources:
+ *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Malta-TIN.pdf
+ *   https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/395616/ESL-Foreign-Language-Letter-Malta.pdf
  */
 
 import * as exceptions from '../exceptions';

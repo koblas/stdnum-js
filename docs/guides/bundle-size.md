@@ -14,7 +14,7 @@ The whole library is about 400 KB minified. Import only the parts your page need
 | `import { BR } from 'stdnum'` | 7.6 KB | 2.6 KB |
 | `import { validate } from 'stdnum/br/cpf'` | 5.5 KB | 2.0 KB |
 
-Measured with version 1.19.0 and esbuild. Other bundlers give other sizes. Rolldown removes less unused code: with it, `validateVat` is 178 KB.
+Measured with version 1.19.1 and esbuild 0.28.2. Other bundlers give other sizes. With Rolldown 1.6.0, `validateVat` is 40 KB. Rolldown 1.5.0 removes less unused code, and gives 185 KB.
 
 ## You know the country
 

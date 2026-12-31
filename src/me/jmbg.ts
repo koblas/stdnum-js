@@ -1,6 +1,8 @@
 /**
- * Montenegrin JMBG
- * https://en.wikipedia.org/wiki/Unique_Master_Citizen_Number
+ * JMBG (Montenegrin Unique Master Citizen Number).
+ *
+ * Source:
+ *   https://en.wikipedia.org/wiki/Unique_Master_Citizen_Number
  */
 
 import { Validator } from '../types';

@@ -6,6 +6,25 @@
  * digit numbers), individuals with a RČ (the 9 or 10 digit Czech birth number)
  * or individuals without a RČ (9 digit numbers that begin with a 6).
  *
+ * Check digit:
+ *
+ * The length and the first digit decide how the number is checked.
+ *
+ * With 8 digits, the last one is the check digit. Multiply the first 7 digits by
+ * 8, 7, 6, 5, 4, 3 and 2, and add the results. Divide the sum by 11 and take the
+ * remainder. A remainder of 0 gives the check digit 1, a remainder of 1 gives 0,
+ * and a remainder of 10 gives 1. For any other remainder, the check digit is 11
+ * minus the remainder.
+ *
+ * With 9 digits that begin with a 6, the last one is the check digit. Leave out
+ * the 6. Multiply the next 7 digits by 8, 7, 6, 5, 4, 3 and 2, and add the
+ * results. Divide the sum by 11 and take the remainder. A remainder of 0 gives
+ * the check digit 8, and a remainder of 1 gives 9. For any other remainder, the
+ * check digit is the remainder minus 2.
+ *
+ * Any other number is a birth number. It is checked the same way as cz/rc: one
+ * with 10 digits has a check digit, and one with 9 digits has none.
+ *
  * ENTITY
  */
 

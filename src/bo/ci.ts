@@ -4,13 +4,14 @@
  * The Bolivian CI is a national identity document.
  * It has 7-8 digits followed by a department code and an optional extension.
  *
- * Format: XXXXXXX-DD-E or XXXXXXXX-DD-E
- * Where:
+ * The format is XXXXXXX-DD-E or XXXXXXXX-DD-E:
+ *
  * - X = digits (7 or 8)
  * - DD = department code (2 letters)
  * - E = extension (optional, 1-2 characters)
  *
- * Source: https://www.segip.gob.bo/
+ * Source:
+ *   https://www.segip.gob.bo/
  */
 
 import * as exceptions from '../exceptions';

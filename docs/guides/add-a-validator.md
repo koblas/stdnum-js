@@ -13,10 +13,10 @@ Look for the tax authority, the law or an [OECD sheet](https://www.oecd.org/tax/
 ## 2. Create the files
 
 ```bash
-python3 bin/create-validator.py br/cpf
+python3 bin/create-validator.py xx/tin
 ```
 
-This writes `src/br/cpf.ts` and `src/br/cpf.spec.ts`, and adds the validator to `src/br/index.ts`.
+Replace `xx` with the country code and `tin` with the short name of the number, both in lower case. The script writes `src/xx/tin.ts` and `src/xx/tin.spec.ts`, and adds the validator to `src/xx/index.ts`. It stops when the file is already there.
 
 ## 3. Write the rule
 

@@ -30,4 +30,7 @@ This library never contacts one. A result of `isValid: true` means the number co
 
 ## Person or company
 
-A valid result has `isIndividual` and `isCompany`. Each is `true` only when the number itself shows it. Some numbers are given to both people and companies, and nothing in the number says which. Both fields are then `false`. That means "not known", not "neither".
+A valid result has `isIndividual` and `isCompany`. When only one of them is `true`, the number belongs to that kind of holder. Some numbers are given to both people and companies, and nothing in the number says which. The result then takes one of two forms:
+
+- Both fields are `true`: the number can belong to a person or to a company. The Australian TFN is one example.
+- Both fields are `false`: the validator doesn't say. That means "not known", not "neither".

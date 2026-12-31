@@ -440,7 +440,11 @@ function finalStep(validator, example, source) {
       }
     }
     if (valid < 20 || remainders.size !== 1) return null;
-    return `The sum covers every character, the check digit included. A number passes when the remainder is ${[...remainders][0]}.`;
+    const covered =
+      base.sum.chars.length === value.length
+        ? 'every character'
+        : 'every character in the table';
+    return `The sum covers ${covered}, the check digit included. A number passes when the remainder is ${[...remainders][0]}.`;
   }
   if (outside.length !== 1) return null;
 
@@ -546,7 +550,10 @@ function workedExample(validator, n, source) {
       const links = [...new Map(named.map(([n, a]) => [a, n]))]
         .map(([a, n]) => `[${n}](../../../concepts/check-digits.md#${a})`)
         .join(' and ');
-      return `The check uses the ${links} algorithm. The code is in ${source}.`;
+      // A written explanation may use the algorithm for only a part.
+      return written
+        ? `The page on check digits describes ${links}. The code is in ${source}.`
+        : `The check uses the ${links} algorithm. The code is in ${source}.`;
     }
   }
   return written
@@ -781,7 +788,7 @@ function numberPage(country, n) {
         .join(', ') || 'Called directly only',
     ],
     ['Written as', v.formats.map(code).join(' or ')],
-    ['Check digit', n.checkDigit ? 'Checked' : 'Not checked: format only'],
+    ['Check digit', checkDigitLabel(n)],
   ];
 
   const accepted = v.examples.flatMap(example => {
@@ -828,24 +835,53 @@ function numberPage(country, n) {
     .join('\n\n');
 }
 
-/** The kinds of error the validator can report, from its source and a run. */
-function checkedList(n) {
+/** Whether the validator can report an error, from its source and a run. */
+function canReport(n, name) {
+  if (name === 'InvalidChecksum') return n.checkDigit;
   const text = readFileSync(join(root, 'src', `${n.path}.ts`), 'utf8');
   const used = text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
-  const can = name =>
-    name === 'InvalidChecksum'
-      ? n.checkDigit
-      : used.includes(name) || n.rejected.has(name);
+  return used.includes(name) || n.rejected.has(name);
+}
+
+function checkDigitLabel(n) {
+  if (n.checkDigit) return 'Checked';
+  return canReport(n, 'InvalidComponent')
+    ? 'Not checked'
+    : 'Not checked: format only';
+}
+
+/**
+ * The error for a character that isn't allowed. Some validators report it as
+ * InvalidComponent, or as InvalidChecksum in the place of the check digit.
+ */
+function characterError(n) {
+  if (canReport(n, 'InvalidFormat')) return 'InvalidFormat';
+  const v = n.validator;
+  const errors = v.examples.flatMap(example => {
+    const value = v.compact(example);
+    return [...value].map(
+      (_, i) => check(v, replace(value, i, '?')).error?.name,
+    );
+  });
+  const known = ['InvalidComponent', 'InvalidChecksum'];
+  return errors.includes('InvalidComponent') &&
+    errors.every(e => known.includes(e))
+    ? 'InvalidComponent'
+    : 'InvalidFormat';
+}
+
+/** The kinds of error the validator can report. */
+function checkedList(n) {
   const row = (label, name, link) =>
-    `| ${label} | ${can(name) ? `Yes: [\`${name}\`](../../errors.md#${link})` : 'No'} |`;
+    `| ${label} | ${canReport(n, name) ? `Yes: [\`${name}\`](../../errors.md#${link})` : 'No'} |`;
   return [
     '| Check | Done |',
     '| --- | --- |',
     row('The length', 'InvalidLength', 'invalidlength'),
     row(
       'Which characters are allowed, and where',
-      'InvalidFormat',
-      'invalidformat',
+      characterError(n),
+      characterError(n).toLowerCase(),
     ),
     row('The check digit', 'InvalidChecksum', 'invalidchecksum'),
     row(

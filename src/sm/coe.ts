@@ -4,6 +4,10 @@
  * The COE is a tax identification number used in San Marino. It has up to 5
  * digits. Leading zeros are often dropped.
  *
+ * A number of one or two digits is only valid when it is on a list in the
+ * validator, which comes from python-stdnum. For example, 51 is on the list and 5
+ * is not. Longer numbers are not checked against a list.
+ *
  * ENTITY
  */
 
