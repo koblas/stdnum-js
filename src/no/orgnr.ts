@@ -1,9 +1,15 @@
 /**
  * Orgnr (Organisasjonsnummer, Norwegian organization number).
  *
- * The Organisasjonsnummer has 9 digits and includes a check digit.
+ * Every company and organization gets the number when it is entered in the
+ * Central Coordinating Register for Legal Entities. It is also the tax number.
+ * One that is registered for VAT adds the letters MVA after the number.
+ *
+ * The number has 9 digits, and the last one is a check digit. New numbers
+ * start with 8 or 9. The first digit is not checked.
  *
  * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/norway-tin.pdf
  *   https://nn.wikipedia.org/wiki/Organisasjonsnummer
  *   https://no.wikipedia.org/wiki/Organisasjonsnummer
  *

@@ -1,3 +1,7 @@
+---
+description: "Store ID and tax numbers in compact form, compare numbers that were typed in different ways, and format them again for display."
+---
+
 # How to store and compare numbers
 
 ## 1. Store the compact form

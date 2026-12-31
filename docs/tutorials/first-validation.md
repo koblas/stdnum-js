@@ -1,3 +1,7 @@
+---
+description: "Install stdnum, check a Brazilian tax number in TypeScript, and see why a mistyped number is rejected. Takes about five minutes."
+---
+
 # Your first validation
 
 In this tutorial you install stdnum, check a Brazilian tax number, and see why a mistyped one is rejected. It takes about five minutes. You need Node.js 22.18 or later, which runs TypeScript files directly.

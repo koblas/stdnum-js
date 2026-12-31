@@ -90,6 +90,25 @@ describe('documentation site', () => {
     expect(nav.filter(p => !isGenerated(p)).sort()).toEqual([...pages].sort());
   });
 
+  it('has a different description for search engines on every page', () => {
+    const descriptions = pages.map(
+      page =>
+        /^---\n[\s\S]*?^description: "(.+)"$/m.exec(read(page))?.[1] ?? '',
+    );
+
+    pages.forEach((page, i) => {
+      expect(descriptions[i].length, page).toBeGreaterThanOrEqual(50);
+      expect(descriptions[i].length, page).toBeLessThanOrEqual(160);
+    });
+    expect(new Set(descriptions).size).toBe(pages.length);
+  });
+
+  it('points search engines to the sitemap', () => {
+    const [, site] = /^site_url: (\S+)$/m.exec(config) ?? [];
+
+    expect(read('robots.txt')).toContain(`Sitemap: ${site}sitemap.xml`);
+  });
+
   it.each(Object.keys(library))('documents the %s export', name => {
     // Country codes are on the country pages.
     if (/^[A-Z]{2}$/.test(name)) return;

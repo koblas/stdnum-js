@@ -18,11 +18,13 @@ extra_css:
   - stylesheets/landing.css # the landing page only (docs/index.md)
   - stylesheets/tables.css # the generated tables
 extra_javascript:
-  - javascripts/table-filter.js
+  - path: javascripts/table-filter.js
+    defer: true
 
 theme:
   name: material
   variant: modern
+  font: false # the reader's own fonts: a page doesn't wait for Google Fonts
   features:
     - navigation.tabs
     - navigation.tabs.sticky

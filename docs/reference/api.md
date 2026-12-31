@@ -1,3 +1,7 @@
+---
+description: "Every export of the stdnum library for JavaScript and TypeScript, with its parameters and what it returns."
+---
+
 # API
 
 ## Validators

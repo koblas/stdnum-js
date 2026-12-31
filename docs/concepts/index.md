@@ -1,3 +1,7 @@
+---
+description: "What the stdnum library checks about a national ID, tax number or VAT number, and where the rules come from."
+---
+
 # Concepts
 
 These pages explain what the library checks about a number and where its rules come from.

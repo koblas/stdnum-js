@@ -1,5 +1,6 @@
 ---
-title: stdnum
+title: Validate tax, VAT and ID numbers in JavaScript
+description: "Validate national IDs, tax numbers, VAT numbers and passports in JavaScript and TypeScript. Checks format and check digits offline."
 hide:
   - navigation
   - toc

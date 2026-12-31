@@ -1,3 +1,7 @@
+---
+description: "Validate a VAT number in JavaScript or TypeScript with validateVat. Checks the format and check digit offline, by country code."
+---
+
 # How to validate a VAT number
 
 ## 1. Call `validateVat`

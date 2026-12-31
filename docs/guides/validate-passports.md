@@ -1,3 +1,7 @@
+---
+description: "Check the format of a passport number in JavaScript or TypeScript with validatePassport, by country code."
+---
+
 # How to validate a passport number
 
 ## 1. Call `validatePassport`

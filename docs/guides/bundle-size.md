@@ -1,3 +1,7 @@
+---
+description: "Measured sizes for each way to import stdnum, and how to add only the ID and tax number validators that your page needs."
+---
+
 # How to keep the bundle small
 
 The whole library is about 400 KB minified. Import only the parts your page needs.

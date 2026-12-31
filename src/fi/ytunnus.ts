@@ -1,7 +1,16 @@
 /**
  * Y-tunnus (Finnish business identifier).
  *
- * The number has 8 digits and includes a check digit based on a weighted sum.
+ * The registration offices give the number to each new business or
+ * organization, usually about two working days after it files its start-up
+ * notice. It is also the tax number of the business. Anyone can look up a
+ * number in the public Business Information System.
+ *
+ * The number has 7 digits, a dash and a check digit. The check digit is based
+ * on a weighted sum.
+ *
+ * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/finland-tin.pdf
  *
  * ENTITY
  */

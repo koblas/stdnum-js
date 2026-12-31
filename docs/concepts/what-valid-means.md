@@ -1,3 +1,7 @@
+---
+description: "A valid number has the right shape and its parts agree. It may still never have been issued. What a validator can and cannot tell you."
+---
+
 # What a valid number means
 
 There are three separate questions about a number on a form. A validator in this library answers the first two.

@@ -1,3 +1,7 @@
+---
+description: "The errors that validate() returns for a bad number, such as InvalidLength, InvalidFormat and InvalidChecksum, and what each one means."
+---
+
 # Errors
 
 `validate()` returns one of these in `error`. Each has a `name`, equal to the heading below, and a `message` in English.

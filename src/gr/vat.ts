@@ -1,7 +1,12 @@
 /**
  * FPA, ΦΠΑ, ΑΦΜ (Αριθμός Φορολογικού Μητρώου, the Greek VAT number).
  *
- * The FPA has 9 digits and includes a check digit.
+ * The tax administration gives one number to each taxpayer. A person or
+ * company that is not a taxpayer can also ask for one, to do business with
+ * public offices, banks or payment companies.
+ *
+ * The number has 9 digits. The last one is a check digit. The number can be
+ * written with the prefix EL or GR.
  *
  * Check digit:
  *
@@ -10,6 +15,9 @@
  * 64, 32, 16, 8, 4 and 2. Add the results. Divide the sum by 11 and take the
  * remainder. A remainder from 0 to 9 is the check digit. A remainder of 10
  * gives the check digit 0.
+ *
+ * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/greece-tin.pdf
  *
  * ENTITY
  */

@@ -1,5 +1,17 @@
 /**
- * TIN (Belize Tax ID)
+ * TIN (Tax Identification Number, Belize tax number).
+ *
+ * The Belize Tax Service issues the number to people and businesses. People
+ * usually apply for one when they start a job. Owners, directors and
+ * shareholders of a business need one too. A person keeps the same number for
+ * life.
+ *
+ * The number has 6 digits. A code of 2 digits can follow: 10 for a person, 13
+ * or 66 for a company or other organization.
+ *
+ * The tax office also keeps a check digit for each number, but does not show
+ * it to the taxpayer. So the check digit is not part of the number here, and
+ * typing mistakes in the 6 digits are not caught.
  *
  * Source
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Belize-TIN.pdf

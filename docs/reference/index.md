@@ -1,3 +1,7 @@
+---
+description: "Reference pages for stdnum: the API, the errors, and tables of the ID, tax, VAT and passport numbers it validates by country."
+---
+
 # Reference
 
 - [API](api.md): every export and what it returns.

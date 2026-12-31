@@ -1,6 +1,10 @@
 /**
  * NID (Personal Number).
  *
+ * The public registry gives the number to citizens of Georgia. It is on the
+ * national identity card, and it is also their tax number. The tax office
+ * gives people who are not citizens a different number, with 9 digits.
+ *
  * The number has 11 digits. Only the length and the digits are checked.
  *
  * Source

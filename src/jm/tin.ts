@@ -1,5 +1,14 @@
 /**
- * TRN (Taxpayer Registration Number).
+ * TRN (Taxpayer Registration Number, Jamaican tax number).
+ *
+ * Tax Administration Jamaica issues the number to people, businesses and other
+ * organizations. The same number is used for every tax, and it never changes.
+ * A person can find it on the taxpayer registration card and on the driver's
+ * license.
+ *
+ * The number has 9 digits. At present the first digit is 1 for a person and 0
+ * for an organization. Only the length and the digits are checked, so a number
+ * that starts with another digit is accepted.
  *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/jamaica-tin.pdf
