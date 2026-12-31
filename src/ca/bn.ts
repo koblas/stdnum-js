@@ -29,6 +29,12 @@
  * Differs from python-stdnum, which accepts fewer program identifiers. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-30, 1.19.1 (#349): Accept charity and other program accounts,
+ *   require RT for GST.
+ * - 2020-11-23, 0.0.9 (cd2f5b7): Added.
+ *
  * Source:
  *   https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html
  *   https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit/business.html

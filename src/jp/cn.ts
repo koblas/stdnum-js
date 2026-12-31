@@ -6,6 +6,10 @@
  * organizations. The number has 13 digits. The first digit is a check digit
  * and is never zero.
  *
+ * History:
+ *
+ * - 2020-12-29, 0.2.0 (216f901): Added.
+ *
  * More information:
  * https://en.wikipedia.org/wiki/Corporate_Number
  * https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/houjinbangou/

@@ -5,6 +5,10 @@
  * identifies individuals for taxation and pensions. The number is checked as an
  * EAN-13, but it is written with dots instead of dashes.
  *
+ * History:
+ *
+ * - 2021-01-01, 0.2.4 (d9ed1d3): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/National_identification_number#Switzerland
  *   https://de.wikipedia.org/wiki/Sozialversicherungsnummer#Versichertennummer

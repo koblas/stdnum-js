@@ -4,6 +4,10 @@
  * The number has one or two uppercase letters followed by six or seven digits
  * (7 to 9 letters and digits in total), with no spaces or delimiters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-indonesia-passport-number
  *   https://en.wikipedia.org/wiki/Indonesian_passport

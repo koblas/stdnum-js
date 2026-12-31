@@ -11,6 +11,11 @@
  * modulo 11. Numbers where that sum is 10 are not issued. The rule matched
  * 1,241 of the 1,242 TINs in the register search results.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#209): Verify the checksum.
+ * - 2026-11-08, 1.15.0 (#206): Added.
+ *
  * Sources
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/seychelles-tin.pdf
  *   https://eservice.egov.sc/TinRegistration/pages/SBNSearch.aspx (TINs used to derive the checksum)

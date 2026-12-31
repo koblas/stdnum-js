@@ -6,6 +6,10 @@
  * of 9 digits. An older British-territory format of two letters followed by
  * six digits is also accepted.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/British_passport_(Anguilla)
  *   https://learn.microsoft.com/en-us/purview/sit-defn-us-uk-passport-number

@@ -11,6 +11,10 @@
  * python-stdnum doesn't check the series, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#316): Added.
+ *
  * Source
  *   https://www.aba.com/news-research/analysis-guides/routing-number-policy-procedures
  *   https://en.wikipedia.org/wiki/ABA_routing_transit_number (check digit)

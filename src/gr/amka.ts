@@ -5,6 +5,10 @@
  * Asfalisis) is the personal identifier used for social security in Greece. The
  * number has 11 digits and includes the person's date of birth and gender.
  *
+ * History:
+ *
+ * - 2021-01-08, 0.2.6 (855e45c): Added.
+ *
  * Source
  *    https://web.archive.org/web/20251115150720/https://www.amka.gr/tieinai_en.html
  *

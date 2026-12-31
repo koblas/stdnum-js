@@ -7,6 +7,13 @@
  * The number has 12 digits. The first two are the registration number (01 to
  * 22). Then come a 6 digit sequence number, the digits 001 and a check digit.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-11-10, 1.16.0 (#210): Accept registration prefix 22.
+ * - 2022-03-16, 1.3.5 (72463d8): Correct the check digit calculation.
+ * - 2020-11-22, 0.0.9 (e84d69f): Added.
+ *
  * Source
  *    https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/uruguay-tin.pdf
  *    https://www.agesic.gub.uy/innovaportal/file/1634/1/modelo_de_datos.pdf (page 71)

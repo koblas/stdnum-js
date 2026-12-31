@@ -7,6 +7,10 @@
  * letter, and four digits. The second form is the newer 2021
  * 'Next-Generation' format with an embedded letter.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-south-korea-passport-number
  *   https://en.namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EC%97%AC%EA%B6%8C

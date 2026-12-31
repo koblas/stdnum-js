@@ -24,6 +24,11 @@
  * The library checks this in one step: it adds the check digit to the sum, and
  * the total must divide by 10 with no remainder.
  *
+ * History:
+ *
+ * - 2025-01-14, 1.10.7 (edcbc61): Accept the province codes 30 and 50.
+ * - 2020-11-22, 0.0.8 (8f056cf): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ecuador-tin.pdf
  *

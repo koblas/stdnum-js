@@ -4,6 +4,10 @@
  * The number has 6 or 7 digits and no letters. Older passports used 6 digits.
  * Modern machine-readable passports use 7 digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Fijian_passport
  *   https://www.immigration.gov.fj/fiji-passports/

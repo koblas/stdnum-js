@@ -37,6 +37,13 @@
  * digit, divide the sum by 10 and take the remainder. Subtract the remainder
  * from 10. A result of 10 gives the check digit 0.
  *
+ * History:
+ *
+ * - 2026-12-26, 1.17.6 (#291): Accept the format used since 2021.
+ * - 2023-12-04, 1.10.2 (e1aae3a): Require the second character to be A, B, C or
+ *   D, and correct the check digit calculation.
+ * - 2023-06-30, 1.6.4 (84e2279): Added.
+ *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968
  *   https://en.wikipedia.org/wiki/National_identification_card_(Taiwan)

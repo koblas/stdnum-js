@@ -10,6 +10,12 @@
  * registered IČOs are reported not to follow it; they are rejected here, as in
  * python-stdnum.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the English name from "Slovak Organisation
+ *   Identifier" to "Slovak Organization Identifier".
+ * - 2026-12-27, 1.18.0 (#307): Added.
+ *
  * Source
  *   https://www.lookuptax.com/validate/slovakia/ico
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/sk/ico.py

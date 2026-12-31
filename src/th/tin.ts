@@ -10,6 +10,11 @@
  * 0991. Undivided estates of people who died get one too. Both count as a person
  * here.
  *
+ * History:
+ *
+ * - 2026-12-31 (#391): Mark numbers starting with 0991 as a person.
+ * - 2023-07-04, 1.7.0 (852b406): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/thailand-tin.pdf
  *

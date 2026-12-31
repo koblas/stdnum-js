@@ -11,6 +11,11 @@
  * county code (00 for registrations after that date) and a check digit. Both
  * formats are in use.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.14.0 (#174): Support the new 14-character format.
+ * - 2021-03-30, 0.3.0 (01d2646): Added.
+ *
  * Sources
  *   https://www.onrc.ro/index.php/ro/comunicate-de-presa-2024
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/ro/onrc.py

@@ -3,6 +3,11 @@
  *
  * The number has 9 digits. A branch code of 3 to 5 digits may follow.
  *
+ * History:
+ *
+ * - 2026-12-26, 1.17.6 (#286): Accept four- and five-digit branch codes.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2036-2026%20Digest.pdf (3 and 5 digit branch codes)
  *   https://efps.bir.gov.ph/efps-war/EFPSWeb_war/help/help1601c_v2.html (4 digit branch codes)

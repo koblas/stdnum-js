@@ -4,6 +4,10 @@
  * The number has two letters followed by six or seven digits (e.g. RL123456,
  * PP1234567), or one letter followed by eight digits (e.g. R12345678).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
  *   https://www.ecoi.net/en/document/1416369.html

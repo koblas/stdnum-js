@@ -4,6 +4,11 @@
  * The number has 9 digits and uses the ISO 7064 Mod 11, 10 check digit
  * algorithm.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#246): Reject numbers starting with 0.
+ * - 2021-01-02, 0.2.6 (5f1c725): Added.
+ *
  * ENTITY
  */
 

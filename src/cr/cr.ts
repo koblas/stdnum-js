@@ -12,6 +12,11 @@
  * that tells how many Cédula de Residencia have been issued for that foreign
  * country.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#224): Accept 11-digit numbers.
+ * - 2020-11-23, 0.0.9 (fd99c23): Added.
+ *
  * Source
  *   https://www.hacienda.go.cr/consultapagos/ayuda_cedulas.htm
  *

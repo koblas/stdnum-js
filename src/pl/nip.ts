@@ -13,6 +13,11 @@
  *
  * When the remainder is 10, no check digit fits. Such a number is never valid.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2021-03-29, 0.3.0 (93fa925): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Poland-TIN.pdf
  *

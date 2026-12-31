@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import datetime
 import os
 import re
 import os.path 
@@ -45,6 +46,7 @@ def main(kind):
         'country': parts[0],
         'tincode': parts[1],
         'tincode_upper': parts[1].upper(),
+        'today': datetime.date.today().isoformat(),
     }
 
     with open(tinFile, 'w') as fd:

@@ -21,6 +21,10 @@
  * python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.gesetze-im-internet.de/gesrv/anlage_1.html (GsR)
  *   https://www.xrepository.de/details/urn:xoev-de:xjustiz:codeliste:gds.gerichte

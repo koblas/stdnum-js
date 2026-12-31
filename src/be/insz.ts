@@ -23,6 +23,10 @@
  * In a BIS number the month has 20 or 40 added to it. The date test takes the
  * 20 or 40 off again. The calculation uses the digits as they are written.
  *
+ * History:
+ *
+ * - 2022-07-14, 1.4.4 (bdb1b09): Added.
+ *
  * Sources
  *  https://fr.wikipedia.org/wiki/Numéro_de_registre_national
  *  https://www.ksz-bcss.fgov.be/nl/project/rijksregisterksz-registers

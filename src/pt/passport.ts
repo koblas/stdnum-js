@@ -5,6 +5,10 @@
  * by six digits (e.g. CB123456). The previous series used one letter followed
  * by six digits (e.g. A123456).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://files.diariodarepublica.pt/1s/2018/03/05200/0127501284.pdf
  *   https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2861&tabela=leis&ficha=1&pagina=1&so_miolo=S

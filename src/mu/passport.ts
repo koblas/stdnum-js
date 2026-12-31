@@ -5,6 +5,10 @@
  * A1234567. Some descriptions mention nine characters. No official
  * specification was found.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Mauritian_passport
  *   https://grokipedia.com/page/Mauritian_passport

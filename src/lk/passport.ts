@@ -8,6 +8,12 @@
  * two-letter prefix 'OL' followed by 6 digits. Diplomatic passports use 'D'.
  * Both forms are accepted: 1 letter and 7 digits, or 2 letters and 6 digits.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "ශ්රී ලංකා ගුවන් බලපත්රය" to
+ *   "ශ්‍රී ලංකා ගමන් බලපත්‍රය".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.immigration.gov.lk/pages_e.php?id=7
  *   https://en.wikipedia.org/wiki/Sri_Lankan_passport

@@ -25,6 +25,10 @@
  * take the remainder. A remainder from 0 to 9 is the check digit. An account
  * number with a remainder of 10 is never valid.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://bits.no/document/standard-for-account-number-in-the-norwegian-banking-community-ver10
  *

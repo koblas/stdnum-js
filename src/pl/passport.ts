@@ -5,6 +5,10 @@
  * followed by 7 digits (e.g. AB1234567). The number embeds a check digit
  * computed per ICAO standards. This validator does not check it.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-poland-passport-number
  *   https://en.wikipedia.org/wiki/Polish_passport

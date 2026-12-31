@@ -5,6 +5,12 @@
  * seven digits (e.g. the serial printed in the 'Passport No.' field). No
  * official source for this format was found. It matches common use.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Pasaportë shqiptar" to
+ *   "Pasaportë shqiptare".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Albanian_passport
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Albania.html

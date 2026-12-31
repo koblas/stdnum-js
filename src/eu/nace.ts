@@ -10,6 +10,10 @@
  * check revision 2.0, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#314): Added.
+ *
  * Source
  *   https://eur-lex.europa.eu/eli/reg/2006/1893/2025-01-01/eng
  *   https://www.cso.ie/en/media/csoie/methods/cars/NACE_Rev._2.1_Manual_and_Guidelines.pdf

@@ -13,6 +13,12 @@
  * and take the remainder. The remainder must equal the last digit. A remainder
  * of 10 cannot be written as one digit, so no such number passes.
  *
+ * History:
+ *
+ * - 2022-07-05, 1.4.2 (72162dd): Stop padding a short number with zeros to 9
+ *   digits.
+ * - 2021-03-28, 0.3.0 (6167700): Added.
+ *
  * Source:
  *   https://en.wikipedia.org/wiki/National_identification_number#Netherlands
  *   https://nl.wikipedia.org/wiki/Burgerservicenummer

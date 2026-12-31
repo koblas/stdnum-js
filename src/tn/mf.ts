@@ -19,6 +19,10 @@
  * but it can be "001", "002" and so on, depending on the branches. If it is not
  * "000" then the "code catégorie" must be "E".
  *
+ * History:
+ *
+ * - 2023-07-10, 1.9.6 (74d3b4f): Added.
+ *
  * Source
  *   https://futurexpert.tn/2019/10/22/structure-et-utilite-du-matricule-fiscal/
  *   https://www.registre-entreprises.tn/

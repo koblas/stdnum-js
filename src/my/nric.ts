@@ -9,6 +9,12 @@
  * The last digit shows the person's gender: odd numbers for males and even
  * numbers for females.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#250): Reject birth place code 70.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2020-12-29, 0.2.0 (c629ac1): Added.
+ *
  * PERSON
  */
 

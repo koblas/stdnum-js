@@ -25,6 +25,7 @@ Replace `xx` with the country code and `tin` with the short name of the number, 
 - If the number has a check digit, explain the calculation under a `Check digit:` line in that comment, so that a reader can do it by hand.
 - Fill in `name`, `localName`, `abbreviation`, `examples` and `formats`.
 - Say where the examples come from under an `Examples:` line in the comment: an official sample and the document it is in, or "made up".
+- Keep the `History:` section in the comment. A new validator starts with one line, `- 2026-12-30: Added.`, with today's date. Each later change to what the validator accepts or returns adds a line at the top, such as `- 2027-01-15: Accept numbers that start with 9.` Write only the date and the change. The site adds the pull request and the release, which it finds from git. The build of the site fails when the code changes and no line is added.
 - Never use a real person's number, in an example or in a test.
 
 ## 4. Write the tests

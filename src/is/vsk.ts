@@ -3,6 +3,10 @@
  *
  * The Icelandic VAT number has five or six digits.
  *
+ * History:
+ *
+ * - 2021-03-21, 0.2.14 (80ae779): Added.
+ *
  * ENTITY
  */
 

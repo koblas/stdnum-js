@@ -2,6 +2,11 @@
  * Konto nr. (Kontonummer, Norwegian bank account number).
  *
  * The number doesn't show who the account belongs to.
+ *
+ * History:
+ *
+ * - 2026-12-31 (#388): Stop marking bank accounts as a company.
+ * - 2021-03-29, 0.3.0 (b815ac0): Added.
  */
 
 import * as exceptions from '../exceptions';

@@ -6,6 +6,10 @@
  * such as T161001-T171000 and T158501-T161000. All of them have the form T and
  * 6 digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Samoa.html
  *   https://en.wikipedia.org/wiki/Samoan_passport

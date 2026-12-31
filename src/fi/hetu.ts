@@ -25,6 +25,15 @@
  * A remainder of 0 to 9 gives that digit. A remainder of 10 gives A, 16 gives
  * H and 30 gives Y. The letters G, I, O, Q and Z are not used.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#312): Reject individual numbers 900 to 999.
+ * - 2026-11-10, 1.16.0 (#227): Reject individual numbers 000 and 001.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-07-04, 1.6.10 (d93f572): Accept the century signs Y, X, W, V, U, B, C,
+ *   D, E and F.
+ * - 2021-01-06, 0.2.6 (48eeb2b): Added.
+ *
  * Source
  *   https://dvv.fi/en/personal-identity-code
  *   https://web.archive.org/web/20241210154830/https://www.vero.fi/en/positivecreditregister/for-software-developers/stakeholder-testing/instructions-on-the-anonymisation-of-test-data/

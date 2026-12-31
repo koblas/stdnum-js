@@ -15,6 +15,10 @@
  * reported cards that don't fit it. So the last digit is not checked, and a
  * number with a typing mistake can be valid here.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#339): Added.
+ *
  * Sources
  *   https://www.khaleejtimes.com/uae/emirates-id-number-can-never-be-modified
  *     (the parts of the number, from the office that issued it in 2016)

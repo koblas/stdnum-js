@@ -3,6 +3,12 @@
  *
  * The number has 8 digits and includes a check digit based on a weighted sum.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Arvonlisäveronumero
+ *   Mervärdesskattenummer" to "Arvonlisäveronumero, Mervärdesskattenummer".
+ * - 2021-01-06, 0.2.6 (48eeb2b): Added.
+ *
  * ENTITY
  */
 

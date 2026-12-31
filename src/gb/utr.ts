@@ -5,6 +5,11 @@
  * taxpayers who have to submit a tax return. People, companies, partnerships and
  * trusts have one. The number doesn't show which.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2021-01-06, 0.2.6 (a0043e8): Added.
+ *
  * Source
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/UK-TIN.pdf
  *    https://www.gov.uk/find-utr-number

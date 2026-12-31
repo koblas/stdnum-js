@@ -5,6 +5,12 @@
  * registration number that has 8 digits and includes a check digit based on a
  * weighted sum.
  *
+ * History:
+ *
+ * - 2026-12-28, 1.18.2 (#329): Change the English name from "Hugarian VAT
+ *   Number" to "Hungarian VAT Number".
+ * - 2021-01-08, 0.2.6 (aebc93e): Added.
+ *
  * PERSON/ENTITY
  */
 

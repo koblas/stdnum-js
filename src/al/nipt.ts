@@ -31,6 +31,14 @@
  *   81-92), the check letter can also come from the same calculation with the
  *   weights 2, 3, 4, 5, 6, 7, 8, 9.
  *
+ * History:
+ *
+ * - 2026-12-26, 1.17.6 (#289): Accept the birth months of women and foreign
+ *   citizens, check the check letter.
+ * - 2023-06-30, 1.6.3 (e0344f4): Accept the first letters A to M, and check the
+ *   birth date.
+ * - 2020-11-18, 0.0.2 or earlier (f66019f): Added.
+ *
  * Sources:
  *
  * Decision 827 of 2003 of the Council of Ministers, as amended in 2019

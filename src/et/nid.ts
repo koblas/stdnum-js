@@ -1,6 +1,10 @@
 /**
  * FIN (Fayda Identification Number).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Fayda_ID
  *   https://id.gov.et/

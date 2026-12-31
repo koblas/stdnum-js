@@ -5,6 +5,13 @@
  * hyphens, which makes it easier to read. The first eight digits are assigned
  * in a pseudorandom way. The last digit is the check digit.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the English name from "Numéro d'Identification
+ *   Fiscale Permanent" to "Guinea Tax Number". Set the local name to "Numéro
+ *   d'Identification Fiscale Permanent".
+ * - 2023-07-06, 1.8.0 (fcc935f): Added.
+ *
  * Source
  *   https://dgi.gov.gn/wp-content/uploads/2022/09/N%C2%B0-12-Cahier-de-Charges-NIF-p.pdf
  *

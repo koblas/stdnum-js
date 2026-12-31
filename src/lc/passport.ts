@@ -4,6 +4,10 @@
  * The Saint Lucia passport number has one or two letters followed by six
  * digits (e.g. RA123456, A123456).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
  *   https://en.wikipedia.org/wiki/Saint_Lucian_passport

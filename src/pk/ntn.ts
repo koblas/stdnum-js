@@ -10,6 +10,12 @@
  * length and the digits are checked. The check digit that can follow it after
  * a dash is not accepted.
  *
+ * History:
+ *
+ * - 2026-12-31 (#394): Mark 7-digit numbers as person or company.
+ * - 2026-12-31 (#354): Accept the CNIC of individuals.
+ * - 2021-05-26, 1.0.0 (d34c2ce): Added.
+ *
  * Source
  *    https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/pakistan-tin.pdf
  *    https://www.fbr.gov.pk/categ/register-income-tax/51147/30846/71148

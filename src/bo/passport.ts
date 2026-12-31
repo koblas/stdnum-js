@@ -7,6 +7,10 @@
  * letters and digits. Because of that, any 6-9 alphanumeric characters are
  * accepted.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Bolivian_passport
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Bolivia.html

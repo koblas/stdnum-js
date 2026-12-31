@@ -12,6 +12,12 @@
  * letter. The algorithm that computes it is not documented, so it is not
  * checked.
  *
+ * History:
+ *
+ * - 2026-11-12, 1.17.1 (#260): Set isIndividual from the PAN holder type.
+ * - 2023-07-10, 1.9.8 (90932e9): Reject numbers whose four digits are 0000.
+ * - 2020-12-29, 0.2.0 (a92d1d3): Added.
+ *
  * More information:
  *   https://en.wikipedia.org/wiki/Permanent_account_number
  *

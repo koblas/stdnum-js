@@ -5,6 +5,10 @@
  * No official source for this format was found. One secondary source gives one
  * letter and seven digits instead.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Belizean_passport
  *   https://www.consilium.europa.eu/prado/en/prado-documents/blz/index.html

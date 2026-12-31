@@ -8,6 +8,10 @@
  * 0001 to 0999 are for Bonaire, Sint Eustatius and Saba. python-stdnum rejects
  * these, see https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://zoek.officielebekendmakingen.nl/stcrt-2025-13802.pdf (0001 to 0999)
  *   https://en.wikipedia.org/wiki/Postal_codes_in_the_Netherlands

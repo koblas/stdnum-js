@@ -6,6 +6,10 @@
  * followed by seven digits (e.g. N1234567). The type letters are N (ordinary),
  * D (diplomatic), S (service) and E (foreign nationals).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://lex.ao/docs/assembleia-nacional/2026/lei-n-o-1-26-de-02-de-marco/
  *   https://www.consilium.europa.eu/prado/en/AGO-AO-01001/index.html

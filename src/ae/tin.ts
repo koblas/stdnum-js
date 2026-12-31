@@ -19,6 +19,10 @@
  * digits. When a result has two digits, add them together. Add these results,
  * the other four digits and the check digit. The total must be a multiple of 10.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#339): Added.
+ *
  * Sources
  *   https://docs.peppol.eu/edelivery/codelists/v9.8/Peppol%20Code%20Lists%20-%20Participant%20identifier%20schemes%20v9.8.json
  *     (scheme AE:TIN: the parts of the number and Luhn's check digit)

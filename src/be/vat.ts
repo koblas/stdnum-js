@@ -16,6 +16,15 @@
  * 97. The result, written with 2 digits, is the check digits. The result is
  * always between 01 and 97, so 00, 98 and 99 never pass.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the abbreviation from "BTW, NWSt" to "BTW, MwSt".
+ * - 2026-11-10, 1.16.0 (#212): Require enterprise numbers to start with 0 or 1.
+ * - 2023-08-23, 1.9.14 (72067e9): Accept dots and hyphens as separators.
+ * - 2022-07-27, 1.4.6 (8fd4f9c): Accept numbers whose check digits are below
+ *   10.
+ * - 2020-12-31, 0.2.4 (7ed7d9d): Added.
+ *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/issues/488 (first digit)
  *   https://github.com/OpenPEPPOL/peppol-bis-invoice-3/blob/master/rules/sch/PEPPOL-EN16931-UBL.sch (u:mod97-0208, check digits)

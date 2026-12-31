@@ -6,6 +6,10 @@
  * 'AB1234567'). Multiple sources confirm 2 letters + 7 digits = 9 alphanumeric
  * characters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Pakistani_passport
  *   https://www.epza.com.pk/machine-readable-passport/

@@ -6,6 +6,12 @@
  * whether the person is a citizen (0), a permanent resident (1) or a refugee
  * (2).
  *
+ * History:
+ *
+ * - 2026-12-31 (#363): Accept ID numbers of refugees.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2020-12-29, 0.1.7 (3e3299f): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/South-Africa-TIN.pdf
  *   https://en.wikipedia.org/wiki/South_African_identity_card

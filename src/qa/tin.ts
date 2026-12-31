@@ -27,6 +27,11 @@
  * them together. Add these results, the 2nd, 4th, 6th and 8th digits and the check
  * digit. The total must be a multiple of 10.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-12-30, 1.19.0 (#345): Added.
+ *
  * Sources
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/qatar-tin.pdf
  *     (who gets which number, both structures and the sample certificate)

@@ -5,6 +5,15 @@
  * national identification number. The number has 7 or 8 digits followed by a check
  * digit, which can be the letter K.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Rol Único Tributario " to
+ *   "Rol Único Tributario".
+ * - 2026-08-01, 1.12.4 (#165): Accept numbers written with their usual
+ *   separators (se, cl, uy).
+ * - 2026-03-21, 1.11.8 (#148): Correct format() for 8 digit numbers.
+ * - 2020-11-10, 0.0.2 or earlier (0d192dc): Added.
+ *
  * PERSON/ENTITY
  */
 

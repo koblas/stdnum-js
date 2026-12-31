@@ -21,6 +21,12 @@
  * and 9. A remainder from 0 to 9 is then the check digit. When the remainder is
  * 10 again, the check digit is 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the English name from "Estonian Organisation
+ *   Registration Code" to "Estonian Organization Registration Code".
+ * - 2021-01-03, 0.2.6 (b679350): Added.
+ *
  * Source
  *  https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Estonia-TIN.pdf
  *   https://ariregister.rik.ee/

@@ -7,6 +7,10 @@
  * passports is a 9-digit numeric serial. Only digits are accepted, to match the
  * documents that were observed.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Serbian_passport
  *   https://www.consilium.europa.eu/prado/en/prado-documents/srb/a/docs-per-category.html

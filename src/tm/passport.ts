@@ -6,6 +6,10 @@
  * this format was found. One unofficial summary describes a related 'personal
  * number' as 2 letters and 8 digits, which differs from the passport number.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Turkmen_passport
  *   https://www.gov.uk/government/publications/turkmenistan-knowledge-base-profile/turkmenistan-knowledge-base-profile

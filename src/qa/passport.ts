@@ -3,6 +3,10 @@
  *
  * The number has eight digits (e.g. 12345678), with no spaces or delimiters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/Qatari_passport

@@ -6,6 +6,12 @@
  * 'P' on passports issued in Afghanistan since January 2018. Consular offices
  * may still issue 'O' versions.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "د تذکره افغانستان" to "د
+ *   افغانستان پاسپورټ".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.consilium.europa.eu/prado/en/prado-documents/afg/a/docs-per-category.html
  *   https://en.wikipedia.org/wiki/Afghan_passport

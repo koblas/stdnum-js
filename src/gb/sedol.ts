@@ -6,6 +6,10 @@
  * March 2004 have only digits. Newer ones start with a letter, and vowels are
  * never used.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#315): Added.
+ *
  * Source
  *   https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/sedol-masterfile-service-and-technical-guide-v8.8.pdf
  *     (chapter 8)

@@ -28,6 +28,10 @@
  * 2nd character does not take part. A 9th character, if there is one, does not
  * take part in this form.
  *
+ * History:
+ *
+ * - 2021-03-19, 0.2.14 (72e4eae): Added.
+ *
  * ENTITY
  */
 

@@ -6,6 +6,10 @@
  * delimiters (e.g. AA1234567, YA1234567). This matches Microsoft Purview's
  * Italy passport definition exactly.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-italy-passport-number
  *

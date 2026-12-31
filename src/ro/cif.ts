@@ -9,6 +9,11 @@
  * office. It has 13 digits and starts with 9000. The OECD sheet gives no check
  * digit for it, so only the format is checked.
  *
+ * History:
+ *
+ * - 2026-12-31 (#376): Accept tax numbers starting with 9000.
+ * - 2021-11-19, 1.2.1 or earlier (7840339): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/romania-tin.pdf (NIF)
  *

@@ -5,6 +5,10 @@
  * digit number that identifies a French company. The numbers are checked with
  * the Luhn algorithm.
  *
+ * History:
+ *
+ * - 2021-01-06, 0.2.6 (a13347b): Added.
+ *
  * ENTITY
  */
 

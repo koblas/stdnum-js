@@ -10,6 +10,10 @@
  *
  * The number has 9 digits followed by the letter V or X, or 12 digits.
  *
+ * History:
+ *
+ * - 2024-03-10, 1.10.3 (8365a47): Added.
+ *
  * source:
  * https://en.wikipedia.org/wiki/National_identity_card_(Sri_Lanka)
  */

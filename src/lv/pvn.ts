@@ -39,6 +39,16 @@
  *  - Personal codes that start with 33 to 39 are accepted.
  *  - No check digit is verified for personal codes that start with 32 to 39.
  *
+ * History:
+ *
+ * - 2026-12-31 (#400): Accept new personal codes without a check digit.
+ * - 2026-12-31 (#378): Change the local name from "Pievienotās Vērtības
+ *   Nodokļa" to "Pievienotās Vērtības Nodokļa Reģistrācijas Numurs".
+ * - 2026-12-31 (#361): Accept personal codes starting with 33 to 39.
+ * - 2026-11-08, 1.14.0 (#198): Accept personal codes without a birth date.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2021-03-25, 0.2.15 (502530d): Added.
+ *
  * Source
  *   https://likumi.lv/ta/id/296185 (section 6, personal codes)
  *   https://www.pmlp.gov.lv/en/change-personal-identity-number (personal codes)

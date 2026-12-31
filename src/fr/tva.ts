@@ -42,6 +42,14 @@
  * left out when both check characters are digits, because a few real numbers of
  * that kind don't pass it.
  *
+ * History:
+ *
+ * - 2026-12-31 (#404): Accept VAT numbers whose SIREN fails the Luhn check.
+ * - 2024-06-04, 1.10.6 (ef5e5c1): Accept numbers whose check digits start with
+ *   0.
+ * - 2023-07-04, 1.6.7 (95f8f4d): Rework the check digit calculation.
+ * - 2021-01-06, 0.2.6 (a13347b): Added.
+ *
  * Source:
  *   https://wiki.scn.sap.com/wiki/display/CRM/France
  *

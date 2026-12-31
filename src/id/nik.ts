@@ -16,6 +16,10 @@
  * 91). It lacks North Kalimantan (65) and the provinces created in 2022, so
  * python-stdnum rejects NIKs issued there.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#214): Added.
+ *
  * Source
  *   https://id.wikipedia.org/wiki/Nomor_Induk_Kependudukan
  *   https://en.wikipedia.org/wiki/Provinces_of_Indonesia (province codes)

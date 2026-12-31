@@ -9,6 +9,10 @@
  * The check digit is 11 minus the weighted sum modulo 11, with 10 written as 0.
  * Serial numbers where the remainder is 0 are not issued.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#310): Added.
+ *
  * Source
  *   https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2006-01-5175
  *   https://pisrs.si/pregledPredpisa?id=URED7599

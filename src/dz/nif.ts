@@ -11,6 +11,10 @@
  * The NIF has 15 digits. Sometimes it has 20 digits, to represent branches or
  * secondary establishments.
  *
+ * History:
+ *
+ * - 2023-07-09, 1.9.5 (d1231fd): Added.
+ *
  * Source
  *   http://www.jecreemonentreprise.dz/index.php?option=com_content&view=article&id=612&Itemid=463&lang=fr
  *   https://www.mf.gov.dz/index.php/fr/fiscalite

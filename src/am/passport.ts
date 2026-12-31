@@ -6,6 +6,12 @@
  * prefix. The MRZ document-number field has 9 alphanumeric characters, which
  * fits a serial of 2 letters and 7 digits.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Հայաստան անձնագիր" to
+ *   "Հայաստանի անձնագիր".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Armenian_passport
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Armenia.html

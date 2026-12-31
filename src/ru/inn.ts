@@ -20,6 +20,10 @@
  * add the results, divide the sum by 11 and take the remainder. A remainder of
  * 10 gives 0.
  *
+ * History:
+ *
+ * - 2020-08-27, 0.0.2 or earlier (670d625): Added.
+ *
  * More information:
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/RussianFederation-TIN.pdf
  *

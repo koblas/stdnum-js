@@ -20,6 +20,12 @@
  * digits, is the check digits: 7 is written 07. The check digits go from 01
  * to 97.
  *
+ * History:
+ *
+ * - 2023-06-02, 1.5.1 (63f3d7a): Correct the check for the departments 2A and
+ *   2B.
+ * - 2021-01-06, 0.2.6 (a13347b): Added.
+ *
  * More information:
  *   https://www.insee.fr/en/metadonnees/definition/c1409
  *   https://en.wikipedia.org/wiki/INSEE_code

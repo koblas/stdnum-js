@@ -4,6 +4,10 @@
  * The number has two letters followed by six digits (documented, e.g. AC123456)
  * or seven digits. The format of the biometric series is not published.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
  *   https://en.wikipedia.org/wiki/Mozambican_passport

@@ -6,6 +6,10 @@
  * series. The six digits are the sequential number within that series. This
  * matches the current passport book format issued by the Policia Federal.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Brazilian_passport
  *   https://www.consilium.europa.eu/prado/en/BRA-AO-01001/index.html

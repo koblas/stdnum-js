@@ -21,6 +21,10 @@
  * When that remainder is 0, the result is 9. The library also accepts 0 as the
  * last digit in that case, because the sum is still a multiple of 9.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.ecb.europa.eu/euro/banknotes/current/design/html/index.en.html
  *     (structure)

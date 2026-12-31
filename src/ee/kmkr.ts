@@ -1,6 +1,14 @@
 /**
  * KMKR (Käibemaksukohustuslase number, Estonian VAT number).
  *
+ *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Käibemaksukohuslase" to
+ *   "Käibemaksukohustuslase Number".
+ * - 2026-12-28, 1.18.2 (#329): Change the English name from "Estronian VAT
+ *   Number" to "Estonian VAT Number".
+ * - 2021-01-03, 0.2.6 (b679350): Added.
  */
 
 import * as exceptions from '../exceptions';

@@ -9,6 +9,10 @@
  * People don't get this number. A person who needs a tax identification number
  * uses the civil number, which is `kw/civilid`.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#340): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/kuwait-tin.pdf
  *

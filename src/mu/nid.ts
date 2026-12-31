@@ -13,6 +13,12 @@
  *  - 6 digit unique id
  *  - a check digit
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#234): Check the birth date.
+ * - 2026-11-08, 1.13.1 (#194): Accept check digit 0.
+ * - 2021-03-26, 0.2.15 (b32f321): Added.
+ *
  * Source
  *     https://web.archive.org/web/20200813031731/http://mnis.govmu.org/English/ID%20Card/Pages/default.aspx
  *

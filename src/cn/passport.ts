@@ -8,6 +8,10 @@
  * followed by 8 digits. Their electronic versions have 'PE', 'DE' or 'SE'
  * followed by 7 digits (e.g. PE1234567).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.thepaper.cn/newsDetail_forward_4186634
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)

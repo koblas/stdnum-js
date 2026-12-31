@@ -7,6 +7,13 @@
  * digits. The number is valid when dividing it by 97 leaves a remainder of 0,
  * the same check that python-stdnum uses.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Identifiant Commun de
+ *   l'Entreprises" to "Identifiant Commun de l'Entreprise".
+ * - 2023-07-05, 1.7.1 (de31a8a): Check the check digits.
+ * - 2021-10-28, 1.2.1 or earlier (4bc70ed): Added.
+ *
  * Sources
  *   https://www.ice.gov.ma/
  *   https://www.ice.gov.ma/ICE/Depliant_ICE.pdf

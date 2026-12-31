@@ -6,6 +6,10 @@
  * digits, and a digit. The letter O is never used. The digit 0 is only found on
  * older cards. There is no check digit. Passports use the same format.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#310): Added.
+ *
  * Source
  *   https://www.rvig.nl/sites/default/files/2023-02/Kenmerkenbrochure%20identiteitskaart%20model%202021.pdf
  *   https://www.rvig.nl/sites/default/files/2023-02/Kenmerkenbrochure%20paspoorten%20en%20identiteitskaarten%20model%202014%20NL.pdf

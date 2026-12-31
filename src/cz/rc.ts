@@ -31,6 +31,13 @@
  * remainder of 10 gives the check digit 0. For 1985 or later, a number with a
  * remainder of 10 is never valid.
  *
+ * History:
+ *
+ * - 2026-12-31 (#407): Reject impossible months.
+ * - 2026-11-10, 1.16.0 (#242): Accept 9-digit numbers from 1880.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2021-01-01, 0.2.5 (2ac8ec6): Added.
+ *
  * Source
  *   https://dastacr.cz/dasta/hypertext/DSBET.htm (quotes Act 133/2000)
  *   https://www.domzo13.cz/sw/evok/help/born_numbers.html

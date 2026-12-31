@@ -10,6 +10,11 @@
  * Verhoeff algorithm. The numbers are generated in a random, non-repeating
  * sequence and do not begin with 0 or 1.
  *
+ * History:
+ *
+ * - 2023-07-10, 1.9.8 (90932e9): Reject a number that reads the same backwards.
+ * - 2020-12-29, 0.2.0 (a92d1d3): Added.
+ *
  * Source
  *   https://web.archive.org/web/20140611025606/http://uidai.gov.in/UID_PDF/Working_Papers/A_UID_Numbering_Scheme.pdf
  *   https://en.wikipedia.org/wiki/Aadhaar

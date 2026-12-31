@@ -9,6 +9,10 @@
  *
  * This validator supports only the 13-character alphanumeric format.
  *
+ * History:
+ *
+ * - 2026-05-24, 1.11.14 (#154): Added.
+ *
  * Source:
  *     Serviço de Migração e Estrangeiros (SME), República de Moçambique
  *

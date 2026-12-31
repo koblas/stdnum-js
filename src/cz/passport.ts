@@ -4,6 +4,10 @@
  * The number has eight digits, with no spaces or delimiters. This follows the
  * Microsoft Purview definition of the Czech passport number.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-czech-passport-number
  *   https://en.wikipedia.org/wiki/Czech_passport

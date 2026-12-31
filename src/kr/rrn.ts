@@ -31,6 +31,15 @@
  * and neither cites a source. This differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-11-11, 1.17.0 (#256): Skip the check digit for alien registration
+ *   numbers.
+ * - 2026-11-08, 1.15.0 (#202): Accept random-suffix numbers issued since
+ *   October 2020.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2020-12-29, 0.2.0 (1b43554): Added.
+ *
  * Source:
  *   http://www.law.go.kr/lsSc.do?tabMenuId=tab18&p1=&subMenu=1&nwYn=1&section=&tabNo=&query=개인정보+보호법
  *   https://en.wikipedia.org/wiki/Resident_registration_number

@@ -3,6 +3,12 @@
  *
  * The number has nine digits, with no letters, spaces or delimiters.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Hrvatski putovnica" to
+ *   "Hrvatska putovnica".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-croatia-passport-number
  *   https://en.wikipedia.org/wiki/Croatian_passport

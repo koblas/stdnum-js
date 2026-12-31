@@ -28,6 +28,10 @@
  * 00, the birth date is not fully known. Then a century is tried when its year
  * has started.
  *
+ * History:
+ *
+ * - 2022-07-13, 1.4.4 (580a0a5): Added.
+ *
  * Source
  *  https://fr.wikipedia.org/wiki/Numéro_de_registre_national (Numéro de sécurité sociale)
  *

@@ -5,6 +5,12 @@
  * vrednost). It has 8 digits, and the last is a check digit. It is the tax number
  * of both people and legal entities, and doesn't show which.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-11-10, 1.16.0 (#247): Reject a leading 0 and check value 11.
+ * - 2021-03-31, 0.3.0 (e9f6009): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/slovenia-tin.pdf
  *

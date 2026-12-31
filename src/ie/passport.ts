@@ -4,6 +4,12 @@
  * The number has two characters that may each be a letter or digit, followed by
  * seven digits, with no spaces or delimiters (9 characters in total).
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Passeport Éireannach" to
+ *   "Pas Éireannach".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-ireland-passport-number
  *   https://en.wikipedia.org/wiki/Irish_passport

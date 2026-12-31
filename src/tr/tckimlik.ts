@@ -18,6 +18,14 @@
  * For the 11th digit, add the first 9 digits and the 10th digit. Divide the
  * sum by 10. The remainder is the check digit.
  *
+ * History:
+ *
+ * - 2026-12-31 (#357): Change the English name from "Turkish Identificatio
+ *   Number" to "Turkish Identification Number".
+ * - 2023-04-04, 1.4.12 (a3a1e79): Accept numbers whose second to last digit is
+ *   0.
+ * - 2021-03-31, 0.3.0 (d7c3dda): Added.
+ *
  * Source:
  *   https://en.wikipedia.org/wiki/Turkish_Identification_Number
  *   https://tckimlik.nvi.gov.tr/

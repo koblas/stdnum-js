@@ -6,6 +6,10 @@
  * 10 digit number. No check digit algorithm is published, so only the length
  * and digits are checked.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#206): Added.
+ *
  * Source
  *   https://org-id.guide/list/AF-TIN
  *

@@ -13,6 +13,10 @@
  * followed by a 6 digit serial number and 1 check digit. The check digit is
  * calculated from the serial number with the Luhn algorithm.
  *
+ * History:
+ *
+ * - 2023-07-10, 1.9.8 (90932e9): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Voter_ID_(India)
  *   https://www.adrindia.org/node/96683

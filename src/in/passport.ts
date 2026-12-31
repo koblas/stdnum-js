@@ -6,6 +6,11 @@
  * that the first and last digits are by convention not zero. No documented
  * validation rule requires this, so any digits are accepted.
  *
+ * History:
+ *
+ * - 2026-12-31 (#368): Accept e-passports with two letters.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://gulfnews.com/uae/indian-epassport-with-chip-in-uae-should-all-indian-expats-change-their-regular-passports-now-1.500324036 (e-passports)
  *   https://www.khaleejtimes.com/uae/e-passports-indian-all-you-need-to-know (e-passports)

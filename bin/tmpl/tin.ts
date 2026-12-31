@@ -3,6 +3,10 @@
  *
  * DESCRIPTION
  *
+ * History:
+ *
+ * - {{today}}: Added.
+ *
  * Source
  *   HERE
  *

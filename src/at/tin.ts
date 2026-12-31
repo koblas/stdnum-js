@@ -19,6 +19,12 @@
  * remainder from 10. The result is the check digit. A result of 10 gives the
  * check digit 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2022-07-26, 1.4.5 (9b94083): Accept numbers whose check digit is 0.
+ * - 2020-11-19, 0.0.2 or earlier (fa91743): Added.
+ *
  * Sources:
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Austria-TIN.pdf
  *    https://de.wikipedia.org/wiki/Abgabenkontonummer

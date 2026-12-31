@@ -22,6 +22,13 @@
  * date exists. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-31 (#372): Accept residence permits of people from Taiwan.
+ * - 2026-11-10, 1.16.0 (#233): Check the province code.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2020-12-29, 0.1.6 (71d2906): Added.
+ *
  * Source
  *   https://www.gov.cn/zhengce/content/2018-08/19/content_5314865.htm (article 3: residence permits)
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/cn/ric.py

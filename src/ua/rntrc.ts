@@ -18,6 +18,10 @@
  * sum by 11 and take the remainder. A remainder from 0 to 9 is the check digit.
  * A remainder of 10 gives the check digit 0.
  *
+ * History:
+ *
+ * - 2021-03-31, 0.3.0 (d7c3dda): Added.
+ *
  * More information:
  *    https://uk.wikipedia.org/wiki/РНОКПП
  *

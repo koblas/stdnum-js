@@ -22,6 +22,10 @@
  * remainder is less than 10, it is the check digit. When it is 10 again, the
  * check digit is 0.
  *
+ * History:
+ *
+ * - 2021-03-24, 0.2.14 (8cac9a8): Added.
+ *
  * Source:
  *   https://lt.wikipedia.org/wiki/Asmens_kodas
  *   https://en.wikipedia.org/wiki/National_identification_number#Lithuania

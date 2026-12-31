@@ -17,6 +17,11 @@
  * remainder. A remainder from 0 to 9 is the check digit. A remainder of 10
  * gives the check digit 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2021-01-08, 0.2.6 (855e45c): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/greece-tin.pdf
  *

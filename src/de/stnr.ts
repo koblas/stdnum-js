@@ -12,6 +12,19 @@
  * so only the length and the regional formats are checked. (The
  * digit-repetition rule of the IdNr does not apply to this number.)
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-12-31 (#378): Change the abbreviation from " St.-Nr." to "St.-Nr.".
+ * - 2026-12-26, 1.17.6 (#288): Keep the first digit of the state and accept
+ *   separators in format().
+ * - 2026-11-10, 1.16.0 (#223): Drop the IdNr digit-repetition rule.
+ * - 2022-07-27, 1.4.7 (e405cc0): Require the number to match the format of one
+ *   of the states.
+ * - 2022-05-04, 1.3.6 (726e7ac): Replace the check digit test with a test for a
+ *   repeated digit.
+ * - 2021-01-02, 0.2.6 (5f1c725): Added.
+ *
  * Source
  *    https://de.wikipedia.org/wiki/Steuernummer
  *    https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/de/stnr.py

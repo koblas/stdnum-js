@@ -6,6 +6,10 @@
  * 'N' followed by 8 digits (9 characters in total, e.g. N12345678). Older
  * and other series use a letter and 7 digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Kazakhstani_passport
  *   https://www.consilium.europa.eu/prado/en/KAZ-AO-02001/index.html

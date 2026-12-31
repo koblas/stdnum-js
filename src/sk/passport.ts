@@ -4,6 +4,10 @@
  * The number has eight or nine characters. It is one letter followed by seven
  * digits, or two letters followed by six or seven digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-slovakia-passport-number
  *

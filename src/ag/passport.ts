@@ -4,6 +4,10 @@
  * The number has one uppercase letter followed by 6 digits (e.g. B123456).
  * Antigua and Barbuda issues ICAO-compliant CARICOM biometric passports.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Antiguan_and_Barbudan_passport
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

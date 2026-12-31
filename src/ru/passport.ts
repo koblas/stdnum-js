@@ -6,6 +6,10 @@
  * hyphen, and seven digits (e.g. '12 3456789'). With spaces and dashes removed,
  * it is 9 digits in a row. It has no letters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-russia-passport-number-international
  *   https://en.wikipedia.org/wiki/Russian_passport

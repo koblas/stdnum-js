@@ -6,6 +6,10 @@
  * O1234567). Any letter is accepted as the prefix, to allow for variants and
  * older issues.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.morabanc.ad/en/morablog/the-andorran-passport-the-most-secure-passport-in-the-world/
  *   https://en.wikipedia.org/wiki/Andorran_passport

@@ -4,6 +4,10 @@
  * The number has one uppercase letter followed by 5 digits (6 characters in
  * total), e.g. R12345.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/Liechtenstein_passport

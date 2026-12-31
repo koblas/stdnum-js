@@ -5,6 +5,11 @@
  * characters. The first is a letter that gives the type of entity. The last is
  * a check digit, which may also be a letter.
  *
+ * History:
+ *
+ * - 2022-10-21, 1.4.10 (6538883): Accept a letter as the check character.
+ * - 2020-11-20, 0.0.2 or earlier (782f53a): Added.
+ *
  * Sources:
  *   https://es.wikipedia.org/wiki/Código_de_identificación_fiscal
  *

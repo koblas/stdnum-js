@@ -9,6 +9,10 @@
  * Codes that repeat one digit and serial number 000000 are rejected even when the
  * check digit matches, as in python-stdnum. No official source was found for this.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#307): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/National_identification_number#Iran
  *   https://irangaah.ir/what/general/national-id-code-structure

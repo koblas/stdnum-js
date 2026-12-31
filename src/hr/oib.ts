@@ -5,6 +5,11 @@
  * Croatia. It has 11 digits (sometimes prefixed by HR) and contains no personal
  * information. Its check digit uses the ISO 7064 Mod 11, 10 algorithm.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2021-01-08, 0.2.6 (aebc93e): Added.
+ *
  * Source
  *   https://narodne-novine.nn.hr/clanci/sluzbeni/2009_01_1_6.html
  *

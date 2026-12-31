@@ -24,6 +24,10 @@
  * it by 13 and take the remainder. The last digit of the remainder is the check
  * digit, so 10 gives 0, 11 gives 1 and 12 gives 2.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#310): Added.
+ *
  * Source
  *   https://legalacts.ru/doc/prikaz-minfina-rossii-ot-30102017-n-165n-ob-utverzhdenii/
  *     (Ministry of Finance order 165n of 30.10.2017)

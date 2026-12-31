@@ -4,6 +4,10 @@
  * The number has 11 digits. The first 7 identify the company. The next 3 are the
  * code of the province: 001 to 100, 120, 121, 888 or 999. The last one is a check
  * digit, which is checked with the Luhn algorithm.
+ *
+ * History:
+ *
+ * - 2021-03-22, 0.2.14 (930a532): Added.
  */
 
 import * as exceptions from '../exceptions';

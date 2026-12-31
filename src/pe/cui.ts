@@ -17,6 +17,12 @@
  *   Digit      6  5  4  3  2  1  1  0  9  8  7
  *   Letter     K  J  I  H  G  F  E  D  C  B  A
  *
+ * History:
+ *
+ * - 2026-11-08, 1.14.0 (#162): Allow a letter as the optional check digit.
+ * - 2021-11-20, 1.2.1 or earlier (0fbeccd): Added.
+ * - 2020-11-22, 0.0.9 (6525a85): Added.
+ *
  * Source
  *    https://www.gob.pe/235-documento-nacional-de-identidad-dni
  *    https://es.wikipedia.org/wiki/Documento_Nacional_de_Identidad_(Perú)

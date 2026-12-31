@@ -3,6 +3,12 @@
  *
  * This validator handles EAN-13, EAN-8, UPC (12-digit) and GTIN (EAN-14)
  * numbers.
+ *
+ * History:
+ *
+ * - 2023-08-15, 1.9.13 (9689244): Ean checksum mod10 issue.
+ * - 2021-11-19, 1.2.1 or earlier (7840339): Added.
+ * - 2021-01-01, 0.2.4 (d9ed1d3): Added.
  */
 
 import * as exceptions from '../exceptions';

@@ -25,6 +25,10 @@
  * digits. When a result has two digits, add them together. Add these results,
  * the other four digits and the check digit. The total must be a multiple of 10.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#334): Added.
+ *
  * Sources
  *   https://rulebook.sama.gov.sa/en/node/2420
  *     (the Saudi Central Bank's description of the scheme)

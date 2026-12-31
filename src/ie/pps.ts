@@ -26,6 +26,13 @@
  *
  * The check letter is calculated the same way as in ie/vat.
  *
+ * History:
+ *
+ * - 2026-12-31 (#405): Accept the old Z suffix.
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-07-08, 1.12.3 (#160): Accept 'B' as second letter (2024 rule).
+ * - 2021-03-19, 0.2.14 (72e4eae): Added.
+ *
  * Source
  *   https://www.revenue.ie/en/tax-professionals/tdm/stamp-duty/file-and-pay/chapter-03-tax-reference-numbers/tax-reference-numbers.pdf (the letter H)
  *   https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-35a.pdf (the letters T, X and Z)

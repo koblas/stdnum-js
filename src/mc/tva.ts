@@ -33,6 +33,10 @@
  * 11 and take the remainder. The number is valid when the two remainders are
  * equal.
  *
+ * History:
+ *
+ * - 2021-03-26, 0.2.15 (53ff341): Added.
+ *
  * ENTITY
  */
 

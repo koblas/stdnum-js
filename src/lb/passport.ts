@@ -6,6 +6,10 @@
  * biometric passports and RL for the older navy-blue machine-readable
  * series. Older passports have a 6- or 7-digit number with no prefix.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/Lebanese_passport

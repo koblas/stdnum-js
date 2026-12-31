@@ -10,6 +10,10 @@
  * The length and the format are, unlike in python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/creditor-identifier-overview
  *     (EPC262-08)

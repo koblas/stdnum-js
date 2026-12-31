@@ -27,6 +27,12 @@
  * these 9 digits is the check digit. Divide the total by 10. The number is
  * valid when the remainder is 0.
  *
+ * History:
+ *
+ * - 2023-12-04, 1.10.2 (e1aae3a): Accept the gender digits 8 and 9, and correct
+ *   the check digit calculation.
+ * - 2023-06-30, 1.6.4 (84e2279): Added.
+ *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968
  *   https://en.wikipedia.org/wiki/National_identification_card_(Taiwan)

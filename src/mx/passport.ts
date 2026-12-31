@@ -4,6 +4,10 @@
  * The number has one letter followed by eight digits. The letter is the
  * series (e.g. G/J/N).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://github.com/validatorjs/validator.js/issues/2641
  *   https://en.wikipedia.org/wiki/Mexican_passport

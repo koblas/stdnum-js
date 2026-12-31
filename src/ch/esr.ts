@@ -25,6 +25,10 @@
  * Leading zeros do not change the carry, so the result is the same with or
  * without them.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#314): Added.
+ *
  * Source
  *   https://www.six-group.com/dam/download/banking-services/standardization/qr-bill/ig-qr-bill-v2.3-en.pdf
  *     (section 2.12.1 and annex B)

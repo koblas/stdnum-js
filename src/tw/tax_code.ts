@@ -13,6 +13,11 @@
  *   date of birth (yyyymmdd), followed by the first two letters of the person's
  *   name on the passport.
  *
+ * History:
+ *
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-06-30, 1.6.4 (84e2279): Added.
+ *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968
  *

@@ -4,6 +4,10 @@
  * The number has one letter followed by 8 digits. The letter shows the passport
  * type: A = ordinary/normal, M = maxi, D = diplomatic, T = travel document.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/South_African_passport
  *   https://www.consilium.europa.eu/prado/en/ZAF-AO-01001/index.html

@@ -12,6 +12,10 @@
  * from 10. The result is the check digit. A result of 10 gives the check digit
  * 0.
  *
+ * History:
+ *
+ * - 2020-12-29, 0.1.7 (c125532): Added.
+ *
  * Source:
  *    https://en.wikipedia.org/wiki/Australian_Company_Number
  *

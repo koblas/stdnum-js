@@ -24,6 +24,11 @@
  * remainder from 10. The result is the check digit. When the result is 10, the
  * check digit is 0.
  *
+ * History:
+ *
+ * - 2026-08-01, 1.12.5 (#167): Accept valid CBUs whose check digit is 0.
+ * - 2020-11-17, 0.0.2 or earlier (7301567): Added.
+ *
  * Sources:
  *   https://es.wikipedia.org/wiki/Clave_Bancaria_Uniforme
  *

@@ -9,6 +9,10 @@
  * The number has 7 digits, a dash and a check digit. The check digit is based
  * on a weighted sum.
  *
+ * History:
+ *
+ * - 2021-01-06, 0.2.6 (48eeb2b): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/finland-tin.pdf
  *

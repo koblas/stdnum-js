@@ -8,6 +8,10 @@
  * National check digits 00, 01 and 99 are rejected, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://cbcg.me/slike_i_fajlovi/fajlovi/fajlovi_brzi_linkovi/propisi/pl_promet/odluka_o_strukturi_otvaranja_transakcionih_racuna_80-20.pdf
  *     (central bank decision on the structure of transaction accounts)

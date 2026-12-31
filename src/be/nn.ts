@@ -34,6 +34,12 @@
  *   without the 2 is always tried. The calculation with the 2 is tried when the
  *   year in the 2000s has already started.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#229): Accept day 00 for an unknown day of birth.
+ * - 2026-11-10, 1.16.0 (#228): Reject the BIS month offsets.
+ * - 2022-07-05, 1.4.1 (bfb234d): Added.
+ *
  * Source
  *  https://nl.wikipedia.org/wiki/Rijksregisternummer
  *  https://fr.wikipedia.org/wiki/Numéro_de_registre_national

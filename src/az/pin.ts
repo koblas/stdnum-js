@@ -7,6 +7,13 @@
  * digits. The PIN on the residence permit of a foreigner has 5 or 6. The letter
  * O is never used, only the digit 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Fərdi İdentifikasiya
+ *   Nömrəsidir" to "Fərdi İdentifikasiya Nömrəsi".
+ * - 2026-12-31 (#360): Accept real PINs of 7 letters and digits.
+ * - 2021-02-04, 0.2.8 (9018bc1): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Azerbaijan-TIN.pdf
  *   https://migration.gov.az/en/fintelimat (residence permits)

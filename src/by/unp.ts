@@ -8,6 +8,14 @@
  * region and a check digit. A person who runs a business can have a number of
  * digits only, so such a number doesn't show who the holder is.
  *
+ * History:
+ *
+ * - 2026-12-31 (#385): Mark numbers with letters as a person.
+ * - 2026-11-10, 1.16.0 (#237): Accept Cyrillic letters.
+ * - 2026-11-10, 1.16.0 (#235): Check the first two characters as python-stdnum
+ *   does.
+ * - 2020-12-31, 0.2.4 (658e4c7): Added.
+ *
  * Source
  *   https://be.wikipedia.org/wiki/Уліковы_нумар_плацельшчыка
  *   http://pravo.levonevsky.org/bazaby09/sbor37/text37892/index3.htm

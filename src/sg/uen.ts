@@ -16,6 +16,12 @@
  * python-stdnum does not know the entity types EC, FS, HC, PW and VC. They are
  * all used in the UEN register.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.17.8 (#298): Accept entity types EC, FS, HC, PW and VC.
+ * - 2026-12-26, 1.17.7 (#294): Reject company numbers with a future year.
+ * - 2020-12-29, 0.2.0 (801ae90): Added.
+ *
  * Source
  *   https://data.gov.sg/collections/1/view (UEN register)
  *   https://www.acra.gov.sg/how-to-guides/setting-up-a-vcc/incorporating-a-new-vcc (VC)

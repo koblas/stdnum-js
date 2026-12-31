@@ -5,6 +5,11 @@
  * (e.g. AB1234567). The letter O is never used, to avoid confusion with 0. The
  * digit 0 is only found in older passports.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#311): Reject the letter O.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-netherlands-passport-number
  *   https://www.rvig.nl/sites/default/files/2025-05/Kenmerkenbrochure%20Nederlands%20paspoort%20model%202021%20EN.pdf

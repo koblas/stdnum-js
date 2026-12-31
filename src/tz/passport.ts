@@ -6,6 +6,11 @@
  * followed by 6 digits (e.g. AB123456). Newer numbers have 3 letters followed by
  * 6 digits (e.g. ABC123456).
  *
+ * History:
+ *
+ * - 2026-12-31 (#367): Accept three letters and six digits.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf (2 or 3 letters)
  *   https://en.wikipedia.org/wiki/Tanzanian_passport

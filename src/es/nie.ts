@@ -16,6 +16,10 @@
  *
  * The DNI (es/dni) uses the same row of letters.
  *
+ * History:
+ *
+ * - 2020-11-20, 0.0.2 or earlier (782f53a): Added.
+ *
  * Sources:
  *    https://es.wikipedia.org/wiki/N%C3%BAmero_de_identidad_de_extranjero
  *

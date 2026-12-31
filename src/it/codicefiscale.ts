@@ -34,6 +34,13 @@
  * Add the 15 values. Divide the sum by 26 and take the remainder. The remainder
  * gives the check letter: 0 is A, 1 is B, and so on to 25, which is Z.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-11-10, 1.16.0 (#231): Check the birth date.
+ * - 2026-11-10, 1.16.0 (#225): Accept the 11-digit form for non-individuals.
+ * - 2021-03-22, 0.2.14 (930a532): Added.
+ *
  * Source
  *   https://it.m.wikipedia.org/wiki/Codice_fiscale
  *   https://telematici.agenziaentrate.gov.it/VerificaCF/Scegli.jsp (temporary codes)

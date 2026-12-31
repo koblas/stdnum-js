@@ -8,6 +8,11 @@
  * also have a 10-digit number. How theirs starts is not published. So for a
  * number that starts with another digit, the holder is not known.
  *
+ * History:
+ *
+ * - 2026-12-31 (#384): Only say company for numbers starting with 5.
+ * - 2026-05-24, 1.11.14 (#154): Added.
+ *
  * Source:
  * http://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/zmlu/nzg5/~edisp/minfin789833.pdf (company numbers start with 5)
  * https://lex.ao/docs/presidente-da-republica/2021/decreto-presidencial-n-o-245-21-de-04-de-outubro/ (who gets which number)

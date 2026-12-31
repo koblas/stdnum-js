@@ -5,6 +5,10 @@
  * characters in total. The letters are a place-of-issue prefix such as SD, PP,
  * SP, RD, TO.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Dominican_Republic_passport
  *   https://dr1.com/forums/threads/dominican-passport-numbers.396022/

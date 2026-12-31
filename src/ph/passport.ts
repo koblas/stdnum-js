@@ -11,6 +11,10 @@
  * Microsoft Purview's pattern matches all four. The total length is 7 to 9
  * characters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-philippines-passport-number
  *   https://en.wikipedia.org/wiki/Philippine_passport

@@ -4,6 +4,10 @@
  * The number has one uppercase letter followed by six digits. No official
  * source for this format was found.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Barbados_passport
  *   https://immigration.gov.bb/pages/Passport.aspx

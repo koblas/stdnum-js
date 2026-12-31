@@ -8,6 +8,12 @@
  * validator, which comes from python-stdnum. For example, 51 is on the list and 5
  * is not. Longer numbers are not checked against a list.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Codice Operatore Eeconomico"
+ *   to "Codice Operatore Economico".
+ * - 2021-03-31, 0.3.0 (2b2e8dc): Added.
+ *
  * ENTITY
  */
 

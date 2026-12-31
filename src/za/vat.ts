@@ -3,6 +3,10 @@
  *
  * The South African VAT number has 10 digits: a 4 followed by 9 digits.
  *
+ * History:
+ *
+ * - 2025-04-08, 1.11.3 (ad0d612): Added.
+ *
  * ENTITY
  */
 

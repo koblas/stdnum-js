@@ -6,6 +6,10 @@
  * letter gives the passport category (e.g. 'A' for ordinary citizen, 'G' on
  * biometric series).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/Ghanaian_passport

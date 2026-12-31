@@ -30,6 +30,14 @@
  * Any other number is a birth number. It is checked the same way as cz/rc: one
  * with 10 digits has a check digit, and one with 9 digits has none.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-12-31 (#365): Use made-up numbers in examples and tests.
+ * - 2026-11-08, 1.14.0 (#169): Correct special 9-digit DIC check to match
+ *   python-stdnum (fixes #164).
+ * - 2021-01-01, 0.2.5 (2ac8ec6): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/czechia-tin.pdf
  *

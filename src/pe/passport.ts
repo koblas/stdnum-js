@@ -4,6 +4,10 @@
  * The number has 9 digits. Peruvian electronic/biometric ordinary passports
  * (issued since 2016) use a 9-digit numeric serial.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/Peruvian_passport

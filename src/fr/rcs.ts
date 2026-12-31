@@ -9,6 +9,10 @@
  * against a list. This differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#309): Added.
+ *
  * Source
  *   https://entreprendre.service-public.fr/vosdroits/F31190
  *   https://greffe-tc-paris.fr/procedure_sheet_download/mentionsrcsimmatsc

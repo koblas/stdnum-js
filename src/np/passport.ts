@@ -5,6 +5,11 @@
  * digits (e.g. PA1234567). The list named below doesn't say which passports have
  * the letters.
  *
+ * History:
+ *
+ * - 2026-12-31 (#366): Accept PA and BA with 7 digits.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Nepalese_passport
  *   https://kathmandupost.com/national/2021/11/17/nepal-to-start-issuing-e-passports-from-today

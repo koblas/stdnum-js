@@ -4,6 +4,10 @@
  * The number has eight digits, with no letters, spaces or delimiters (modern
  * biometric Darkon passport).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Israeli_passport
  *   https://www.consilium.europa.eu/prado/en/ISR-AP-03001/index.html

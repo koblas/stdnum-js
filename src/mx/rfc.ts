@@ -20,6 +20,15 @@
  * A personal number is also accepted without its 3 check digits, as 10
  * characters.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.14.0 (#163): Do not enforce check digit, matching
+ *   python-stdnum default behavior.
+ * - 2026-03-22, 1.11.11 (#143): Update RFC validation to include legacy
+ *   alphabet.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2020-08-27, 0.0.2 or earlier (670d625): Added.
+ *
  * More information:
  *
  * https://www.infomex.org.mx/jspsi/documentos/2005/seguimiento/06101/0610100162005_065.doc

@@ -15,6 +15,10 @@
  * the sum by 11 and take the remainder. Subtract the remainder from 11. The
  * check digit is the last digit of the result: 11 gives 1 and 10 gives 0.
  *
+ * History:
+ *
+ * - 2023-07-30, 1.9.11 (f7f91c1): Added.
+ *
  * Source
  *    https://www5.services.mrq.gouv.qc.ca/mrqanonyme/g1/g1c/g1c1a_I_ValidationNoTVQ/PageIdentificationNoTVQ.aspx
  *    https://wiki.scn.sap.com/wiki/display/CRM/Canada

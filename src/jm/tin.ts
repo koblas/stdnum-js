@@ -10,6 +10,11 @@
  * for an organization. Only the length and the digits are checked, so a number
  * that starts with another digit is accepted. The holder is then not known.
  *
+ * History:
+ *
+ * - 2026-12-31 (#389): Use the first digit to tell people and companies apart.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/jamaica-tin.pdf
  *   https://www.jamaicatax.gov.jm/trn1/

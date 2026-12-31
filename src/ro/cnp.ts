@@ -4,6 +4,14 @@
  * The CNP has 13 digits. It includes information on the person's gender, birth
  * date and county.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.14.0 (#170): Accept county codes 70 and 80-83 to match
+ *   python-stdnum.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-07-04, 1.6.8 (e8e3c50): Check the county code.
+ * - 2021-03-30, 0.3.0 (01d2646): Added.
+ *
  * Source:
  * https://ro.wikipedia.org/wiki/Cod_numeric_personal
  *

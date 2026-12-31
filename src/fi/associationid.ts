@@ -11,6 +11,10 @@
  * python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.prh.fi/en/companiesandorganisations/yhdistysrekisteri/business_id.html
  *     (end of use)

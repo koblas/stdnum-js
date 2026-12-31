@@ -8,6 +8,10 @@
  * found, but the public business register has no such number, and every number
  * read from it passes the check digit test (checked in December 2026).
  *
+ * History:
+ *
+ * - 2026-03-22, 1.11.13 (#151): Added.
+ *
  * Source
  *   https://csu.gov.cz/registr-ekonomickych-subjektu-otevrena-data-dokumentace
  *   https://cs.wikipedia.org/wiki/Identifikační_číslo_osoby

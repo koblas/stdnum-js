@@ -6,6 +6,10 @@
  * last digit is a modulus 11 check digit; numbers for which it would be 10 are
  * never issued.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#314): Added.
+ *
  * Source
  *   https://archive.datadictionary.nhs.uk/DD%20Release%20May%202024/attributes/nhs_number.html
  *   https://en.wikipedia.org/wiki/NHS_number

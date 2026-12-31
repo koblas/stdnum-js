@@ -1,6 +1,10 @@
 /**
  * NID (National Identity Card Number).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/National_identity_card_(Bangladesh)
  *   https://en.wikipedia.org/wiki/National_identification_number

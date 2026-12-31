@@ -13,6 +13,10 @@
  * written with two digits, is the check digits. For example, a remainder of 5
  * is written as 05. A remainder of 0 gives the check digits 97.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#310): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Belgian_identity_card
  *

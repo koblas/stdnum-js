@@ -26,6 +26,10 @@
  * 0. None of the 200 numbers has the check digit 0 or gives the result 10, so it
  * is not known how ZATCA treats them. The library accepts 0 in both cases.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#334): Added.
+ *
  * Sources
  *   https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf
  *     (15 digits, the first and the last are 3, the 11th marks a VAT group)

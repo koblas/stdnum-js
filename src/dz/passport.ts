@@ -3,6 +3,10 @@
  *
  * The number has nine digits and no letters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://github.com/validatorjs/validator.js/blob/master/src/lib/isPassportNumber.js

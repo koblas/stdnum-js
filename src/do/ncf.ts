@@ -17,6 +17,12 @@
  * The 13 character e-CF starts with an E, followed by a 2-digit document type
  * and a 10-digit serial number.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#217): Accept 19-digit NCFs starting with A or P.
+ * - 2023-07-04, 1.6.9 (bbb35fb): Accept document types 46 and 47.
+ * - 2020-12-04, 0.0.9 (a3561de): Added.
+ *
  * Source
  *    https://www.dgii.gov.do/
  *    https://dgii.gov.do/workshopProveedoresTI-eCE/Documents/Norma05-19.pdf

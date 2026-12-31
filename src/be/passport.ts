@@ -4,6 +4,10 @@
  * The number has two uppercase letters followed by six digits, with no spaces
  * or delimiters (e.g. EM123456).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-belgium-passport-number
  *   https://learn.microsoft.com/en-us/purview/sit-defn-eu-passport-number

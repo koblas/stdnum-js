@@ -8,6 +8,10 @@
  * python-stdnum doesn't accept 50-65, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.irs.gov/pub/irs-pdf/p4757.pdf
  *   https://www.irs.gov/irm/part3/irm_03-021-263r

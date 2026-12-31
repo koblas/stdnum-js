@@ -4,6 +4,10 @@
  * The number has seven or eight alphanumeric characters (letters, digits or
  * both), with no spaces or delimiters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-luxemburg-passport-number
  *   https://www.microfocus.com/documentation/idol/IDOL_24_3/EductionGrammars_24.3_Documentation/PII/Content/PII/PII_Examples_Passport.htm

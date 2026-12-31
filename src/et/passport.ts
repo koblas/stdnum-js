@@ -6,6 +6,10 @@
  * followed by 6 digits. Modern biometric e-passports often have EP followed by
  * 7 digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.ecoi.net/en/document/1254536.html
  *   https://en.wikipedia.org/wiki/Ethiopian_passport

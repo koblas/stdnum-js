@@ -4,6 +4,10 @@
  * The code has five digits. The first two are the province, 01 to 50, or 51 for
  * Ceuta and 52 for Melilla. Whether the code is in use isn't checked.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.boe.es/eli/es/o/1984/01/23/(3) (article 2)
  *   https://www.boe.es/eli/es/o/1995/09/27/(1) (Ceuta and Melilla)

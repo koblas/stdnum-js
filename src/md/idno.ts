@@ -12,6 +12,11 @@
  * Differs from python-stdnum, which accepts any first digit. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-31 (#397): Reject numbers that do not start with 1.
+ * - 2021-03-26, 0.2.15 (b28a2bb): Added.
+ *
  * Source
  *    https://oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Moldova-TIN.pdf
  *    https://www.idno.md

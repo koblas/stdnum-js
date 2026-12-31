@@ -6,6 +6,10 @@
  * and, apart from it, a 15-digit personal number (Numéro Personnel,
  * 9YYMMDD99999999). The personal number is not the passport number.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.consilium.europa.eu/prado/en/GIN-AO-03001/index.html (specimen, 2018)
  *   https://www.consilium.europa.eu/prado/en/GIN-AO-02001/index.html (specimen, 2014)

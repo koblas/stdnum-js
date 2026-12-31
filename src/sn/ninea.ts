@@ -10,6 +10,11 @@
  * No official description of the check digit was found. The rule comes from
  * python-stdnum, and all the numbers in its tests follow it.
  *
+ * History:
+ *
+ * - 2026-12-31 (#365): Use made-up numbers in examples and tests.
+ * - 2026-12-27, 1.18.0 (#309): Added.
+ *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/sn/ninea.py
  *   https://nkac-audit.com/comprendre-le-ninea-votre-guide-de-lecture-simplifie/

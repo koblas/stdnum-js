@@ -20,6 +20,12 @@
  * 5, 6, 7, 8, 9, 1, 2, 3, 4. A remainder from 0 to 9 is the check digit. If the
  * remainder is 10 again, the check digit is 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Pridėtinės Vertės Mokestis
+ *   Mokėtojo Kodas" to "Pridėtinės Vertės Mokesčio Mokėtojo Kodas".
+ * - 2021-03-24, 0.2.14 (8cac9a8): Added.
+ *
  * ENTITY
  */
 

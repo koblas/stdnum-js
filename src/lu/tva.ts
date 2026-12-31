@@ -12,6 +12,10 @@
  * two digits, must equal the check digits. The check digits are always from 00
  * to 88.
  *
+ * History:
+ *
+ * - 2021-03-25, 0.2.15 (ff660e7): Added.
+ *
  * ENTITY
  */
 

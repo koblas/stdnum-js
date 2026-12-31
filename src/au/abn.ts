@@ -16,6 +16,11 @@
  * and take the remainder. Subtract the remainder from 99. The result is a
  * number from 11 to 99, and it must equal the first two digits.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2020-12-29, 0.1.7 (c125532): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Australian_Business_Number
  *   https://abr.business.gov.au/

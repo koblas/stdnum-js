@@ -51,8 +51,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The whole history: the History section of each number's page lists
-          # the commits that changed its validator (tools/docs/generate.mjs).
+          # The whole history, with origin/main. The History section of a
+          # number's page gets the pull request and the release of each change
+          # from git, and the build fails when a branch changes the code of a
+          # validator with no new History line (tools/docs/generate.mjs).
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

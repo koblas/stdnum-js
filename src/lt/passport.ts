@@ -4,6 +4,10 @@
  * The number has eight characters. Each one is a digit or an uppercase
  * letter. It has no spaces or delimiters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-lithuania-passport-number
  *   https://en.wikipedia.org/wiki/Lithuanian_passport

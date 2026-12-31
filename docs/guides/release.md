@@ -19,4 +19,4 @@ Pull requests are squash merged, so the title becomes the commit on `main`. It m
 
 ## 2. Merge the release pull request
 
-Every push to `main` updates it with the next version and the `CHANGELOG.md` entry. The History section of each number's page is built from that file when the site is published, so a release needs no extra step for it. Merging it tags the release, creates the GitHub release and publishes the package to npm with provenance. The workflow is [`release.yaml`](https://github.com/koblas/stdnum-js/blob/main/.github/workflows/release.yaml).
+Every push to `main` updates it with the next version and the `CHANGELOG.md` entry. The History section of each number's page shows "Not released yet" for a change until the release is merged. Merging it tags the release, creates the GitHub release and publishes the package to npm with provenance. The workflow is [`release.yaml`](https://github.com/koblas/stdnum-js/blob/main/.github/workflows/release.yaml).

@@ -8,6 +8,10 @@
  * Revenue Service. No check digit algorithm is published for either, so only
  * the length and digits are checked.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#206): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/georgia-tin.pdf
  *

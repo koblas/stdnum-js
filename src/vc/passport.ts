@@ -4,6 +4,10 @@
  * The number has 10 characters: two letters followed by eight digits (e.g.
  * RA01234567).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines_passport

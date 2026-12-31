@@ -4,6 +4,12 @@
  * The Thai identity card (Thai: บัตรประจำตัวประชาชนไทย) is an official identity
  * document issued to Thai nationals between the ages of 7 and 70.
  *
+ * History:
+ *
+ * - 2023-07-04, 1.7.0 (852b406): Reject numbers starting with 0 or 9, and
+ *   correct the check digit calculation.
+ * - 2020-12-30, 0.2.1 (5581c48): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Thai_identity_card
  *

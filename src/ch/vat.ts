@@ -12,6 +12,10 @@
  * This module only supports the "new" format. It was introduced in 2011 and
  * completely replaced the "old" 6-digit format in 2014.
  *
+ * History:
+ *
+ * - 2021-01-01, 0.2.4 (d9ed1d3): Added.
+ *
  * More information:
  *   https://www.ch.ch/en/value-added-tax-number-und-business-identification-number/
  *   https://www.uid.admin.ch/

@@ -29,6 +29,10 @@
  * do the first three steps once more. Subtract the result from 31. If that
  * gives 30, use 0. The check character is the one with this value.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#307): Added.
+ *
  * Source
  *   https://www.iso.org/standard/80506.html
  *   https://www.anna-dsb.com/upi-/

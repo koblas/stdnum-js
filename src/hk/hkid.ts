@@ -10,6 +10,10 @@
  * not the brackets, are used as the identifier equivalent to a TIN for
  * individuals.
  *
+ * History:
+ *
+ * - 2020-12-30, 0.2.1 (18d0fe2): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Hong-Kong-TIN.pdf
  *   http://www.immd.gov.hk/eng/services/hkid/general_info.html

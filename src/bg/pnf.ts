@@ -4,6 +4,10 @@
  * The personal number of a foreigner has 10 digits. The last digit is a check
  * digit, the result of a weighted sum.
  *
+ * History:
+ *
+ * - 2020-12-31, 0.2.4 (7415200): Added.
+ *
  * PERSON
  */
 

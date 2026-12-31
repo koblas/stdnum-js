@@ -14,6 +14,13 @@
  * digits, with zeros in front when it is shorter. The result is the check
  * number.
  *
+ * History:
+ *
+ * - 2023-07-04, 1.6.9 (606600a): Require the first digit to be 0, 1, 2 or 3.
+ * - 2023-06-24, 1.5.3 (a2094d5): Reject a number of all zeros.
+ * - 2023-06-22, 1.5.2 (78663e7): Check the check digits.
+ * - 2021-01-06, 0.2.6 (a13347b): Added.
+ *
  * Source
  *   https://ec.europa.eu/taxation_customs/tin/tinByCountry.html
  *   https://fr.wikipedia.org/wiki/Numéro_d%27Immatriculation_Fiscale#France

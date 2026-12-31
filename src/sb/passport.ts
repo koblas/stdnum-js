@@ -5,6 +5,10 @@
  * Solomon Islands has issued ICAO-compliant ePassports since about 2015-2017.
  * IRIS Corporation supplies them.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Solomon_Islands_passport
  *   https://immigration.gov.sb/epassport/

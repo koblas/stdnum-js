@@ -12,6 +12,16 @@
  * Below 800000, a number with E belongs to a company. From 800000 up it can belong
  * to either. The other letters are for companies and other organizations.
  *
+ * History:
+ *
+ * - 2026-12-31 (#381): Tell people and companies apart in E numbers.
+ * - 2026-11-10, 1.16.0 (#216): Require A and L numbers to be in 700000-799999.
+ * - 2022-07-01, 1.4.0 (90879da): Require a letter as the first and as the last
+ *   character again.
+ * - 2022-06-29, 1.4.0 (ee03c72): Accept a digit as the first and as the last
+ *   character.
+ * - 2020-08-27, 0.0.2 or earlier (670d625): Added.
+ *
  * More information:
  * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Andorra-TIN.pdf
  *

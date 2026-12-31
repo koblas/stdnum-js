@@ -7,6 +7,10 @@
  * a leading letter and then a mix of digits and letters (e.g. S0A00A00). The
  * letters O and I are not used, but this validator does not reject them.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Swiss_passport
  *   https://www.travelnews.ch/english-corner/26038-how-can-you-distinguish-between-a-zero-and-an-o-in-a-passport.html

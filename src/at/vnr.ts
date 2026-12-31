@@ -8,6 +8,12 @@
  * run out, days above 31 and months above 12 are used, so the date is not
  * checked.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#248): Accept overflow dates and reject a leading 0.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2020-11-19, 0.0.2 or earlier (fa91743): Added.
+ *
  * Sources:
  *   https://de.wikipedia.org/wiki/Sozialversicherungsnummer#Österreich
  *

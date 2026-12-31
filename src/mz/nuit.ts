@@ -13,6 +13,10 @@
  * the remainder. A remainder from 0 to 9 is the check digit. A remainder of 10
  * gives the check digit 1.
  *
+ * History:
+ *
+ * - 2026-05-24, 1.11.14 (#154): Added.
+ *
  * Source:
  *     https://www.at.gov.mz/ (Autoridade Tributária de Moçambique)
  *

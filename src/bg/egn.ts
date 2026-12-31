@@ -5,6 +5,13 @@
  * The next three digits are a birth order number, which also shows the
  * person's gender. The last digit is a check digit.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the English name from "Bulgarian Personal
+ *   Identity Codes" to "Bulgarian Personal Identity Code".
+ * - 2026-06-22, 1.12.1 (#158): Validate the embedded birth date.
+ * - 2020-12-31, 0.2.4 (7415200): Added.
+ *
  * PERSON
  */
 

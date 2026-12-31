@@ -11,6 +11,13 @@
  * - 20: a legal entity.
  * - 16 and 17: no official source says who has these, so the holder is not known.
  *
+ * History:
+ *
+ * - 2026-12-31 (#390): Tell people and companies apart.
+ * - 2022-05-31, 1.3.8 (d0d5c89): Accept numbers starting with 16, and correct
+ *   the check digit calculation.
+ * - 2020-11-22, 0.0.9 (6525a85): Added.
+ *
  * Source
  *    https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/peru-tin.pdf
  *    http://www.sunat.gob.pe/legislacion/ruc/

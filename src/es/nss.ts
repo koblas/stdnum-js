@@ -13,6 +13,13 @@
  * The remainder, written with two digits, is the check digits: 7 is written
  * 07.
  *
+ * History:
+ *
+ * - 2026-12-31 (#362): Accept numbers from Ceuta and Melilla.
+ * - 2026-12-26, 1.17.6 (#290): Leave out the leading 0 of the number in the
+ *   checksum.
+ * - 2023-06-25, 1.6.0 (f602fa7): Added.
+ *
  * Sources:
  *   https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-436 (structure)
  *   https://www.seg-social.es/descarga/es/230584 (field 1220: provinces)

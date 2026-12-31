@@ -11,6 +11,10 @@
  * P (for non-individuals), the last one is a letter, and the rest are
  * digits.
  *
+ * History:
+ *
+ * - 2023-07-09, 1.9.4 (6364416): Added.
+ *
  * Source
  *   https://www.kra.go.ke/individual/individual-pin-registration/learn-about-pin/about-pin
  *   https://itax.kra.go.ke/KRA-Portal/pinChecker.htm
