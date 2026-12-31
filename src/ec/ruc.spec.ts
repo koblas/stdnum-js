@@ -78,4 +78,24 @@ describe('ec/ruc', () => {
 
     expect(result.isValid && result.compact).toEqual('1792021746001');
   });
+
+  // [value, isIndividual, isCompany]
+  test.each([
+    ['1234567897001', true, false],
+    ['1760001238001', true, false], // third digit 6, 10th digit not 0
+    ['1760001550001', false, true], // public body
+    ['1792060346001', true, true], // company, or foreigner without a cedula
+  ])('validate:%s (person or company)', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toEqual({
+      isValid: true,
+      compact: value,
+      isIndividual,
+      isCompany,
+    });
+  });
+
+  it('validate:1760001239001', () => {
+    // Not a public body, and the check digit of the cedula is wrong
+    expect(validate('1760001239001').error).toBeInstanceOf(InvalidChecksum);
+  });
 });
