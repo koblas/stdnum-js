@@ -118,12 +118,12 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [Program accounts you may need](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html) lists 13. [Direct deposit for businesses](https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit/business.html) adds `CT`, `DT`, `RA` and `ZA`.
 - **Not verified:** whether the agency has other identifiers. No page was found that says its list is complete.
 
-### `cn/ric`: only the province code is checked
+### `cn/ric`: only the province code is checked, and 83 is accepted
 
-- **Here:** the first 2 digits must be a province code.
-- **python-stdnum:** checks all 6 digits against a dated county table built from Chinese Wikipedia.
-- **Why:** the table has about 6,900 lines, changes over time and isn't from an official source.
-- **Source:** [GB 11643-1999](https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码), as described on Wikipedia.
+- **Here:** the first 2 digits must be a province code, or 83.
+- **python-stdnum:** checks all 6 digits against a dated county table built from Chinese Wikipedia. The table doesn't have 830000.
+- **Why:** the table has about 6,900 lines, changes over time and isn't from an official source. People from Taiwan with a residence permit have had numbers that start with 830000 since 2018.
+- **Source:** [GB 11643-1999](https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码), as described on Wikipedia, and [article 3 of the 2018 rules for residence permits](https://www.gov.cn/zhengce/content/2018-08/19/content_5314865.htm).
 - **Details:** [#233](https://github.com/koblas/stdnum-js/pull/233)
 
 ### `cz/bankaccount`: the bank is not checked, and two digits other than 0 are required
