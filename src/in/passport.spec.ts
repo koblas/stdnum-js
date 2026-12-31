@@ -8,13 +8,13 @@ describe('in/passport', () => {
     expect(result).toEqual('K1234567');
   });
 
-  test.each(['K1234567', 'A9876543'])('validate:%s', value => {
+  test.each(['K1234567', 'A9876543', 'AB123456'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.isValid).toBeTruthy();
   });
 
-  test.each(['AB123456'])('validate:%s', value => {
+  test.each(['ABC12345', '12345678'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.error).toBeInstanceOf(InvalidFormat);

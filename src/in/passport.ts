@@ -1,17 +1,16 @@
 /**
  * Indian Passport Number (भारतीय पासपोर्ट).
  *
- * The number has one uppercase letter followed by seven digits (e.g. K1234567).
- * This is the standard machine-readable passport serial. Several sources say
+ * The number has one letter followed by seven digits (e.g. K1234567). E-passports
+ * have two letters followed by six digits (e.g. AB123456). Several sources say
  * that the first and last digits are by convention not zero. No documented
  * validation rule requires this, so any digits are accepted.
  *
  * Source
- *   https://thepassportagents.com/indian-passport-number-format/
+ *   https://gulfnews.com/uae/indian-epassport-with-chip-in-uae-should-all-indian-expats-change-their-regular-passports-now-1.500324036 (e-passports)
+ *   https://www.khaleejtimes.com/uae/e-passports-indian-all-you-need-to-know (e-passports)
  *   https://www.geeksforgeeks.org/dsa/how-to-validate-indian-passport-number-using-regular-expression/
  *   https://en.wikipedia.org/wiki/Indian_passport
- *   Pre-2021 and 2021 redesign: 1 letter + 7 digits
- *   New ePassport (2026+): 2 letters + 6 digits
  *
  * PERSON
  */
@@ -24,15 +23,14 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -./,');
 }
 
-// Support both old (1 letter + 7 digits) and new ePassport (2 letters + 6 digits) formats
-const idRegexp = /^[A-Z]\d{7}$/;
+const idRegexp = /^([A-Z]\d{7}|[A-Z]{2}\d{6})$/;
 
 const impl: Validator = {
   name: 'Indian Passport Number',
   localName: 'भारतीय पासपोर्ट',
   abbreviation: 'Passport',
-  examples: ['K1234567'],
-  formats: ['annnnnnn'],
+  examples: ['K1234567', 'AB123456'],
+  formats: ['annnnnnn', 'aannnnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
