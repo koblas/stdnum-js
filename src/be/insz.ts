@@ -25,7 +25,7 @@
  *
  * Sources
  *  https://fr.wikipedia.org/wiki/Numéro_de_registre_national
- *  https://www2.deloitte.com/content/dam/Deloitte/be/Documents/tax/TaxAlerts/IndividualTaxAlerts/Social%20Security%20alert%20-%20BelgianIDpro%20-%2026%20Nov%202020.pdf
+ *  https://www.ksz-bcss.fgov.be/nl/project/rijksregisterksz-registers
  *
  * PERSON
  */

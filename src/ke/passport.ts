@@ -9,7 +9,7 @@
  * Source
  *   https://en.wikipedia.org/wiki/Kenyan_passport
  *   https://immigration.go.ke/passport-section/
- *   https://docs.usesmileid.com/supported-id-types/for-individuals-kyc/backed-by-id-authority/supported-countries/kenya/passport
+ *   https://legacy-docs.usesmileid.com/supported-id-types/for-individuals-kyc/backed-by-id-authority
  *
  * PERSON
  */

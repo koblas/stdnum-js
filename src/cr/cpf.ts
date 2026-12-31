@@ -13,7 +13,7 @@
  *
  * Source
  *    https://www.hacienda.go.cr/consultapagos/ayuda_cedulas.htm
- *    https://www.procomer.com/downloads/quiero/guia_solicitud_vuce.pdf (page 11)
+ *    https://web.archive.org/web/20151017142615/http://www.procomer.com/downloads/quiero/guia_solicitud_vuce.pdf (page 11)
  *    https://www.hacienda.go.cr/ATV/frmConsultaSituTributaria.aspx
  *
  * PERSON

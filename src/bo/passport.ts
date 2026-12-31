@@ -10,7 +10,6 @@
  * Source
  *   https://en.wikipedia.org/wiki/Bolivian_passport
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Bolivia.html
- *   https://learn.microsoft.com/en-us/purview/sit-defn-bolivia-passport-number
  *
  * PERSON
  */

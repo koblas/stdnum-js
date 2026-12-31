@@ -27,7 +27,7 @@
  *
  * Source
  *   https://dvv.fi/en/personal-identity-code
- *   https://vero.fi/en/positivecreditregister/for-software-developers/stakeholder-testing/instructions-on-the-anonymisation-of-test-data
+ *   https://web.archive.org/web/20241210154830/https://www.vero.fi/en/positivecreditregister/for-software-developers/stakeholder-testing/instructions-on-the-anonymisation-of-test-data/
  *
  * PERSON
  */

@@ -9,7 +9,7 @@
  * issued it.
  *
  * Source
- *   https://www.dbd.go.th/download/pdf_kc/s09/busin_2542-48.pdf
+ *   https://web.archive.org/web/20220805230913/https://www.dbd.go.th/download/pdf_kc/s09/busin_2542-48.pdf
  *
  * ENTITY
  */

@@ -209,6 +209,12 @@ const upperFirst = text => text.charAt(0).toUpperCase() + text.slice(1);
  * when the address names it in words.
  */
 function linkText(address) {
+  // An archived copy is named after the page that it is a copy of.
+  const original = /^https:\/\/web\.archive\.org\/web\/\d+\/(.+)$/.exec(
+    address,
+  );
+  if (original) return `${linkText(original[1])} (archived copy)`;
+
   const { hostname, pathname, hash } = new URL(address);
   const decode = text => {
     try {

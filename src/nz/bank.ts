@@ -8,7 +8,7 @@
  *
  * Source
  *   http://www.paymentsnz.co.nz/clearing-systems/bulk-electronic-clearing-system
- *   https://www.ird.govt.nz/resources/d/8/d8e49dce-1bda-4875-8acf-9ebf908c6e17/rwt-nrwt-spec-2014.pdf
+ *   https://www.ird.govt.nz/-/media/project/ir/home/documents/digital-service-providers/software-providers/payroll-calculations-business-rules-specifications/payroll-calculations-and-business-rules-specification.pdf
  *   https://www.paymentsnz.co.nz/resources/industry-registers/bank-branch-register/ (branches)
  *
  * Branches are checked against the allocated ranges, not the current branch
@@ -22,8 +22,8 @@ import { strings } from '../util';
 import { Validator, ValidateReturn } from '../types';
 import { weightedSum } from '../util/checksum';
 
-// Data from pages 10 and 11 of
-// https://www.ird.govt.nz/resources/d/8/d8e49dce-1bda-4875-8acf-9ebf908c6e17/rwt-nrwt-spec-2014.pdf
+// Data from pages 10 and 11 of the 2014 specification, no longer online:
+// https://web.archive.org/web/20180203023154/http://www.ird.govt.nz/resources/d/8/d8e49dce-1bda-4875-8acf-9ebf908c6e17/rwt-nrwt-spec-2014.pdf
 const bankData: Record<
   string,
   {

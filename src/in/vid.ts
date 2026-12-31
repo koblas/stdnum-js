@@ -10,8 +10,7 @@
  * sequence and do not begin with 0 or 1.
  *
  * Source:
- *   https://uidai.gov.in/en/contact-support/have-any-question/284-faqs/aadhaar-online-services/virtual-id-vid.html
- *   https://uidai.gov.in/images/resource/UIDAI_Circular_11012018.pdf
+ *   https://uidai.gov.in/images/46Circular_for_Implementation_of_Virtual_ID_UID_Token_and_Limited_KYC_0001_compressed.pdf
  *
  * PERSON
  */

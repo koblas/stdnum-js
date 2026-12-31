@@ -297,7 +297,7 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Here:** for births from 2020 on, and for alien registration numbers (7th digit 5 to 8), only the length, the digits and the birth date are checked.
 - **python-stdnum:** applies the region and check digit rules to all of them.
 - **Why:** numbers issued since October 2020 end in random digits. For alien registration numbers, no check digit formula has been published.
-- **Source:** [Financial News, 2020-06-29](https://www.fnnews.com/news/202006291754239525) for the random digits, and the [Enforcement Decree of the Immigration Act, Article 40-3](https://www.law.go.kr/LSW//lumLsLinkPop.do?lspttninfSeq=82633&chrClsCd=010202) for alien registration numbers.
+- **Source:** [Financial News, 2020-06-29](https://www.fnnews.com/news/202006291754239525) for the random digits, and the [Enforcement Decree of the Immigration Act, Article 40-3](https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=68893) for alien registration numbers.
 - **Not verified:** the Minister of Justice's rule for alien registration numbers, which isn't public.
 - **Details:** [#202](https://github.com/koblas/stdnum-js/pull/202), [#256](https://github.com/koblas/stdnum-js/pull/256)
 
@@ -363,7 +363,7 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Here:** a day from 61 to 91 is a coordination number (samordningsnummer), which adds 60 to the day of birth. Birth years before 1800 are rejected.
 - **python-stdnum:** `se.personnummer` rejects coordination numbers and has no lower limit on the year.
 - **Why:** coordination numbers identify people who aren't in the Swedish population register. The numbers were introduced in 1947, so nobody born before 1800 has one.
-- **Source:** [Skatteverket](https://skatteverket.se/servicelankar/otherlanguages/inenglishengelska/individualsandemployees/coordinationnumbers), as cited in the module.
+- **Source:** [Skatteverket](https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/coordinationnumbers.4.1657ce2817f5a993c3a7d2a.html), as cited in the module.
 - **Not verified:** the page was not opened when this entry was written.
 
 ### `sg/uen`: entity types EC, FS, HC, PW and VC are accepted

@@ -37,7 +37,7 @@
  * Source
  *  https://nl.wikipedia.org/wiki/Rijksregisternummer
  *  https://fr.wikipedia.org/wiki/Numéro_de_registre_national
- *  https://www.ibz.rrn.fgov.be/fileadmin/user_upload/nl/rr/instructies/IT-lijst/IT000_Rijksregisternummer.pdf
+ *  https://www.ibz.rrn.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf
  *
  * PERSON
  */

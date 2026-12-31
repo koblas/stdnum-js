@@ -8,7 +8,7 @@
  * Source
  *   https://en.wikipedia.org/wiki/Thai_passport
  *   https://www.consilium.europa.eu/prado/en/prado-documents/tha/a/docs-per-category.html
- *   https://docs.trellix.com/bundle/data-loss-prevention-11.10.x-classification-definitions-reference-guide/page/GUID-2166D96B-097D-4E5B-80E8-B2960E812767.html
+ *   https://web.archive.org/web/20260520065321/https://docs.trellix.com/bundle/data-loss-prevention-11.10.x-classification-definitions-reference-guide/page/GUID-2166D96B-097D-4E5B-80E8-B2960E812767.html
  *
  * PERSON
  */

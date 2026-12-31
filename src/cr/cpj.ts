@@ -11,8 +11,8 @@
  *
  * Source
  *   https://www.hacienda.go.cr/consultapagos/ayuda_cedulas.htm
- *   https://www.procomer.com/downloads/quiero/guia_solicitud_vuce.pdf (page 11)
- *   http://www.registronacional.go.cr/personas_juridicas/documentos/Consultas/Listado%20de%20Clases%20y%20Tipos%20Cedulas%20Juridicas.pdf
+ *   https://web.archive.org/web/20151017142615/http://www.procomer.com/downloads/quiero/guia_solicitud_vuce.pdf (page 11)
+ *   https://web.archive.org/web/20160117185005/http://www.registronacional.go.cr/personas_juridicas/documentos/Consultas/Listado%20de%20Clases%20y%20Tipos%20Cedulas%20Juridicas.pdf
  *   https://www.hacienda.go.cr/ATV/frmConsultaSituTributaria.aspx
  *
  * ENTITY

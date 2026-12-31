@@ -138,7 +138,7 @@ const impl: Validator = {
 
     // Adjust for coordination numbers ("Samordningsnummer"), which add 60 to
     // the day of birth
-    // https://skatteverket.se/servicelankar/otherlanguages/inenglishengelska/individualsandemployees/coordinationnumbers
+    // https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/coordinationnumbers.4.1657ce2817f5a993c3a7d2a.html
     let yyyymmdd = long.slice(0, 8);
     const day = parseInt(yyyymmdd.slice(6, 8), 10);
     if (day > 60) {
