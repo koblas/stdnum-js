@@ -1,16 +1,22 @@
 /**
- * RUC (Registro Único de Contribuyentes, Peruvian company tax number).
+ * RUC (Registro Único de Contribuyentes, Peruvian tax number).
  *
  * The RUC (Registro Único de Contribuyentes) is the tax number of Peru. It is
  * assigned to legal and natural persons. The number has 11 digits. The first
- * two show the kind of number. In personal numbers, the DNI and a check digit
- * follow.
+ * two show the kind of number:
+ *
+ * - 10: a person with a national identity card (DNI). The DNI and a check digit
+ *   follow.
+ * - 15: a person with another identity document.
+ * - 20: a legal entity.
+ * - 16 and 17: no official source says who has these, so the holder is not known.
  *
  * Source
+ *    https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/peru-tin.pdf
  *    http://www.sunat.gob.pe/legislacion/ruc/
  *    https://consultarelruc.pe/
  *
- * ENTITY TAX
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -76,8 +82,8 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
-      isCompany: true,
+      isIndividual: ['10', '15'].includes(front.slice(0, 2)),
+      isCompany: front.startsWith('20'),
     };
   },
 };
