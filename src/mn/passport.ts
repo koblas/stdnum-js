@@ -1,5 +1,5 @@
 /**
- * Mongolian Passport Number (Монголын паспорты).
+ * Mongolian Passport Number (Монгол Улсын гадаад паспорт).
  *
  * The Mongolian passport number has 9 alphanumeric characters: two uppercase
  * letters followed by 7 digits (e.g. AB1234567).
@@ -24,7 +24,7 @@ const idRegexp = /^[A-Z]{2}\d{7}$/;
 
 const impl: Validator = {
   name: 'Mongolian Passport Number',
-  localName: 'Монголын паспорты',
+  localName: 'Монгол Улсын гадаад паспорт',
   abbreviation: 'PASSPORT',
   examples: ['AB1234567'],
   formats: ['aannnnnnn'],

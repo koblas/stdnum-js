@@ -1,5 +1,5 @@
 /**
- * EGN (ЕГН, Единен граждански номер, Bulgarian personal identity codes).
+ * EGN (ЕГН, Единен граждански номер, Bulgarian personal identity code).
  *
  * The number has 10 digits. The first 6 digits give the person's birth date.
  * The next three digits are a birth order number, which also shows the
@@ -18,7 +18,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Bulgarian Personal Identity Codes',
+  name: 'Bulgarian Personal Identity Code',
   localName: 'Единен граждански номер',
   abbreviation: 'ЕГН (EGN)',
   examples: ['7523169263'],

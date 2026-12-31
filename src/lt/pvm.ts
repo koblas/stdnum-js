@@ -1,5 +1,5 @@
 /**
- * PVM (Pridėtinės vertės mokestis mokėtojo kodas, Lithuanian VAT number).
+ * PVM (Pridėtinės vertės mokesčio mokėtojo kodas, Lithuanian VAT number).
  *
  * The PVM is used for VAT purposes in Lithuania. It has 9 digits (for legal
  * entities) or 12 digits (for temporarily registered taxpayers). This module
@@ -34,7 +34,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Lithuanian VAT Number',
-  localName: 'Pridėtinės Vertės Mokestis Mokėtojo Kodas',
+  localName: 'Pridėtinės Vertės Mokesčio Mokėtojo Kodas',
   abbreviation: 'PVM Kodas',
   examples: ['119511515', '100001919017'],
   formats: ['nnnnnnnnn', 'nnnnnnnnnnnn'],

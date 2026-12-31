@@ -1,7 +1,7 @@
 /**
- * RUC number (Registro Único del Contribuyentes, Paraguay tax number).
+ * RUC number (Registro Único de Contribuyentes, Paraguay tax number).
  *
- * The Registro Único del Contribuyente (RUC) is the unique taxpayer registry.
+ * The Registro Único de Contribuyentes (RUC) is the unique taxpayer registry.
  * It keeps identification numbers for all persons (national or foreign) and
  * legal entities in Paraguay.
  *
@@ -36,7 +36,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Paraguay Tax Number',
-  localName: 'Registro Único del Contribuyentes',
+  localName: 'Registro Único de Contribuyentes',
   abbreviation: 'RUC',
   examples: ['800280610', '87654326', '26603'],
   formats: ['nnnnnnnn-n', 'nnnnnnn-n', 'nnnn-n', 'nnnnnn-n', 'nnnnn-n'],

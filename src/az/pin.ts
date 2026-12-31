@@ -1,5 +1,5 @@
 /**
- * PIN (Fərdi İdentifikasiya Nömrəsidir, Azerbaijani Personal Identification
+ * PIN (Fərdi İdentifikasiya Nömrəsi, Azerbaijani Personal Identification
  * Number).
  *
  * The PIN identifies a person in Azerbaijan, and individuals who are not in
@@ -26,7 +26,7 @@ const pinRegexp = /^[0-9A-NP-Z]+$/;
 
 const impl: Validator = {
   name: 'Azerbaijani Personal Identification Number',
-  localName: 'Fərdi İdentifikasiya Nömrəsidir',
+  localName: 'Fərdi İdentifikasiya Nömrəsi',
   abbreviation: 'PIN',
   examples: ['1AB2C3D', '1AB2C3', '1AB2C'],
   formats: ['ccccccc', 'cccccc', 'ccccc'],

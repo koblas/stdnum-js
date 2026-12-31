@@ -143,6 +143,58 @@ describe('validator names', () => {
     expect(validator.name).toBe(name);
   });
 
+  // The text itself matters here, so each corrected value is written out.
+  it.each([
+    [lib.SM.coe.localName, 'Codice Operatore Economico'],
+    [lib.EE.kmkr.localName, 'Käibemaksukohustuslase Number'],
+    [lib.EE.registrikood.name, 'Estonian Organization Registration Code'],
+    [lib.SK.ico.name, 'Slovak Organization Identifier'],
+    [lib.MA.ice.localName, "Identifiant Commun de l'Entreprise"],
+    [lib.MA.ice9.localName, "Numéro d'Entreprise"],
+    [lib.PY.ruc.localName, 'Registro Único de Contribuyentes'],
+    [lib.PY.cedula.localName, 'Cédula de Identidad Civil'],
+    [lib.DO.cedula.localName, 'Cédula'],
+    [lib.GN.nifp.name, 'Guinea Tax Number'],
+    [lib.GN.nifp.localName, "Numéro d'Identification Fiscale Permanent"],
+    [lib.LT.pvm.localName, 'Pridėtinės Vertės Mokesčio Mokėtojo Kodas'],
+    [lib.LV.pvn.localName, 'Pievienotās Vērtības Nodokļa Reģistrācijas Numurs'],
+    [lib.AZ.pin.localName, 'Fərdi İdentifikasiya Nömrəsi'],
+    [lib.CA.gst.name, 'Goods and Services Tax Number'],
+    [lib.CA.gst.localName, 'Goods and Services Tax Number'],
+    [lib.CA.bc_bhn.abbreviation, 'BC PHN'],
+    [lib.IN.vid.abbreviation, 'VID'],
+    [lib.BE.vat.abbreviation, 'BTW, MwSt'],
+    [lib.TW.ubn.name, 'Taiwanese Unified Business Number'],
+    [lib.TW.ubn.localName, '統一編號'],
+    [lib.TW.ban.name, 'Taiwanese Business Administration Number'],
+    [lib.BG.egn.name, 'Bulgarian Personal Identity Code'],
+    [lib.HR.passport.localName, 'Hrvatska putovnica'],
+    [lib.IE.passport.localName, 'Pas Éireannach'],
+    [lib.AL.passport.localName, 'Pasaportë shqiptare'],
+    [lib.AF.passport.localName, 'د افغانستان پاسپورټ'],
+    [lib.AM.passport.localName, 'Հայաստանի անձնագիր'],
+    [lib.KH.passport.localName, 'លិខិតឆ្លងដែនកម្ពុជា'],
+    [lib.LA.passport.localName, 'ໜັງສືຜ່ານແດນ'],
+    [lib.LK.passport.localName, 'ශ්‍රී ලංකා ගමන් බලපත්‍රය'],
+    [lib.MN.passport.localName, 'Монгол Улсын гадаад паспорт'],
+    [lib.DE.stnr.abbreviation, 'St.-Nr.'],
+    [lib.CL.run.localName, 'Rol Único Nacional'],
+    [lib.CL.rut.localName, 'Rol Único Tributario'],
+    [lib.ME.jmbg.localName, 'Јединствени матични број грађана'],
+    [lib.FI.alv.localName, 'Arvonlisäveronumero, Mervärdesskattenummer'],
+  ])('is corrected: %#', (actual, expected) => {
+    expect(actual).toBe(expected);
+  });
+
+  it('has no space at the start or end', () => {
+    const spaced = Object.values(lib.stdnum)
+      .flatMap(country => Object.values(country))
+      .flatMap(v => [v.name, v.localName, v.abbreviation ?? ''])
+      .filter(text => text !== text.trim());
+
+    expect(spaced).toEqual([]);
+  });
+
   it('has no placeholder left from bin/tmpl', () => {
     const left = Object.values(lib.stdnum)
       .flatMap(country => Object.values(country))

@@ -1,5 +1,5 @@
 /**
- * Irish Passport Number (Passeport Éireannach).
+ * Irish Passport Number (Pas Éireannach).
  *
  * The number has two characters that may each be a letter or digit, followed by
  * seven digits, with no spaces or delimiters (9 characters in total).
@@ -24,7 +24,7 @@ const idRegexp = /^[A-Z0-9]{2}\d{7}$/;
 
 const impl: Validator = {
   name: 'Irish Passport Number',
-  localName: 'Passeport Éireannach',
+  localName: 'Pas Éireannach',
   abbreviation: 'Passport',
   examples: ['PA1234567'],
   formats: ['ccnnnnnnn'],

@@ -31,7 +31,7 @@ const validRE = /^[2-9][0-9]{15}$/;
 const impl: Validator = {
   name: 'Indian personal virtual identity number',
   localName: 'Indian personal virtual identity number',
-  abbreviation: 'VIN',
+  abbreviation: 'VID',
   examples: ['2341234123412341'],
   formats: ['nnnn nnnn nnnn nnnn'],
   compact(input: string): string {

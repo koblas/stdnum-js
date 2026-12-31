@@ -1,5 +1,5 @@
 /**
- * Afghan Passport Number (د تذکره افغانستان).
+ * Afghan Passport Number (د افغانستان پاسپورټ).
  *
  * The number has one uppercase letter followed by 8 digits (9 alphanumeric
  * characters in total). The first letter is 'O' on older ordinary passports and
@@ -26,7 +26,7 @@ const idRegexp = /^[A-Z]\d{8}$/;
 
 const impl: Validator = {
   name: 'Afghan Passport Number',
-  localName: 'د تذکره افغانستان',
+  localName: 'د افغانستان پاسپورټ',
   abbreviation: 'PASSPORT',
   examples: ['P01234567'],
   formats: ['annnnnnnn'],

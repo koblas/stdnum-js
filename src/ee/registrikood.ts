@@ -39,7 +39,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Estonian Organisation Registration Code',
+  name: 'Estonian Organization Registration Code',
   localName: 'Registrikood',
   examples: ['12345678'],
   formats: ['nnnnnnnn'],

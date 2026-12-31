@@ -11,7 +11,7 @@ import * as jmbg from '../ba/jmbg';
 const impl: Validator = {
   ...jmbg,
   name: 'Montenegrin Unique Master Citizen Number',
-  localName: ' Јединствени матични број грађана',
+  localName: 'Јединствени матични број грађана',
   abbreviation: 'ЈМБГ',
 };
 

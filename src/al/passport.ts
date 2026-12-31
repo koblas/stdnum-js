@@ -1,5 +1,5 @@
 /**
- * Albanian Passport Number (Pasaportë shqiptar).
+ * Albanian Passport Number (Pasaportë shqiptare).
  *
  * The Albanian biometric passport number has two uppercase letters followed by
  * seven digits (e.g. the serial printed in the 'Passport No.' field). No
@@ -25,7 +25,7 @@ const idRegexp = /^[A-Z]{2}\d{7}$/;
 
 const impl: Validator = {
   name: 'Albanian Passport Number',
-  localName: 'Pasaportë shqiptar',
+  localName: 'Pasaportë shqiptare',
   abbreviation: 'Passport',
   examples: ['BG1234567'],
   formats: ['aannnnnnn'],

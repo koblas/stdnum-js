@@ -20,7 +20,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Moroccan Company Number',
-  localName: "Numero d'Entreprise",
+  localName: "Numéro d'Entreprise",
   examples: ['001512572'],
   formats: ['nnnnnnnnn'],
   compact(input: string): string {

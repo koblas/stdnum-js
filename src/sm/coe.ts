@@ -35,7 +35,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'San Marino National Tax Number',
-  localName: 'Codice Operatore Eeconomico',
+  localName: 'Codice Operatore Economico',
   abbreviation: 'COE',
   examples: ['51', '24165'],
   formats: ['nn', 'nnnnn', 'n', 'nnn', 'nnnn'],

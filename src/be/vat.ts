@@ -1,5 +1,5 @@
 /**
- * BTW, TVA, NWSt, ondernemingsnummer (Belgian enterprise number).
+ * BTW, TVA, MwSt, ondernemingsnummer (Belgian enterprise number).
  *
  * The enterprise number (ondernemingsnummer) is a unique identifier of
  * companies within the Belgian administrative services. It was previously
@@ -51,7 +51,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 const impl: Validator = {
   name: 'Belgian VAT Number',
   localName: 'Ondernemingsnummer',
-  abbreviation: 'BTW, NWSt',
+  abbreviation: 'BTW, MwSt',
   examples: ['0403019261'],
   formats: ['nnnnnnnnnn'],
   compact(input: string): string {

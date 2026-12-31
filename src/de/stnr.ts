@@ -125,7 +125,7 @@ function findMatch(value: string): Match | null {
 const impl: Validator = {
   name: 'German Tax Number',
   localName: 'Steuernummer',
-  abbreviation: ' St.-Nr.',
+  abbreviation: 'St.-Nr.',
   examples: ['18181508155', '1420331601'],
   formats: ['nnn/nnn/nnnn n', 'nn/nnn/nnnn n'],
   compact(input: string): string {

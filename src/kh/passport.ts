@@ -1,5 +1,5 @@
 /**
- * Cambodian Passport Number (លិខណៈកម្មដេកល្ខ).
+ * Cambodian Passport Number (លិខិតឆ្លងដែនកម្ពុជា).
  *
  * The number has one uppercase letter (commonly 'N') followed by 7 or 8
  * digits (e.g. N1234567, N12345678). The total length is 8-9 characters.
@@ -24,7 +24,7 @@ const idRegexp = /^[A-Z]\d{7,8}$/;
 
 const impl: Validator = {
   name: 'Cambodian Passport Number',
-  localName: 'លិខណៈកម្មដេកល្ខ',
+  localName: 'លិខិតឆ្លងដែនកម្ពុជា',
   abbreviation: 'PASSPORT',
   examples: ['N1234567', 'N12345678'],
   formats: ['annnnnnn', 'annnnnnnn'],

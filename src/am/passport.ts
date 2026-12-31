@@ -1,5 +1,5 @@
 /**
- * Armenian Passport Number (Հայաստան անձնագիր).
+ * Armenian Passport Number (Հայաստանի անձնագիր).
  *
  * The Armenian biometric (ordinary) passport number usually has two uppercase
  * letters followed by seven digits. Ordinary passports commonly use the 'AN'
@@ -27,7 +27,7 @@ const idRegexp = /^[A-Z]{2}\d{7}$/;
 
 const impl: Validator = {
   name: 'Armenian Passport Number',
-  localName: 'Հայաստան անձնագիր',
+  localName: 'Հայաստանի անձնագիր',
   abbreviation: 'PASSPORT',
   examples: ['AN1234567'],
   formats: ['aannnnnnn'],

@@ -44,8 +44,8 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Taiwanese Business Administration Number',
-  localName: '',
+  name: 'Taiwanese Unified Business Number',
+  localName: '統一編號',
   abbreviation: 'UBN',
   examples: ['00501503'],
   formats: ['nnnnnnnn'],
