@@ -134,8 +134,10 @@ function docComment(file) {
     history: [],
     sources: [],
   };
+  // The line of the file that the comment starts on, for the History lines.
+  const start = text.slice(0, text.indexOf('/**')).split('\n').length;
   let part = 'prose';
-  for (const line of lines) {
+  for (const [index, line] of lines.entries()) {
     const trimmed = line.trim();
     const tag =
       TAG.test(trimmed) && !/\d/.test(trimmed) && !/^\s{2,}/.test(line);
@@ -144,6 +146,8 @@ function docComment(file) {
     else if (EXAMPLES.test(trimmed)) part = 'examples';
     else if (HISTORY.test(trimmed)) part = 'history';
     else if (tag) part = 'prose';
+    else if (part === 'history')
+      parts.history.push({ text: trimmed, number: start + index });
     else parts[part].push(line);
   }
 
@@ -158,28 +162,29 @@ function docComment(file) {
 
 /**
  * The changes under "History:", newest first. A line reads
- * "- 2026-12-30, 1.19.1 (#349): What changed." The version and the reference
- * in brackets, a pull request or a commit, can be left out.
+ * "- 2026-12-30: What changed." An old line also has its release and, in
+ * brackets, its pull request or commit: "- 2023-07-30, 1.9.11 (f7f91c1): Added."
+ * Each change keeps the number of the line it starts on in the file.
  */
 function historyLines(lines, file) {
   const items = [];
-  for (const line of lines.map(l => l.trim()).filter(Boolean)) {
-    if (line.startsWith('- ')) items.push(line.slice(2));
-    else if (items.length) items[items.length - 1] += ` ${line}`;
+  for (const { text, number } of lines.filter(line => line.text)) {
+    if (text.startsWith('- ')) items.push({ text: text.slice(2), number });
+    else if (items.length) items.at(-1).text += ` ${text}`;
     else
       throw new Error(`${file}: text under "History:" before its first line`);
   }
   return items.map(item => {
     const match =
       /^(\d{4}-\d{2}-\d{2})(?:, ([^(:]+?))?(?: \((#\d+|[0-9a-f]{7,40})\))?: (.+)$/.exec(
-        item,
+        item.text,
       );
     if (!match)
       throw new Error(
-        `${file}: a History line must read "- 2026-12-30 (#349): What changed.", not "- ${item}"`,
+        `${file}: a History line must read "- 2026-12-30: What changed.", not "- ${item.text}"`,
       );
     const [, date, version = '', reference = '', text] = match;
-    return { date, version, reference, text };
+    return { date, version, reference, text, number: item.number };
   });
 }
 
@@ -729,22 +734,74 @@ const linkNames = (text, prefix) =>
 // History
 //
 // The History section of a number's page is the "History:" section of the
-// validator's doc comment. Two things are added to it here: the release of a
-// line that names a pull request and no version, from CHANGELOG.md, and a
-// check that a change to a validator's code comes with a new line.
+// validator's doc comment. A new line there is a date and what changed. The
+// pull request and the release can't be known when the line is written, so
+// they are found here, from git: the commit that added the line names the pull
+// request, and the first release commit after it is the release. The site is
+// published from a full clone (.github/workflows/docs.yml). Without one, a
+// line shows what is written in it and no more.
 
 const project = repo.replace('/blob/main', '');
 
-// The release of each pull request that CHANGELOG.md lists.
-const releaseOf = new Map();
-{
-  let version = '';
-  const lines = readFileSync(join(root, 'CHANGELOG.md'), 'utf8').split('\n');
-  for (const line of lines) {
-    version = /^#{1,3} \[?(\d+\.\d+\.\d+)\]?/.exec(line)?.[1] ?? version;
-    for (const [, pull] of line.matchAll(/\[#(\d+)\]\(/g))
-      if (version && !releaseOf.has(pull)) releaseOf.set(pull, version);
+// "chore(main): release 1.19.1 (#350)" and "chore(release): 1.12.6 [skip ci]"
+// each mark a release. It holds the commits before it.
+const RELEASE =
+  /^(?:chore\(main\): release|chore\(release\):|Release) v?(\d+\.\d+\.\d+)/i;
+
+/**
+ * What the git log says about each commit: its release (empty when no release
+ * holds it yet) and its pull request. Null without the whole history.
+ */
+function gitLog() {
+  try {
+    if (git(['rev-parse', '--is-shallow-repository']).trim() !== 'false')
+      return null;
+    const release = new Map();
+    const pull = new Map();
+    const commit = new Map();
+    let version = '';
+    for (const line of git(['log', '--topo-order', '--format=%H %s']).split(
+      '\n',
+    )) {
+      const [sha, subject] = [line.slice(0, 40), line.slice(41)];
+      version = RELEASE.exec(subject)?.[1] ?? version;
+      release.set(sha, version);
+      const number = [...subject.matchAll(/\(#(\d+)\)/g)].at(-1)?.[1];
+      if (number) pull.set(sha, number);
+      // The newest commit that names a pull request is the one that merged it.
+      if (number && !commit.has(number)) commit.set(number, sha);
+    }
+    return { release, pull, commit };
+  } catch {
+    return null;
   }
+}
+const log = gitLog();
+
+/**
+ * The commit that added each of the given lines of a file, by line number. A
+ * line that is not committed yet is left out.
+ */
+function blame(path, numbers) {
+  const added = new Map();
+  if (!numbers.length) return added;
+  try {
+    const out = git([
+      'blame',
+      '-l',
+      '-s',
+      ...numbers.flatMap(n => ['-L', `${n},${n}`]),
+      '--',
+      path,
+    ]);
+    for (const line of out.split('\n')) {
+      const [, sha, number] = /^\^?([0-9a-f]{40})\s+(\d+)\)/.exec(line) ?? [];
+      if (sha && !/^0+$/.test(sha)) added.set(Number(number), sha);
+    }
+  } catch {
+    // The file is new, or git can't read it: nothing is known about its lines.
+  }
+  return added;
 }
 
 /** The code of a validator file: the text after its opening comment. */
@@ -758,40 +815,49 @@ const historyOf = text =>
     .filter(line => /^ \* - /.test(line));
 
 /**
- * The validators whose code this branch changes without a new History line.
- * The change is measured from where the branch left `main`. That works for a
- * local branch and for the merge commit that a pull request is built from. On
- * `main` itself, and in a clone without origin/main, there is nothing to check.
+ * What is wrong with the History sections that this branch touches: a
+ * validator whose code changes with no new line, and a new line that states a
+ * release. The change is measured from where the branch left `main`. That
+ * works for a local branch and for the merge commit that a pull request is
+ * built from. On `main` itself, and in a clone without origin/main, there is
+ * nothing to check.
  */
-function missingHistory() {
+function historyProblems() {
+  let changed = [];
   let base = '';
   try {
     base = git(['merge-base', 'HEAD', 'origin/main']).trim();
-  } catch {
-    return [];
-  }
-  let changed = [];
-  try {
     changed = git(['diff', '--name-status', '--no-renames', base])
       .split('\n')
       .map(line => /^([AM])\tsrc\/([a-z]+\/\w+)\.ts$/.exec(line))
-      .filter(Boolean);
+      .filter(Boolean)
+      .filter(([, , name]) => pages.has(name));
   } catch {
     return [];
   }
-  return changed
-    .filter(([, , name]) => pages.has(name))
-    .filter(([, status, name]) => {
-      const now = readFileSync(join(root, 'src', `${name}.ts`), 'utf8');
-      if (status === 'A') return historyOf(now).length === 0;
-      const was = git(['show', `${base}:src/${name}.ts`]);
-      const known = new Set(historyOf(was));
-      return (
-        codeOf(now) !== codeOf(was) &&
-        !historyOf(now).some(line => !known.has(line))
-      );
-    })
-    .map(([, , name]) => name);
+  return changed.flatMap(([, status, name]) => {
+    const now = readFileSync(join(root, 'src', `${name}.ts`), 'utf8');
+    const was = status === 'A' ? '' : git(['show', `${base}:src/${name}.ts`]);
+    const known = new Set(historyOf(was));
+    const added = historyOf(now).filter(line => !known.has(line));
+    // The pull request that first gave a validator its History section wrote
+    // the releases of its old changes. After that, a release is never written.
+    const stamped =
+      (status === 'A' || known.size > 0) &&
+      added.some(line => /^ \* - \d{4}-\d{2}-\d{2},/.test(line));
+    return [
+      ...(codeOf(now) !== codeOf(was) && !added.length
+        ? [
+            `src/${name}.ts: the code changed, but "History:" has no new line. Add one at the top, such as "- 2026-12-30: What changed."`,
+          ]
+        : []),
+      ...(stamped
+        ? [
+            `src/${name}.ts: a new History line states a release. Write only the date and what changed: the release is not known yet, and the site finds it.`,
+          ]
+        : []),
+    ];
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -1097,20 +1163,41 @@ const markdownTable = (head, rows) =>
 
 /** How the validator came to be what it is, newest change first. */
 function history(n) {
-  const rows = n.doc.history.map(({ date, version, reference, text }) => {
-    const pull = reference.startsWith('#') ? reference.slice(1) : '';
+  // The lines that don't say where they come from are looked up in git.
+  const added = log
+    ? blame(
+        `src/${n.path}.ts`,
+        n.doc.history.filter(line => !line.reference).map(line => line.number),
+      )
+    : new Map();
+  const rows = n.doc.history.map(line => {
+    const written = line.reference.startsWith('#')
+      ? line.reference.slice(1)
+      : '';
+    // A written commit can be the short form of its name.
+    const named =
+      line.reference && log
+        ? [...log.release.keys()].find(sha => sha.startsWith(line.reference))
+        : line.reference;
+    const commit = written
+      ? log?.commit.get(written)
+      : named || line.reference || added.get(line.number);
+    const pull = written || (commit && log?.pull.get(commit)) || '';
     const link = pull
       ? ` ([#${pull}](${project}/pull/${pull}))`
-      : reference &&
-        ` ([${reference.slice(0, 7)}](${project}/commit/${reference}))`;
-    // A pull request that no release lists yet is waiting for the next one.
-    const release =
-      version || (pull ? (releaseOf.get(pull) ?? 'Not released yet') : '');
+      : commit
+        ? ` ([${commit.slice(0, 7)}](${project}/commit/${commit}))`
+        : '';
+    // With the git log, a change that no release commit follows is waiting
+    // for the next release. Without it, nothing is known.
+    const found = log
+      ? (commit && log.release.get(commit)) || 'Not released yet'
+      : '';
     return [
       // Hyphens that don't break, so a date stays on one line.
-      date.replace(/-/g, '&#8209;'),
-      release,
-      `${escapeProse(text)}${link}`,
+      line.date.replace(/-/g, '&#8209;'),
+      line.version || found,
+      `${escapeProse(line.text)}${link}`,
     ];
   });
   const commits = `[history of \`src/${n.path}.ts\`](${repo.replace('/blob/', '/commits/')}/src/${n.path}.ts)`;
@@ -1428,10 +1515,10 @@ writeFileSync(
   )}`,
 );
 
-const unrecorded = missingHistory();
-if (unrecorded.length)
+const problems = historyProblems();
+if (problems.length)
   throw new Error(
-    `The code of these validators changed, but their "History:" section has no new line: ${unrecorded.join(', ')}. Add a line such as "- 2026-12-30 (#349): What changed." to the comment at the top of each file. See docs/guides/add-a-validator.md.`,
+    `${problems.join('\n')}\nSee docs/guides/add-a-validator.md.`,
   );
 
 const unsourced = pairs

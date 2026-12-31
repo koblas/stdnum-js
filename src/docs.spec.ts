@@ -180,7 +180,7 @@ describe('validator history', () => {
       return [
         ...items
           .filter((_, i) => !dates[i])
-          .map(item => `${name}: not "- 2026-12-30 (#349): Text.": ${item}`),
+          .map(item => `${name}: not "- 2026-12-30: Text.": ${item}`),
         ...(dates.join() === [...dates].sort().reverse().join()
           ? []
           : [`${name}: the newest change is not first`]),
