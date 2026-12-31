@@ -33,7 +33,13 @@ If python-stdnum has the same number, run both on many altered numbers and compa
 
 ## 5. Register it
 
-Add the validator to `personValidators` or `entityValidators` in `src/index.ts` when it identifies a person or a company.
+Set `isIndividual` and `isCompany` to show who can hold the number. [Person or company](../concepts/what-valid-means.md#person-or-company) has the four cases. When the number shows the holder, for example with its first digit, the fields must follow it.
+
+Then add the validator to the lists in `src/index.ts`. `personValidators` is for numbers that people have, and `entityValidators` is for numbers that companies have. A number that both can have goes in both lists.
+
+- Add general identity, tax, social insurance and company registration numbers.
+- Leave out passports, bank accounts, postal codes and numbers with a single purpose, such as a health number.
+- Leave out a number without a check digit when it has the same shape as a number in the list that has one. With both in the list, the check digit no longer rejects anything. The German `stnr` is an example: it has 11 digits, like `idnr`.
 
 A new country also goes in three more places in `src/index.ts` (the import, the named export and the `stdnum` object) and in the `exports` map of `package.json`. The tests fail when one is missing.
 
