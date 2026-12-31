@@ -21,7 +21,7 @@ function clean(input: string) {
 
 const impl = {
   abbreviation: 'BAN',
-  name: 'Taiwanese Unified Business Number',
+  name: 'Taiwanese Business Administration Number',
   localName: '統一編號',
   examples: ['00501503'],
   formats: ['nnnnnnnn'],

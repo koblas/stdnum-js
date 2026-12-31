@@ -29,8 +29,8 @@ const validRe = /^\d{9}[A-Z]{2}\d{4}$/i;
 // const ALPHABET = '0123456789X';
 
 const impl: Validator = {
-  name: 'Goods and service Tax Number',
-  localName: 'Goods and service Tax Number',
+  name: 'Goods and Services Tax Number',
+  localName: 'Goods and Services Tax Number',
   abbreviation: 'GST',
   examples: ['754039725RT0001'],
   formats: ['nnnnnnnnnaannnn'],

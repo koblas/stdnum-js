@@ -1,7 +1,7 @@
 /**
  * ICE (a Moroccan company establishment identification number).
  *
- * The ICE (Identifiant Commun de l'Entreprises) is a 15 digit number used to
+ * The ICE (Identifiant Commun de l'Entreprise) is a 15 digit number used to
  * identify Moroccan companies' establishments and facilities. It has 9
  * positions for the company, 4 positions for the establishment and 2 check
  * digits. The number is valid when dividing it by 97 leaves a remainder of 0,
@@ -25,7 +25,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Moroccan Company Establishment Identification Number',
-  localName: "Identifiant Commun de l'Entreprises",
+  localName: "Identifiant Commun de l'Entreprise",
   abbreviation: 'ICE',
   examples: ['001512572000078'],
   formats: ['nnnnnnnnnnnnnnn'],

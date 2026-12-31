@@ -21,8 +21,8 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: "Numéro d'Identification Fiscale Permanent",
-  localName: '',
+  name: 'Guinea Tax Number',
+  localName: "Numéro d'Identification Fiscale Permanent",
   abbreviation: 'NIFP',
   examples: ['693770885'],
   formats: ['nnn-nnn-nnn'],

@@ -1,7 +1,7 @@
 /**
- * Cedula (Dominican Republic national identification number).
+ * Cédula (Dominican Republic national identification number).
  *
- * A cedula is an 11-digit number issued by the Dominican Republic government to
+ * A cédula is an 11-digit number issued by the Dominican Republic government to
  * citizens or residents for identification. The last digit is a Luhn check
  * digit. Some numbers were issued that do not match it. Those are accepted from
  * a list copied from python-stdnum.
@@ -24,7 +24,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Dominican Republic National Identification Number',
-  localName: 'Cedula',
+  localName: 'Cédula',
   examples: ['00113918205'],
   formats: ['nnn-nnnnnnn-n'],
   compact(input: string): string {

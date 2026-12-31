@@ -30,7 +30,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 const impl: Validator = {
   name: 'British Columbia Personal Health Number',
   localName: 'British Columbia Personal Health Number',
-  abbreviation: 'BC_BHN',
+  abbreviation: 'BC PHN',
   examples: ['9698658215'],
   formats: ['nnnn nnn nnn'],
 

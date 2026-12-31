@@ -1,5 +1,5 @@
 /**
- * Croatian Passport Number (Hrvatski putovnica).
+ * Croatian Passport Number (Hrvatska putovnica).
  *
  * The number has nine digits, with no letters, spaces or delimiters.
  *
@@ -22,7 +22,7 @@ const idRegexp = /^\d{9}$/;
 
 const impl: Validator = {
   name: 'Croatian Passport Number',
-  localName: 'Hrvatski putovnica',
+  localName: 'Hrvatska putovnica',
   abbreviation: 'Passport',
   examples: ['123456789'],
   formats: ['nnnnnnnnn'],

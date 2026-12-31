@@ -1,5 +1,5 @@
 /**
- * Sri Lankan Passport Number (ශ්රී ලංකා ගුවන් බලපත්රය).
+ * Sri Lankan Passport Number (ශ්‍රී ලංකා ගමන් බලපත්‍රය).
  *
  * The number has a letter prefix followed by digits, 8 characters in total.
  * Ordinary passports use a single-letter prefix followed by 7 digits, e.g.
@@ -28,7 +28,7 @@ const idRegexp = /^(?:[A-Z]\d{7}|[A-Z]{2}\d{6})$/;
 
 const impl: Validator = {
   name: 'Sri Lankan Passport Number',
-  localName: 'ශ්රී ලංකා ගුවන් බලපත්රය',
+  localName: 'ශ්‍රී ලංකා ගමන් බලපත්‍රය',
   abbreviation: 'Passport',
   examples: ['N1234567', 'OL123456'],
   formats: ['acnnnnnn'],

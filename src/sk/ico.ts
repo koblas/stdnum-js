@@ -36,7 +36,7 @@ function checkDigit(front: string): string {
 }
 
 const impl: Validator = {
-  name: 'Slovak Organisation Identifier',
+  name: 'Slovak Organization Identifier',
   localName: 'Identifikačné číslo organizácie',
   abbreviation: 'IČO',
   examples: ['31322832', '00151742'],

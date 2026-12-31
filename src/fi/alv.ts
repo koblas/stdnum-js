@@ -24,7 +24,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Finnish VAT Number',
-  localName: 'Arvonlisäveronumero Mervärdesskattenummer',
+  localName: 'Arvonlisäveronumero, Mervärdesskattenummer',
   abbreviation: 'ALV nro',
   examples: ['20774740'],
   formats: ['nnnnnnnn'],

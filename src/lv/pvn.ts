@@ -1,5 +1,5 @@
 /**
- * PVN (Pievienotās vērtības nodokļa, Latvian VAT number).
+ * PVN (Pievienotās vērtības nodokļa reģistrācijas numurs, Latvian VAT number).
  *
  * The PVN is an 11-digit number. It refers to either a legal entity or a
  * natural person. For a legal entity, the first digit is > 3. For a natural
@@ -52,7 +52,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Latvian VAT Number',
-  localName: 'Pievienotās Vērtības Nodokļa',
+  localName: 'Pievienotās Vērtības Nodokļa Reģistrācijas Numurs',
   abbreviation: 'PVN',
   examples: ['40003521600', '16117519997'],
   formats: ['nnnn nnnn nnn', 'nnnnnn-nnnnn'],

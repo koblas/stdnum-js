@@ -21,7 +21,7 @@ import { Validator } from '../types';
 const impl: Validator = {
   ...rut,
   name: 'Chilean National Identification Number',
-  localName: 'Rol Único Nacional ',
+  localName: 'Rol Único Nacional',
   abbreviation: 'RUN',
 };
 

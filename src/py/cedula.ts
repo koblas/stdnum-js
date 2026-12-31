@@ -1,7 +1,7 @@
 /**
- * CI number (Cedula de la Identidad Civil, Paraguay identity card number).
+ * CI number (Cédula de Identidad Civil, Paraguay identity card number).
  *
- * The Cedula de la Identidad (CI) is issued by the National Police and is
+ * The Cédula de Identidad (CI) is issued by the National Police and is
  * compulsory for all citizens.
  *
  * The CI number has 5-7 digits.
@@ -22,7 +22,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Paraguay CI Number',
-  localName: 'Cedula de la Identidad civil',
+  localName: 'Cédula de Identidad Civil',
   abbreviation: 'CI',
   examples: ['6001234', '15000'],
   formats: ['nnnnnnn', 'nnnnn', 'nnnnnn'],

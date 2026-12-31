@@ -1,5 +1,5 @@
 /**
- * KMKR (Käibemaksukohuslase, Estonian VAT number).
+ * KMKR (Käibemaksukohustuslase number, Estonian VAT number).
  *
  */
 
@@ -21,7 +21,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Estonian VAT Number',
-  localName: 'Käibemaksukohuslase',
+  localName: 'Käibemaksukohustuslase Number',
   abbreviation: 'KMKR',
   examples: ['100931558'],
   formats: ['nnnnnnnnn'],

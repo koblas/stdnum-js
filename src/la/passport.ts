@@ -1,5 +1,5 @@
 /**
- * Laotian Passport Number (ພັດທະນາລາວ).
+ * Laotian Passport Number (ໜັງສືຜ່ານແດນ).
  *
  * The number has eight characters: one letter followed by seven digits (e.g.
  * X9999999).
@@ -23,7 +23,7 @@ const idRegexp = /^[A-Z]\d{7}$/;
 
 const impl: Validator = {
   name: 'Laotian Passport Number',
-  localName: 'ພັດທະນາລາວ',
+  localName: 'ໜັງສືຜ່ານແດນ',
   abbreviation: 'PASSPORT',
   examples: ['P1234567'],
   formats: ['annnnnnn'],

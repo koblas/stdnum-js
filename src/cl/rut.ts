@@ -28,7 +28,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 
 const impl: Validator = {
   name: 'Chilean National Tax Number',
-  localName: 'Rol Único Tributario ',
+  localName: 'Rol Único Tributario',
   abbreviation: 'RUT',
   examples: ['125319092', '77272305'],
   formats: ['nn.nnn.nnn-c', 'n.nnn.nnn-c'],
