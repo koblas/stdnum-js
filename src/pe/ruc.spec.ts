@@ -44,3 +44,19 @@ describe('pe/cui', () => {
     expect(result.isValid && result.compact).toEqual('20515397290');
   });
 });
+
+describe('pe/ruc: person or company', () => {
+  test.each([
+    ['10123456781', true, false],
+    ['15123456782', true, false],
+    ['16123456789', false, false],
+    ['17123456785', false, false],
+    ['20123456786', false, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});
