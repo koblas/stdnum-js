@@ -2,13 +2,14 @@
  * Nepalese Passport Number (नेपाली राहदानी).
  *
  * The number has 8 digits (e.g. 08123456), or the letters PA or BA followed by 7
- * digits (e.g. PA1234567). A list from the government of Nepal has numbers of
- * both kinds. It doesn't say which passports have the letters.
+ * digits (e.g. PA1234567). The list named below doesn't say which passports have
+ * the letters.
  *
  * Source
- *   https://giwmscdntwo.gov.np/media/pdf_upload/Passport%20List%2013%20Feb_1mzczns.pdf
  *   https://en.wikipedia.org/wiki/Nepalese_passport
  *   https://kathmandupost.com/national/2021/11/17/nepal-to-start-issuing-e-passports-from-today
+ *   A passport list published by the government of Nepal. It isn't linked here,
+ *   because it has names and passport numbers of real people.
  *
  * PERSON
  */
