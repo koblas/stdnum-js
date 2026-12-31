@@ -52,7 +52,7 @@ describe('sv/nit', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 
-  // Made up DUI.
+  // The DUI numbers are made up.
   it('format:000000000', () => {
     expect(format('000000000')).toEqual('00000000-0');
   });
@@ -66,9 +66,16 @@ describe('sv/nit', () => {
     });
   });
 
-  it('validate:00000000-1 (DUI bad check digit)', () => {
-    expect(validate('00000000-1').error).toBeInstanceOf(InvalidChecksum);
+  it.each(['99999999-4', '99999996-0'])('validate:%s (DUI)', value => {
+    expect(validate(value).isValid).toEqual(true);
   });
+
+  it.each(['00000000-1', '99999999-8'])(
+    'validate:%s (DUI bad check digit)',
+    value => {
+      expect(validate(value).error).toBeInstanceOf(InvalidChecksum);
+    },
+  );
 
   it('validate:00000000-A (DUI bad format)', () => {
     expect(validate('00000000-A').error).toBeInstanceOf(InvalidFormat);

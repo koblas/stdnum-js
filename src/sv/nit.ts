@@ -23,6 +23,9 @@
  * adult Salvadorans. It has 8 digits and a check digit, like XXXXXXXX-X.
  * Companies, minors and foreigners keep the 14 digits.
  *
+ * Differs from python-stdnum, which only accepts the 14 digit NIT. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
  * Check digit:
  *
  * The check digit is the last digit. It is calculated from the first 13
@@ -43,7 +46,8 @@
  * The DUI has a different rule. Multiply its first 8 digits by 9, 8, 7, 6, 5,
  * 4, 3, 2, from left to right, and add the products. Divide the sum by 10 and
  * take the remainder. Subtract the remainder from 10. A result from 1 to 9 is
- * the check digit. A result of 10 gives the check digit 0.
+ * the check digit. A result of 10 gives the check digit 0. The office that
+ * issues the card does not publish this rule.
  *
  * Source
  *    https://es.wikipedia.org/wiki/Identificaci%C3%B3n_tributaria
@@ -52,9 +56,6 @@
  *    https://www.svcommunity.org/forum/programacioacuten/como-calcular-digito-verificador-del-dui-y-nit/msg951882/#msg951882
  *    https://www.asamblea.gob.sv/node/11734
  *    https://www.csj.gob.sv/wp-content/uploads/2022/03/09.03.2022-Indicaciones-relativas-a-la-homologacion-del-DUI-y-NIT-boletin-01.pdf
- *
- * Differs from python-stdnum, which only accepts the 14 digit NIT. See
- * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * PERSON/ENTITY
  */
