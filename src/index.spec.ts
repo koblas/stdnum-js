@@ -203,3 +203,83 @@ describe('validator names', () => {
     expect(left).toEqual([]);
   });
 });
+
+describe('numbers that were missing from the person and entity lists', () => {
+  // Made-up values, or the examples of each validator
+  it.each([
+    ['AT', '591199013', lib.AT.tin],
+    ['AU', '83914571673', lib.AU.abn],
+    ['BA', '4112345678901', lib.BA.jib],
+    ['BA', '112345678000', lib.BA.vat],
+    ['BO', '1234567', lib.BO.ci],
+    ['CZ', '612345670', lib.CZ.dic],
+    ['DZ', '416001000000007', lib.DZ.nif],
+    ['EC', '1712345675001', lib.EC.ruc],
+    ['EG', '100531385', lib.EG.tn],
+    ['ES', '281234567840', lib.ES.nss],
+    ['FO', '623857', lib.FO.vn],
+    ['FR', 'RCS NANCY A 123456782', lib.FR.rcs],
+    ['GN', '693770885', lib.GN.nifp],
+    ['GR', '023456780', lib.GR.vat],
+    ['GT', '576937K', lib.GT.nit],
+    ['KE', 'A012345678A', lib.KE.pin],
+    ['KR', '1234512343', lib.KR.brn],
+    ['LK', '942281632V', lib.LK.nic],
+    ['ME', '02000989', lib.ME.pib],
+    ['NG', '1234567890123', lib.NG.tin],
+    ['PE', '10123456781', lib.PE.ruc],
+    ['PH', '123456789000', lib.PH.tin],
+    ['PK', '1234567', lib.PK.ntn],
+    ['PL', '8567346215', lib.PL.nip],
+    ['PT', '000000000ZZ4', lib.PT.cc],
+    ['QA', '5000485011', lib.QA.tin],
+    ['RO', '9000123456789', lib.RO.cif],
+    ['RU', '304770012345674', lib.RU.ogrn],
+    ['SI', '50223054', lib.SI.ddv],
+    ['TH', '0991123456781', lib.TH.tin],
+    ['TN', '0000121J', lib.TN.mf],
+    ['TR', '4540536920', lib.TR.vkn],
+    ['US', '912933456', lib.US.atin],
+    ['UY', '211003420017', lib.UY.rut],
+    ['VE', 'V123456781', lib.VE.rif],
+  ])('finds the %s number %s of a person', (cc, value, validator) => {
+    const result = lib.validatePerson(cc, value);
+
+    expect(result).toMatchObject({ checked: true, isValid: true });
+    expect(result.matchedValidators).toContain(validator);
+  });
+
+  it.each([
+    ['BA', '200211100005', lib.BA.vat],
+    ['DE', 'Aachen HRA 11223', lib.DE.handelsregisternummer],
+    ['DZ', '416001000000007', lib.DZ.nif],
+    ['EG', '100531385', lib.EG.tn],
+    ['FO', '623857', lib.FO.vn],
+    ['GB', '1955839661', lib.GB.utr],
+    ['GN', '693770885', lib.GN.nifp],
+    ['HR', '33392005961', lib.HR.oib],
+    ['KE', 'P012345678A', lib.KE.pin],
+    ['ME', '02000989', lib.ME.pib],
+    ['MK', '4020990116747', lib.MK.edb],
+    ['TH', '0993123456783', lib.TH.moa],
+    ['TN', '0000121J', lib.TN.mf],
+    ['VE', 'J123456784', lib.VE.rif],
+  ])('finds the %s number %s of an entity', (cc, value, validator) => {
+    const result = lib.validateEntity(cc, value);
+
+    expect(result).toMatchObject({ checked: true, isValid: true });
+    expect(result.matchedValidators).toContain(validator);
+  });
+
+  it.each([
+    ['DE', '18181508155'],
+    ['MK', '4020990116747'],
+  ])(
+    'does not take the %s number %s for a person',
+    // These would also accept many mistyped personal numbers of the same length
+    (cc, value) => {
+      expect(lib.validatePerson(cc, value).isValid).toBe(false);
+      expect(lib.validateEntity(cc, value).isValid).toBe(true);
+    },
+  );
+});
