@@ -1,11 +1,12 @@
 /**
  * Vietnamese Passport Number (Hộ chiếu Việt Nam).
  *
- * The modern machine-readable passport number has one letter (e.g. B, C, N, P)
- * followed by 7 digits (e.g. C1234567). Older numbers have 9 digits and no
- * letters.
+ * Passports of the design issued since July 2022 have one letter followed by 8
+ * digits (e.g. P00000000). Before that, the number had one letter (e.g. B, C, N)
+ * and 7 digits (e.g. C1234567). Older numbers have 9 digits and no letters.
  *
  * Source
+ *   https://fln.dk/media/mropbi3r/viet162.pdf (specimens of the 2022 design)
  *   https://en.wikipedia.org/wiki/Vietnamese_passport
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://giacorp.vn/en/new/what-is-passport.html
@@ -21,14 +22,14 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -./,');
 }
 
-const idRegexp = /^([A-Z]\d{7}|\d{9})$/;
+const idRegexp = /^([A-Z]\d{7,8}|\d{9})$/;
 
 const impl: Validator = {
   name: 'Vietnamese Passport Number',
   localName: 'Hộ chiếu Việt Nam',
   abbreviation: 'Passport',
-  examples: ['C1234567', '123456789'],
-  formats: ['annnnnnn', 'nnnnnnnnn'],
+  examples: ['P00000000', 'C1234567', '123456789'],
+  formats: ['annnnnnnn', 'annnnnnn', 'nnnnnnnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
