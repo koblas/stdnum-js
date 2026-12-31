@@ -6,6 +6,10 @@
  * letter followed by eight digits (9 characters in total). Both formats are
  * still valid and in use.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://travel.state.gov/content/travel/en/passports/passport-help/next-generation-passport.html
  *   https://travel.state.gov/en/passports/apply/help/security-design.html

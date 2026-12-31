@@ -5,6 +5,10 @@
  * (e.g. AB1234567). E-passports have one letter followed by eight digits (e.g.
  * B12345678).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
  *   https://en.wikipedia.org/wiki/Bangladeshi_passport

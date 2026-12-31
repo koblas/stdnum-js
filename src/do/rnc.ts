@@ -6,6 +6,12 @@
  * Some numbers were issued that do not match it. Those are accepted from a list
  * copied from python-stdnum.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#222): Accept numbers issued with a non-matching check
+ *   digit.
+ * - 2020-12-04, 0.0.9 (a3561de): Added.
+ *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/do/rnc.py
  *

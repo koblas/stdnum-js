@@ -5,6 +5,10 @@
  * digits (e.g. AP1234567). Older passports have one letter followed by seven
  * digits (e.g. A1234567).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.wien.gv.at/politik/wahlkartenantraege-hinweise-dokumentnummern
  *   https://www.check-at.gv.at/documents/P10

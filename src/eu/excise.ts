@@ -10,6 +10,10 @@
  * French layout isn't checked. This differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#309): Added.
+ *
  * Source
  *   https://ec.europa.eu/taxation_customs/dds2/seed/
  *   https://www.revenue.ie/en/online-services/support/documents/emcs/technical-information/emcs-trader-guide.pdf

@@ -18,6 +18,11 @@
  * remainder gives the letter: 0 is A, 1 is B, 2 is C, and so on to 25, which is
  * Z.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#251): Reject numbers starting with 12.
+ * - 2021-01-01, 0.2.4 (7600c98): Added.
+ *
  * ENTITY
  */
 

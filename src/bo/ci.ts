@@ -14,6 +14,11 @@
  * The rules of SEGIP say that the complement has letters and digits, but not how
  * many. The form with a digit and a letter comes from an example on a tax site.
  *
+ * History:
+ *
+ * - 2026-12-31 (#377): Accept the number without a department.
+ * - 2026-03-22, 1.11.10 (#144): Added.
+ *
  * Source
  *   https://www.segip.gob.bo/fuent/2025/09/REGLAMENTO-REGISTRO-UNICO-IDENTIFICACION-PERSONAL.pdf (articles 39 and 40)
  *   https://www.lexivox.org/norms/BO-DS-N4861.html (what the card shows)

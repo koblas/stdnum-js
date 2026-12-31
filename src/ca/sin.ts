@@ -9,6 +9,11 @@
  * Numbers starting with 0 (CRA-assigned temporary or individual tax numbers)
  * or 8 (business numbers) are not SINs.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#211): Reject numbers starting with 0 or 8.
+ * - 2020-11-23, 0.0.9 (cd2f5b7): Added.
+ *
  * Source:
  *    https://www.canada.ca/en/employment-social-development/services/sin.html
  *    https://en.wikipedia.org/wiki/Social_Insurance_Number

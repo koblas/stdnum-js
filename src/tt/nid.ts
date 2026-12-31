@@ -8,6 +8,10 @@
  * The number has 10 digits. It has no check digit, and nothing in it shows
  * whether it belongs to a person or a company.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.ird.gov.tt/BIR_number
  *   https://www.finance.gov.tt/services/income-tax/applying-for-bir-file-and-paye-number/

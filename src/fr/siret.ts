@@ -6,6 +6,14 @@
  * company. The numbers are checked with the Luhn algorithm, except those of La
  * Poste.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#239): Accept dots as separators.
+ * - 2026-11-08, 1.13.1 (#196): Check the SIREN part of the number.
+ * - 2023-07-04, 1.6.11 (4183e5c): Accept the numbers of La Poste, which have
+ *   their own check.
+ * - 2021-01-06, 0.2.6 (a13347b): Added.
+ *
  * Sources:
  *   https://fr.wikipedia.org/wiki/Système_d'identification_du_répertoire_des_établissements
  *

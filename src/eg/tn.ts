@@ -4,6 +4,12 @@
  * This number has 9 digits. They are usually split into three groups with
  * hyphens to make the number easier to read, like XXX-XXX-XXX.
  *
+ * History:
+ *
+ * - 2023-07-07, 1.9.2 (fd01b81): Set the English name to "Tax Registration
+ *   Number". Set the local name to "الرقم الضريبي".
+ * - 2023-07-07, 1.9.1 (15f5839): Added.
+ *
  * Source
  *   https://emsp.mts.gov.eg:8181/EMDB-web/faces/authoritiesandcompanies/authority/website/SearchAuthority.xhtml?lang=en
  *

@@ -4,6 +4,10 @@
  * The number has two capital Latin letters followed by seven digits, with no
  * spaces or delimiters (e.g. AB1234567).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-greece-passport-number
  *   https://www.passport.gov.gr/passports/SearchStolenLostPassEn/

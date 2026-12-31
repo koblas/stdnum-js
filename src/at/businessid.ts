@@ -2,6 +2,10 @@
  *
  * Austrian Company Register Numbers.
  *
+ * History:
+ *
+ * - 2020-11-19, 0.0.2 or earlier (fa91743): Added.
+ *
  * Sources:
  *
  * ENTITY

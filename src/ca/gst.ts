@@ -7,6 +7,15 @@
  *   2 letters - The program identifier, always RT for a GST/HST account.
  *   4 digits - A reference number to identify each account a business may have within a program type.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the English name from "Goods and service Tax
+ *   Number" to "Goods and Services Tax Number". Change the local name from
+ *   "Goods and service Tax Number" to "Goods and Services Tax Number".
+ * - 2026-12-30, 1.19.1 (#349): Accept charity and other program accounts,
+ *   require RT for GST.
+ * - 2023-07-30, 1.9.11 (f7f91c1): Added.
+ *
  * Source
  *   https://wiki.scn.sap.com/wiki/display/CRM/Canada
  *   https://www.canada.ca/en/revenue-agency/cra-canada.html

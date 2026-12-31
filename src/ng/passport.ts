@@ -7,6 +7,10 @@
  * A10000001. General descriptions of the format also say 'eight digits and one
  * letter'.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://docs.qoreid.com/docs/international-passport
  *   https://en.wikipedia.org/wiki/Nigerian_passport

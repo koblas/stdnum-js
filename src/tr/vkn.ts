@@ -25,6 +25,11 @@
  * remainder from 10. The result is the check digit. A result of 10 gives the
  * check digit 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2021-03-31, 0.3.0 (d7c3dda): Added.
+ *
  * Source:
  *    https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/turkiye-tin.pdf
  *    https://www.turkiye.gov.tr/gib-intvrg-vergi-kimlik-numarasi-dogrulama

@@ -5,6 +5,10 @@
  * State reciprocity page says that the regular Suriname passport number 'starts
  * with R'. Service, diplomatic and emergency booklets have other prefixes.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Suriname.html
  *   https://en.wikipedia.org/wiki/Surinamese_passport

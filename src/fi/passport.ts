@@ -3,6 +3,10 @@
  *
  * The number has two letters followed by seven digits (e.g. AB1234567).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-finland-passport-number
  *   https://en.wikipedia.org/wiki/Finnish_passport

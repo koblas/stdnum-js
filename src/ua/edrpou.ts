@@ -23,6 +23,10 @@
  * remainder. A remainder from 0 to 9 is the check digit. When the remainder is
  * 10 again, the check digit is 0.
  *
+ * History:
+ *
+ * - 2021-03-31, 0.3.0 (d7c3dda): Added.
+ *
  * Source:
  *   https://uk.wikipedia.org/wiki/Код_ЄДРПОУ
  *   https://1cinfo.com.ua/Articles/Proverka_koda_po_EDRPOU.aspx

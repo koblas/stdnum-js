@@ -24,6 +24,10 @@
  * The digit and letter that may follow the check letters are not part of the
  * check.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#315): Added.
+ *
  * Source
  *   https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-19040
  *     (procedure P.O. 10.8)

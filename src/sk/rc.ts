@@ -26,6 +26,11 @@
  * whole number then divides by 11. When the remainder is 10, no check digit
  * fits, and the number is never valid.
  *
+ * History:
+ *
+ * - 2026-12-31 (#401): Reject months and check digits that only Czechia uses.
+ * - 2021-07-15, 1.2.1 or earlier (f62c3f9): Added.
+ *
  * Source
  *   https://static.slov-lex.sk/static/SK/ZZ/1995/301/20240715.html (Act 301/1995, sections 2 and 10)
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/slovak-republic-tin.pdf

@@ -4,6 +4,10 @@
  * The number has two uppercase letters followed by six digits (e.g. AB123456).
  * No official source for this format was found.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Ivorian_passport
  *   https://www.consilium.europa.eu/prado/en/prado-documents/civ/a/docs-per-category.html

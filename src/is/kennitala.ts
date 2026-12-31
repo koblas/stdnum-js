@@ -36,6 +36,13 @@
  * remainder from 2 to 10, the check digit is 11 minus the remainder. A
  * remainder of 1 would need a check digit of 10, so no such number passes.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#305): Accept system IDs starting with 8 or 9.
+ * - 2026-12-27, 1.18.0 (#301): Accept personal numbers without a check digit.
+ * - 2026-11-10, 1.16.0 (#252): Require century digit 9 or 0.
+ * - 2021-03-21, 0.2.14 (80ae779): Added.
+ *
  * Source
  *   https://www.skra.is/library/Samnyttar-skrar-/Folk/eg-i-thjodskra/Kynning_uppl%C3%BDsingafundur_mai2021.pdf
  *   https://www.skra.is/english/people/my-registration/id-numbers/system-id-number/

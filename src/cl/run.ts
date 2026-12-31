@@ -8,6 +8,13 @@
  * The number has 7 or 8 digits followed by a check digit, which can be the
  * letter K. It is checked the same way as the RUT.
  *
+ * History:
+ *
+ * - 2026-12-31 (#386): Mark the RUN as a person.
+ * - 2026-12-31 (#378): Change the local name from "Rol Único Nacional " to "Rol
+ *   Único Nacional".
+ * - 2021-11-19, 1.2.1 or earlier (7840339): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/chile-tin.pdf
  *

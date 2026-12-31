@@ -26,6 +26,11 @@
  * When the remainder is 1, the result is 10, which is not a single digit. The
  * registry then skips that serial number, so such a number is never valid.
  *
+ * History:
+ *
+ * - 2026-12-31 (#402): Reject numbers that have no check digit.
+ * - 2023-07-06, 1.8.0 (15340d3): Added.
+ *
  * Source:
  *   https://pisrs.si/api/uradni-list/objava/u1999008.pdf (Decree on the personal identification number, 1999, article 4)
  *   https://en.wikipedia.org/wiki/Unique_Master_Citizen_Number

@@ -9,6 +9,11 @@
  * Digits 3 to 8 are the date of birth, as day, month and year. The month is 00 if
  * the passport of the person gives no day or month of birth.
  *
+ * History:
+ *
+ * - 2026-12-31 (#375): Accept month 00 when the birth date is not known.
+ * - 2022-06-29, 1.4.0 (ee03c72): Added.
+ *
  * Source
  *   https://www.vdek.com/vertragspartner/arbeitgeber/deuev/_jcr_content/par/download_1271059187/file.res/2026-06-17_GemRS.pdf (section 3.1.1.2: month 00)
  *   https://de.wikipedia.org/wiki/Versicherungsnummer

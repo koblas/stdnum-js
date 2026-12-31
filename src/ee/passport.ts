@@ -5,6 +5,10 @@
  * seven digits (e.g. KG1234567), as set by PPA notice 15.1-1/2-1 of 20.02.2026.
  * Older passports have one letter followed by seven digits (e.g. K1234567).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.politsei.ee/en
  *   https://learn.microsoft.com/en-us/purview/sit-defn-estonia-passport-number

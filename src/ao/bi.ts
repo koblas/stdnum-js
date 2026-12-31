@@ -8,6 +8,10 @@
  * - 3 digits
  *
  * Example: 000204688CA010
+ *
+ * History:
+ *
+ * - 2026-05-24, 1.11.14 (#154): Added.
  */
 
 import * as exceptions from '../exceptions';

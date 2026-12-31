@@ -4,6 +4,10 @@
  * The number has eight or nine digits (e.g. 12345678 or 123456789), with no
  * spaces or delimiters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-romania-passport-number
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

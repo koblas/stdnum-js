@@ -4,6 +4,10 @@
  * The number has nine digits, or one letter followed by eight digits (e.g.
  * A12345678).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
  *   https://en.wikipedia.org/wiki/Senegalese_passport

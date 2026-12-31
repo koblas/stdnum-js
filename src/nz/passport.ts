@@ -5,6 +5,10 @@
  * the issuance series (e.g. EA series from 2005, LA series from 2009, later L*
  * /R* series). Example: LA123456.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.microfocus.com/documentation/idol/IDOL_24_3/EductionGrammars_24.3_Documentation/PII/Content/PII/PII_Examples_Passport.htm
  *   https://en.wikipedia.org/wiki/New_Zealand_passport

@@ -65,6 +65,7 @@ For a change to check-digit logic, compare many inputs, not a handful. Build the
 - Put sources in the module doc comment, primary sources first. A blog or vendor page that doesn't state the format is not a source.
 - A new country must appear in `src/index.ts` in four places: the `import * as XX`, the named `export { ... }` list, the `stdnum` object, and `personValidators`/`entityValidators` where relevant. `src/index.spec.ts` fails if the first three drift apart.
 - It also needs a `"./xx"` entry in the `exports` map of `package.json` (same shape as the existing ones); `src/package-exports.spec.ts` fails without it. Insert new entries in place rather than re-sorting, to keep the diff small.
+- A change to what a validator accepts or returns adds a line at the top of the `History:` section of its doc comment: `- 2026-12-30 (#349): What changed.` The date is today, and the pull request number goes in once the PR exists. Leave the version out: the site reads it from `CHANGELOG.md`. `npm run docs` fails when the code of a validator changes with no new line. A change to comments or tests needs none.
 - When a deliberate rule differs from python-stdnum, say so in the doc comment and add an entry to `DIFFERENCES.md` in the same PR. That file has the entry format; `src/differences.spec.ts` checks it. If a change makes an entry untrue, update or remove it. Issue #91 only tracks validators that are missing here.
 
 ## Test data

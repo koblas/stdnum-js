@@ -5,6 +5,10 @@
  * Identification Number (FEIN), identifies a business entity in the United
  * States. It is issued to anyone who has to pay withholding taxes on employees.
  *
+ * History:
+ *
+ * - 2020-11-28, 0.0.9 (37609cb): Added.
+ *
  * Sources:
  *    https://en.wikipedia.org/wiki/Social_Security_number
  *    https://www.ssa.gov/employer/verifySSN.htm

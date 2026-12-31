@@ -7,6 +7,11 @@
  * has 13 digits: the person's locality (5 digits), then a 7 digit serial number
  * and a single digit that shows gender.
  *
+ * History:
+ *
+ * - 2023-07-04, 1.6.12 (cf12969): Reject numbers whose last digit is 0.
+ * - 2021-05-26, 1.0.0 (d34c2ce): Added.
+ *
  * Sources
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Pakistan-TIN.pdf
  *   https://en.wikipedia.org/wiki/CNIC_(Pakistan)

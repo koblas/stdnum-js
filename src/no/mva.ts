@@ -4,6 +4,10 @@
  * The VAT number is the standard Norwegian organization number
  * (Organisasjonsnummer) followed by 'MVA'.
  *
+ * History:
+ *
+ * - 2021-03-29, 0.3.0 (b815ac0): Added.
+ *
  * Source
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Norway-TIN.pdf
  *

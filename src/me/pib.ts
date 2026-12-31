@@ -5,6 +5,11 @@
  * themselves, such as lawyers. The number doesn't show which. Other people use
  * their 13-digit personal number, which is me/jmbg.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2023-07-06, 1.9.0 (828d205): Added.
+ *
  * Source
  *   https://wapi.gov.me/download/5da6b192-28f0-4a85-a076-7e184b3ebea0?version=1.0 (draft of the 2026 rules)
  *   http://www.pretraga.crps.me:8083/

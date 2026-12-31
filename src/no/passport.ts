@@ -7,6 +7,10 @@
  * (travel document). Older passports use eight digits. The exact length after
  * the prefix is not published, so 8 or 9 characters are accepted.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Norwegian_passport
  *   https://www.consilium.europa.eu/prado/en/NOR-AO-03001/index.html

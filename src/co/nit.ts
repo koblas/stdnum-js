@@ -5,6 +5,14 @@
  * (Dirección de Impuestos y Aduanas Nacionales de Colombia) assigns it when the
  * entity is registered in the RUT (Registro Único Tributario).
  *
+ * History:
+ *
+ * - 2026-12-28, 1.18.2 (#325): Don't throw a TypeError when formatting an empty
+ *   value.
+ * - 2026-11-26, 1.17.5 (#274): Group format() digits from the right and keep a
+ *   single check digit.
+ * - 2020-08-31, 0.0.2 or earlier (22eac27): Added.
+ *
  * Sources:
  *   https://es.wikipedia.org/wiki/N%C3%BAmero_de_Identificaci%C3%B3n_Tributaria
  *

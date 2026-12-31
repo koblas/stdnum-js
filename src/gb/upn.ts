@@ -10,6 +10,10 @@
  * python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#315): Added.
+ *
  * Source
  *   https://www.gov.uk/government/publications/unique-pupil-numbers
  *     (UPN guide, section 6 and annex A)

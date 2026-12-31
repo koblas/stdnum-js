@@ -35,6 +35,12 @@
  * certificate, an alternative document to the China Business License. It can
  * contain letters or digits.
  *
+ * History:
+ *
+ * - 2026-12-31 (#373): Accept codes starting with A, N or Y.
+ * - 2026-11-08, 1.13.1 (#194): Accept check digit 0.
+ * - 2020-12-29, 0.1.6 (71d2906): Added.
+ *
  * SOURCES
  *    http://www.sm.gov.cn/wz/hdjlzsk/tjj/tjzs/202309/t20230913_1942920.htm (codes for the authority)
  *    https://zh.wikipedia.org/wiki/统一社会信用代码

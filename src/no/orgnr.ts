@@ -8,6 +8,10 @@
  * The number has 9 digits, and the last one is a check digit. New numbers
  * start with 8 or 9. The first digit is not checked.
  *
+ * History:
+ *
+ * - 2021-03-29, 0.3.0 (b815ac0): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/norway-tin.pdf
  *   https://nn.wikipedia.org/wiki/Organisasjonsnummer

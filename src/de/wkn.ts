@@ -5,6 +5,10 @@
  * letters, but never the letters I and O. There is no check digit, so only the
  * format is checked.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#316): Added.
+ *
  * Source
  *   https://www.wmdatenservice.com/en/wkn-isin/overview
  *   https://en.wikipedia.org/wiki/Wertpapierkennnummer (I and O)

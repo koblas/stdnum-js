@@ -4,6 +4,10 @@
  * Passports issued since 1 January 2022 have two letters followed by seven
  * digits (e.g. XA0000001). Older passports have eight digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://polisen.se/6d1763c8c5f100deaa40c14acccb5c27/contentassets/773823ae7ffd403abff84fbfce490661/hp2022-bilder-info.pdf
  *   https://learn.microsoft.com/en-us/purview/sit-defn-sweden-passport-number

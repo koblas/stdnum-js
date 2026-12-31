@@ -3,6 +3,10 @@
  *
  * The number has seven digits, with no letters and no check digit.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-malta-passport-number
  *   https://en.wikipedia.org/wiki/Maltese_passport

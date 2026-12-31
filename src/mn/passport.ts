@@ -4,6 +4,12 @@
  * The Mongolian passport number has 9 alphanumeric characters: two uppercase
  * letters followed by 7 digits (e.g. AB1234567).
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Монголын паспорты" to
+ *   "Монгол Улсын гадаад паспорт".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Mongolian_passport
  *   https://www.passportindex.org/passport/mongolia/

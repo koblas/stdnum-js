@@ -5,6 +5,10 @@
  * to 9 alphanumeric characters (e.g. 1234567, 001234567, D12345), so any 6 to 9
  * letters or digits are accepted.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
  *   https://en.wikipedia.org/wiki/Paraguayan_passport

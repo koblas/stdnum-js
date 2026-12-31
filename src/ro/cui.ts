@@ -10,6 +10,12 @@
  * This number can change under some conditions. The prefix RO can be added to
  * the number to show that the entity is registered for VAT.
  *
+ * History:
+ *
+ * - 2026-03-22, 1.11.12 (#150): Correct checksum alignment for 10-digit CUI
+ *   numbers.
+ * - 2021-03-30, 0.3.0 (01d2646): Added.
+ *
  * Source:
  *     https://ro.wikipedia.org/wiki/Cod_de_identificare_fiscală
  *

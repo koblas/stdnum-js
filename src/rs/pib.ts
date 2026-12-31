@@ -4,6 +4,10 @@
  * The Serbian tax identification number has 9 digits. The last digit is a check
  * digit.
  *
+ * History:
+ *
+ * - 2021-03-30, 0.3.0 (2e8f157): Added.
+ *
  * Source
  *    https://en.wikipedia.org/wiki/VAT_identification_number
  *

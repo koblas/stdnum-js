@@ -8,6 +8,11 @@
  * zeros are usually left out. A hyphen usually separates the digits from the
  * check digit.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2020-11-23, 0.0.9 (a508dff): Added.
+ *
  * Source
  *    https://portal.sat.gob.gt/portal/descarga/6524/factura-electronica-fel/25542/fel-reglas-y-validaciones.pdf (page 58)
  *    https://portal.sat.gob.gt/portal/consulta-cui-nit/

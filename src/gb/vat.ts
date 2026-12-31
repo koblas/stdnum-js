@@ -40,6 +40,15 @@
  *
  * The 5-character forms have no check digit.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#333): Accept the XI prefix of Northern Ireland VAT
+ *   numbers.
+ * - 2026-11-10, 1.16.0 (#232): Reject unknown prefixes on 5-character numbers.
+ * - 2022-12-26, 1.4.11 (098b7c7): Apply the second check, with a remainder of
+ *   42 or 55, to numbers whose first 3 digits make 100 or more.
+ * - 2021-01-06, 0.2.6 (a0043e8): Added.
+ *
  * Sources:
  *   https://www.gov.uk/register-for-vat/selling-or-moving-goods-between-northern-ireland-and-the-eu
  *

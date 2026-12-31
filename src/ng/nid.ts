@@ -1,6 +1,10 @@
 /**
  * NIN (National Identification Number).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/National_identification_number
  *   https://nimc.gov.ng/

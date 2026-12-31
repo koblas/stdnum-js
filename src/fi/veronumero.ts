@@ -7,6 +7,10 @@
  * identity code (HETU). No check digit is known, so only the length and the
  * digits are checked.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.vero.fi/en/detailed-guidance/guidance/48791/individual-tax-numbers-and-the-public-tax-number-register2/
  *

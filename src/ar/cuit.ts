@@ -5,6 +5,10 @@
  * The CUIT is a taxpayer identification number used for VAT (IVA, Impuesto al
  * Valor Agregado) and other taxes.
  *
+ * History:
+ *
+ * - 2020-11-17, 0.0.2 or earlier (7301567): Added.
+ *
  * Sources:
  *   https://es.wikipedia.org/wiki/Clave_Única_de_Identificación_Tributaria
  *

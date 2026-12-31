@@ -8,6 +8,10 @@
  * different grouping format and always starts with zero to show that the DBD
  * issued it.
  *
+ * History:
+ *
+ * - 2023-07-04, 1.7.0 (852b406): Added.
+ *
  * Source
  *   https://web.archive.org/web/20220805230913/https://www.dbd.go.th/download/pdf_kc/s09/busin_2542-48.pdf
  *

@@ -5,6 +5,10 @@
  * issued to individuals and legal entities for tax purposes. The number has 10
  * digits.
  *
+ * History:
+ *
+ * - 2020-12-29, 0.1.7 (3e3299f): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/South-Africa-TIN.pdf
  *   https://www.sars.gov.za/

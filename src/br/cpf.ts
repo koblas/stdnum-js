@@ -19,6 +19,12 @@
  * include the first check digit. The weights are 11, 10, 9, 8, 7, 6, 5, 4, 3
  * and 2.
  *
+ * History:
+ *
+ * - 2025-11-26, 1.11.8 (#142): Correct format(), and make it throw for a number
+ *   that does not have 11 digits.
+ * - 2020-11-21, 0.0.8 (a8f71bf): Added.
+ *
  * Source
  *     https://en.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas
  *

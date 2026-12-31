@@ -6,6 +6,12 @@
  *
  * The CI number has 5-7 digits.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Cedula de la Identidad
+ *   civil" to "Cédula de Identidad Civil".
+ * - 2022-03-09, 1.3.2 or earlier (1ec09c9): Added.
+ *
  * Sources:
  *     https://es.wikipedia.org/wiki/C%C3%A9dula_de_Identidad_(Paraguay)
  *

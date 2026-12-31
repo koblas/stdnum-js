@@ -12,6 +12,10 @@
  * The kind isn't checked by python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#314): Added.
+ *
  * Source
  *   https://eepublicdownloads.entsoe.eu/clean-documents/EDI/Library/EIC_Reference_Manual_Release_5_5.pdf
  *     (chapters 4.2 and 5)

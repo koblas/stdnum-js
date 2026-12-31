@@ -17,6 +17,11 @@
  * The Registro Nacional has not said which letters are used, or where. Any
  * letter from A to Z is accepted in any of the 6 places.
  *
+ * History:
+ *
+ * - 2026-12-31 (#380): Accept letters in the last six characters.
+ * - 2020-11-23, 0.0.9 (fd99c23): Added.
+ *
  * Source
  *   https://www.rnpdigital.com/personas_juridicas/documentos/Comunicado%20DG%20cambio%20formato%20de%20cedula%20juridica.pdf
  *   https://www.hacienda.go.cr/consultapagos/ayuda_cedulas.htm

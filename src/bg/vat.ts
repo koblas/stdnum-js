@@ -21,6 +21,13 @@
  * 4, 5, 6, 7, 8, 9, 10. A remainder from 0 to 9 is the check digit. If the
  * remainder is 10 again, the check digit is 0.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.14.0 (#173): Check only the length of 10-digit numbers.
+ * - 2026-11-08, 1.14.0 (#172): Accept 9-digit numbers whatever their first
+ *   digit.
+ * - 2020-12-31, 0.2.4 (7415200): Added.
+ *
  * PERSON/ENTITY
  */
 

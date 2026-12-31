@@ -6,6 +6,14 @@
  * may follow. The number of a provisional passport (vorläufiger Reisepass) has
  * 8 characters: A or B followed by seven digits.
  *
+ * History:
+ *
+ * - 2026-12-28, 1.18.2 (#329): Change the local name from "Ausweisen" to
+ *   "Reisepass".
+ * - 2026-11-10, 1.16.0 (#175): Accept numbers of 8 characters: A or B and 7
+ *   digits.
+ * - 2023-04-15, 1.5.0 (a472805): Added.
+ *
  * Source
  *   https://www.marktflecken-Villmar.de/fileadmin/villmar/downloads/ausweisrecht/Seriennummer-des-Personalausweises.pdf
  *   https://learn.microsoft.com/en-us/microsoft-365/compliance/sit-defn-germany-passport-number?view=o365-worldwide

@@ -5,6 +5,10 @@
  * validator accepts 9 digits. Some references suggest 8 digits. No official
  * source confirms the exact length.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Montenegrin_passport
  *   https://www.consilium.europa.eu/prado/en/MNE-AS-01001/index.html

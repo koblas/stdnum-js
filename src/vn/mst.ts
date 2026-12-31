@@ -39,6 +39,12 @@
  * Differs from python-stdnum, which only accepts 10 and 13 digits. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-12-27, 1.18.0 (#308): Accept 12 digit personal identification numbers.
+ * - 2020-12-30, 0.2.1 (43fc6fd): Added.
+ *
  * Source
  *   https://english.luatvietnam.vn/law-on-tax-administration-no-108-2025-qh15-dated-december-10-2025-of-the-national-assembly-421539-doc1.html (Article 11)
  *   https://en.baochinhphu.vn/id-numbers-to-be-used-as-personal-tax-code-from-july-2025-111241230102120542.htm

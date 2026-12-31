@@ -49,6 +49,13 @@
  * the check digit. A result of 10 gives the check digit 0. The office that
  * issues the card does not publish this rule.
  *
+ * History:
+ *
+ * - 2026-12-31 (#353): Accept DUI numbers.
+ * - 2026-08-01, 1.12.6 (#155): Align the check digit calculation with
+ *   python-stdnum.
+ * - 2020-11-27, 0.0.9 (874f0ff): Added.
+ *
  * Source
  *    https://es.wikipedia.org/wiki/Identificaci%C3%B3n_tributaria
  *    https://www.listasal.info/articulos/nit-el-salvador.shtml

@@ -5,6 +5,10 @@
  * by eight digits (e.g. A12345678). This format was introduced with MRPs from
  * 2008.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.ecoi.net/en/document/2064764.html
  *   https://en.wikipedia.org/wiki/Egyptian_passport

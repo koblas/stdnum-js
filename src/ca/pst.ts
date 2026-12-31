@@ -3,6 +3,10 @@
  *
  * The number has 3 alphanumeric characters (PST) followed by 8 digits.
  *
+ * History:
+ *
+ * - 2023-07-30, 1.9.11 (f7f91c1): Added.
+ *
  * Source
  *   https://wiki.scn.sap.com/wiki/display/CRM/Canada
  *   https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/register

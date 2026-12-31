@@ -7,6 +7,10 @@
  * eight digits). Diplomatic passports use a 'DA' prefix. So the number has one
  * or two Latin letters followed by 6-8 digits, and 8 or 9 characters in total.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://www.idanalyzer.com/solutions/supported-documents/ug.html

@@ -8,6 +8,10 @@
  * figure often cited for the modern e-passport. To cover both, 1-2 leading
  * letters plus 6-7 digits are accepted.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Bahamian_passport
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Bahamas.html

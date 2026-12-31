@@ -5,6 +5,10 @@
  * (Pravilnik o registraciji i upisu u Jedinstveni registar obveznika
  * indirektnih poreza, article 21). It is validated as the corresponding JIB.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#208): Added.
+ *
  * Sources
  *   https://www.uino.gov.ba/portal/wp-content/uploads/PROPISI/2_Porezi/1_PDV/2_Pravilnici/B/B-2-Pravilnik-o-registraciji-i-upisu-u-Jedinstveni-registar-obveznika-indirektnih-poreza-Sluzbeni-glasnik-BiH-broj-5112b.pdf
  *

@@ -20,6 +20,13 @@
  * remainder from 10. The result is the check digit. When the remainder is 0,
  * the check digit is 0.
  *
+ * History:
+ *
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-04-14, 1.4.14 (f96ce41): Accept X as the gender letter, in use since
+ *   2022.
+ * - 2020-08-27, 0.0.2 or earlier (670d625): Added.
+ *
  * More information:
  *   https://en.wikipedia.org/wiki/CURP
  *   https://www.gob.mx/curp/

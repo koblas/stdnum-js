@@ -8,6 +8,10 @@
  * python-stdnum does check it, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://data.rtr.at/api/v1/tables/plz.json (all codes, from the Austrian
  *     regulator RTR)

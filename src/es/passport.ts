@@ -4,6 +4,10 @@
  * The number has 8 or 9 letters and digits: two digits or letters, one optional
  * digit or letter, then six digits. It has no spaces or delimiters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-spain-passport-number
  *   https://en.wikipedia.org/wiki/Spanish_passport

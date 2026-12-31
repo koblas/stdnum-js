@@ -5,6 +5,10 @@
  * single letter prefix followed by eight digits. Older forms appear as nine
  * digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina_passport
  *   https://www.iddeea.gov.ba/en/elementor-56420/

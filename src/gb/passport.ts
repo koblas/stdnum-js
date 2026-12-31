@@ -3,6 +3,10 @@
  *
  * The number has nine digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.gov.uk/government/publications/basic-passport-checks/basic-passport-checks-accessible
  *   https://learn.microsoft.com/en-us/purview/sit-defn-us-uk-passport-number

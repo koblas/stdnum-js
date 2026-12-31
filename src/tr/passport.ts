@@ -5,6 +5,10 @@
  * U12345678). This is the standard serial number of a Turkish
  * machine-readable/biometric passport.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Turkish_passport
  *   https://www.consilium.europa.eu/prado/en/prado-documents/tur/a/docs-per-category.html

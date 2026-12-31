@@ -4,6 +4,10 @@
  * The number has the letter 'A' followed by seven digits. No official source
  * for this format was found.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Icelandic_passport
  *   https://www.skra.is/english/people/passport-and-id-card/passport/various-information-on-passports/about-the-passport/

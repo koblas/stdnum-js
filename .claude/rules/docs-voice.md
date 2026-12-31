@@ -61,10 +61,11 @@ The opening comment of a validator is prose for the site, not notes for the next
 
 - First line: `ABBR (Local name, English description).`
 - Then what the number is for, who gets it, its length and parts, and whether it has a check digit. Only what a source or the code supports.
-- No history of the code or of the research: not "the previous regex", "the project's guess", "no Purview SIT exists". When a format is unconfirmed, say "No official source for this format was found."
+- No history of the code or of the research in the description: not "the previous regex", "the project's guess", "no Purview SIT exists". When a format is unconfirmed, say "No official source for this format was found." What changed, and when, goes under `History:` only.
 - A paragraph is separated by a blank line. Lines indented two spaces or more become a code block: use that for layouts and tables of prefixes, never for prose. Lines starting with `- ` are a list.
 - How the check digit is calculated goes under a `Check digit:` line, before the sources. A reader must be able to do the sum by hand from it: which characters, each weight, the divisor, how the remainder becomes the check digit, and every special case. It describes what the code does, and it is tested against the code before it is committed.
 - Where the example numbers come from goes under an `Examples:` line: an official sample and the document it is in, or "made up". Only say what you checked.
+- Changes go under a `History:` line, before the sources, newest first. One line for each change to what the validator accepts or returns: `- 2026-12-30 (#349): Accept charity and other program accounts.` Start with a verb, as in a pull request title: "Accept", "Reject", "Check", "Correct". Say what changed for a person who types a number, not what changed in the code. The reference in brackets is the pull request, or a commit for old changes. An old line also carries its release: `- 2023-07-30, 1.9.11 (f7f91c1): Added.`
 - Sources go under a `Sources:` line, one URL per line, official ones first.
 - Rewording must not change a fact. Keep every number, range, date and name.
 

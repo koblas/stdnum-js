@@ -7,6 +7,10 @@
  * instellingscode (4 characters) and vestigingscode (6 characters). Whether the
  * school exists isn't checked.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://wetten.overheid.nl/BWBR0043632/ (instellingscode)
  *   https://wetten.overheid.nl/BWBR0046350/ (article 5.1, vestigingscode)

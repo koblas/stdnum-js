@@ -1,6 +1,10 @@
 /**
  * CE (Carné de Extranjería, Peruvian ID card for foreigners).
  *
+ * History:
+ *
+ * - 2021-02-26, 0.2.12 (e4d849c): Added.
+ *
  * Source
  *
  * PERSON TAX

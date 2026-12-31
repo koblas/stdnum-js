@@ -4,6 +4,10 @@
  * The number has two letters followed by 6 digits. Wikipedia's passport infobox
  * gives the sample format 'ZN000000' (ZN and 6 digits).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Zambian_passport
  *   https://www.consilium.europa.eu/prado/en/ZMB-AD-01001/index.html

@@ -4,6 +4,10 @@
  * The number has 9 characters: the letter P, then one uppercase letter, then
  * seven digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-slovenia-passport-number
  *

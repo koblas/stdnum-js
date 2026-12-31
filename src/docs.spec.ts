@@ -144,6 +144,53 @@ describe('documentation site', () => {
   );
 });
 
+describe('validator history', () => {
+  // The validators that a country's index.ts exports, as "br/cpf".
+  const validators = readdirSync(__dirname, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name !== 'util')
+    .flatMap(({ name: country }) =>
+      [
+        ...readFileSync(join(__dirname, country, 'index.ts'), 'utf8').matchAll(
+          /export \* as \w+ from '\.\/(\w+)'/g,
+        ),
+      ].map(m => `${country}/${m[1]}`),
+    );
+  const line =
+    /^(\d{4}-\d{2}-\d{2})(?:, [^(:]+?)?(?: \((?:#\d+|[0-9a-f]{7,40})\))?: \S.*$/;
+
+  it('finds the validators', () => {
+    expect(validators.length).toBeGreaterThan(400);
+  });
+
+  // The page of each number shows the "History:" section of its doc comment.
+  it('has a History section in every validator, newest change first', () => {
+    const problems = validators.flatMap(name => {
+      const text = readFileSync(join(__dirname, `${name}.ts`), 'utf8');
+      const [comment = ''] = /^\s*\/\*\*[\s\S]*?\*\//.exec(text) ?? [];
+      const [, section] =
+        /^ \* History:\n \*\n((?: \* (?:- | {2}).*\n)+)/m.exec(comment) ?? [];
+      if (!section) return [`${name}: no History section with a line`];
+      const items = section
+        .replace(/\n \* {3}/g, ' ')
+        .split('\n')
+        .filter(Boolean)
+        .map(item => item.replace(/^ \* - /, ''));
+      const dates = items.map(item => line.exec(item)?.[1] ?? '');
+
+      return [
+        ...items
+          .filter((_, i) => !dates[i])
+          .map(item => `${name}: not "- 2026-12-30 (#349): Text.": ${item}`),
+        ...(dates.join() === [...dates].sort().reverse().join()
+          ? []
+          : [`${name}: the newest change is not first`]),
+      ];
+    });
+
+    expect(problems).toEqual([]);
+  });
+});
+
 describe('documentation snippets', () => {
   it('finds the snippets', () => {
     expect(snippets.length).toBeGreaterThan(10);

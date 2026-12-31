@@ -15,6 +15,11 @@
  * sum by 11 and take the remainder. A remainder from 0 to 9 is the check digit.
  * A remainder of 10 gives the check digit 0.
  *
+ * History:
+ *
+ * - 2026-12-28, 1.18.1 (#321): Accept numbers from Sipacate and Petatán.
+ * - 2020-11-23, 0.0.9 (a508dff): Added.
+ *
  * Source
  *    https://www.renap.gob.gt/sites/default/files/informacion-publica/1_decreto_39-2010_reformas_a_la_ley_del_registro_nacional.pdf (structure, article 1)
  *    https://www.soy502.com/sites/default/files/reporte_de_covid-19_del_10_de_junio_al_23_de_junio_del_2022-a_0.pdf (health report with the code of every municipality)

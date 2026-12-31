@@ -5,6 +5,12 @@
  * number for businesses. National entities get a 9-digit number. Local units
  * add 5 digits to make a 14-digit number.
  *
+ * History:
+ *
+ * - 2026-12-31 (#357): Change the English name from "Polish Statistical
+ *   Identificaiton Number" to "Polish Statistical Identification Number".
+ * - 2021-03-29, 0.3.0 (93fa925): Added.
+ *
  * Source:
  *    https://bip.stat.gov.pl/en/regon/
  *    https://wyszukiwarkaregon.stat.gov.pl/appBIR/index.aspx

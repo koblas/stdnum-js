@@ -6,6 +6,10 @@
  * passport number. Current passport series begin with letters such as K, then
  * L.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-cyprus-passport-number
  *   https://en.wikipedia.org/wiki/Cypriot_passport

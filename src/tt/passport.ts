@@ -4,6 +4,10 @@
  * The number has two uppercase letters followed by six digits (e.g. TA123456).
  * This is the machine-readable passport (MRP) number introduced in 2007.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Trinidad_and_Tobago_passport
  *   https://foreign.gov.tt/documents/168/machine-readable-passport-brochure.pdf

@@ -4,6 +4,10 @@
  * The number has one or two uppercase letters, then six digits, then one or two
  * letters or digits. It has 8 to 10 characters in total.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Hong_Kong_Special_Administrative_Region_passport
  *   https://www.immd.gov.hk/eng/residents/immigration/traveldoc/hksarpassport/characteristics.html

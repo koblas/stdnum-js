@@ -32,6 +32,13 @@
  * The Ghana Card PIN ends with a check character. How it is calculated is not
  * published, so it is not checked.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-12-29, 1.19.0 (#337): Accept Ghana Card PINs.
+ * - 2026-11-10, 1.16.0 (#253): Reject letters in the digits.
+ * - 2023-07-06, 1.8.2 (0572dd2): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ghana-tin.pdf
  *   https://gra.gov.gh/tin/

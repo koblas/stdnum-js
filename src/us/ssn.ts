@@ -11,6 +11,12 @@
  * advertising are rejected too. python-stdnum accepts most of these, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#319): Correct the list of known sample numbers.
+ * - 2026-12-27, 1.18.0 (#318): Reject serial number 0000.
+ * - 2020-11-28, 0.0.9 (ec19033): Added.
+ *
  * Sources:
  *    https://en.wikipedia.org/wiki/Social_Security_number
  *    https://www.ssa.gov/employer/verifySSN.htm

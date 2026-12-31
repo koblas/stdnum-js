@@ -6,6 +6,12 @@
  * bank accounts in Mexico. Since June 1, 2004, this standard has been required
  * for sending and receiving domestic electronic funds transfers between banks.
  *
+ * History:
+ *
+ * - 2026-12-26, 1.17.6 (#287): Accept the banks and wallets that joined since
+ *   2017.
+ * - 2020-08-28, 0.0.2 or earlier (8e185d3): Added.
+ *
  * Sources:
  *   https://www.banxico.org.mx/cep-scl/listaInstituciones.do (institutions)
  *   http://m.sat.gob.mx/contabilidadelectronica/Paginas/documentos/bancos_nacionales.pdf

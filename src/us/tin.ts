@@ -9,6 +9,11 @@
  * This differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ * - 2020-11-28, 0.0.9 (ec19033): Added.
+ *
  * Source
  *   https://www.irs.gov/individuals/international-taxpayers/taxpayer-identification-numbers-tin
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/united-states-tin.pdf

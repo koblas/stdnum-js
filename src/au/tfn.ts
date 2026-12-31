@@ -8,6 +8,10 @@
  * The number has 8 (older numbers) or 9 digits. It includes a check digit but
  * has no other structure.
  *
+ * History:
+ *
+ * - 2020-12-29, 0.1.7 (c125532): Added.
+ *
  * More information:
  *   https://en.wikipedia.org/wiki/Tax_file_number
  *   https://www.ato.gov.au/Individuals/Tax-file-number/

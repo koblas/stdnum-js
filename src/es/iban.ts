@@ -33,6 +33,10 @@
  *
  * For the second check digit, do the same with the 10 digits of the account.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.caixabank.cat/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/q56.pdf
  *     (banking standard 56, sections 1 and 2.3)

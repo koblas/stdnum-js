@@ -8,6 +8,10 @@
  * city), MC (Minsk region), KB (Mogilev), PP (Ministry of Foreign Affairs),
  * among others.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Belarus.html
  *   https://en.wikipedia.org/wiki/Belarusian_passport

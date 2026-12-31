@@ -13,6 +13,10 @@
  * Group numbers (21) and the 22 series don't follow it consistently, so for
  * those only the length and prefix are checked.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#208): Added.
+ *
  * Sources
  *   https://www.nbr.gov.bh/vat_faqs/2
  *   https://www.itbstevetowers.com/wp-content/uploads/2025/07/VAT-GENERAL-GUIDE.pdf

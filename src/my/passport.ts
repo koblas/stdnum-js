@@ -4,6 +4,10 @@
  * The number has nine characters: one letter, which is A, H or K, followed by
  * eight digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-malaysia-passport-number
  *   https://en.wikipedia.org/wiki/Malaysian_passport

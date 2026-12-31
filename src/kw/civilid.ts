@@ -21,6 +21,10 @@
  * result is 10 or 11, no check digit fits, and the number is rejected. So a
  * valid number never ends with 0.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#340): Added.
+ *
  * Sources
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/kuwait-tin.pdf
  *     (12 digits with the date of birth, from the Ministry of Finance)

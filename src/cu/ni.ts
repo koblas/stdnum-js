@@ -1,6 +1,11 @@
 /**
  * NI (Número de identidad, Cuban identity card numbers).
  *
+ * History:
+ *
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2021-01-01, 0.2.4 (fad42f2): Added.
+ *
  * PERSON
  */
 

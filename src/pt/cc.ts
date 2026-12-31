@@ -5,6 +5,11 @@
  * Identificação Civil, a version of two characters (letters or digits) and a
  * check digit.
  *
+ * History:
+ *
+ * - 2026-12-28, 1.18.2 (#328): Report a citizen card number as a person.
+ * - 2023-07-05, 1.7.0 (53fc146): Added.
+ *
  * Source
  *   https://pt.wikipedia.org/wiki/Cartão_de_cidadão
  *   https://www.autenticacao.gov.pt/documents/20126/115760/Validação+de+Número+de+Documento+do+Cartão+de+Cidadão.pdf

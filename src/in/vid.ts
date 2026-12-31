@@ -9,6 +9,11 @@
  * Verhoeff algorithm. The numbers are generated in a random, non-repeating
  * sequence and do not begin with 0 or 1.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the abbreviation from "VIN" to "VID".
+ * - 2025-01-19, 1.11.0 (45db8c2): Added.
+ *
  * Source:
  *   https://uidai.gov.in/images/46Circular_for_Implementation_of_Virtual_ID_UID_Token_and_Limited_KYC_0001_compressed.pdf
  *

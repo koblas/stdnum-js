@@ -14,6 +14,19 @@
  * 12 digit number is given, its 4 digit year is used and any separator is
  * ignored.
  *
+ * History:
+ *
+ * - 2026-11-20, 1.17.3 (#269): Return invalid for empty input instead of
+ *   throwing.
+ * - 2026-11-08, 1.15.0 (#205): Return the 12 digit form from compact().
+ * - 2026-08-01, 1.12.4 (#165): Accept numbers written with their usual
+ *   separators (se, cl, uy).
+ * - 2023-08-30, 1.10.0 (34b1c1f): Make format() return the 10 digit form with
+ *   the right separator, and reject a birth date in the future.
+ * - 2023-08-15, 1.9.12 (9b6d39c): Read the parts of a 12 digit number with a
+ *   separator correctly.
+ * - 2021-03-31, 0.3.0 (d478348): Added.
+ *
  * Source:
  *    https://en.wikipedia.org/wiki/Personal_identity_number_(Sweden)
  *    Folkbokföringslagen (1991:481) §18

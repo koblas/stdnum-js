@@ -7,6 +7,12 @@
  *
  * The number has 8 digits: 7 digits and then a check digit.
  *
+ * History:
+ *
+ * - 2026-08-01, 1.12.4 (#165): Accept numbers written with their usual
+ *   separators (se, cl, uy).
+ * - 2020-12-30, 0.2.3 (d1007da): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/uruguay-tin.pdf
  *

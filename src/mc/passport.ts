@@ -4,6 +4,10 @@
  * This validator accepts two letters followed by six digits. No official
  * source for this format was found.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Mon%C3%A9gasque_passport
  *   https://www.consilium.europa.eu/prado/en/MCO-AO-01001/index.html

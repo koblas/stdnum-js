@@ -5,6 +5,10 @@
  * digits, and the last two should be 01. The first 10 digits should pass the
  * Luhn check.
  *
+ * History:
+ *
+ * - 2021-03-31, 0.3.0 (d478348): Added.
+ *
  * ENTITY
  */
 

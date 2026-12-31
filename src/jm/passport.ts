@@ -6,6 +6,10 @@
  * that begin with 'A'. Any uppercase first letter is accepted, to allow for
  * future series.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Jamaican_passport
  *   https://www.embassyofjamaica.org/ja_citizens/passport_application_guidelines.pdf

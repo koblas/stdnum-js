@@ -11,6 +11,10 @@
  * python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#310): Added.
+ *
  * Source
  *   https://www.boe.es/buscar/act.php?id=BOE-A-2007-20637 (annex XLII)
  *   https://www.boe.es/buscar/doc.php?id=BOE-A-2019-2144

@@ -5,6 +5,10 @@
  * which the Guatemalan Migration Institute (IGM) adopted in 2024. Before that,
  * the number had 15 digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.copaair.com/assets/Update-in-the-numbering-of-Guatemalan-passports.pdf
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

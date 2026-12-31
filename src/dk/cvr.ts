@@ -4,6 +4,12 @@
  * The CVR (Momsregistreringsnummer, VAT) is an 8 digit number with a simple
  * check digit.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.14.0 (#171): Reject numbers that start with 0.
+ * - 2025-09-04, 1.11.5 (8769eca): Correct the check digit calculation.
+ * - 2021-01-02, 0.2.6 (a459921): Added.
+ *
  * ENTITY
  */
 

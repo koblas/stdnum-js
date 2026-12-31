@@ -11,6 +11,10 @@
  * It seems to be usual to leave out the leading zeros in each of the three
  * parts.
  *
+ * History:
+ *
+ * - 2020-11-23, 0.0.9 (fd99c23): Added.
+ *
  * Source
  *    https://www.hacienda.go.cr/consultapagos/ayuda_cedulas.htm
  *    https://web.archive.org/web/20151017142615/http://www.procomer.com/downloads/quiero/guia_solicitud_vuce.pdf (page 11)

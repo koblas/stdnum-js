@@ -5,6 +5,10 @@
  * since 2008 begin with the digit 3. Non-biometric ordinary passports have nine
  * digits and can begin with any digit. The pattern ^\d{9}$ covers both.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-taiwan-passport-number
  *   https://en.wikipedia.org/wiki/Taiwan_passport

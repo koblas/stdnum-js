@@ -4,6 +4,10 @@
  * The number has nine digits and includes a check digit. For companies the
  * first digit is a 5. The first two digits identify the type of company.
  *
+ * History:
+ *
+ * - 2020-12-30, 0.2.4 (7a69689): Added.
+ *
  * Source
  *   https://he.wikipedia.org/wiki/תאגיד#מספר_רישום_התאגיד
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Israel-TIN.pdf

@@ -7,6 +7,13 @@
  * digit of their own, so only the length and the digits are checked. For the
  * full number, see ma/ice.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Numero d'Entreprise" to
+ *   "Numéro d'Entreprise".
+ * - 2021-11-25, 1.2.1 or earlier (64a1668): Added.
+ * - 2021-10-28, 1.2.1 or earlier (4bc70ed): Added.
+ *
  * ENTITY
  */
 

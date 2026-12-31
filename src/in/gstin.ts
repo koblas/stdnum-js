@@ -28,6 +28,14 @@
  * the remainder from 36. If that gives 36, use 0. The check character is the
  * digit or letter with this value.
  *
+ * History:
+ *
+ * - 2026-12-26, 1.17.8 (#296): Accept state codes 38 (Ladakh) and 97 (Other
+ *   Territory).
+ * - 2023-09-28, 1.10.2 (3cd61f8): Set the English name to "Indian VAT Number".
+ *   Set the local name to "Goods and Services Tax Identification Number".
+ * - 2023-07-10, 1.9.8 (90932e9): Added.
+ *
  * Source
  *   https://bajajfinserv.in/insights/what-is-goods-and-service-tax-identification-number
  *   https://ddvat.gov.in/docs/List%20of%20State%20Code.pdf

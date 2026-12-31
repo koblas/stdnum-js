@@ -7,6 +7,11 @@
  * The first digit is 5 to 9. Numbers that start with 1 to 4 belong to people, so
  * they are not valid here. Use pt/nif to accept both.
  *
+ * History:
+ *
+ * - 2026-12-31 (#398): Reject the numbers of people.
+ * - 2021-11-19, 1.2.1 or earlier (7840339): Added.
+ *
  * Source
  * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Portugal-TIN.pdf
  *

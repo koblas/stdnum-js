@@ -7,6 +7,10 @@
  * are regular people, 5 are companies. This validator treats numbers that
  * start with 1 to 4 as people and all other numbers as companies.
  *
+ * History:
+ *
+ * - 2021-03-29, 0.3.0 (4c7fc46): Added.
+ *
  * Source
  * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Portugal-TIN.pdf
  *

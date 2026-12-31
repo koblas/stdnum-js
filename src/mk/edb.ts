@@ -3,6 +3,12 @@
  *
  * The number has 13 digits, sometimes with an added "MK" prefix.
  *
+ * History:
+ *
+ * - 2026-12-31 (#357): Set the English name to "North Macedonia Tax Number".
+ *   Set the local name to "Единствен даночен број".
+ * - 2023-07-07, 1.9.3 (b874378): Added.
+ *
  * Source
  *   http://www.ujp.gov.mk/en
  *

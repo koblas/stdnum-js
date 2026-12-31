@@ -5,6 +5,10 @@
  * entities. It is a unique 6 digit number with no published structure or
  * check digit.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#206): Added.
+ *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/grenada-tin.pdf
  *

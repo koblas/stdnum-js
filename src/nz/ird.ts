@@ -25,6 +25,13 @@
  * remainder from 2 to 10 gives 11 minus the remainder. When the remainder is 1
  * again, no check digit fits and the number is not valid.
  *
+ * History:
+ *
+ * - 2026-11-20, 1.17.4 (#271): Format 9-digit numbers as nnn-nnn-nnn.
+ * - 2026-11-16, 1.17.2 (#266): Raise the upper limit to 200,000,000.
+ * - 2026-11-10, 1.16.0 (#254): Reject numbers outside the issued range.
+ * - 2020-12-29, 0.1.7 (c1777c6): Added.
+ *
  * Source
  *   https://www.ird.govt.nz/updates/news-folder/2026/increase-to-ird-number-validation-upper-limit
  *   https://www.ird.govt.nz/

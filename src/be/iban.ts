@@ -10,6 +10,10 @@
  *
  * Banks may get codes with letters from 2029. Those are not supported yet.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.swift.com/standards/data-standards/iban
  *     (IBAN registry)

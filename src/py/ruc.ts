@@ -20,6 +20,13 @@
  * remainder from 11. A result from 1 to 9 is the check digit. A result of 10 or
  * 11 gives the check digit 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "Registro Único del
+ *   Contribuyentes" to "Registro Único de Contribuyentes".
+ * - 2026-11-08, 1.13.1 (#194): Accept check digit 0.
+ * - 2020-09-24, 0.0.2 or earlier (c8dcba3): Added.
+ *
  * Sources:
  *   https://www.ruc.com.py/
  *

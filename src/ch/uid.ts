@@ -7,6 +7,12 @@
  * This module only supports the "new" format. It was introduced in 2011 and
  * completely replaced the "old" 6-digit format in 2014.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#238): Accept numbers without the CHE prefix.
+ * - 2022-05-18, 1.3.7 (2c3477c): Accept numbers whose check digit is 0.
+ * - 2021-01-01, 0.2.4 (d9ed1d3): Added.
+ *
  * Source
  *   https://www.uid.admin.ch/
  *   https://de.wikipedia.org/wiki/Unternehmens-Identifikationsnummer

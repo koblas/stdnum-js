@@ -17,6 +17,13 @@
  * published lists are incomplete: real numbers use prefixes (such as 03, 66, 75
  * and 90) that the lists leave out.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#214): Accept the 16 digit form, which can be a NIK.
+ * - 2026-11-10, 1.16.0 (#218): Stop rejecting numbers with unlisted entity
+ *   prefixes.
+ * - 2020-12-29, 0.1.7 (7c82bb6): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Indonesia-TIN.pdf
  *   https://metacpan.org/pod/Business::ID::NPWP

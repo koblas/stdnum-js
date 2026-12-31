@@ -4,6 +4,10 @@
  * The number has nine characters: the letter E or K, then seven digits, then
  * one letter.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-singapore-passport-number
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

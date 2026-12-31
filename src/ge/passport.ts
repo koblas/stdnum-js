@@ -4,6 +4,10 @@
  * The number has two digits, two letters and five digits (e.g. 12AB34567). The
  * older form is a numeric serial of 8 digits with an optional ninth character.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://sanctionslist.ofac.treas.gov/Home/SdnList (OFAC SDN list: format cross-check)
  *   https://en.wikipedia.org/wiki/Georgian_passport

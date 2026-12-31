@@ -6,6 +6,10 @@
  * digits). This matches the 9-character document-number field of the ICAO MRP.
  * Older numbers often had only digits, but the field allows letters too.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Cameroonian_passport
  *   https://regulaforensics.com/blog/cameroonian-passport-processing/

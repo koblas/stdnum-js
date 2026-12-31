@@ -19,6 +19,10 @@
  * the 2nd, 4th, 6th and 8th digits and the check digit. The total must be a
  * multiple of 10. The last five digits are not part of the calculation.
  *
+ * History:
+ *
+ * - 2026-12-29, 1.19.0 (#339): Added.
+ *
  * Sources
  *   https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-132-ae/
  *     (15 digits, starts with 1 and ends with 03)

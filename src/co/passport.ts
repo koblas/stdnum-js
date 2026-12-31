@@ -5,6 +5,10 @@
  * 2465/2010). Current booklets use two letters followed by six digits (e.g.
  * PS123456). Older ones have 9 alphanumeric characters.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://cancilleria.gov.co/normograma/compilacion/docs/decreto_2465_2010.htm
  *   https://www.risaralda.gov.co/preguntas-frecuentes/65/pasaportes/

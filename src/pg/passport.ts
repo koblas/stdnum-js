@@ -6,6 +6,10 @@
  * it is made of. Papua New Guinean MRPs (ICAO Doc 9303 compliant) commonly use
  * an 8-character numeric serial, so the number is checked as 8 digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Papua_New_Guinean_passport
  *   https://ica.gov.pg/passport/applying-for-a-png-passport

@@ -6,6 +6,14 @@
  * suffix). BBRRRR is the national bank code. The rest is a 10 digit account
  * number, written as AAAAAAASSS.
  *
+ * History:
+ *
+ * - 2026-12-31 (#393): Correct the check digit for six banks.
+ * - 2026-11-10, 1.16.0 (#240): Accept more separator layouts.
+ * - 2026-11-10, 1.16.0 (#241): Add branches from the current Payments NZ
+ *   register.
+ * - 2021-06-21, 1.0.2 (2679304): Added.
+ *
  * Source
  *   http://www.paymentsnz.co.nz/clearing-systems/bulk-electronic-clearing-system
  *   https://www.ird.govt.nz/-/media/project/ir/home/documents/digital-service-providers/software-providers/payroll-calculations-business-rules-specifications/payroll-calculations-and-business-rules-specification.pdf

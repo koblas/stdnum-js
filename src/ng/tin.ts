@@ -11,6 +11,12 @@
  *    diplomats. Some unofficial sites call the last part a branch code, but the
  *    OECD sheet only describes 0001, so other values are rejected.
  *
+ * History:
+ *
+ * - 2026-12-28, 1.18.1 (#323): Accept the company TIN issued by FIRS.
+ * - 2026-12-28, 1.18.1 (#320): Accept the 13 digit Tax ID.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://taxid.nrs.gov.ng/
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/nigeria-tin.pdf (JTB and FIRS formats, section II)

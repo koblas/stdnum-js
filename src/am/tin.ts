@@ -15,6 +15,11 @@
  * with 0, so the weight of the first digit rests on two bank TINs that start
  * with 2 and 9.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#207): Verify the check digit.
+ * - 2026-11-08, 1.15.0 (#206): Added.
+ *
  * Sources
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/armenia-tin.pdf
  *   https://www.src.am/am/getOrganizationReports (TINs used to derive the check digit)

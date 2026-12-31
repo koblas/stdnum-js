@@ -4,6 +4,12 @@
  * The identity number (Mispar Zehut, מספר זהות) is issued at birth to Israeli
  * citizens. The number has nine digits and includes a check digit.
  *
+ * History:
+ *
+ * - 2026-12-31 (#357): Change the English name from "Israeli Identify Number"
+ *   to "Israeli Identity Number".
+ * - 2020-12-30, 0.2.4 (7a69689): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/National_identification_number#Israel
  *   https://en.wikipedia.org/wiki/Israeli_identity_card

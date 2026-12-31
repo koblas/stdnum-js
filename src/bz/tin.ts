@@ -13,6 +13,10 @@
  * it to the taxpayer. So the check digit is not part of the number here, and
  * typing mistakes in the 6 digits are not caught.
  *
+ * History:
+ *
+ * - 2020-11-24, 0.0.9 (05f575c): Added.
+ *
  * Source
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Belize-TIN.pdf
  *

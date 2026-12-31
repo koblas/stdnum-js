@@ -10,6 +10,11 @@
  * The number has no separate check digit. Read all 10 digits as one number
  * and divide it by 11. The number is valid when the remainder is 0.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#255): Check the third digit, not the first.
+ * - 2021-03-31, 0.3.0 (6dc5727): Added.
+ *
  * Source
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/sk/dph.py
  *

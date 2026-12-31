@@ -14,6 +14,13 @@
  * products. Divide the sum by 11 and take the remainder. The remainder is the
  * check digit. A number with a remainder of 10 is never valid.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#226): Restore a dropped leading zero on 9-digit
+ *   numbers.
+ * - 2026-11-10, 1.16.0 (#213): Verify the VÖEN check digit.
+ * - 2021-02-04, 0.2.8 (9018bc1): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Azerbaijan-TIN.pdf
  *   https://www.currentschoolnews.com/az/articles/tax-identification-number-application/

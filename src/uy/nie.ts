@@ -9,6 +9,12 @@
  * No official source for the check digit rule was found. The validator uses the
  * same rule as for the Cedula.
  *
+ * History:
+ *
+ * - 2026-08-01, 1.12.4 (#165): Accept numbers written with their usual
+ *   separators (se, cl, uy).
+ * - 2020-12-30, 0.2.3 (d1007da): Added.
+ *
  * Source
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Uruguay-TIN.pdf
  *

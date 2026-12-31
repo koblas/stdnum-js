@@ -11,6 +11,10 @@
  * two digits, is the check digits: 7 is written 07. When the remainder is 0,
  * the check digits are 97.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#309): Added.
+ *
  * Source
  *   https://febelfin.be/en/publications/2023/febelfin-banking-standards-for-online-banking
  *     (OGM-VCS document)

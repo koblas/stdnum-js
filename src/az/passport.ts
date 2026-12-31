@@ -5,6 +5,10 @@
  * followed by eight digits (e.g. X12345678), or two letters followed by seven
  * digits (e.g. AZE/AA series for diplomatic/service).
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Azerbaijani_passport
  *   https://terminology.hl7.org/6.4.0/NamingSystem-passportNumNS-AZE.html

@@ -27,6 +27,18 @@
  * numbers valid, because every old, divisible-by-10 number is also divisible by
  * 5.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the English name from "Taiwanese Business
+ *   Administration Number" to "Taiwanese Unified Business Number". Set the
+ *   local name to "統一編號".
+ * - 2026-07-08, 1.12.2 (#159): Accept 2023 relaxed check-digit rule (divisible
+ *   by 5).
+ * - 2023-06-30, 1.6.4 (84e2279): Change the English name from "Taiwanese
+ *   Unified Business Number" to "Taiwanese Business Administration Number".
+ *   Remove the local name "統一編號".
+ * - 2020-12-29, 0.2.0 (b16f22d): Added.
+ *
  * Source
  *    https://zh.wikipedia.org/wiki/統一編號
  *    https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do?request_locale=en

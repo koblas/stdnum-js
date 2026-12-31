@@ -4,6 +4,10 @@
  * The Personenidentifikationsnummer (PEID) is a numeric code of up to 12
  * digits. It identifies entities and individuals residing in Liechtenstein.
  *
+ * History:
+ *
+ * - 2021-03-24, 0.2.14 (ca3610a): Added.
+ *
  * Source:
  *    https://www.oera.li/
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/LIECHTENSTEIN%20TIN.pdf

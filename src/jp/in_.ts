@@ -4,6 +4,10 @@
  * The number is given to everyone registered as a resident of Japan. It has 12
  * digits, the last one a check digit, and holds no personal information.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#310): Added.
+ *
  * Source
  *   https://laws.e-gov.go.jp/law/426M60000008085 (article 5)
  *   https://en.wikipedia.org/wiki/Individual_Number

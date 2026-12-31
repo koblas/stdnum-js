@@ -12,6 +12,10 @@
  *   - Individual TINs start with prefix 1
  *   - Non-Individual (business) TINs start with prefix 2
  *
+ * History:
+ *
+ * - 2025-10-15, 1.11.6 (#138): Added.
+ *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Anguilla-TIN.pdf
  *

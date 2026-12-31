@@ -25,6 +25,10 @@
  * the result by 11 and take the remainder. A remainder from 0 to 9 is the check
  * character. A remainder of 10 gives X.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#307): Added.
+ *
  * Source
  *   https://docs.peppol.eu/poac/om/pint-om/trn-invoice/rule/PINT-jurisdiction-aligned-rules/
  *     (IBR-003-OM: "OM" and 10 digits; it doesn't mention X)

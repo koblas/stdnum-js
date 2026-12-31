@@ -5,6 +5,13 @@
  * Faroese Tax Administration. A person who runs a business can also have one. The
  * numbers are issued one after another, and don't show who the holder is.
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-12-28, 1.18.2 (#329): Set the local name to "Vinnutal".
+ * - 2026-08-01, 1.12.5 (#161): Strip FO country prefix via cleanUnicode.
+ * - 2023-07-07, 1.9.2 (fd01b81): Added.
+ *
  * Source
  *   https://taks.fo/en/business/vinnuskrain/about-vinnuskrain
  *   https://www.taks.fo/fo/borgari/bolkar/at-stovna-virki/

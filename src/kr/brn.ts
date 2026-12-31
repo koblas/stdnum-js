@@ -23,6 +23,11 @@
  * remainder. Subtract the remainder from 10. The result is the check digit. A
  * result of 10 gives 0.
  *
+ * History:
+ *
+ * - 2026-12-31 (#387): Mark the business number of a person as a person.
+ * - 2020-12-29, 0.2.0 (1b43554): Added.
+ *
  * Source
  *   https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1386&mi=2448 (type of business)
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Korea-TIN.pdf

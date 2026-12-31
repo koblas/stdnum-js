@@ -15,6 +15,12 @@
  * SENIAT, the tax office, has used the letter C since August 2015. Before that,
  * these organizations had the letter J.
  *
+ * History:
+ *
+ * - 2026-12-31 (#392): Mark numbers starting with P as a person.
+ * - 2026-12-31 (#374): Accept the letter C for communes and councils.
+ * - 2020-11-28, 0.0.9 (b5b7852): Added.
+ *
  * Source
  * https://elestimulo.com/venezuela/2015-08-15/seniat-imprime-primer-rif-para-comunas-con-la-letra-c/ (letter C)
  * https://es.wikipedia.org/wiki/Registro_%C3%9Anico_de_Informaci%C3%B3n_Fiscal (value of C in the check digit)

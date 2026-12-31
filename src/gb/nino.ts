@@ -9,6 +9,10 @@
  * issued in sequence. The last character is a letter A-D. This suffix may be
  * left out if it is not known.
  *
+ * History:
+ *
+ * - 2022-07-28, 1.4.9 (cbc122b): Added.
+ *
  * Source
  *  https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110
  *  https://en.wikipedia.org/wiki/National_Insurance_number

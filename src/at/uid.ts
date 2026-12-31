@@ -14,6 +14,10 @@
  * check digit is 10 minus the remainder. A remainder of 0 gives the check digit
  * 0.
  *
+ * History:
+ *
+ * - 2020-11-19, 0.0.2 or earlier (fa91743): Added.
+ *
  * ENTITY
  */
 

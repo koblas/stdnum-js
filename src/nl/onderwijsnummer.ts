@@ -12,6 +12,12 @@
  * and subtract the last digit. Divide the result by 11 and take the remainder.
  * The number is valid when the remainder is 5.
  *
+ * History:
+ *
+ * - 2022-07-05, 1.4.2 (35b0111): Stop padding a short number with zeros to 9
+ *   digits.
+ * - 2021-03-28, 0.3.0 (6167700): Added.
+ *
  * Source:
  *   https://nl.wikipedia.org/wiki/Onderwijsnummer
  *

@@ -6,6 +6,10 @@
  * single letters N,E,D,F,A,C,U,X and the two-letter prefixes
  * PA,PB,PC,PD,PE,PF,PU,PW,PX,PZ.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-australia-passport-number
  *

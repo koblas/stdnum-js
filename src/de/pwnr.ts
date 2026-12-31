@@ -28,6 +28,13 @@
  * - The 26th character covers characters 1 to 24, with the three check digits
  *   among them. The 25th character, the nationality letter, is left out.
  *
+ * History:
+ *
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-04-15, 1.4.15 (ecc893b): Accept the short form: the card number and
+ *   its check digit alone.
+ * - 2023-04-11, 1.4.13 (f729c32): Added.
+ *
  * Source
  *   https://de.wikipedia.org/wiki/Personalausweis_(Deutschland)
  *   http://www.pruefziffernberechnung.de/P/Personalausweis-DE.shtml

@@ -6,6 +6,10 @@
  * digits). The EAC e-passport (since 2017) also uses an alphanumeric serial.
  * No official source gives the exact number of digits.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Kenyan_passport
  *   https://immigration.go.ke/passport-section/

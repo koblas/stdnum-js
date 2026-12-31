@@ -4,6 +4,12 @@
  * The number has one uppercase letter (commonly 'N') followed by 7 or 8
  * digits (e.g. N1234567, N12345678). The total length is 8-9 characters.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "លិខណៈកម្មដេកល្ខ" to
+ *   "លិខិតឆ្លងដែនកម្ពុជា".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Cambodian_passport
  *   https://www.embassyofcambodiadc.org/cambodia-sample-doc.html

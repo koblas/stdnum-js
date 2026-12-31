@@ -6,6 +6,10 @@
  * Swedish VAT number: the VAT number without the 'SE' in front and the '01' at
  * the end.
  *
+ * History:
+ *
+ * - 2021-03-31, 0.3.0 (d478348): Added.
+ *
  * ENTITY
  */
 

@@ -28,6 +28,11 @@
  *
  * The 12 digit VAT (PDV) number is the JIB without its leading 4 (see ba/vat).
  *
+ * History:
+ *
+ * - 2026-12-31 (#383): Mark numbers that people and companies share as both.
+ * - 2026-11-08, 1.15.0 (#208): Added.
+ *
  * Sources
  *   https://feb.ba/wp-content/uploads/2025/10/a1c56-pravilnik-o-dodjeljivanju-id-brojeva-precisceni-novi-79-25.pdf
  *   https://www.poreskaupravars.org/dokumenti/pravilnici/Pravilnik-o-registraciji-identifikaciji-poreskih-obveznika-SLGL-104_03.pdf

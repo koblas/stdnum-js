@@ -20,6 +20,14 @@
  *    8 P    9 D   10 X   11 B   12 N   13 J   14 Z   15 S
  *   16 Q   17 V   18 H   19 L   20 C   21 K   22 E
  *
+ * History:
+ *
+ * - 2026-12-28, 1.18.2 (#329): Change the English name from "Spanish Personal
+ *   Identify Code" to "Spanish Personal Identity Code".
+ * - 2026-11-08, 1.15.0 (#200): Verify the check letter of K, L and M numbers.
+ * - 2023-06-25, 1.6.0 (f602fa7): Accept numbers that start with K, L or M.
+ * - 2020-11-20, 0.0.2 or earlier (782f53a): Added.
+ *
  * Sources:
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/SPAIN-TIN.pdf
  *

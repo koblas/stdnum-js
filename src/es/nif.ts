@@ -34,6 +34,11 @@
  * result is the check digit. It can also be written as a letter: J for 0, A for
  * 1, B for 2, and so on to I for 9.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#244): Require digits in K, L and M numbers.
+ * - 2020-11-20, 0.0.2 or earlier (782f53a): Added.
+ *
  * VAT (PERSON/ENTITY)
  */
 

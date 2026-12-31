@@ -21,6 +21,12 @@
  * 11 and take the remainder. A remainder from 0 to 9 is the check digit. When
  * the remainder is 10 again, the check digit is 0.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#230): Check the birth date.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2021-01-03, 0.2.6 (b679350): Added.
+ *
  * Source
  *    https://www.riigiteataja.ee/akt/106032012004
  *

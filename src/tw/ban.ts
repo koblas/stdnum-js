@@ -5,6 +5,12 @@
  * business registration certificate. For non-profit organizations, the BAN is shown
  * on the BAN-issuance notification.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the English name from "Taiwanese Unified Business
+ *   Number" to "Taiwanese Business Administration Number".
+ * - 2023-06-30, 1.6.4 (84e2279): Added.
+ *
  * Sources:
  *   https://www.mof.gov.tw/Eng/download/16968
  *

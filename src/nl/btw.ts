@@ -30,6 +30,13 @@
  * gives one long number of 17 digits. Divide it by 97 and take the remainder.
  * The number passes when the remainder is 1.
  *
+ * History:
+ *
+ * - 2026-11-20, 1.17.3 (#269): Return invalid for empty input instead of
+ *   throwing.
+ * - 2026-11-10, 1.16.0 (#249): Reject an all-zero number or suffix.
+ * - 2021-03-28, 0.3.0 (6167700): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/VAT_identification_number
  *   https://nl.wikipedia.org/wiki/Btw-nummer_(Nederland)

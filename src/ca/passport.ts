@@ -6,6 +6,10 @@
  * one letter, six digits, then two letters (e.g. A123456BC, 9 characters). Both
  * forms are in use and valid.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-canada-passport-number
  *   https://en.wikipedia.org/wiki/Canadian_passport

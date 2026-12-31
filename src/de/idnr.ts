@@ -14,6 +14,12 @@
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
  *  - The same digit three times in a row is rejected.
  *
+ * History:
+ *
+ * - 2026-12-31 (#406): Reject the same digit three times in a row.
+ * - 2026-11-08, 1.13.1 (#193): Enforce the repeated-digit rule.
+ * - 2021-01-02, 0.2.6 (5f1c725): Added.
+ *
  * Source
  *   https://download.elster.de/download/schnittstellen/Pruefung_der_Steuer_und_Steueridentifikatsnummer.pdf
  *   https://de.wikipedia.org/wiki/Steuerliche_Identifikationsnummer

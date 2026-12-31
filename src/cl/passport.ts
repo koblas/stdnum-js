@@ -7,6 +7,10 @@
  * an exact fixed pattern, so the validator accepts a wide range: an optional
  * leading letter, 6-9 digits and an optional trailing check character.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Chilean_passport
  *   https://en.wikipedia.org/wiki/Unique_National_Role

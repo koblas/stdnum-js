@@ -1,6 +1,13 @@
 /**
  * JMBG (Bosnia and Herzegovina Unique Master Citizen Number).
  *
+ * History:
+ *
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-07-06, 1.8.0 (15340d3): Check the birth date, and correct the check
+ *   digit calculation.
+ * - 2020-12-31, 0.2.4 (a61325a): Added.
+ *
  * Source
  *    https://en.wikipedia.org/wiki/Unique_Master_Citizen_Number#
  *

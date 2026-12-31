@@ -4,6 +4,10 @@
  * The number has 6 digits. No official source for this format was found. Tongan
  * MRPs are lodged through the Tonga Consulate General.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Tongan_passport
  *   https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Tonga.html

@@ -9,6 +9,10 @@
  * to have three letters and six digits (e.g. ABC123456). The number has 7-9
  * characters in total.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://www.nacionalidad.uy/downloads/DNIC-MANUAL-DE-DOCUMENTO-DE-IDENTIDAD-Y-PASAPORTE-ELECTRNICO-160119.pdf
  *   https://www.impo.com.uy/bases/decretos-reglamento/129-2014

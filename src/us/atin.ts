@@ -8,6 +8,10 @@
  * python-stdnum accepts any nine digits, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://www.irs.gov/irm/part3/irm_03-013-040
  *   https://www.irs.gov/pub/irs-pdf/p1345.pdf

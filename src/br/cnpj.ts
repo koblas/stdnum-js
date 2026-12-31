@@ -34,6 +34,11 @@
  *
  *   6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2
  *
+ * History:
+ *
+ * - 2026-05-29, 1.12.0 (#153): Support new cnpj format.
+ * - 2020-11-21, 0.0.8 (a8f71bf): Added.
+ *
  * Sources:
  *
  * ENTITY

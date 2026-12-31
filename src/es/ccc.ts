@@ -22,6 +22,10 @@
  * bank and the branch). The second check digit uses the last 10 digits (the
  * account).
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#315): Added.
+ *
  * Source
  *   https://www.caixabank.cat/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/q56.pdf
  *     (banking standard 56, section 2.3)

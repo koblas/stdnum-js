@@ -4,6 +4,12 @@
  * The number has eight characters: one letter followed by seven digits (e.g.
  * X9999999).
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the local name from "ພັດທະນາລາວ" to
+ *   "ໜັງສືຜ່ານແດນ".
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/Laotian_passport

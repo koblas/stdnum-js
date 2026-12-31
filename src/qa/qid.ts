@@ -17,6 +17,10 @@
  * nationality is not checked either, because there may be codes that aren't a
  * country's.
  *
+ * History:
+ *
+ * - 2026-12-30, 1.19.0 (#345): Added.
+ *
  * Sources
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/qatar-tin.pdf
  *     (who uses the number as tax identification number)

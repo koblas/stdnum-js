@@ -34,6 +34,18 @@
  * number passes when the sum can be divided by 10 with no remainder. The last
  * 3 digits take no part in the calculation.
  *
+ * History:
+ *
+ * - 2026-12-31 (#395): Tell people, companies and public bodies apart.
+ * - 2026-12-26, 1.17.6 (#282): Return all 13 digits as compact for
+ *   natural-person RUCs.
+ * - 2026-11-08, 1.14.0 (#168): Do not enforce mod-11 check digit on company
+ *   RUCs.
+ * - 2026-11-08, 1.13.1 (#196): Accept the RUC of a public body.
+ * - 2023-07-04, 1.6.13 (7ef8021): Accept the RUC of a person: an ID number
+ *   followed by an establishment number.
+ * - 2020-11-22, 0.0.8 (8f056cf): Added.
+ *
  * Sources
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ecuador-tin.pdf
  *   https://www.sri.gob.ec/web/intersri/facturacion-electronica

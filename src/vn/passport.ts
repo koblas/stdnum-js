@@ -5,6 +5,11 @@
  * digits (e.g. P00000000). Before that, the number had one letter (e.g. B, C, N)
  * and 7 digits (e.g. C1234567). Older numbers have 9 digits and no letters.
  *
+ * History:
+ *
+ * - 2026-12-31 (#364): Accept a letter and 8 digits.
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://fln.dk/media/mropbi3r/viet162.pdf (specimens of the 2022 design)
  *   https://en.wikipedia.org/wiki/Vietnamese_passport

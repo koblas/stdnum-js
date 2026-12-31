@@ -11,6 +11,11 @@
  * The PHN has 10 digits. The first digit is always 9 and the last digit is a
  * MOD-11 check digit.
  *
+ * History:
+ *
+ * - 2026-12-31 (#378): Change the abbreviation from "BC_BHN" to "BC PHN".
+ * - 2025-01-19, 1.11.0 (45db8c2): Added.
+ *
  * Source:
  *   https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/personal-health-identification
  *   https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/software-development-guidelines/conformance-standards/vol-4b-app-rules-pcr.pdf

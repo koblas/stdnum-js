@@ -30,6 +30,10 @@
  *    0 M   1 Q   2 W   3 E   4 R   5 T   6 Y   7 U   8 I   9 O  10 P  11 A
  *   12 S  13 D  14 F  15 G  16 H  17 J  18 K  19 L  20 B  21 Z  22 X
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#316): Added.
+ *
  * Source
  *   https://www.catastro.hacienda.gob.es/es-ES/referencia_catastral.html
  *   https://trellat.es/validar-la-referencia-catastral-en-javascript/

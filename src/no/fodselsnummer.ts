@@ -35,6 +35,15 @@
  *
  * A result of 10 is not a single digit, so it can't be used.
  *
+ * History:
+ *
+ * - 2026-12-31 (#409): Accept the new numbers from 2032 on.
+ * - 2023-09-06, 1.10.1 (731e9b1): Correct how the century of birth is read from
+ *   the individual number.
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-08-25, 1.9.16 (36f5c7e): Accept numbers whose check digits are 0.
+ * - 2021-03-29, 0.3.0 (b815ac0): Added.
+ *
  * Source:
  *   https://skatteetaten.github.io/folkeregisteret-api-dokumentasjon/nytt-fodselsnummer-fra-2032/ (rules from 2032)
  *   https://no.wikipedia.org/wiki/F%C3%B8dselsnummer

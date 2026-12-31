@@ -5,6 +5,10 @@
  * 0. The country prefix SE is optional. Whether the code is in use isn't
  * checked.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#317): Added.
+ *
  * Source
  *   https://shop-prod.postnord.com/siteassets/pdf/faktablad/postnummersystemet-i-sverige-171213.pdf
  *   https://en.wikipedia.org/wiki/Postal_codes_in_Sweden

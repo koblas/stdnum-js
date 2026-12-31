@@ -6,6 +6,10 @@
  * passports used the holder's 9-digit national ID number plus a trailing
  * letter. Those are no longer issued.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Argentine_passport
  *   https://trustdochub.com/en/verify-argentine-passport/

@@ -7,6 +7,10 @@
  * which positions hold letters or digits, so any 9 letters or digits are
  * accepted.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Ecuadorian_passport
  *   https://www.renovarpapeles.com/tramites/cual-es-el-numero-de-pasaporte-ecuatoriano/

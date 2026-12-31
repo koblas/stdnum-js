@@ -26,6 +26,11 @@
  * digits, with zeros in front when it is shorter. Then check the last digit as
  * above.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#236): Require the BASE10 form to start with 0.
+ * - 2021-03-22, 0.2.14 (930a532): Added.
+ *
  * More information:
  *   https://www.gazzettaufficiale.it/do/atto/serie_generale/caricaPdf?cdimg=14A0566800100010110001&dgu=2014-07-18&art.dataPubblicazioneGazzetta=2014-07-18&art.codiceRedazionale=14A05668&art.num=1&art.tiposerie=SG
  */

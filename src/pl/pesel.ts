@@ -6,6 +6,12 @@
  * national identification number. The number contains the date of birth, a
  * serial number, the person's gender and a check digit.
  *
+ * History:
+ *
+ * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
+ * - 2023-07-01, 1.6.5 (fb99b1f): Accept numbers whose check digit is 0.
+ * - 2021-03-29, 0.3.0 (93fa925): Added.
+ *
  * Source
  *
  * PERSON

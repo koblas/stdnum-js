@@ -5,6 +5,10 @@
  * TR1234567). This is the standard machine-readable Japanese passport
  * number.
  *
+ * History:
+ *
+ * - 2026-11-10, 1.16.0 (#175): Added.
+ *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-japan-passport-number
  *   https://www.protecto.ai/blog/personal-dataset-sample-japan-passport-number-download-pii-data-examples/

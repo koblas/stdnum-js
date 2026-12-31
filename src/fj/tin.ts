@@ -13,6 +13,10 @@
  *
  * Existing 9 digit TINs remain in use. No check digit algorithm is published.
  *
+ * History:
+ *
+ * - 2026-11-08, 1.15.0 (#206): Added.
+ *
  * Source
  *   https://frcs.org.fj/our-services/taxation-section/individuals/registrations/
  *   https://www.frcs.org.fj/wp-content/uploads/2019/11/Tax-Talk-ammended.pdf

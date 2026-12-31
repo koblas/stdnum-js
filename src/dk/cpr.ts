@@ -12,6 +12,14 @@
  * only to numbers with a birth date before that, because the numbers are also
  * assigned to immigrants.
  *
+ * History:
+ *
+ * - 2022-08-15, 1.4.8 (431eb73): Correct the birth date check: the month was
+ *   off by one.
+ * - 2022-07-12, 1.4.2 (b081170): Report an impossible birth date as
+ *   InvalidComponent.
+ * - 2021-07-15, 1.2.1 or earlier (f62c3f9): Added.
+ *
  * More information:
  *
  * https://en.wikipedia.org/wiki/Personal_identification_number_(Denmark)

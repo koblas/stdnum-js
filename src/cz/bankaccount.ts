@@ -26,6 +26,10 @@
  * the sum by 11. The part passes when the remainder is 0. A prefix of only
  * zeros passes. The bank code takes no part in the test.
  *
+ * History:
+ *
+ * - 2026-12-27, 1.18.0 (#316): Added.
+ *
  * Source
  *   https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_169_2011.pdf
  *     (Decree 169/2011)
