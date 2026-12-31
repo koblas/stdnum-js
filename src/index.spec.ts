@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as lib from './index';
+import type { Validator } from './types';
 
 // Every country module imported by index.ts must be reachable both as a
 // named export and through the `stdnum` object (AI was once missing from it).
@@ -282,4 +283,164 @@ describe('numbers that were missing from the person and entity lists', () => {
       expect(lib.validateEntity(cc, value).isValid).toBe(true);
     },
   );
+});
+
+describe('the kind of holder in the lookups', () => {
+  // Made-up values, for validators whose examples are all of the other kind
+  const personValues: Record<string, string> = {
+    'AD.nrt': 'F123456A',
+    'AZ.tin': '1231231262',
+    'BA.jib': '4112345678901',
+    'BA.vat': '112345678001',
+    'FR.rcs': 'RCS NANCY A 123456782',
+    'IS.kennitala': '0504613150',
+    'KE.pin': 'A012345678A',
+    'KR.brn': '1169200256',
+    'PE.ruc': '10123456781',
+    'PT.nif': '308924843',
+  };
+  const entityValues: Record<string, string> = {
+    'AI.tin': '2234563890',
+    'AR.cuit': '30123456781',
+    'BZ.tin': '00208513',
+    'IN.pan': 'AAACA1234A',
+    'JM.tin': '623556789',
+  };
+
+  const listed = (
+    lists: Record<string, Validator[]>,
+    values: Record<string, string>,
+  ) =>
+    Object.entries(lists).flatMap(([cc, validators]) =>
+      validators.map(validator => {
+        const [name] = Object.entries(lib.stdnum[cc]).find(
+          ([, v]) => v.validate === validator.validate,
+        ) ?? ['?'];
+        const key = `${cc}.${name}`;
+
+        return [
+          key,
+          cc,
+          values[key] ? [values[key]] : (validator.examples ?? []),
+          validator,
+        ] as const;
+      }),
+    );
+
+  it.each(listed(lib.personValidators, personValues))(
+    '%s can match a person',
+    (_, cc, values, validator) => {
+      const matches = values.flatMap(
+        value => lib.validatePerson(cc, value).matchedValidators ?? [],
+      );
+
+      expect(matches).toContain(validator);
+    },
+  );
+
+  it.each(listed(lib.entityValidators, entityValues))(
+    '%s can match an entity',
+    (_, cc, values, validator) => {
+      const matches = values.flatMap(
+        value => lib.validateEntity(cc, value).matchedValidators ?? [],
+      );
+
+      expect(matches).toContain(validator);
+    },
+  );
+
+  it.each([
+    ['AD', 'U132950X', lib.AD.nrt],
+    ['AI', '2234496890', lib.AI.tin],
+    ['AO', '5000000001', lib.AO.nif],
+    ['AR', '30123456781', lib.AR.cuit],
+    ['AZ', '1231231261', lib.AZ.tin],
+    ['BA', '4200211100005', lib.BA.jib],
+    ['BA', '200211100005', lib.BA.vat],
+    ['BG', '175074752', lib.BG.vat],
+    ['BZ', '00000513', lib.BZ.tin],
+    ['CZ', '12345679', lib.CZ.dic],
+    ['EC', '1760001550001', lib.EC.ruc],
+    ['FJ', '501234567', lib.FJ.tin],
+    ['FR', 'RCS NANCY B 323159715', lib.FR.rcs],
+    ['GH', 'C0000803561', lib.GH.tin],
+    ['IN', 'AAACA1234A', lib.IN.pan],
+    ['IS', '4504013150', lib.IS.kennitala],
+    ['JM', '023456784', lib.JM.tin],
+    ['KE', 'P051365947M', lib.KE.pin],
+    ['KR', '1168200276', lib.KR.brn],
+    ['LV', '40003521600', lib.LV.pvn],
+    ['MX', 'MAB9307148T4', lib.MX.rfc],
+    ['PE', '20512333797', lib.PE.ruc],
+    ['PT', '501964843', lib.PT.nif],
+    ['PY', '800280610', lib.PY.ruc],
+    ['QA', 'T00001', lib.QA.tin],
+    ['RO', '18547290', lib.RO.cif],
+    ['RU', '1234567894', lib.RU.inn],
+    ['RU', '1027700123450', lib.RU.ogrn],
+    ['TH', '0135559012628', lib.TH.tin],
+    ['VE', 'C123456784', lib.VE.rif],
+    ['VN', '0312687878001', lib.VN.mst],
+  ])(
+    'does not take the %s company number %s for a person',
+    (cc, value, validator) => {
+      expect(validator.validate(value).isValid).toBe(true);
+      expect(lib.validatePerson(cc, value)).toEqual({
+        checked: true,
+        isValid: false,
+        matchedValidators: [],
+      });
+    },
+  );
+
+  it.each([
+    ['AD', 'F123456A', lib.AD.nrt],
+    ['AI', '1234567890', lib.AI.tin],
+    ['AO', '003534962LA033', lib.AO.nif],
+    ['AR', '20055361682', lib.AR.cuit],
+    ['AZ', '1231231262', lib.AZ.tin],
+    ['BA', '4500211900005', lib.BA.jib],
+    ['BA', '510231107005', lib.BA.vat],
+    ['BG', '1234567890', lib.BG.vat],
+    ['BY', 'MA1953684', lib.BY.unp],
+    ['BZ', '00000510', lib.BZ.tin],
+    ['CZ', '212325670', lib.CZ.dic],
+    ['EC', '1234567897001', lib.EC.ruc],
+    ['FJ', '201234565', lib.FJ.tin],
+    ['FR', 'RCS NANCY A 123456782', lib.FR.rcs],
+    ['GE', '01234567890', lib.GE.tin],
+    ['GH', 'GHA0000000000', lib.GH.tin],
+    ['ID', '3273015708900001', lib.ID.npwp],
+    ['IN', 'AAPPV8261K', lib.IN.pan],
+    ['IS', '2504033150', lib.IS.kennitala],
+    ['JM', '123456789', lib.JM.tin],
+    ['KE', 'A012345678A', lib.KE.pin],
+    ['KR', '1111230296', lib.KR.brn],
+    ['LV', '16117519997', lib.LV.pvn],
+    ['MX', 'GODE561231GR8', lib.MX.rfc],
+    ['PE', '10123456781', lib.PE.ruc],
+    ['PK', '1234512345671', lib.PK.ntn],
+    ['PY', '87654326', lib.PY.ruc],
+    ['RU', '123456789047', lib.RU.inn],
+    ['RU', '304770012345674', lib.RU.ogrn],
+    ['SN', '1234567842L1', lib.SN.ninea],
+    ['SV', '000000000', lib.SV.nit],
+    ['VE', 'V114702834', lib.VE.rif],
+    ['VN', '001000012345', lib.VN.mst],
+  ])(
+    'does not take the %s personal number %s for an entity',
+    (cc, value, validator) => {
+      expect(validator.validate(value).isValid).toBe(true);
+      expect(lib.validateEntity(cc, value)).toEqual({
+        checked: true,
+        isValid: false,
+        matchedValidators: [],
+      });
+    },
+  );
+
+  it('keeps a match when the holder is not known', () => {
+    expect(lib.validatePerson('TN', '0000121J').isValid).toBe(true);
+    expect(lib.validateEntity('TN', '0000121J').isValid).toBe(true);
+  });
 });

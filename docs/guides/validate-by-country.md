@@ -14,6 +14,20 @@ Use this guide when the country comes from a form or a database, so you don't kn
 | A company | `validateEntity` |
 | A business, for VAT | `validateVat`, see [How to validate a VAT number](validate-vat.md) |
 
+Some tax numbers show who holds them. `validatePerson` rejects a number that only a company can have, and `validateEntity` rejects a number that only a person can have:
+
+```ts
+import { validateEntity, validatePerson } from 'stdnum';
+
+const company = 'P012345678A'; // a company in Kenya
+validateEntity('KE', company).isValid; // => true
+validatePerson('KE', company).isValid; // => false
+```
+
+A person who runs a business can have a business number, such as the French SIREN. The library counts most of these as company numbers, so use `validateEntity` for them.
+
+If you don't know who the holder is, call both functions.
+
 ## 2. Call it and read `checked` first
 
 ```ts
