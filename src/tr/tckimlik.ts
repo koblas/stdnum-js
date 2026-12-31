@@ -34,7 +34,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Turkish Identificatio Number',
+  name: 'Turkish Identification Number',
   localName: 'Türkiye Cumhuriyeti Kimlik Numarası',
   abbreviation: 'T.C. Kimlik No.',
   examples: ['17291716060'],

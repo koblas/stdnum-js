@@ -22,7 +22,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Polish Statistical Identificaiton Number',
+  name: 'Polish Statistical Identification Number',
   localName: 'Rejestr Gospodarki Narodowej',
   abbreviation: 'REGON',
   examples: ['123456785', '12345678512347'],
