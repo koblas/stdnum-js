@@ -148,13 +148,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Why:** banks come and go. In December 2026 the stored list had no 6600, 7101 or 8620, so real accounts were rejected. The rule about two digits is in the decree.
 - **Source:** [Decree 169/2011](https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_169_2011.pdf), article 5 and annex, and the Czech National Bank's [list of codes](https://www.cnb.cz/cs/platebni-styk/.galleries/ucty_kody_bank/download/kody_bank_CR.csv).
 
-### `cz/rc`: remainder 10 is rejected for births from 1985 on
+### `cz/rc`: impossible months are rejected, and remainder 10 from 1985 on
 
-- **Here:** when the first 9 digits modulo 11 give 10, check digit 0 is accepted only for birth years before 1985.
-- **python-stdnum:** accepts it for any year.
-- **Why:** an internal regulation (FSÚ Č. Vk. 2898/1985) ended the exception.
-- **Source:** [domzo13.cz: Rodná čísla](https://www.domzo13.cz/sw/evok/help/born_numbers.html), which python-stdnum cites too.
-- **Not verified:** the same page says a few later numbers of this kind may exist. They would be rejected here.
+- **Here:** the month must be 1 to 12, 21 to 32, 51 to 62 or 71 to 82, and numbers with 9 digits can't use 21 to 32 or 71 to 82. When the first 9 digits modulo 11 give 10, check digit 0 is accepted only for birth years before 1985.
+- **python-stdnum:** also accepts months such as 41, and all months in numbers with 9 digits. It accepts remainder 10 for any year.
+- **Why:** 20 is added to the month only when the numbers for a day run out, and only in numbers with 10 digits. An internal regulation (FSÚ Č. Vk. 2898/1985) ended the exception for remainder 10.
+- **Source:** the Czech [health data standard](https://dastacr.cz/dasta/hypertext/DSBET.htm), which quotes Act 133/2000, for the month. [domzo13.cz: Rodná čísla](https://www.domzo13.cz/sw/evok/help/born_numbers.html), which python-stdnum cites too, for remainder 10.
+- **Not verified:** both pages say that a few numbers with remainder 10 may have been given out after 1985. They would be rejected here.
 
 ### `de/handelsregisternummer`: the court is not checked, and GsR is accepted
 
