@@ -26,3 +26,17 @@ describe('jm/tin', () => {
     expect(result.error).toBeInstanceOf(InvalidLength);
   });
 });
+
+describe('jm/tin: person or company', () => {
+  test.each([
+    ['123456789', true, false],
+    ['012345678', false, true],
+    ['212345678', false, false],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});

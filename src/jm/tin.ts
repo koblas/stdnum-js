@@ -8,7 +8,7 @@
  *
  * The number has 9 digits. At present the first digit is 1 for a person and 0
  * for an organization. Only the length and the digits are checked, so a number
- * that starts with another digit is accepted.
+ * that starts with another digit is accepted. The holder is then not known.
  *
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/jamaica-tin.pdf
@@ -72,8 +72,8 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: true,
-      isCompany: true,
+      isIndividual: value[0] === '1',
+      isCompany: value[0] === '0',
     };
   },
 };
