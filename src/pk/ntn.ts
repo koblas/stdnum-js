@@ -10,7 +10,7 @@
  * a dash is not accepted.
  *
  * Source
- *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Pakistan-TIN.pdf
+ *    https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/pakistan-tin.pdf
  *    https://www.fbr.gov.pk/categ/register-income-tax/51147/30846/71148
  *    https://e.fbr.gov.pk/SOP/IRIS/Iris_FAQs.pdf
  *
@@ -30,7 +30,7 @@ const impl: Validator = {
   name: 'Pakistani National Tax Number',
   localName: 'National Tax Number',
   abbreviation: 'NTN',
-  examples: ['1234567', '5410498905786'],
+  examples: ['1234567', '1234512345671'],
   formats: ['nnnnnnn', 'nnnnn-nnnnnnn-n'],
 
   compact(input: string): string {

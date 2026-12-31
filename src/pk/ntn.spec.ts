@@ -20,24 +20,24 @@ describe('pk/ntn', () => {
     expect(result.error).toBeInstanceOf(InvalidLength);
   });
 
-  it('format:5410498905786 (CNIC)', () => {
-    expect(format('5410498905786')).toEqual('54104-9890578-6');
+  it('format:1234512345671 (CNIC)', () => {
+    expect(format('1234512345671')).toEqual('12345-1234567-1');
   });
 
-  it('validate:54104-9890578-6 (CNIC)', () => {
-    expect(validate('54104-9890578-6')).toEqual({
+  it('validate:12345-1234567-1 (CNIC)', () => {
+    expect(validate('12345-1234567-1')).toEqual({
       isValid: true,
-      compact: '5410498905786',
+      compact: '1234512345671',
       isIndividual: true,
       isCompany: false,
     });
   });
 
-  it('validate:94104-9890578-6 (CNIC bad province)', () => {
-    expect(validate('94104-9890578-6').error).toBeInstanceOf(InvalidComponent);
+  it('validate:92345-1234567-1 (CNIC bad province)', () => {
+    expect(validate('92345-1234567-1').error).toBeInstanceOf(InvalidComponent);
   });
 
-  it('validate:54104-9890578-0 (CNIC bad gender)', () => {
-    expect(validate('54104-9890578-0').error).toBeInstanceOf(InvalidComponent);
+  it('validate:12345-1234567-0 (CNIC bad gender)', () => {
+    expect(validate('12345-1234567-0').error).toBeInstanceOf(InvalidComponent);
   });
 });
