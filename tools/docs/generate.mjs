@@ -14,6 +14,7 @@
 //
 // Run it with `npm run docs:generate`, which compiles the library first.
 
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import {
   existsSync,
@@ -31,6 +32,13 @@ const out = join(root, 'docs/reference');
 const repo = 'https://github.com/koblas/stdnum-js/blob/main';
 
 const require = createRequire(import.meta.url);
+const git = args =>
+  execFileSync('git', args, {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'ignore'],
+  });
 const library = require(join(lib, 'index.js'));
 
 // ---------------------------------------------------------------------------
@@ -685,12 +693,39 @@ const linkNames = (text, prefix) =>
 //
 // release-please writes one line per pull request: "* **ca/bn, ca/gst:** text
 // ([#349](link)) ([b33a5ec](link))". A line belongs to the validators that its
-// commit changed (tools/docs/history.json, written by history.mjs) and to the
-// ones that the line names.
+// commit changed, which git tells, and to the ones that the line names.
 
-const commitFiles = JSON.parse(
-  readFileSync(join(root, 'tools/docs/history.json'), 'utf8'),
-);
+/**
+ * The validators each commit changed, such as "br/cpf", from the git history.
+ * A commit that this clone doesn't have is not in the map, and its changelog
+ * line is then matched by the names in it alone. The site is published from a
+ * full clone (.github/workflows/docs.yml).
+ */
+function commitFiles() {
+  const files = new Map();
+  let log = '';
+  let boundary = [];
+  try {
+    log = git(['log', '--name-only', '--format=commit %H']);
+    // The oldest commits of a shallow clone have no parent here, so git lists
+    // every file as changed.
+    const shallow = git(['rev-parse', '--git-path', 'shallow']).trim();
+    boundary = readFileSync(resolve(root, shallow), 'utf8').split('\n');
+  } catch {
+    // No git, no history or a full clone: what was read so far is used.
+  }
+  let names = null;
+  for (const line of log.split('\n')) {
+    const commit = /^commit ([0-9a-f]{40})$/.exec(line);
+    const validator = /^src\/([a-z]+\/\w+)\.ts$/.exec(line)?.[1];
+    if (commit) {
+      names = boundary.includes(commit[1]) ? null : new Set();
+      if (names) files.set(commit[1], names);
+    } else if (validator && names) names.add(validator);
+  }
+  return files;
+}
+const changedBy = commitFiles();
 const kinds = { 'Bug Fixes': 'Fix', Features: 'New', Reverts: 'Reverted' };
 
 const releases = [];
@@ -734,12 +769,25 @@ const releases = [];
         version,
         date,
         kind,
+        sha,
         text: upperFirst(text),
         link,
-        validators: new Set([...(commitFiles[sha] ?? []), ...named, ...listed]),
+        validators: new Set([
+          ...(changedBy.get(sha) ?? []),
+          ...named,
+          ...listed,
+        ]),
       });
     }
   }
+}
+{
+  const shas = new Set(releases.map(change => change.sha).filter(Boolean));
+  const missing = [...shas].filter(sha => !changedBy.has(sha)).length;
+  if (missing)
+    console.log(
+      `History: ${missing} of ${shas.size} changelog commits are not in this clone, so their lines are matched by name only`,
+    );
 }
 const parts = v => v.split('.').map(Number);
 const firstVersion = releases

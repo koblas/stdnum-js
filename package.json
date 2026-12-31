@@ -919,7 +919,6 @@
     "prepublishOnly": "npm run prepublishOnly:esm && npm run prepublishOnly:cjs",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "docs:history": "node tools/docs/history.mjs",
     "docs:generate": "tsc -p tsconfig-cjs.json --outDir out/docs-lib && node tools/docs/generate.mjs",
     "docs": "npm run docs:generate && uvx zensical==0.0.70 build --strict --clean -f mkdocs.gen.yml",
     "docs:serve": "npm run docs:generate && uvx zensical==0.0.70 serve -f mkdocs.gen.yml",
