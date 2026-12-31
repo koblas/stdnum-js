@@ -18,6 +18,19 @@ describe('ve/rif', () => {
     expect(result.isValid && result.compact).toEqual('V114702834');
   });
 
+  test.each(['C123456784', 'C-98765432-4'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.isCompany).toEqual(true);
+    expect(result.isValid && result.isIndividual).toEqual(false);
+  });
+
+  it('validate:C-12345678-5', () => {
+    const result = validate('C-12345678-5');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
   it('validate:O-11470283-3', () => {
     const result = validate('O-11470283-3');
 

@@ -426,6 +426,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Why:** it follows from the entries for those validators. The compact form doesn't say which kind a number is, so `format()` prefers the form for a person.
 - **Source:** see the entries for `us/atin`, `us/itin` and `us/ptin`.
 
+### `ve/rif`: the letter C is accepted
+
+- **Here:** the letter can be V, E, J, P, G or C. In the check digit, C counts the same as J.
+- **python-stdnum:** rejects C.
+- **Why:** communes and communal councils have had numbers with C since August 2015.
+- **Source:** [news report on the first number with C](https://elestimulo.com/venezuela/2015-08-15/seniat-imprime-primer-rif-para-comunas-con-la-letra-c/). The value of C in the check digit comes from [Wikipedia](https://es.wikipedia.org/wiki/Registro_%C3%9Anico_de_Informaci%C3%B3n_Fiscal) and [Odoo](https://github.com/odoo/odoo/blob/master/odoo/addons/base/models/res_partner.py).
+- **Not verified:** the value of C. No page of the tax office that gives it was found.
+
 ### `vn/mst`: personal numbers are accepted, and codes starting with 00 are rejected
 
 - **Here:** a 12 digit personal identification number is valid, unless its year of birth is in the future. A 10 or 13 digit number can't start with 00.
