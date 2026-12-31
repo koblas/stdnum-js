@@ -1,6 +1,14 @@
 /**
  * NTN (National Tax Number, Pakistani tax number).
  *
+ * The Federal Board of Revenue gives the number to a company or an association
+ * of persons when it registers for tax online. It is on the tax registration
+ * certificate.
+ *
+ * A person does not get a number of this kind. A person uses the 13 digits of
+ * the national identity card (CNIC), or a passport number when they live
+ * abroad and have no card.
+ *
  * The number has 7 digits. Only the length and the digits are checked.
  *
  * Source

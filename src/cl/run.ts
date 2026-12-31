@@ -1,3 +1,19 @@
+/**
+ * RUN (Rol Único Nacional, the Chilean national identification number).
+ *
+ * The Civil Registry gives the number to Chileans and to foreigners who live
+ * in Chile. It is also their tax number, the RUT (Rol Único Tributario). It is
+ * on the national identity card and the driver's license.
+ *
+ * The number has 7 or 8 digits followed by a check digit, which can be the
+ * letter K. It is checked the same way as the RUT.
+ *
+ * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/chile-tin.pdf
+ *
+ * PERSON
+ */
+
 import * as rut from './rut';
 
 import { Validator } from '../types';

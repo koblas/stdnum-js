@@ -1,5 +1,12 @@
 /**
- * BIR (Board of Inland Revenue Number).
+ * BIR (Board of Inland Revenue file number, Trinidad and Tobago tax number).
+ *
+ * The Board of Inland Revenue gives the number to people, companies,
+ * partnerships and trusts that deal with it for tax. Taxpayers must apply for
+ * one. The number never expires and is not used again for someone else.
+ *
+ * The number has 10 digits. It has no check digit, and nothing in it shows
+ * whether it belongs to a person or a company.
  *
  * Source
  *   https://www.ird.gov.tt/BIR_number

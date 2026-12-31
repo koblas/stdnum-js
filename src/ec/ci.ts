@@ -1,7 +1,15 @@
 /**
  * CI (Cédula de identidad, Ecuadorian personal identity code).
  *
- * The CI is a 10 digit number used to identify Ecuadorian citizens.
+ * The Civil Registry gives the number to Ecuadorians and to foreigners who
+ * live in Ecuador. No two people have the same number. It is on the identity
+ * card, which every Ecuadorian must have from the age of 18.
+ *
+ * The number has 10 digits. The first 2 digits must be from 01 to 24, or 30 or
+ * 50. The third digit must be from 0 to 6. The last digit is a check digit.
+ *
+ * A person who runs a business has a tax number, the RUC, made of these 10
+ * digits followed by 001.
  *
  * Check digit:
  *
@@ -17,6 +25,7 @@
  * the total must divide by 10 with no remainder.
  *
  * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ecuador-tin.pdf
  *
  * PERSON
  */

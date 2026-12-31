@@ -1,5 +1,14 @@
 /**
- * Cedula (Uruguayan Identity Card Number).
+ * CI (Cédula de Identidad, Uruguayan identity card number).
+ *
+ * The national office of civil identification (DNIC) issues the number with
+ * the identity card. A person who has no business tax number (RUT) also uses
+ * it as a tax number.
+ *
+ * The number has 8 digits: 7 digits and then a check digit.
+ *
+ * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/uruguay-tin.pdf
  *
  * PERSON
  */
