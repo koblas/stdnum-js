@@ -242,6 +242,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** the Paris commercial court registry's [list for civil companies](https://greffe-tc-paris.fr/procedure_sheet_download/mentionsrcsimmatsc), which calls their register "RCS D".
 - **Not verified:** that page was read only as a search result. No source was found for C (economic interest groups).
 
+### `fr/tva`: the SIREN can fail the Luhn check
+
+- **Here:** when both check characters are digits, only those check digits are verified. When one is a letter, the SIREN must pass the Luhn check too.
+- **python-stdnum:** the SIREN must always pass the Luhn check, except in numbers from Monaco.
+- **Why:** at least one active French VAT number has the right check digits and a SIREN that fails the Luhn check.
+- **Source:** the European Commission's [VIES service](https://ec.europa.eu/taxation_customs/vies/) confirmed that number on 2026-12-31. [php-stdnum](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/fr.md) found it in the French tax office's list of active numbers.
+- **Not verified:** how many numbers are like this. php-stdnum reports one in about 4.8 million. No official text for the rule was found.
+
 ### `gb/upn`: the local authority is not checked
 
 - **Here:** any three digits are accepted for the local authority.

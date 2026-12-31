@@ -6,14 +6,14 @@
  * characters in front. In old style numbers both are digits. In new style
  * numbers at least one is a letter.
  *
+ * Differences from python-stdnum (see
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
+ *  - The Luhn check on the SIREN is left out for old style numbers.
+ *
  * Check digit:
  *
- * There are two checks. The first is on the SIREN, characters 3 to 11, which
- * must pass the Luhn check. It is left out when characters 3 to 5 are 000,
- * because those numbers are from Monaco (mc/tva) and hold no SIREN.
- *
- * The second is on the first two characters, the check characters. Read
- * characters 3 to 11 as one number.
+ * The first two characters are the check characters. Read characters 3 to 11
+ * as one number.
  *
  * When both check characters are digits: divide the number by 97 and take the
  * remainder. Multiply the remainder by 3 and add 12. Divide the result by 97
@@ -35,6 +35,12 @@
  * remainder. Add the 9 digit number, 1 and the whole part. Divide that sum by
  * 11 and take the remainder. The number is valid when the two remainders are
  * equal.
+ *
+ * A number with a letter has a second check: the SIREN, characters 3 to 11,
+ * must pass the Luhn check. It is left out when characters 3 to 5 are 000,
+ * because those numbers are from Monaco (mc/tva) and hold no SIREN. It is also
+ * left out when both check characters are digits, because a few real numbers of
+ * that kind don't pass it.
  *
  * Source:
  *   https://wiki.scn.sap.com/wiki/display/CRM/France
@@ -101,8 +107,9 @@ const impl: Validator = {
     if (!strings.isdigits(back)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
     }
-    // numbers from Monaco are valid TVA but not SIREN
-    if (value.substring(2, 5) !== '000') {
+    // Numbers from Monaco are valid TVA but not SIREN. With two check digits,
+    // a real number can fail the Luhn check of the SIREN
+    if (!strings.isdigits(check) && value.substring(2, 5) !== '000') {
       const r = siren.validate(value.slice(2));
       if (!r.isValid) {
         return r;
