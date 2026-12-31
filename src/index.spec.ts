@@ -94,6 +94,44 @@ describe('validateEntity', () => {
   });
 });
 
+describe('person and entity lookup in Taiwan and India', () => {
+  // Made-up values, or the examples of each validator
+  it.each([
+    ['TW', 'A123456789', lib.TW.natid],
+    ['TW', '9000503', lib.TW.tax_code],
+    ['IN', 'AAAPA1234A', lib.IN.pan],
+  ])('finds the %s personal number %s', (cc, value, validator) => {
+    expect(lib.validatePerson(cc, value)).toEqual({
+      checked: true,
+      isValid: true,
+      matchedValidators: [validator],
+    });
+  });
+
+  it('finds both forms of the Taiwanese UI number', () => {
+    for (const value of lib.TW.ui.examples) {
+      const result = lib.validatePerson('TW', value);
+
+      expect(result.checked && result.matchedValidators).toContain(lib.TW.ui);
+    }
+  });
+
+  it('does not take a Taiwanese company number for a person', () => {
+    expect(lib.validatePerson('TW', '00501503').isValid).toBe(false);
+    expect(lib.validateEntity('TW', '00501503').isValid).toBe(true);
+  });
+
+  it('finds an Indian GSTIN as an entity', () => {
+    const gstin = lib.IN.gstin.examples?.[0] ?? '';
+
+    expect(lib.validateEntity('IN', gstin)).toEqual({
+      checked: true,
+      isValid: true,
+      matchedValidators: [lib.IN.gstin],
+    });
+  });
+});
+
 describe('validator names', () => {
   // Each of these was once misspelled or left as the template's placeholder.
   it.each([
