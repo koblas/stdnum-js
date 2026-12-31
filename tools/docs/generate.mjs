@@ -10,7 +10,7 @@
 //
 // None of these are committed. Everything on them comes from running the
 // compiled validators, from their doc comments, from DIFFERENCES.md or from
-// CHANGELOG.md, so to change a page change the source it comes from.
+// the git history, so to change a page change the source it comes from.
 //
 // Run it with `npm run docs:generate`, which compiles the library first.
 
@@ -689,47 +689,157 @@ const linkNames = (text, prefix) =>
   );
 
 // ---------------------------------------------------------------------------
-// CHANGELOG.md
+// History
 //
-// release-please writes one line per pull request: "* **ca/bn, ca/gst:** text
-// ([#349](link)) ([b33a5ec](link))". A line belongs to the validators that its
-// commit changed, which git tells, and to the ones that the line names.
+// The History section of a number's page comes from the git log: the commit
+// that added the validator's file, and each fix or feature that changed it.
+// CHANGELOG.md can't be the source, because it has no entries for versions
+// 1.4.1 to 1.12.6. The site is published from a full clone
+// (.github/workflows/docs.yml). A clone without the whole history falls back
+// to the changelog lines that name the validator, and says so on the page.
+
+const project = repo.replace('/blob/main', '');
+
+// "chore(main): release 1.19.1 (#350)", "chore(release): 1.12.6 [skip ci]" and
+// "Release 0.0.9" each mark a release. It holds the commits before it.
+const RELEASE =
+  /^(?:chore\(main\): release|chore\(release\):|Release) v?(\d+\.\d+\.\d+)/i;
+// A fix to the tools, not to a number.
+const TOOLING = /\b(lint\w*|eslint|prettier|packages?)\b/i;
+// A commit that changes more validators than this changes the whole library.
+const WIDE = 100;
+const KINDS = { fix: 'Fix', feat: 'New', feature: 'New' };
+
+/** "fix(ca/sin): reject numbers (#211)" as its type, its text and its link. */
+function subjectParts(subject, sha) {
+  const [, type = '', rest] = /^(?:(\w+)(?:\([^)]*\))?!?:\s+)?(.*)$/.exec(
+    subject,
+  );
+  const pulls = [...rest.matchAll(/\(#(\d+)\)/g)].map(m => m[1]);
+  return {
+    type: type.toLowerCase(),
+    text: upperFirst(rest.replace(/\s*\(#\d+\)/g, '').trim()),
+    link: pulls.length
+      ? `[#${pulls.at(-1)}](${project}/pull/${pulls.at(-1)})`
+      : `[${sha.slice(0, 7)}](${project}/commit/${sha})`,
+  };
+}
+
+const semver = version => version.split('.').map(Number);
+const before = (a, b) => {
+  const [x, y] = [semver(a), semver(b)];
+  return (x[0] - y[0] || x[1] - y[1] || x[2] - y[2]) < 0;
+};
+/** Whether release `next` is the one that follows release `previous`. */
+function follows(previous, next) {
+  const [a, b] = [semver(previous), semver(next)];
+  if (a[0] !== b[0]) return b[0] === a[0] + 1 && b[1] === 0 && b[2] === 0;
+  if (a[1] !== b[1]) return b[1] === a[1] + 1 && b[2] === 0;
+  return b[2] === a[2] || b[2] === a[2] + 1;
+}
+
+// The release of each commit that CHANGELOG.md lists. Some old releases have
+// no release commit, and the changelog is then the only record of them.
+const listedIn = new Map();
+{
+  let version = '';
+  for (const line of readFileSync(join(root, 'CHANGELOG.md'), 'utf8').split(
+    '\n',
+  )) {
+    version = /^#{1,3} \[?(\d+\.\d+\.\d+)\]?/.exec(line)?.[1] ?? version;
+    const sha = /\/commit\/([0-9a-f]{40})\)/.exec(line)?.[1];
+    if (sha && version) listedIn.set(sha, version);
+  }
+}
 
 /**
- * The validators each commit changed, such as "br/cpf", from the git history.
- * A commit that this clone doesn't have is not in the map, and its changelog
- * line is then matched by the names in it alone. The site is published from a
- * full clone (.github/workflows/docs.yml).
+ * The rows of each validator's History table, newest first, or null when this
+ * clone doesn't have the whole history.
  */
-function commitFiles() {
-  const files = new Map();
+function gitHistory() {
   let log = '';
-  let boundary = [];
   try {
-    log = git(['log', '--name-only', '--format=commit %H']);
-    // The oldest commits of a shallow clone have no parent here, so git lists
-    // every file as changed.
-    const shallow = git(['rev-parse', '--git-path', 'shallow']).trim();
-    boundary = readFileSync(resolve(root, shallow), 'utf8').split('\n');
+    if (git(['rev-parse', '--is-shallow-repository']).trim() !== 'false')
+      return null;
+    log = git([
+      'log',
+      '--topo-order',
+      '--no-renames',
+      '--name-status',
+      '--format=commit %H %cs %s',
+    ]);
   } catch {
-    // No git, no history or a full clone: what was read so far is used.
+    return null;
   }
-  let names = null;
-  for (const line of log.split('\n')) {
-    const commit = /^commit ([0-9a-f]{40})$/.exec(line);
-    const validator = /^src\/([a-z]+\/\w+)\.ts$/.exec(line)?.[1];
-    if (commit) {
-      names = boundary.includes(commit[1]) ? null : new Set();
-      if (names) files.set(commit[1], names);
-    } else if (validator && names) names.add(validator);
-  }
-  return files;
-}
-const changedBy = commitFiles();
-const kinds = { 'Bug Fixes': 'Fix', Features: 'New', Reverts: 'Reverted' };
 
+  const commits = [];
+  // The release that holds the commit being read. Empty for the newest
+  // commits, which no release holds yet.
+  let version = '';
+  // The releases in the order they are met, newest first.
+  const met = [];
+  for (const line of log.split('\n')) {
+    const head = /^commit ([0-9a-f]{40}) (\d{4}-\d{2}-\d{2}) (.*)$/.exec(line);
+    const file = /^([AM])\tsrc\/([a-z]+\/\w+)\.ts$/.exec(line);
+    if (head) {
+      const [, sha, date, subject] = head;
+      const listed = listedIn.get(sha);
+      const marked = RELEASE.exec(subject)?.[1];
+      if (marked) version = marked;
+      else if (listed && (!version || before(listed, version)))
+        version = listed;
+      if (version && met.at(-1) !== version) met.push(version);
+      commits.push({
+        date,
+        version,
+        sure: listed === version,
+        ...subjectParts(subject, sha),
+        added: [],
+        changed: [],
+      });
+    } else if (file && commits.length) {
+      commits.at(-1)[file[1] === 'A' ? 'added' : 'changed'].push(file[2]);
+    }
+  }
+  // Where a release was not recorded, a commit is given the next release that
+  // was. Its real release can be an earlier one, and the table says so.
+  const unsure = new Set(
+    met.filter(
+      (release, i) => i === met.length - 1 || !follows(met[i + 1], release),
+    ),
+  );
+
+  const rows = new Map();
+  const add = (name, commit, kind) =>
+    rows.set(name, [
+      ...(rows.get(name) ?? []),
+      {
+        ...commit,
+        kind,
+        version:
+          commit.version && unsure.has(commit.version) && !commit.sure
+            ? `${commit.version} or earlier`
+            : commit.version,
+      },
+    ]);
+  for (const commit of commits) {
+    for (const name of commit.added) add(name, commit, 'Added');
+    const kind = KINDS[commit.type];
+    if (kind && commit.changed.length <= WIDE && !TOOLING.test(commit.text))
+      for (const name of commit.changed) add(name, commit, kind);
+  }
+  return rows;
+}
+const historyRows = gitHistory();
+
+// The fallback: one changelog line per pull request, "* **ca/bn, ca/gst:**
+// text ([#349](link)) ([b33a5ec](link))", for the validators that it names.
 const releases = [];
-{
+if (!historyRows) {
+  console.log(
+    'History: this clone does not have the whole git history, so the tables come from CHANGELOG.md and are not complete',
+  );
+  const sections = { 'Bug Fixes': 'Fix', Features: 'New' };
   let version = '';
   let date = '';
   let kind = '';
@@ -740,19 +850,13 @@ const releases = [];
     const section = /^### (.+)$/.exec(line);
     const item = /^\* (?:\*\*([^*]+):\*\* )?(.*)$/.exec(line);
     if (release) [, version, date] = release;
-    else if (section) kind = kinds[section[1]] ?? '';
+    else if (section) kind = sections[section[1]] ?? '';
     else if (item && version && kind) {
       const [, scope = '', rest] = item;
       const sha = /\/commit\/([0-9a-f]{40})\)/.exec(rest)?.[1] ?? '';
-      const pulls = [...rest.matchAll(/\[#(\d+)\]\([^)]*\)/g)].map(m => m[1]);
       const text = rest
-        .replace(/ \(\[#\d+\]\([^)]*\)\)/g, '')
-        .replace(/ \(\[[0-9a-f]{7,}\]\([^)]*\)\)/g, '')
-        .trim();
-      const project = repo.replace('/blob/main', '');
-      const link = pulls.length
-        ? `[#${pulls.at(-1)}](${project}/pull/${pulls.at(-1)})`
-        : sha && `[${sha.slice(0, 7)}](${project}/commit/${sha})`;
+        .replace(/\[#(\d+)\]\([^)]*\)/g, '#$1')
+        .replace(/ \(\[[0-9a-f]{7,}\]\([^)]*\)\)/g, '');
 
       // "ca/bn", "de.svnr" and the old scope "de_stnr" name a validator. A
       // country scope names the ones in brackets: "**ae:** add ... (eid, tin)".
@@ -760,42 +864,22 @@ const releases = [];
         ...`${scope} ${text}`.matchAll(/\b([a-z]{2,3})[/.]([a-z]\w*)/g),
         ...scope.matchAll(/^([a-z]{2,3})_(\w+)$/g),
       ].map(m => `${m[1]}/${m[2]}`);
+      const plain = text.replace(/\s*\(#\d+\)/g, '').trim();
       const listed = /^[a-z]{2,3}$/.test(scope)
-        ? (/\(([a-z_0-9, ]+)\)$/.exec(text)?.[1].split(/, */) ?? []).map(
+        ? (/\(([a-z_0-9, ]+)\)$/.exec(plain)?.[1].split(/, */) ?? []).map(
             key => `${scope}/${key}`,
           )
         : [];
       releases.push({
-        version,
         date,
+        version,
         kind,
-        sha,
-        text: upperFirst(text),
-        link,
-        validators: new Set([
-          ...(changedBy.get(sha) ?? []),
-          ...named,
-          ...listed,
-        ]),
+        ...subjectParts(text, sha || '0000000'),
+        validators: new Set([...named, ...listed]),
       });
     }
   }
 }
-{
-  const shas = new Set(releases.map(change => change.sha).filter(Boolean));
-  const missing = [...shas].filter(sha => !changedBy.has(sha)).length;
-  if (missing)
-    console.log(
-      `History: ${missing} of ${shas.size} changelog commits are not in this clone, so their lines are matched by name only`,
-    );
-}
-const parts = v => v.split('.').map(Number);
-const firstVersion = releases
-  .map(change => change.version)
-  .sort((a, b) => {
-    const [x, y] = [parts(a), parts(b)];
-    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
-  })[0];
 
 // ---------------------------------------------------------------------------
 // Pages
@@ -1089,25 +1173,40 @@ function related(country, n) {
 const examplesNote =
   'By the rule of this project, a valid example is an official sample or a made-up value that passes the checks, never the number of a real person. A made-up number can still match an issued one by chance. Each rejected input is a valid example with the one change that the Detail column names. [Where the rules come from](../../../concepts/where-rules-come-from.md#the-examples) has more.';
 
-/** The released changes to a validator, newest first, from CHANGELOG.md. */
+// A table whose cells are already Markdown: only the column separator is
+// escaped.
+const markdownTable = (head, rows) =>
+  [head, head.map(() => '---'), ...rows]
+    .map(cells => `| ${cells.map(c => c.replace(/\|/g, '\\|')).join(' | ')} |`)
+    .join('\n');
+
+/** How the validator came to be what it is, newest change first. */
 function history(n) {
-  const names = new Set([n.path, `${n.path.split('/')[0]}/${n.key}`]);
-  const rows = releases
-    .filter(change => [...names].some(name => change.validators.has(name)))
-    .map(change => [
-      change.version,
-      change.date,
-      `${change.kind}: ${change.text}${change.link ? ` (${change.link})` : ''}`,
-    ]);
+  const names = [n.path, `${n.path.split('/')[0]}/${n.key}`];
+  const changes = historyRows
+    ? (historyRows.get(n.path) ?? [])
+    : releases.filter(change =>
+        names.some(name => change.validators.has(name)),
+      );
+  const rows = changes.map(change => [
+    // Hyphens that don't break, so a date stays on one line.
+    change.date.replace(/-/g, '&#8209;'),
+    change.version || 'Not released yet',
+    change.kind,
+    `${escapeProse(change.text)} (${change.link})`,
+  ]);
   const commits = `[history of \`src/${n.path}.ts\`](${repo.replace('/blob/', '/commits/')}/src/${n.path}.ts)`;
-  const log = `[changelog](${repo}/CHANGELOG.md)`;
-  const rest = `Older changes, and changes that are not in a release yet, are in the ${commits}.`;
-  return rows.length
-    ? [
-        table(['Version', 'Date', 'Change'], rows),
-        `The table comes from the ${log}, which starts at version ${firstVersion}. A link leads to the pull request, which has the reasons and the sources. ${rest}`,
-      ].join('\n\n')
-    : `The ${log} starts at version ${firstVersion} and records no change to this validator since then. ${rest}`;
+  const note = historyRows
+    ? `The table lists the commit that added this validator, and each fix or new feature that changed it since. The Change column is the title of the commit, and its link leads to the pull request or the commit. Changes to the whole library, and changes to comments only, are left out. The ${commits} has every change.`
+    : `This build did not have the git history, so the table comes from the [changelog](${repo}/CHANGELOG.md), which has gaps. The ${commits} has every change.`;
+  return [
+    rows.length
+      ? markdownTable(['Date', 'Version', 'Kind', 'Change'], rows)
+      : '',
+    rows.length ? note : `No change is recorded here. ${note}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 }
 
 function numberPage(country, n) {
