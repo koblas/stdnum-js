@@ -1,9 +1,11 @@
 /**
  * Sammarinese Passport Number (Passaporto sammarinese).
  *
- * The number has six digits and no letters.
+ * Ordinary passports issued since February 2014 have the letter O followed by
+ * six digits (e.g. O123456). Older numbers have six digits and no letters.
  *
  * Source
+ *   https://www.consigliograndeegenerale.sm/on-line/home/in-evidenza-in-home-page/documento17063373.html (Decree 12 of 2014, article 8)
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf
  *   https://en.wikipedia.org/wiki/San_Marino_passport
  *
@@ -18,14 +20,14 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -./,');
 }
 
-const idRegexp = /^\d{6}$/;
+const idRegexp = /^O?\d{6}$/;
 
 const impl: Validator = {
   name: 'Sammarinese Passport Number',
   localName: 'Passaporto sammarinese',
   abbreviation: 'Passport',
-  examples: ['123456'],
-  formats: ['nnnnnn'],
+  examples: ['O123456', '123456'],
+  formats: ['Onnnnnn', 'nnnnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -50,7 +52,7 @@ const impl: Validator = {
       return { isValid: false, error };
     }
 
-    if (value.length !== 6) {
+    if (value.length < 6 || value.length > 7) {
       return { isValid: false, error: new exceptions.InvalidLength() };
     }
 

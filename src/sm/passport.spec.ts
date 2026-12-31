@@ -8,19 +8,25 @@ describe('sm/passport', () => {
     expect(result).toEqual('123456');
   });
 
-  test.each(['123456', '987654'])('validate:%s', value => {
-    const result = validate(value);
+  test.each(['123456', '987654', 'O123456', 'o 123456'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.isValid).toBeTruthy();
-  });
+      expect(result.isValid).toBeTruthy();
+    },
+  );
 
-  test.each(['A23456'])('validate:%s', value => {
-    const result = validate(value);
+  test.each(['A23456', 'A123456', '1234567', '0123456'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.error).toBeInstanceOf(InvalidFormat);
-  });
+      expect(result.error).toBeInstanceOf(InvalidFormat);
+    },
+  );
 
-  test.each(['AB123456', '1234567', '1111111'])('validate:%s', value => {
+  test.each(['AB123456', '12345', 'O1234567'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.error).toBeInstanceOf(InvalidLength);
