@@ -6,9 +6,14 @@
  * numbers as of 2013. It can be 'A' (for individuals) or 'H' (for
  * non-individuals, such as limited companies, trusts, partnerships and
  * unincorporated bodies). Some people also got a number with 'H', for a tax on
- * their home. So 'H' doesn't show who the holder is. As of 2024, 'B' was accepted as a second letter on
- * all new PPS numbers. Pre-2013 values may have 'W', 'T', or 'X' as the second
- * letter; the check ignores it.
+ * their home. So 'H' doesn't show who the holder is. As of 2024, 'B' was
+ * accepted as a second letter on all new PPS numbers. Older values may have
+ * 'W', 'T', 'X' or 'Z' as the second letter; the check ignores it. 'T', 'X'
+ * and 'Z' were used until the end of 2018.
+ *
+ * Differences from python-stdnum (see
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
+ *  - 'Z' is accepted as the second letter.
  *
  * Check digit:
  *
@@ -23,6 +28,7 @@
  *
  * Source
  *   https://www.revenue.ie/en/tax-professionals/tdm/stamp-duty/file-and-pay/chapter-03-tax-reference-numbers/tax-reference-numbers.pdf (the letter H)
+ *   https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-35a.pdf (the letters T, X and Z)
  *
  * PERSON
  */
@@ -36,7 +42,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -');
 }
 
-const ppsRe = /^\d{7}[A-W][ABHWTX]?$/;
+const ppsRe = /^\d{7}[A-W][ABHWTXZ]?$/;
 
 const impl: Validator = {
   name: 'Irish Personal Number',

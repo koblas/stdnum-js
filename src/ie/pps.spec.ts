@@ -26,6 +26,19 @@ describe('ie/pps', () => {
     expect(result.isValid && result.compact).toEqual('6433435FW');
   });
 
+  // X, T and Z were added to PPS numbers until the end of 2018
+  test.each(['6433435FX', '6433435FZ'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
+  it('validate:6433435EZ', () => {
+    const result = validate('6433435EZ');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
   it('validate:6433435OA', () => {
     const result = validate('6433435OA');
 
