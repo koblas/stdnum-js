@@ -8,19 +8,22 @@ describe('tz/passport', () => {
     expect(result).toEqual('A1234567');
   });
 
-  test.each(['A1234567', 'AB123456'])('validate:%s', value => {
+  test.each(['A1234567', 'AB123456', 'ABC123456'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.isValid).toBeTruthy();
   });
 
-  test.each(['11234567'])('validate:%s', value => {
-    const result = validate(value);
+  test.each(['11234567', 'ABC12345', 'AB1234567', '111111111'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.error).toBeInstanceOf(InvalidFormat);
-  });
+      expect(result.error).toBeInstanceOf(InvalidFormat);
+    },
+  );
 
-  test.each(['A123456', 'AB1234567', '111111111'])('validate:%s', value => {
+  test.each(['A123456', 'ABC1234567', '1111111111'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.error).toBeInstanceOf(InvalidLength);
