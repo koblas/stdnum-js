@@ -75,3 +75,16 @@ describe('th/tin', () => {
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });
 });
+
+describe('th/tin: person or company', () => {
+  test.each([
+    ['0991123456781', true, false],
+    ['0993123456783', false, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});

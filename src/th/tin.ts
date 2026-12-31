@@ -6,7 +6,12 @@
  * taxpayers use the Personal Identification Number (IDNR), while companies use
  * the Memorandum of Association (MOA).
  *
+ * Foreigners without a Personal Identification Number get one that starts with
+ * 0991. Undivided estates of people who died get one too. Both count as a person
+ * here.
+ *
  * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/thailand-tin.pdf
  *
  * ENTITY/PERSON
  */
@@ -50,7 +55,12 @@ const impl: Validator = {
       return v1;
     }
 
-    return moa.validate(input);
+    const v2 = moa.validate(input);
+    if (v2.isValid && v2.compact.startsWith('0991')) {
+      return { ...v2, isIndividual: true, isCompany: false };
+    }
+
+    return v2;
   },
 };
 
