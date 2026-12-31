@@ -42,8 +42,15 @@ describe('lv/pvn', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 
-  // Personal codes issued since 2017-07-01 start with 32 and have no birth date
-  test.each(['32867300679', '32579461005'])('validate:%s', value => {
+  // Personal codes issued since 2017-07-01 start with 32 to 39 and have
+  // no birth date. The values from 33 on are made up
+  test.each([
+    '32867300679',
+    '32579461005',
+    '33000000002',
+    '38000000005',
+    '39999999997',
+  ])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.isValid && result.isIndividual).toEqual(true);
@@ -55,9 +62,15 @@ describe('lv/pvn', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 
-  // Other codes starting with 3 still need a valid birth date
-  it('validate:33867300679', () => {
-    const result = validate('33867300679');
+  it('validate:33000000003', () => {
+    const result = validate('33000000003');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
+  // 30 and 31 are days, so the code still needs a valid birth date
+  it('validate:31130000001', () => {
+    const result = validate('31130000001');
 
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });

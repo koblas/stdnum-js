@@ -4,8 +4,9 @@
  * The PVN is an 11-digit number. It refers to either a legal entity or a
  * natural person. For a legal entity, the first digit is > 3. For a natural
  * person, it should be the same as the personal code (personas kods).
- * Personal codes start with 6 digits that give the birth date in the form
- * ddmmyy.
+ * Personal codes issued before July 2017 start with 6 digits that give the
+ * birth date in the form ddmmyy. Newer codes start with 3 and a digit from 2 to
+ * 9. Their other digits are random, so they hold no birth date.
  *
  * Check digit:
  *
@@ -29,6 +30,13 @@
  *
  * Add the results. Divide the sum by 11 and take the remainder. The number is
  * valid when the remainder is 3.
+ *
+ * The law doesn't mention a check digit for the newer personal codes. This
+ * library checks it, as python-stdnum does for codes that start with 32.
+ *
+ * Source
+ *   https://likumi.lv/ta/id/296185 (section 6, personal codes)
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf
  *
  * PERSON/ENTITY
  */
@@ -86,10 +94,10 @@ const impl: Validator = {
     if (isIndividual) {
       const [dd, mm, yy, century] = strings.splitAt(value, 2, 4, 6, 7);
 
-      // Personal codes issued since 2017-07-01 start with 32 and carry no
-      // birth date, so only the check digit applies to them
+      // Personal codes issued since 2017-07-01 start with 32 to 39 and carry
+      // no birth date, so only the check digit applies to them
       if (
-        !value.startsWith('32') &&
+        !/^3[2-9]/.test(value) &&
         !isValidDate(`${18 + parseInt(century, 10)}${yy}`, mm, dd, true)
       ) {
         return { isValid: false, error: new exceptions.InvalidComponent() };
