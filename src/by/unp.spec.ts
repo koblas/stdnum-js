@@ -65,3 +65,16 @@ describe('by/unp', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('by/unp: person or company', () => {
+  test.each([
+    ['MA1234569', true, false],
+    ['200988541', true, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});
