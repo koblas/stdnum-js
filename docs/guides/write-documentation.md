@@ -1,4 +1,5 @@
 ---
+title: "How to write and preview a documentation page"
 description: "How to write a page for the stdnum documentation site: where it belongs, how to show code that is tested, and how to preview it."
 ---
 
@@ -27,13 +28,16 @@ The pages for countries and numbers, [All numbers](../reference/numbers.md), [VA
 | Get one task done | How-to, titled "How to …" | `docs/guides/` |
 | Look something up | Reference | `docs/reference/` |
 
-Add a new page to `nav` in `mkdocs.yml`. Start the page with a description of 50 to 160 characters, which search engines show under the title. Each page needs its own:
+Add a new page to `nav` in `mkdocs.yml`. Start the page with a title and a description for search engines. The title has 20 to 65 characters. It must make sense to a reader who sees only that line in a list of search results. The description has 50 to 160 characters, and search engines show it under the title. Each page needs its own:
 
 ```yaml
 ---
+title: "How to validate a VAT number in JavaScript"
 description: "Validate a VAT number in JavaScript or TypeScript with validateVat."
 ---
 ```
+
+The heading of the page and its name in the menu stay short: "How to validate a VAT number".
 
 ## 3. Show code that runs
 

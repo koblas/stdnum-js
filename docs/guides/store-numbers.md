@@ -1,4 +1,5 @@
 ---
+title: "How to store and compare ID and tax numbers"
 description: "Store ID and tax numbers in compact form, compare numbers that were typed in different ways, and format them again for display."
 ---
 

@@ -114,14 +114,17 @@ function docComment(file) {
     .split('\n')
     .map(l => l.replace(/^\s*\* ?/, '').trimEnd());
   // "Check digit:" and "Sources:" on a line of their own start a section, and
-  // an all-caps tag line ends it.
+  // an all-caps tag line ends it. An indented line is never a tag: it can be a
+  // row of check letters.
   const parts = { prose: [], check: [], sources: [] };
   let part = 'prose';
   for (const line of lines) {
     const trimmed = line.trim();
+    const tag =
+      TAG.test(trimmed) && !/\d/.test(trimmed) && !/^\s{2,}/.test(line);
     if (SOURCE.test(trimmed)) part = 'sources';
     else if (CHECK.test(trimmed)) part = 'check';
-    else if (TAG.test(trimmed) && !/\d/.test(trimmed)) part = 'prose';
+    else if (tag) part = 'prose';
     else parts[part].push(line);
   }
 
@@ -718,10 +721,33 @@ function searchName(n) {
     : `${key} (${n.title})`;
 }
 
+// Numbers named after the local word for VAT, in countries that validateVat()
+// doesn't cover.
+const vatKeys = ['vat', 'vsk', 'tva', 'mva'];
+
+/**
+ * The name for the search title. People search for "VAT number", so the VAT
+ * number of a country says so before its local name. A general tax number that
+ * is also used for VAT, such as the Argentinian CUIT, keeps its own name.
+ */
+function titleName(n) {
+  const name = searchName(n);
+  const vat =
+    /\bVAT\b/i.test(n.validator.name) &&
+    (n.uses.includes('VAT') || vatKeys.includes(n.key));
+  if (!vat) return name;
+  return /^vat\b/i.test(name)
+    ? name.replace(/^vat(?: reg)?(?: no)?\b/i, 'VAT number')
+    : `VAT number (${name.replace(/ \((.*)\)$/, ', $1')})`;
+}
+
 function numberFrontMatter(country, n) {
   const v = n.validator;
   const name = searchName(n);
   const subject = country.code ? `${country.name} ${name}` : name;
+  const heading = country.code
+    ? `${country.name} ${titleName(n)}`
+    : titleName(n);
   const local =
     v.localName && ![name, v.name].includes(v.localName)
       ? ` (${v.localName.trim()})`
@@ -735,9 +761,9 @@ function numberFrontMatter(country, n) {
   return frontMatter(
     fitting(
       [
-        `${subject}: ${n.checkDigit ? parts : 'format and validation'}`,
-        `${subject}: format`,
-        subject,
+        `${heading}: ${n.checkDigit ? parts : 'format and validation'}`,
+        `${heading}: format`,
+        heading,
       ],
       maxTitle,
     ),
@@ -776,6 +802,90 @@ function countryFrontMatter(country) {
       maxDescription,
     ),
   );
+}
+
+const quote = text => `'${text.replace(/[\\']/g, '\\$&')}'`;
+
+const guides = {
+  validatePerson: ['How to validate by country code', 'validate-by-country'],
+  validateEntity: ['How to validate by country code', 'validate-by-country'],
+  validateVat: ['How to validate a VAT number', 'validate-vat'],
+  validatePassport: ['How to validate a passport number', 'validate-passports'],
+};
+
+/**
+ * The code that checks this number. Each value after `// =>` comes from
+ * running the line, so the page can't state a result the library doesn't give.
+ */
+function usage(n) {
+  const v = n.validator;
+  const module = require(join(lib, `${n.path}.js`));
+  for (const name of ['validate', 'format'])
+    if (typeof module[name] !== 'function')
+      throw new Error(`src/${n.path}.ts: no ${name} export`);
+
+  const compact = v.compact(v.examples[0]);
+  const formatted = v.format(compact);
+  const good = [formatted, compact].find(value => check(v, value).isValid);
+  if (!good) throw new Error(`src/${n.path}.ts: the first example is rejected`);
+  // A mistake that validate() answers with an error. A few validators throw.
+  const bad = [
+    'InvalidChecksum',
+    'InvalidComponent',
+    'InvalidLength',
+    'InvalidFormat',
+  ]
+    .map(name => n.rejected.get(name))
+    .filter(Boolean)
+    .find(mistake => {
+      try {
+        return (
+          module.validate(mistake.value).error?.name === mistake.error.name
+        );
+      } catch {
+        return false;
+      }
+    });
+  const formats = formatted !== compact;
+
+  const lines = [
+    `import { ${formats ? 'format, ' : ''}validate } from 'stdnum/${n.path}';`,
+    '',
+    `validate(${quote(good)}).isValid; // => true`,
+    ...(bad
+      ? [
+          `validate(${quote(bad.value)}).error?.name; // => ${quote(bad.error.name)}`,
+        ]
+      : []),
+    ...(formats
+      ? [`format(${quote(compact)}); // => ${quote(formatted)}`]
+      : []),
+  ];
+
+  const calls = n.functions.map(
+    f => `[\`${f}()\`](../../api.md#${f.toLowerCase()})`,
+  );
+  const guide = guides[n.functions[0]];
+  const byCountry = calls.length
+    ? ` ${new Intl.ListFormat('en').format(calls)} also ${calls.length > 1 ? 'try' : 'tries'} this validator, for code that gets the country when it runs. [${guide[0]}](../../../guides/${guide[1]}.md) shows the steps.`
+    : '';
+  return [
+    ['```ts', ...lines, '```'].join('\n'),
+    `The code is the same in JavaScript and TypeScript.${byCountry}`,
+  ].join('\n\n');
+}
+
+/** Links to the other numbers of the country, so each page leads to the rest. */
+function related(country, n) {
+  const others = country.numbers.filter(o => o !== n);
+  if (!others.length) return [];
+  return [
+    '## Related numbers',
+    `Also on the [${country.name}](index.md) page:`,
+    others
+      .map(o => `- [${o.title}](${o.key}.md): ${o.validator.name}`)
+      .join('\n'),
+  ];
 }
 
 function numberPage(country, n) {
@@ -822,6 +932,8 @@ function numberPage(country, n) {
     `# ${n.title}: ${v.name}`,
     table(['Field', 'Value'], fields),
     n.doc.prose,
+    '## Validate it in JavaScript',
+    usage(n),
     '## Examples',
     table(['Input', 'Result', 'Detail'], [...accepted, ...rejected]),
     '## What is checked',
@@ -836,6 +948,7 @@ function numberPage(country, n) {
     n.doc.sources.length
       ? n.doc.sources.map(s => `- ${s}`).join('\n')
       : `None recorded in ${n.source}.`,
+    ...related(country, n),
   ]
     .filter(Boolean)
     .join('\n\n');

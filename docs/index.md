@@ -1,5 +1,5 @@
 ---
-title: Validate tax, VAT and ID numbers in JavaScript
+title: "Validate tax, VAT and ID numbers in JavaScript"
 description: "Validate national IDs, tax numbers, VAT numbers and passports in JavaScript and TypeScript. Checks format and check digits offline."
 hide:
   - navigation
@@ -63,7 +63,7 @@ cpf.format('39053344705'); // => '390.533.447-05'
 
     ---
 
-    Each number's page links the law, tax authority or other document behind the rule, and says when none is recorded.
+    Each number's page links the law, tax office or other document behind the rule, and says when none is recorded.
 
     [Where the rules come from](concepts/where-rules-come-from.md)
 
@@ -88,6 +88,7 @@ It can't tell whether a number was issued, or to whom. Only the office that issu
 | Check a number when the country comes from a form or a database | [How to validate by country code](guides/validate-by-country.md) |
 | Check a VAT number | [How to validate a VAT number](guides/validate-vat.md) |
 | Look up a country's numbers and formats | [Countries](reference/countries/index.md) |
+| Go straight to one number | [Australia ABN](reference/countries/au/abn.md), [Brazil CPF](reference/countries/br/cpf.md), [France SIREN](reference/countries/fr/siren.md), [Germany VAT number](reference/countries/de/vat.md), [India PAN](reference/countries/in/pan.md), [Mexico RFC](reference/countries/mx/rfc.md), [Spain NIF](reference/countries/es/nif.md), [United Kingdom NINO](reference/countries/gb/nino.md), [United States EIN](reference/countries/us/ein.md) |
 | Search every number in one table | [All numbers](reference/numbers.md) |
 | Look up a function | [API](reference/api.md) |
 | Move from the Python library | [How to move from python-stdnum](guides/from-python-stdnum.md) |

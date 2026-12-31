@@ -1,4 +1,5 @@
 ---
+title: "How to validate ID and tax numbers by country in JavaScript"
 description: "Validate a personal or company number in JavaScript when the country comes from a form or a database, with one function for all countries."
 ---
 

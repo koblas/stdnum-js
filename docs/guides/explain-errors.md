@@ -1,4 +1,5 @@
 ---
+title: "How to explain a rejected ID or tax number"
 description: "Turn a failed check of an ID or tax number into a clear message. Map each stdnum error to words that help people fix what they typed."
 ---
 
@@ -37,4 +38,4 @@ An example of the right shape helps more than the name of the error. [How to sho
 
 ## 3. Let the person continue
 
-A country can change a rule before this library catches up. When a wrong rejection would lock someone out, show the message as a warning and let the person continue. If a real number is rejected, [open an issue](https://github.com/koblas/stdnum-js/issues) with the rule or its source. Don't post the number.
+A country can change a rule before this library does. When a wrong rejection would stop someone from finishing a form, show the message as a warning and let the person continue. If the library rejects a number that an office issued, [open an issue](https://github.com/koblas/stdnum-js/issues) with the rule or its source. Don't post the number.

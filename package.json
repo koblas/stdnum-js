@@ -1,7 +1,7 @@
 {
   "name": "stdnum",
   "version": "1.19.1",
-  "description": "Standard Number Validation",
+  "description": "Validate national IDs, tax numbers, VAT numbers and passports from more than 140 countries, in JavaScript and TypeScript.",
   "files": [
     "README.md",
     "LICENSE.md",
@@ -929,12 +929,21 @@
   },
   "author": "David Koblas",
   "keywords": [
+    "stdnum",
     "identity",
     "company",
     "person",
     "vat",
+    "vat-number",
+    "tax-id",
+    "tin",
+    "national-id",
+    "passport",
+    "check-digit",
+    "luhn",
     "validation",
-    "validator"
+    "validator",
+    "typescript"
   ],
   "repository": {
     "type": "git",

@@ -1,4 +1,5 @@
 ---
+title: "What a valid ID, tax or VAT number means"
 description: "A valid number has the right shape and its parts agree. It may still never have been issued. What a validator can and cannot tell you."
 ---
 

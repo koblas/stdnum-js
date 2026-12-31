@@ -51,7 +51,7 @@ One reader question per page. A fact on the wrong page moves and leaves a link.
 
 - A new export goes on `docs/reference/api.md` under its own `###` heading, and an error class on `errors.md` under `##`. `src/docs.spec.ts` fails without them.
 - A new page goes in `nav` in `mkdocs.yml` and on the section's `index.md`.
-- A new page starts with front matter that has its own `description: "…"`, 50 to 160 characters, for search results. `src/docs.spec.ts` checks it. The generator writes the title and description of the generated pages.
+- A new page starts with front matter that has its own `title: "…"`, 20 to 65 characters, and `description: "…"`, 50 to 160 characters, for search results. The title says what the page is about to someone who sees only that line: "How to validate a VAT number in JavaScript", not "API". The `#` heading and the name in `nav` stay short. `src/docs.spec.ts` checks both. The generator writes the title and description of the generated pages.
 - A new export a model would use also goes in `docs/llms.txt`.
 
 ## 4. Code

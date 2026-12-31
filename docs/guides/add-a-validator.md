@@ -1,4 +1,5 @@
 ---
+title: "How to add a validator for a country or a number"
 description: "How to add a new country or number to stdnum: find a source for the rule, create the files, write the check and test it."
 ---
 
@@ -8,7 +9,7 @@ You need a clone of the [repository](https://github.com/koblas/stdnum-js) and No
 
 ## 1. Find a source for the rule
 
-Look for the tax authority, the law or an [OECD sheet](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/). A blog that doesn't state the format isn't a source.
+Look for the tax office, the law or an [OECD sheet](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/). A blog that doesn't state the format isn't a source.
 
 ## 2. Create the files
 

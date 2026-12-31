@@ -1,4 +1,5 @@
 ---
+title: "How to release a new version to npm"
 description: "How maintainers release a new version of stdnum: pull request titles, the release pull request and publishing to npm."
 ---
 

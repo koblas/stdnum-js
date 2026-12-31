@@ -1,4 +1,5 @@
 ---
+title: "Guides: validate ID, tax and VAT numbers in JavaScript"
 description: "Step-by-step guides for stdnum: validate ID, tax, VAT and passport numbers, build a form, and store the numbers people type."
 ---
 

@@ -1,4 +1,5 @@
 ---
+title: "How to show input hints for ID and tax number fields"
 description: "Show people what to type in an ID or tax number field. Use the examples and patterns that come with each stdnum validator."
 ---
 

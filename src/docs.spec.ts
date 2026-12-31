@@ -103,6 +103,19 @@ describe('documentation site', () => {
     expect(new Set(descriptions).size).toBe(pages.length);
   });
 
+  it('has a different title for search engines on every page', () => {
+    const titles = pages.map(
+      page => /^---\n[\s\S]*?^title: "(.+)"$/m.exec(read(page))?.[1] ?? '',
+    );
+
+    pages.forEach((page, i) => {
+      expect(titles[i].length, page).toBeGreaterThanOrEqual(20);
+      // The theme adds " - stdnum".
+      expect(titles[i].length, page).toBeLessThanOrEqual(65);
+    });
+    expect(new Set(titles).size).toBe(pages.length);
+  });
+
   it('points search engines to the sitemap', () => {
     const [, site] = /^site_url: (\S+)$/m.exec(config) ?? [];
 
