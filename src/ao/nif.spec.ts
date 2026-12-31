@@ -2,16 +2,16 @@ import { validate, format, compact } from './nif';
 import { InvalidLength, InvalidFormat } from '../exceptions';
 
 describe('ao/nif', () => {
-  it('format:0000000001', () => {
-    const result = format('0000000001');
+  it('format:5000000001', () => {
+    const result = format('5000000001');
 
-    expect(result).toEqual('0000000001');
+    expect(result).toEqual('5000000001');
   });
 
-  it('compact:0000000001', () => {
-    const result = compact('0000000001');
+  it('compact:5000000001', () => {
+    const result = compact('5000000001');
 
-    expect(result).toEqual('0000000001');
+    expect(result).toEqual('5000000001');
   });
 
   it('validate:5001191020 (company)', () => {
@@ -48,5 +48,18 @@ describe('ao/nif', () => {
     const result = validate('123456789A');
 
     expect(result.error).toBeInstanceOf(InvalidFormat);
+  });
+});
+
+describe('ao/nif: person or company', () => {
+  test.each([
+    ['5000000001', false, true],
+    ['1000000001', false, false],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
   });
 });
