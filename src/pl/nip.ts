@@ -2,7 +2,8 @@
  * NIP (Numer Identyfikacji Podatkowej, Polish VAT number).
  *
  * The NIP (Numer Identyfikacji Podatkowej) has 10 digits and includes a check
- * digit based on a weighted sum.
+ * digit based on a weighted sum. Companies have one, and so do people who run a
+ * business. The number doesn't show which.
  *
  * Check digit:
  *
@@ -15,7 +16,7 @@
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Poland-TIN.pdf
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -74,7 +75,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

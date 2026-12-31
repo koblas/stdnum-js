@@ -1,8 +1,9 @@
 /**
  * NIT (Número de Identificación Tributaria, Guatemala tax number).
  *
- * The Número de Identificación Tributaria (NIT) identifies a legal entity for
- * tax purposes in Guatemala. The number has 2 to 12 characters. The last one is
+ * The Número de Identificación Tributaria (NIT) is the tax number of people and
+ * legal entities in Guatemala. It doesn't show which of them the holder is. The
+ * number has 2 to 12 characters. The last one is
  * the check digit (a digit or the letter K) and the rest are digits. Leading
  * zeros are usually left out. A hyphen usually separates the digits from the
  * check digit.
@@ -10,8 +11,9 @@
  * Source
  *    https://portal.sat.gob.gt/portal/descarga/6524/factura-electronica-fel/25542/fel-reglas-y-validaciones.pdf (page 58)
  *    https://portal.sat.gob.gt/portal/consulta-cui-nit/
+ *    https://agn.gt/el-nit-y-el-dpi-seran-el-mismo-numero-respuestas-sobre-la-armonizacion-del-cui/ (people have one)
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -90,7 +92,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

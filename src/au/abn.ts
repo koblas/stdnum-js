@@ -5,6 +5,9 @@
  * Australian Business Register (ABR). The number has 11 digits. The first two
  * are check digits.
  *
+ * A person who runs a business can also have one. The number doesn't show
+ * whether the holder is a person or a company.
+ *
  * Check digit:
  *
  * The first two digits are the check digits. They are worked out from the
@@ -17,7 +20,7 @@
  *   https://en.wikipedia.org/wiki/Australian_Business_Number
  *   https://abr.business.gov.au/
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -78,7 +81,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

@@ -122,7 +122,8 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: value[0] === 'P',
+      // Q is for foreign missions and also for the people who work there
+      isIndividual: 'PQ'.includes(value[0]),
       isCompany: value[0] !== 'P',
     };
   },

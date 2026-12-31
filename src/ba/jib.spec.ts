@@ -90,3 +90,16 @@ describe('ba/jib', () => {
     expect(result.error).toBeInstanceOf(InvalidFormat);
   });
 });
+
+describe('ba/jib: person or company', () => {
+  test.each([
+    ['4112345678901', true, true],
+    ['4200211100005', false, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});

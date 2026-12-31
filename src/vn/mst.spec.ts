@@ -79,3 +79,17 @@ describe('va/mst', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('vn/mst: person or company', () => {
+  test.each([
+    ['0123456787', true, true],
+    ['0312687878001', false, true],
+    ['001000012345', true, false],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});

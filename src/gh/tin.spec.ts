@@ -87,3 +87,16 @@ describe('gh/tin', () => {
     expect(validate('GHA-0000000000-0').error).toBeInstanceOf(InvalidLength);
   });
 });
+
+describe('gh/tin: person or company', () => {
+  test.each([['Q0012345679', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

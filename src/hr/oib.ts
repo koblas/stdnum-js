@@ -5,7 +5,10 @@
  * Croatia. It has 11 digits (sometimes prefixed by HR) and contains no personal
  * information. Its check digit uses the ISO 7064 Mod 11, 10 algorithm.
  *
- * PERSON
+ * Source
+ *   https://narodne-novine.nn.hr/clanci/sluzbeni/2009_01_1_6.html
+ *
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -60,7 +63,7 @@ const impl: Validator = {
       isValid: true,
       compact: value,
       isIndividual: true,
-      isCompany: false,
+      isCompany: true,
     };
   },
 };

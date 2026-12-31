@@ -171,3 +171,16 @@ describe('at/tin', () => {
     expect(result.isValid).toBeTruthy();
   });
 });
+
+describe('at/tin: person or company', () => {
+  test.each([['591199013', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

@@ -42,3 +42,16 @@ describe('fo/vn', () => {
     expect(result.error).toBeInstanceOf(InvalidFormat);
   });
 });
+
+describe('fo/vn: person or company', () => {
+  test.each([['623857', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

@@ -62,3 +62,16 @@ describe('ie/pps', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('ie/pps: person or company', () => {
+  test.each([
+    ['1234567FA', true, false],
+    ['1234567WH', true, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});
