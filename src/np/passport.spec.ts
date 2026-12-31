@@ -8,19 +8,22 @@ describe('np/passport', () => {
     expect(result).toEqual('08123456');
   });
 
-  test.each(['08123456', '11234567'])('validate:%s', value => {
-    const result = validate(value);
+  test.each(['08123456', '11234567', 'PA1234567', 'BA1234567'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.isValid).toBeTruthy();
-  });
+      expect(result.isValid).toBeTruthy();
+    },
+  );
 
-  test.each(['PA123456'])('validate:%s', value => {
+  test.each(['PA123456', 'XA1234567', '111111111'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.error).toBeInstanceOf(InvalidFormat);
   });
 
-  test.each(['1234567', '111111111', '1111111'])('validate:%s', value => {
+  test.each(['1234567', '1111111111', 'PA12345678'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.error).toBeInstanceOf(InvalidLength);
