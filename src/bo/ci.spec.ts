@@ -33,6 +33,35 @@ describe('bo/ci', () => {
     expect(result).toEqual('9876543-PT-2');
   });
 
+  test.each([
+    ['1234567', '1234567'],
+    ['1234567-1A', '1234567-1A'],
+    ['123456781A', '12345678-1A'],
+  ])('format:%s', (value, expected) => {
+    expect(format(value)).toEqual(expected);
+  });
+
+  // The number alone, and the number with a complement
+  test.each([
+    ['1234567', '1234567'],
+    ['12345678', '12345678'],
+    ['1234567-1A', '12345671A'],
+    ['12345678-1b', '123456781B'],
+  ])('validate:%s', (value, compact) => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(compact);
+  });
+
+  test.each(['123456', '123456789', '123456-1A', '123456789-1A', '1234567-A'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
+
+      expect(result.error).toBeInstanceOf(InvalidLength);
+    },
+  );
+
   // Valid cases
   it('validate:1234567-SC', () => {
     const result = validate('1234567-SC');
@@ -139,13 +168,6 @@ describe('bo/ci', () => {
   // Invalid length - department code with numbers (total length check)
   it('validate:9999999-12', () => {
     const result = validate('9999999-12');
-
-    expect(result.error).toBeInstanceOf(InvalidLength);
-  });
-
-  // Invalid length - department code mixed (total length check)
-  it('validate:1234567-1C', () => {
-    const result = validate('1234567-1C');
 
     expect(result.error).toBeInstanceOf(InvalidLength);
   });

@@ -1,16 +1,23 @@
 /**
  * CI (Cédula de Identidad, Bolivian national identity card).
  *
- * The Bolivian CI is a national identity document.
- * It has 7-8 digits followed by a department code and an optional extension.
+ * The Bolivian CI is a national identity document. The number has 7 or 8 digits.
+ * It can be written in three ways:
  *
- * Format: XXXXXXX-DD-E or XXXXXXXX-DD-E
- * Where:
- * - X = digits (7 or 8)
- * - DD = department code (2 letters)
- * - E = extension (optional, 1-2 characters)
+ * - The number alone (e.g. 1234567).
+ * - The number and a complement, a digit and a letter (e.g. 1234567-1A). SEGIP,
+ *   the office that issues the cards, adds it when two people have the same
+ *   number.
+ * - The number, the 2 letters of a department, and an optional extension of 1 or
+ *   2 characters (e.g. 1234567-SC-1).
  *
- * Source: https://www.segip.gob.bo/
+ * The rules of SEGIP say that the complement has letters and digits, but not how
+ * many. The form with a digit and a letter comes from an example on a tax site.
+ *
+ * Source
+ *   https://www.segip.gob.bo/fuent/2025/09/REGLAMENTO-REGISTRO-UNICO-IDENTIFICACION-PERSONAL.pdf (articles 39 and 40)
+ *   https://www.lexivox.org/norms/BO-DS-N4861.html (what the card shows)
+ *   https://boliviaimpuestos.com/complemento-del-carnet-de-identidad/ (example of a complement)
  */
 
 import * as exceptions from '../exceptions';
@@ -30,6 +37,10 @@ const VALID_DEPARTMENTS = [
   'PD', // Pando
 ];
 
+// The number alone, and the number with a complement
+const numberOnly = /^\d{7,8}$/;
+const withComplement = /^(\d{7,8})(\d[A-Z])$/;
+
 function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -.');
 }
@@ -38,8 +49,12 @@ const impl: Validator = {
   name: 'Bolivian National Identity Card',
   localName: 'Cédula de Identidad',
   abbreviation: 'CI',
-  examples: ['1234567SC', '12345678LP', '1234567SC1'],
+  examples: ['1234567', '12345671A', '1234567SC', '12345678LP', '1234567SC1'],
   formats: [
+    'nnnnnnn',
+    'nnnnnnnn',
+    'nnnnnnn-na',
+    'nnnnnnnn-na',
     'nnnnnnn-aa',
     'nnnnnnnn-aa',
     'nnnnnnn-aa-c',
@@ -60,6 +75,12 @@ const impl: Validator = {
 
   format(input: string): string {
     const [value] = clean(input);
+
+    const complement = value.match(withComplement);
+
+    if (complement) {
+      return `${complement[1]}-${complement[2]}`;
+    }
 
     // Format: XXXXXXX-DD or XXXXXXX-DD-E
     const match = value.match(/^(\d{7,8})([A-Z]{2})(\w{0,2})$/);
@@ -87,6 +108,15 @@ const impl: Validator = {
     // Basic format check: must contain only alphanumeric characters
     if (!/^[A-Z0-9]+$/i.test(value)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
+    }
+
+    if (numberOnly.test(value) || withComplement.test(value)) {
+      return {
+        isValid: true,
+        compact: value,
+        isIndividual: true,
+        isCompany: false,
+      };
     }
 
     // More flexible initial match to extract parts
