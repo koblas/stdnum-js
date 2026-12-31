@@ -8,21 +8,24 @@ describe('vn/passport', () => {
     expect(result).toEqual('C1234567');
   });
 
-  test.each(['C1234567', '123456789'])('validate:%s', value => {
+  test.each(['C1234567', '123456789', 'P00000000'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.isValid).toBeTruthy();
   });
 
-  test.each(['AB123456'])('validate:%s', value => {
+  test.each(['AB123456', 'AB1234567'])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.error).toBeInstanceOf(InvalidFormat);
   });
 
-  test.each(['C123456', '1111111111', '1111111'])('validate:%s', value => {
-    const result = validate(value);
+  test.each(['C123456', '1111111111', '1111111', 'P000000000'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.error).toBeInstanceOf(InvalidLength);
-  });
+      expect(result.error).toBeInstanceOf(InvalidLength);
+    },
+  );
 });
