@@ -16,13 +16,20 @@
 
 import * as rut from './rut';
 
-import { Validator } from '../types';
+import { Validator, ValidateReturn } from '../types';
 
 const impl: Validator = {
   ...rut,
   name: 'Chilean National Identification Number',
   localName: 'Rol Único Nacional',
   abbreviation: 'RUN',
+
+  validate(input: string): ValidateReturn {
+    const result = rut.validate(input);
+
+    // Only people have a RUN
+    return result.isValid ? { ...result, isCompany: false } : result;
+  },
 };
 
 export const {
