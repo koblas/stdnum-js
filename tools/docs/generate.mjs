@@ -189,7 +189,73 @@ function sourceList(lines) {
       items.push(text);
     }
   }
-  return items.map(escapeProse);
+  return items.map(escapeProse).map((item, _, all) =>
+    item.replace(/<(https?:[^>]+)>/g, (_, url) => {
+      const text = linkText(url);
+      // Two links with the same text would look like the same source.
+      const same = all
+        .flatMap(i => [...i.matchAll(/<(https?:[^>]+)>/g)])
+        .some(m => m[1] !== url && linkText(m[1]) === text);
+      const label = same ? url.replace(/^https?:\/\/(www\.)?/, '') : text;
+      return `[${label.replace(/[[\]\\*_<>`]/g, '\\$&')}](<${url}>)`;
+    }),
+  );
+}
+
+const upperFirst = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * What to call a source, worked out from its address: the site, and the page
+ * when the address names it in words.
+ */
+function linkText(address) {
+  const { hostname, pathname, hash } = new URL(address);
+  const decode = text => {
+    try {
+      return decodeURIComponent(text);
+    } catch {
+      return text;
+    }
+  };
+  const words = text =>
+    decode(text)
+      .replace(/[-_+\s]+/g, ' ')
+      .trim();
+  const site = hostname.replace(/^www\d?\./, '');
+  const parts = pathname.split('/').filter(Boolean);
+  const last = parts.at(-1) ?? '';
+
+  const wiki = /^(\w+)\.(?:m\.)?wikipedia\.org$/.exec(site);
+  if (wiki && parts[0] === 'wiki') {
+    const language = wiki[1] === 'en' ? '' : ` (${wiki[1]})`;
+    const section = hash ? `, ${words(hash.slice(1))}` : '';
+    return `Wikipedia${language}: ${words(parts.slice(1).join('/'))}${section}`;
+  }
+  const sheet = site === 'oecd.org' && /^(.+)-tin\.pdf$/i.exec(last);
+  if (sheet) {
+    const country = words(sheet[1])
+      .split(' ')
+      .map(w => (w === 'and' || w === 'UK' ? w : upperFirst(w.toLowerCase())))
+      .join(' ');
+    return `OECD: ${country} tax identification numbers`;
+  }
+  const purview = /^sit-defn-(.+)$/.exec(last);
+  if (site === 'learn.microsoft.com' && purview)
+    return `Microsoft Purview: ${upperFirst(words(purview[1]))}`;
+  const prado = /\/prado\/\w+\/([\w-]+)\//.exec(pathname);
+  if (prado) return `PRADO, the EU register of documents: ${prado[1]}`;
+  if (site === 'github.com' && parts.length > 1) {
+    const rest = parts.slice(/^(blob|tree)$/.test(parts[2]) ? 4 : 2);
+    const inside = rest.length ? `, ${decode(rest.join('/'))}` : '';
+    return `GitHub: ${parts[0]}/${parts[1]}${inside}`;
+  }
+
+  const page = words(last.replace(/\.(html?|pdf|aspx?|php|jspx?|xhtml)$/i, ''));
+  const named =
+    /\p{L}{3,} .*\p{L}{3,}/u.test(page) &&
+    page.length <= 90 &&
+    !/[%:]/.test(page);
+  return named ? `${site}: ${upperFirst(page)}` : site;
 }
 
 // ---------------------------------------------------------------------------
