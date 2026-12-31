@@ -26,6 +26,11 @@ Read the diff or the code, and list what changed for a user: an export, a field,
 | The search title or description of a generated page | `numberFrontMatter()` and `countryFrontMatter()` in `tools/docs/generate.mjs`. The build fails when one is too long or two pages share one |
 | A difference from python-stdnum | `DIFFERENCES.md`, in its entry format |
 | "Used by" | `personValidators`, `entityValidators` or `euVat` in `src/index.ts` |
+| The opening sentence | `lead()` in `tools/docs/generate.mjs` writes it from `name`, `localName`, `abbreviation` and the first example. It says who has the number only when the lookup lists and the `isIndividual` and `isCompany` fields of the examples agree |
+| Where the examples come from | An `Examples:` section in the doc comment: "The first example is the sample in the tax office's guide." Without one, the page only states the project's rule |
+| The code example | `usage()` in `tools/docs/generate.mjs` runs the validator, so there is nothing to write |
+| The History section | `CHANGELOG.md`, which release-please writes from pull request titles, and `tools/docs/history.json`, which says which validators a commit changed. `npm run docs:history` adds new commits to it. A commit that is not in the file is matched by the names in its changelog line |
+| The link preview (Open Graph tags) and breadcrumb data | `tools/docs/overrides/main.html`. The picture is `docs/images/social-preview.png`, rendered from `tools/docs/social-preview.html` |
 | "The calculation is in …" with no explanation | The validator does its own arithmetic, so the generator can't work the sum. Write a `Check digit:` section in the doc comment (see the voice rule), and test it: code the rule from your prose alone and compare it with `validate()` on the examples and on every one-character change of them |
 | A wrong "What is checked" row | The row comes from the error classes the source file uses and from running the examples. Fix the validator, not the page |
 | The layout | `tools/docs/generate.mjs` |

@@ -87,6 +87,7 @@ It can't tell whether a number was issued, or to whom. Only the office that issu
 | --- | --- |
 | Check a number when the country comes from a form or a database | [How to validate by country code](guides/validate-by-country.md) |
 | Check a VAT number | [How to validate a VAT number](guides/validate-vat.md) |
+| Check a file of supplier numbers | [How to check a list of supplier numbers](guides/check-a-list.md) |
 | Look up a country's numbers and formats | [Countries](reference/countries/index.md) |
 | Go straight to one number | [Australia ABN](reference/countries/au/abn.md), [Brazil CPF](reference/countries/br/cpf.md), [France SIREN](reference/countries/fr/siren.md), [Germany VAT number](reference/countries/de/vat.md), [India PAN](reference/countries/in/pan.md), [Mexico RFC](reference/countries/mx/rfc.md), [Spain NIF](reference/countries/es/nif.md), [United Kingdom NINO](reference/countries/gb/nino.md), [United States EIN](reference/countries/us/ein.md) |
 | Search every number in one table | [All numbers](reference/numbers.md) |

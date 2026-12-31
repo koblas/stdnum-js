@@ -6,6 +6,10 @@
  * shape. 1 letter followed by 7 digits (8 characters) is also accepted, as
  * older sources describe.
  *
+ * Examples:
+ *
+ * Y777777 is the number on the PRADO specimen.
+ *
  * Source
  *   https://en.wikipedia.org/wiki/Tunisian_passport
  *   https://trustdochub.com/en/product/tunisian-passport-validity/

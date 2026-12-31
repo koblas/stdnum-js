@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  The picture that chat and social apps show next to a link to the site:
+  docs/images/social-preview.png, 1200 by 630 pixels. To make it again, open
+  this file in a browser window of that size and take a screenshot, or run:
+
+    node -e "const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('file://' + process.cwd() + '/tools/docs/social-preview.html'); await p.screenshot({ path: 'docs/images/social-preview.png' }); await b.close(); })()"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>stdnum</title>
+    <style>
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        box-sizing: border-box;
+        padding: 72px 80px;
+        background: #ffffff;
+        border-top: 16px solid #4051b5;
+        color: #1c1c1e;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .name {
+        font-size: 44px;
+        font-weight: 700;
+        color: #4051b5;
+      }
+      h1 {
+        margin: 0;
+        font-size: 60px;
+        line-height: 1.12;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0;
+        font-size: 32px;
+        color: #55565c;
+      }
+      code {
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 30px;
+        background: #f3f3f5;
+        padding: 14px 22px;
+        border-radius: 10px;
+        align-self: flex-start;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="name">stdnum</div>
+    <h1>Validate national IDs, tax numbers, VAT numbers and passports</h1>
+    <p>
+      For JavaScript and TypeScript. Checks the format and the check digit,
+      offline.
+    </p>
+    <code>BR.cpf.validate('390.533.447-05').isValid // => true</code>
+  </body>
+</html>
