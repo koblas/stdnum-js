@@ -1,9 +1,11 @@
 /**
- * Slovene JMBG
+ * JMBG (Slovene Unique Master Citizen Number).
  *
- * https://en.wikipedia.org/wiki/Unique_Master_Citizen_Number
+ * This is the same number as the EMSO (si/emso). It is kept for older code that
+ * uses this name.
  *
- * This is the same number as the EMSO. It is kept for legacy support.
+ * Source:
+ *   https://en.wikipedia.org/wiki/Unique_Master_Citizen_Number
  */
 
 import { Validator } from '../types';

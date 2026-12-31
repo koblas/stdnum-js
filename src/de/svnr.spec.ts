@@ -25,6 +25,15 @@ describe('de/svnr', () => {
     const result = validate('01070649C103');
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });
+  // Birth month not known
+  test.each(['15120075C003', '15000075C000'])('validate:%s', value => {
+    const result = validate(value);
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+  it('validate:15120075C004', () => {
+    const result = validate('15120075C004');
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
   // Invalid Birth month (13)
   it('validate:15071349C103', () => {
     const result = validate('15071349C103');

@@ -6,6 +6,36 @@
  * characters in front. In old style numbers both are digits. In new style
  * numbers at least one is a letter.
  *
+ * Check digit:
+ *
+ * There are two checks. The first is on the SIREN, characters 3 to 11, which
+ * must pass the Luhn check. It is left out when characters 3 to 5 are 000,
+ * because those numbers are from Monaco (mc/tva) and hold no SIREN.
+ *
+ * The second is on the first two characters, the check characters. Read
+ * characters 3 to 11 as one number.
+ *
+ * When both check characters are digits: divide the number by 97 and take the
+ * remainder. Multiply the remainder by 3 and add 12. Divide the result by 97
+ * and take the remainder again. This remainder, written with two digits, is
+ * the check digits.
+ *
+ * When at least one check character is a letter: each character has a value.
+ * A digit counts as its own value. The letters count from A = 10 in the order
+ * of the alphabet, but I and O are not used: H is 17, J is 18, N is 22, P is
+ * 23 and Z is 33. Call the value of the first character "first" and the value
+ * of the second "second". Then work out one check value:
+ *
+ * - When the first character is a digit: first times 24, plus second, minus
+ *   10.
+ * - When the first character is a letter: first times 34, plus second, minus
+ *   100.
+ *
+ * Divide the check value by 11. Keep both the whole part of the answer and the
+ * remainder. Add the 9 digit number, 1 and the whole part. Divide that sum by
+ * 11 and take the remainder. The number is valid when the two remainders are
+ * equal.
+ *
  * Source:
  *   https://wiki.scn.sap.com/wiki/display/CRM/France
  *

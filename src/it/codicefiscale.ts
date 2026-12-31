@@ -8,7 +8,30 @@
  * The 16 character code has three characters derived from the person's last
  * name and three from the person's first name. Then come five that hold the
  * person's gender and birth date, four that represent the person's place of
- * birth and one check digit.
+ * birth and one check letter.
+ *
+ * Check digit:
+ *
+ * The 11-digit code is checked the same way as it/iva, with the Luhn algorithm.
+ *
+ * In the 16-character code the last character is the check letter. It is
+ * calculated from the first 15 characters. Count the positions from the left,
+ * starting at 1.
+ *
+ * In the even positions (2, 4, 6 and so on), a digit counts as its own value.
+ * A letter counts as 0 for A, 1 for B, 2 for C, and so on to 25 for Z.
+ *
+ * In the odd positions (1, 3, 5 and so on), each character counts as the value
+ * in this table:
+ *
+ *   0 or A  1    5 or F 13    K  2    P  3    U 16    Z 23
+ *   1 or B  0    6 or G 15    L  4    Q  6    V 10
+ *   2 or C  5    7 or H 17    M 18    R  8    W 22
+ *   3 or D  7    8 or I 19    N 20    S 12    X 25
+ *   4 or E  9    9 or J 21    O 11    T 14    Y 24
+ *
+ * Add the 15 values. Divide the sum by 26 and take the remainder. The remainder
+ * gives the check letter: 0 is A, 1 is B, and so on to 25, which is Z.
  *
  * Source
  *   https://it.m.wikipedia.org/wiki/Codice_fiscale

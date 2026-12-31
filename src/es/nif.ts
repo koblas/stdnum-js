@@ -8,6 +8,30 @@
  * a NIE (Número de Identificación de Extranjero, for foreigners) or a CIF
  * (Código de Identificación Fiscal, for legal entities and others).
  *
+ * Check digit:
+ *
+ * The last character is the check digit or check letter. The first character
+ * decides how it is calculated.
+ *
+ * - A digit: the number is a DNI. Read the first 8 digits as one number.
+ * - K, L or M: read the 7 digits after the letter as one number.
+ * - X, Y or Z: the number is a NIE. Replace X with 0, Y with 1 or Z with 2, and
+ *   read the result and the next 7 digits as one number.
+ * - Any other letter: the number is a CIF, which has its own calculation below.
+ *
+ * In the first three cases, divide the number by 23 and take the remainder. The
+ * remainder picks the check letter from this row, where 0 is the first letter
+ * and 22 is the last:
+ *
+ *   T R W A G M Y F P D X B N J Z S Q V H L C K E
+ *
+ * For a CIF, take the 7 digits after the letter. Double the 1st, 3rd, 5th and
+ * 7th of them. When a result has two digits, add them together. Add these
+ * results and the other three digits. Divide the sum by 10 and take the
+ * remainder. Subtract the remainder from 10, and use 0 when that gives 10. The
+ * result is the check digit. It can also be written as a letter: J for 0, A for
+ * 1, B for 2, and so on to I for 9.
+ *
  * VAT (PERSON/ENTITY)
  */
 

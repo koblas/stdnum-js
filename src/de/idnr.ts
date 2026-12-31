@@ -5,6 +5,10 @@
  * individuals in Germany for tax purposes. It is meant to replace the
  * Steuernummer. The number has 11 digits and holds no personal information.
  *
+ * The first digit is never 0. Among the first 10 digits, exactly one digit
+ * appears two or three times. No other digit appears more than once. The last
+ * digit is a check digit.
+ *
  * Source
  *   https://de.wikipedia.org/wiki/Steuerliche_Identifikationsnummer
  *   http://www.identifikationsmerkmal.de/

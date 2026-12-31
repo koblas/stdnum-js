@@ -29,8 +29,10 @@ A valid number:
 | --- | --- | --- |
 | `isValid` | `true` | |
 | `compact` | `string` | The number without separators. |
-| `isIndividual` | `boolean` | `true` when the number shows it belongs to a person. |
-| `isCompany` | `boolean` | `true` when the number shows it belongs to a company. |
+| `isIndividual` | `boolean` | `true` when the number belongs, or can belong, to a person. |
+| `isCompany` | `boolean` | `true` when the number belongs, or can belong, to a company. |
+
+Both are `true` when the number can belong to either. Both are `false` when the validator doesn't say. [What a valid number means](../concepts/what-valid-means.md#person-or-company) explains this.
 
 An invalid number:
 

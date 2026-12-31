@@ -20,11 +20,31 @@ describe('cn/uscc', () => {
     expect(result.error).toBeInstanceOf(InvalidLength);
   });
 
-  it('validate:A1110000600037341L', () => {
-    const result = validate('A1110000600037341L');
+  // The authority can be A, N or Y
+  test.each(['A1110000123456789P', 'N21100001234567898', 'Y11100001234567893'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
 
-    expect(result.error).toBeInstanceOf(InvalidFormat);
+      expect(result.isValid && result.compact).toEqual(value);
+    },
+  );
+
+  it('validate:N21100001234567899', () => {
+    const result = validate('N21100001234567899');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
+
+  // Other letters, and letters in characters 2 to 8
+  test.each(['B1110000600037341L', '9N110000600037341L', 'NN110000600037341L'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
+
+      expect(result.error).toBeInstanceOf(InvalidFormat);
+    },
+  );
 
   it('validate:91110000600037342L', () => {
     const result = validate('91110000600037342L');
