@@ -342,6 +342,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [Lookuptax](https://www.lookuptax.com/validate/oman/vat), which says that no rule is published and that some numbers end in X. The rule itself comes from the numbers in python-stdnum's tests.
 - **Not verified:** the rule, against an official document. Oman's [Peppol rules](https://docs.peppol.eu/poac/om/pint-om/trn-invoice/rule/PINT-jurisdiction-aligned-rules/) say "10 digits" and don't mention X.
 
+### `ro/cif`: tax numbers starting with 9000 are accepted
+
+- **Here:** 9000 followed by 9 digits is a valid number of a person. Only the format is checked.
+- **python-stdnum:** checks every number of 13 digits as a CNP, so it rejects nearly all of these.
+- **Why:** the tax office gives this number, called a NIF, to people who don't live in Romania and have no CNP.
+- **Source:** [OECD sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/romania-tin.pdf).
+- **Not verified:** whether the number has a check digit. The sheet gives none.
+
 ### `ru/ogrn`: only numbers that identify a company or sole trader are accepted
 
 - **Here:** a 13-digit number must start with 1 or 5, and a 15-digit number with 3.

@@ -5,6 +5,13 @@
  * CNP (personal code) is also accepted, although not all sources agree that it
  * can be used.
  *
+ * People who don't live in Romania and have no CNP can get a NIF from the tax
+ * office. It has 13 digits and starts with 9000. The OECD sheet gives no check
+ * digit for it, so only the format is checked.
+ *
+ * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/romania-tin.pdf (NIF)
+ *
  * PERSON/ENTITY
  */
 
@@ -22,7 +29,7 @@ const impl: Validator = {
   name: 'Romanian VAT Number',
   localName: 'Codul de Identificare Fiscală',
   abbreviation: 'CIF',
-  examples: ['18547290', '1630615123457'],
+  examples: ['18547290', '1630615123457', '9000123456789'],
   formats: [
     'nnn nnn nn',
     'nnn nnn nnnnnnn',
@@ -59,6 +66,15 @@ const impl: Validator = {
     }
     if (!strings.isdigits(value)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
+    }
+
+    if (/^9000\d{9}$/.test(value)) {
+      return {
+        isValid: true,
+        compact: value,
+        isIndividual: true,
+        isCompany: false,
+      };
     }
 
     if (value.length === 13) {
