@@ -1,9 +1,16 @@
 /**
  * NIF (Número de Identificação Fiscal, Angola Tax Identification Number).
  *
- * The Angolan NIF is a 10-digit or 14-character number used for tax purposes.
+ * The Angolan NIF is a 10-digit or 14-character number used for tax purposes. The
+ * 14 characters are the number of a person's identity card.
+ *
+ * The 10-digit number of a company starts with 5. Some people, such as foreigners,
+ * also have a 10-digit number. How theirs starts is not published. So for a
+ * number that starts with another digit, the holder is not known.
  *
  * Source:
+ * http://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/zmlu/nzg5/~edisp/minfin789833.pdf (company numbers start with 5)
+ * https://lex.ao/docs/presidente-da-republica/2021/decreto-presidencial-n-o-245-21-de-04-de-outubro/ (who gets which number)
  * https://validarnif.pt/pt/validar-nif-angola/
  */
 
@@ -19,7 +26,7 @@ const impl: Validator = {
   name: 'Angola Tax Identification Number',
   localName: 'Número de Identificação Fiscal',
   abbreviation: 'NIF',
-  examples: ['0000000001', '003534962LA033'],
+  examples: ['5000000001', '003534962LA033'],
   formats: ['nnnnnnnnnn', 'nnnnnnnnnaannn'],
 
   compact(input: string): string {
@@ -49,7 +56,7 @@ const impl: Validator = {
         isValid: true,
         compact: value,
         isIndividual: false,
-        isCompany: true,
+        isCompany: value[0] === '5',
       };
     }
 
