@@ -1,4 +1,6 @@
 import { validate } from './emso';
+import * as jmbg from './jmbg';
+import { InvalidChecksum } from '../exceptions';
 
 describe('si/emso', () => {
   test.each([
@@ -11,5 +13,17 @@ describe('si/emso', () => {
     const result = validate(value);
 
     expect(result.isValid).toEqual(true);
+  });
+
+  it('validate:0101006500007', () => {
+    expect(validate('0101006500007').error).toBeInstanceOf(InvalidChecksum);
+  });
+
+  // Made up. The sum leaves a remainder of 1, so there is no check digit
+  it('validate:0101990500020', () => {
+    expect(validate('0101990500020').error).toBeInstanceOf(InvalidChecksum);
+    expect(jmbg.validate('0101990500020').error).toBeInstanceOf(
+      InvalidChecksum,
+    );
   });
 });
