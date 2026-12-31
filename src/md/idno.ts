@@ -1,12 +1,19 @@
 /**
- * IDNO (Moldavian company identification number).
+ * IDNO (Moldovan company identification number).
  *
- * The IDNO is used in Moldavia as a unique identifier for legal entities.
- * The number has 13 digits. The first digit identifies the registry. The
- * next three digits give the year the code was assigned. The number ends
- * with five identifier digits and a check digit.
+ * The IDNO is the number of a legal entity in Moldova. It has 13 digits:
+ *
+ * - The first digit is always 1. A number that starts with 2 is the personal
+ *   number (IDNP).
+ * - The next 3 digits give the year the office gave out the number.
+ * - The next 3 digits are the code of the office.
+ * - Then come 5 digits for the entity, and a check digit.
+ *
+ * Differs from python-stdnum, which accepts any first digit. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source
+ *    https://oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Moldova-TIN.pdf
  *    https://www.idno.md
  *    https://kls.md/paves-the-way-for-an-eventual-merger/
  *
@@ -55,6 +62,9 @@ const impl: Validator = {
     }
     if (!strings.isdigits(value)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
+    }
+    if (value[0] !== '1') {
+      return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
     const [front, check] = strings.splitAt(value, -1);

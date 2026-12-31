@@ -317,6 +317,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [section 6 of the Law on the Register of Natural Persons](https://likumi.lv/ta/id/296185) and the [OECD sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf).
 - **Not verified:** whether these codes have a check digit. Both sources say that all digits after the second are random, and mention no check digit. Both libraries verify one.
 
+### `md/idno`: the first digit must be 1
+
+- **Here:** a number that starts with any other digit is rejected.
+- **python-stdnum:** accepts any first digit, so it also accepts personal numbers (IDNP), which start with 2.
+- **Why:** the tax service says that a company number starts with 1 and a personal number with 2.
+- **Source:** [OECD sheet for Moldova](https://oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Moldova-TIN.pdf), which cites Government Decision 272/2002.
+
 ### `nl/postcode`: 0001 to 0999 are accepted
 
 - **Here:** the numbers 0001 to 0999 are valid. The compact form has no space.
