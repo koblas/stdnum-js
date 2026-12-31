@@ -10,8 +10,14 @@
  * - J: a company
  * - P: a passport
  * - G: government
+ * - C: a commune or communal council
+ *
+ * SENIAT, the tax office, has used the letter C since August 2015. Before that,
+ * these organizations had the letter J.
  *
  * Source
+ * https://elestimulo.com/venezuela/2015-08-15/seniat-imprime-primer-rif-para-comunas-con-la-letra-c/ (letter C)
+ * https://es.wikipedia.org/wiki/Registro_%C3%9Anico_de_Informaci%C3%B3n_Fiscal (value of C in the check digit)
  * https://wiki.scn.sap.com/wiki/display/CRM/Venezuela
  * VAT
  */
@@ -28,6 +34,7 @@ const companyTypes: Record<string, number> = {
   J: 12, // company
   P: 16, // passport
   G: 20, // government
+  C: 12, // commune or communal council
 };
 
 function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
@@ -38,7 +45,7 @@ const impl: Validator = {
   name: 'Venezuelan VAT Number',
   localName: 'Registro Único de Información Fiscal',
   abbreviation: 'RIF',
-  examples: ['V114702834'],
+  examples: ['V114702834', 'C123456784'],
   formats: ['a-nnnnnnnn-n'],
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -90,7 +97,7 @@ const impl: Validator = {
       isValid: true,
       compact: value,
       isIndividual: ['V', 'E'].includes(ctype),
-      isCompany: ['J', 'G', 'P'].includes(ctype),
+      isCompany: ['J', 'G', 'P', 'C'].includes(ctype),
     };
   },
 };
