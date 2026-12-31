@@ -80,4 +80,40 @@ describe('nz/bank', () => {
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
+
+  // Example 3 of the Inland Revenue specification, then made-up numbers. These
+  // banks add the digits of each product.
+  it.each([
+    '2626000320871032',
+    '2626001234500000',
+    '2821001234500000',
+    '2921501234500000',
+    '0900001234508000',
+  ])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
+  it('validate:8888001234560000', () => {
+    const result = validate('8888001234560000');
+
+    expect(result.isValid && result.compact).toEqual('8888001234560000');
+  });
+
+  // Bank 31 has no check digit
+  it.each(['3128251234560000', '3128251234561000'])('validate:%s', value => {
+    expect(validate(value).isValid).toEqual(true);
+  });
+
+  it.each([
+    '0588841234561000',
+    '8888001234561000',
+    '2626001234503000',
+    '2821001234503000',
+    '2921501234503000',
+    '0900001234502000',
+  ])('validate:%s has a wrong check digit', value => {
+    expect(validate(value).error).toBeInstanceOf(InvalidChecksum);
+  });
 });

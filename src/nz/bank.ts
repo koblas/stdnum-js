@@ -14,6 +14,14 @@
  * Branches are checked against the allocated ranges, not the current branch
  * register, because accounts keep their numbers when a branch closes.
  *
+ * Check digit:
+ *
+ * Each digit is multiplied by a weight. The sum must divide evenly by 11 or 10.
+ * The bank decides the weights and the divisor. Most banks have two sets of
+ * weights: one for account numbers below 0990000, and one for the rest. Banks
+ * 09, 26, 28 and 29 add the digits of each product until one digit is left.
+ * Bank 31 has no check digit.
+ *
  * BANK
  */
 
@@ -22,7 +30,9 @@ import { strings } from '../util';
 import { Validator, ValidateReturn } from '../types';
 import { weightedSum } from '../util/checksum';
 
-// Data from pages 10 and 11 of the 2014 specification, no longer online:
+// The algorithms are from section 6 of the current Inland Revenue specification.
+// It no longer lists banks 09, 26, 28, 29, 33 and 35: those, and the branches,
+// are from pages 10 and 11 of the 2014 specification, no longer online:
 // https://web.archive.org/web/20180203023154/http://www.ird.govt.nz/resources/d/8/d8e49dce-1bda-4875-8acf-9ebf908c6e17/rwt-nrwt-spec-2014.pdf
 const bankData: Record<
   string,
@@ -49,7 +59,7 @@ const bankData: Record<
     ],
   },
   '04': { algorithm: 'AB', branches: [[2014, 2024]] },
-  '05': { algorithm: 'X', branches: [[8884, 8889]] },
+  '05': { algorithm: 'AB', branches: [[8884, 8889]] },
   '03': {
     algorithm: 'AB',
     branches: [
@@ -109,10 +119,14 @@ const bankData: Record<
   '33': { algorithm: 'F', branches: [[6700, 6799]] },
   '35': { algorithm: 'AB', branches: [[2400, 2499]] },
   '38': { algorithm: 'AB', branches: [[9000, 9499]] },
-  '88': { algorithm: 'X', branches: [[8800, 8805]] },
+  '88': { algorithm: 'AB', branches: [[8800, 8805]] },
 };
 
-const algorithms: Record<string, { weights: number[]; modulus: number }> = {
+// With sumDigits, the digits of each product are added until one digit is left
+const algorithms: Record<
+  string,
+  { weights: number[]; modulus: number; sumDigits?: boolean }
+> = {
   A: {
     weights: [0, 0, 6, 3, 7, 9, 0, 0, 10, 5, 8, 4, 2, 1, 0, 0, 0, 0],
     modulus: 11,
@@ -132,6 +146,7 @@ const algorithms: Record<string, { weights: number[]; modulus: number }> = {
   E: {
     weights: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 4, 3, 2, 0, 0, 0, 1],
     modulus: 11,
+    sumDigits: true,
   },
   F: {
     weights: [0, 0, 0, 0, 0, 0, 0, 1, 7, 3, 1, 7, 3, 1, 0, 0, 0, 0],
@@ -140,12 +155,31 @@ const algorithms: Record<string, { weights: number[]; modulus: number }> = {
   G: {
     weights: [0, 0, 0, 0, 0, 0, 0, 1, 3, 7, 1, 3, 7, 1, 0, 3, 7, 1],
     modulus: 10,
+    sumDigits: true,
   },
   X: {
     weights: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     modulus: 1,
   },
 };
+
+function checksum(
+  value: string,
+  { weights, modulus, sumDigits }: (typeof algorithms)[string],
+): number {
+  if (!sumDigits) {
+    return weightedSum(value, { weights, modulus });
+  }
+
+  // weightedSum() can add the digits only once, which leaves 49 as 13, not 4
+  const sum = weights.reduce((acc, weight, idx) => {
+    const product = weight * Number(value[idx]);
+
+    return acc + (product > 9 ? ((product - 1) % 9) + 1 : product);
+  }, 0);
+
+  return sum % modulus;
+}
 
 function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   const [valueA, err] = strings.cleanUnicode(input, '');
@@ -230,9 +264,7 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    const sum = weightedSum(`${bank}${branch}0${account}0${suffix}`, algInfo);
-
-    if (String(sum) !== '0') {
+    if (checksum(`${bank}${branch}0${account}0${suffix}`, algInfo) !== 0) {
       return { isValid: false, error: new exceptions.InvalidChecksum() };
     }
 

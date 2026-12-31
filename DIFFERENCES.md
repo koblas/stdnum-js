@@ -325,13 +325,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [Staatscourant 2025, 13802](https://zoek.officielebekendmakingen.nl/stcrt-2025-13802.pdf), article 2.
 - **Not verified:** whether the codes are in use yet. No official page was found for the letters SA, SD and SS.
 
-### `nz/bank`: branches are checked against allocated ranges
+### `nz/bank`: branches use allocated ranges, and more check digits are verified
 
-- **Here:** any branch inside a bank's allocated range is accepted.
-- **python-stdnum:** `nz.bankaccount` accepts only branches in its copy of the current register.
-- **Why:** accounts keep their numbers when a branch closes.
-- **Source:** the [Payments NZ bank branch register](https://www.paymentsnz.co.nz/resources/industry-registers/bank-branch-register/).
-- **Not verified:** that accounts at closed branches keep their numbers.
+- **Here:** any branch inside a bank's allocated range is accepted. The check digit is verified for banks 05 and 88. For banks 09, 26, 28 and 29, the digits of each product are added, so 27 counts as 9.
+- **python-stdnum:** `nz.bankaccount` accepts only branches in its copy of the current register. It has no check digit rule for banks 05 and 88. For the other four, it takes the remainder of each product after dividing by 9, so 27 counts as 0.
+- **Why:** accounts keep their numbers when a branch closes. The check digit rules follow the Inland Revenue specification.
+- **Source:** the [Payments NZ bank branch register](https://www.paymentsnz.co.nz/resources/industry-registers/bank-branch-register/) and section 6 of the [Inland Revenue payroll specification](https://www.ird.govt.nz/-/media/project/ir/home/documents/digital-service-providers/software-providers/payroll-calculations-business-rules-specifications/payroll-calculations-and-business-rules-specification.pdf).
+- **Not verified:** that accounts at closed branches keep their numbers. Banks 09, 26, 28 and 29 are no longer in the specification, which still describes their calculation.
 - **Details:** [#241](https://github.com/koblas/stdnum-js/pull/241)
 
 ### `nz/ird`: the upper limit is 200,000,000
