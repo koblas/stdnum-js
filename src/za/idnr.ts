@@ -3,9 +3,11 @@
  *
  * The South African ID number is issued to individuals in South Africa. The
  * number has 13 digits. It holds the person's date of birth and gender, and
- * whether the person is a citizen or permanent resident.
+ * whether the person is a citizen (0), a permanent resident (1) or a refugee
+ * (2).
  *
  * Source
+ *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/South-Africa-TIN.pdf
  *   https://en.wikipedia.org/wiki/South_African_identity_card
  *   https://www.dha.gov.za/index.php/identity-documents2
  *
@@ -58,7 +60,7 @@ const impl: Validator = {
 
     const [bdate, gender, , citizen] = strings.splitAt(value, 6, 7, 10, 11);
 
-    if (!'01'.includes(citizen)) {
+    if (!'012'.includes(citizen)) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
     if (!strings.isdigits(gender)) {
