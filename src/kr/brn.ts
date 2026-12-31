@@ -6,6 +6,10 @@
  * office number (3 digits), the type of business (2 digits), a serially
  * assigned value (4 digits) and a single check digit.
  *
+ * The type of business shows who the holder is. 01 to 79 and 90 to 99 are for a
+ * person who runs a business. 81 to 89 are for companies and other organizations.
+ * 80 can be either.
+ *
  * The check digit is verified. python-stdnum does not check it. Of the 231
  * real-world numbers in python-stdnum's tests, 228 pass. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
@@ -20,10 +24,11 @@
  * result of 10 gives 0.
  *
  * Source
+ *   https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1386&mi=2448 (type of business)
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Korea-TIN.pdf
  *   https://www.oppadu.com/formulas/business-registration-number-check/ (check digit)
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -97,8 +102,8 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
-      isCompany: true,
+      isIndividual: !(mid >= '81' && mid <= '89'),
+      isCompany: mid >= '80' && mid <= '89',
     };
   },
 };

@@ -26,3 +26,19 @@ describe('kr/brn', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('kr/brn: person or company', () => {
+  test.each([
+    ['1234512343', true, false],
+    ['1239512348', true, false],
+    ['1238212348', false, true],
+    ['1238912347', false, true],
+    ['1238012344', true, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});
