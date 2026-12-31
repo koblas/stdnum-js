@@ -19,6 +19,13 @@
  * The last digit is the check digit, which is used to verify that the number
  * was typed correctly.
  *
+ * Since a reform of November 2021, the number of the ID card (DUI) is the NIT of
+ * adult Salvadorans. It has 8 digits and a check digit, like XXXXXXXX-X.
+ * Companies, minors and foreigners keep the 14 digits.
+ *
+ * Differs from python-stdnum, which only accepts the 14 digit NIT. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
  * Check digit:
  *
  * The check digit is the last digit. It is calculated from the first 13
@@ -36,11 +43,19 @@
  * Subtract the remainder from 11. A result from 1 to 9 is the check digit. A
  * result of 10 or 11 gives the check digit 0.
  *
+ * The DUI has a different rule. Multiply its first 8 digits by 9, 8, 7, 6, 5,
+ * 4, 3, 2, from left to right, and add the products. Divide the sum by 10 and
+ * take the remainder. Subtract the remainder from 10. A result from 1 to 9 is
+ * the check digit. A result of 10 gives the check digit 0. The office that
+ * issues the card does not publish this rule.
+ *
  * Source
  *    https://es.wikipedia.org/wiki/Identificaci%C3%B3n_tributaria
  *    https://www.listasal.info/articulos/nit-el-salvador.shtml
  *    https://tramitesyrequisitos.com/el-salvador/nit/#Estructura_del_NIT
  *    https://www.svcommunity.org/forum/programacioacuten/como-calcular-digito-verificador-del-dui-y-nit/msg951882/#msg951882
+ *    https://www.asamblea.gob.sv/node/11734
+ *    https://www.csj.gob.sv/wp-content/uploads/2022/03/09.03.2022-Indicaciones-relativas-a-la-homologacion-del-DUI-y-NIT-boletin-01.pdf
  *
  * PERSON/ENTITY
  */
@@ -66,8 +81,8 @@ const impl: Validator = {
   name: 'El Salvador Tax Number',
   localName: 'Número de Identificación Tributaria',
   abbreviation: 'NIT',
-  examples: ['06140507071048'],
-  formats: ['nnnn-nnnnnn-nnn-n'],
+  examples: ['06140507071048', '000000000'],
+  formats: ['nnnn-nnnnnn-nnn-n', 'nnnnnnnn-n'],
   compact(input: string): string {
     const [value, err] = clean(input);
 
@@ -81,6 +96,10 @@ const impl: Validator = {
   format(input: string): string {
     const [value] = clean(input);
 
+    if (value.length === 9) {
+      return strings.splitAt(value, 8).join('-');
+    }
+
     return strings.splitAt(value, 4, -4, -1).join('-');
   },
 
@@ -89,6 +108,31 @@ const impl: Validator = {
 
     if (error) {
       return { isValid: false, error };
+    }
+    if (value.length === 9) {
+      if (!strings.isdigits(value)) {
+        return { isValid: false, error: new exceptions.InvalidFormat() };
+      }
+
+      const [front, check] = strings.splitAt(value, 8);
+      const sum =
+        (10 -
+          weightedSum(front, {
+            weights: [9, 8, 7, 6, 5, 4, 3, 2],
+            modulus: 10,
+          })) %
+        10;
+
+      if (check !== String(sum)) {
+        return { isValid: false, error: new exceptions.InvalidChecksum() };
+      }
+
+      return {
+        isValid: true,
+        compact: value,
+        isIndividual: true,
+        isCompany: false,
+      };
     }
     if (value.length !== 14) {
       return { isValid: false, error: new exceptions.InvalidLength() };

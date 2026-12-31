@@ -1,5 +1,5 @@
 import { validate, format } from './nit';
-import { InvalidLength, InvalidChecksum } from '../exceptions';
+import { InvalidLength, InvalidChecksum, InvalidFormat } from '../exceptions';
 
 describe('sv/nit', () => {
   it('format:06140507071048', () => {
@@ -50,5 +50,34 @@ describe('sv/nit', () => {
     const result = validate('0614-060707-101-1');
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
+  // The DUI numbers are made up.
+  it('format:000000000', () => {
+    expect(format('000000000')).toEqual('00000000-0');
+  });
+
+  it('validate:00000000-0 (DUI)', () => {
+    expect(validate('00000000-0')).toEqual({
+      isValid: true,
+      compact: '000000000',
+      isIndividual: true,
+      isCompany: false,
+    });
+  });
+
+  it.each(['99999999-4', '99999996-0'])('validate:%s (DUI)', value => {
+    expect(validate(value).isValid).toEqual(true);
+  });
+
+  it.each(['00000000-1', '99999999-8'])(
+    'validate:%s (DUI bad check digit)',
+    value => {
+      expect(validate(value).error).toBeInstanceOf(InvalidChecksum);
+    },
+  );
+
+  it('validate:00000000-A (DUI bad format)', () => {
+    expect(validate('00000000-A').error).toBeInstanceOf(InvalidFormat);
   });
 });
