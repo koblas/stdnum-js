@@ -712,6 +712,8 @@ export const euVat: Record<string, Validator[]> = {
 
 /**
  *  Apply the necessary validators for a given country to validate an ID number
+ *
+ *  A number that only a company can have is not valid here.
  */
 export function validatePerson(
   country: string,
@@ -723,13 +725,20 @@ export function validatePerson(
     return { checked: false };
   }
 
-  const match = vset.filter(grp => grp.validate(value).isValid);
+  const match = vset.filter(grp => {
+    const result = grp.validate(value);
+
+    // Skip numbers that only a company has. When both are false, it isn't known
+    return result.isValid && (result.isIndividual || !result.isCompany);
+  });
 
   return { checked: true, isValid: match.length > 0, matchedValidators: match };
 }
 
 /**
  *  Apply the necessary validators for a given country to validate an Entity (Business) ID number
+ *
+ *  A number that only a person can have is not valid here.
  */
 export function validateEntity(
   country: string,
@@ -741,7 +750,12 @@ export function validateEntity(
     return { checked: false };
   }
 
-  const match = vset.filter(grp => grp.validate(value).isValid);
+  const match = vset.filter(grp => {
+    const result = grp.validate(value);
+
+    // Skip numbers that only a person has. When both are false, it isn't known
+    return result.isValid && (result.isCompany || !result.isIndividual);
+  });
 
   return { checked: true, isValid: match.length > 0, matchedValidators: match };
 }

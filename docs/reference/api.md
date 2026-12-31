@@ -63,17 +63,17 @@ Each country is also an export of its own: `import { BR } from 'stdnum'`. [Count
 
 ### `validatePerson()` {#validateperson}
 
-`validatePerson(country, value)` tries the validators in `personValidators` for a country code. The code can be in upper or lower case.
+`validatePerson(country, value)` tries the validators in `personValidators` for a country code. The code can be in upper or lower case. A number that only a company can have is not valid here.
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `checked` | `boolean` | `false` when the country has no validators. The other fields are then missing. |
-| `isValid` | `boolean`, optional | `true` when at least one validator accepts the number. |
-| `matchedValidators` | `Validator[]`, optional | The validators that accept it. |
+| `isValid` | `boolean`, optional | `true` when at least one validator accepts the number for this kind of holder. |
+| `matchedValidators` | `Validator[]`, optional | The validators that accept it for this kind of holder. |
 
 ### `validateEntity()` {#validateentity}
 
-`validateEntity(country, value)` does the same with `entityValidators`.
+`validateEntity(country, value)` does the same with `entityValidators`. A number that only a person can have is not valid here.
 
 ### `validateVat()` {#validatevat}
 
