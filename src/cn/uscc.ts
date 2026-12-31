@@ -4,7 +4,8 @@
  * This number has 18 digits or uppercase English letters (excluding the letters
  * I, O, Z, S, V). It has several parts:
  *
- *   Digit 1 represents the registering authority,
+ *   Character 1 represents the registering authority: a digit, or the letter
+ *   A (military), N (agriculture) or Y (other),
  *   Digit 2 represents the registered entity type,
  *   Digits 3 through 8 represent the registering region code,
  *   Digits 9 through 17 represent the organization code,
@@ -12,6 +13,9 @@
  *
  * The registering authority digit is most often a 9, which stands for the State
  * Administration for Industry and Commerce (SAIC).
+ *
+ * Codes that start with N belong to collective economic organizations in the
+ * countryside, such as those of a village.
  *
  * The registered entity type shows the type of business (or entity). The most
  * common entity types in China are:
@@ -32,6 +36,7 @@
  * contain letters or digits.
  *
  * SOURCES
+ *    http://www.sm.gov.cn/wz/hdjlzsk/tjj/tjzs/202309/t20230913_1942920.htm (codes for the authority)
  *    https://zh.wikipedia.org/wiki/统一社会信用代码
  *    https://zh.wikipedia.org/wiki/校验码
  *    https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/China-TIN.pdf
@@ -53,8 +58,13 @@ const impl: Validator = {
   name: 'Chinese Unified Social Credit Code',
   localName: '统一社会信用代码',
   abbreviation: 'USCC',
-  examples: ['91110000600037341L', '91340600MA2PBP2120', '911522010783762860'],
-  formats: ['nnnnnnnncccccccccc'],
+  examples: [
+    '91110000600037341L',
+    '91340600MA2PBP2120',
+    '911522010783762860',
+    'N21100001234567898',
+  ],
+  formats: ['cnnnnnnncccccccccc'],
   compact(input: string): string {
     const [value, err] = clean(input);
 
@@ -81,7 +91,7 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidLength() };
     }
     const [front, back, check] = strings.splitAt(value, 8, 17);
-    if (!strings.isdigits(front)) {
+    if (!/^[0-9ANY]\d{7}$/.test(front)) {
       return { isValid: false, error: new exceptions.InvalidFormat() };
     }
     if (back.split('').some(v => !alphabet.includes(v))) {

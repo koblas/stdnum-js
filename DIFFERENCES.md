@@ -126,6 +126,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [GB 11643-1999](https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码), as described on Wikipedia.
 - **Details:** [#233](https://github.com/koblas/stdnum-js/pull/233)
 
+### `cn/uscc`: the first character can be A, N or Y
+
+- **Here:** the first character is a digit, A, N or Y.
+- **python-stdnum:** accepts only a digit.
+- **Why:** the character stands for the office that registered the organization. A is the military, N is agriculture and Y is any other.
+- **Source:** [Sanming city government](http://www.sm.gov.cn/wz/hdjlzsk/tjj/tjzs/202309/t20230913_1942920.htm), and [a copy of amendment 1 to GB 32100-2015](https://zh.wikisource.org/wiki/GB_32100—2015《法人和其他组织统一社会信用代码编码规则》国家标准第1号修改单) on Wikisource.
+
 ### `cz/bankaccount`: the bank is not checked, and two digits other than 0 are required
 
 - **Here:** any 4-digit bank code is accepted. The account needs at least two digits other than 0, and nothing may follow the bank code.
