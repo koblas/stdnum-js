@@ -1,12 +1,13 @@
 /**
  * Tanzanian Passport Number (Pasipoti ya Tanzania).
  *
- * There are two commonly documented forms. The older 5-year passport has a
- * letter followed by 7 digits (e.g. A1234567). The 10-year passport has 2
- * letters followed by 6 digits (e.g. AB123456). Both have 8 characters in
- * total.
+ * There are three documented forms. The older 5-year passport has a letter
+ * followed by 7 digits (e.g. A1234567). The 10-year passport has 2 letters
+ * followed by 6 digits (e.g. AB123456). Newer numbers have 3 letters followed by
+ * 6 digits (e.g. ABC123456).
  *
  * Source
+ *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf (2 or 3 letters)
  *   https://en.wikipedia.org/wiki/Tanzanian_passport
  *   https://www.refworld.org/docid/57dfa00c4.html
  *   https://knowledge.broadcom.com/external/article/159954/detect-passport-numbers-for-one-or-more.html
@@ -22,14 +23,14 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -./,');
 }
 
-const idRegexp = /^[A-Z]\d{7}$|^[A-Z]{2}\d{6}$/;
+const idRegexp = /^[A-Z]\d{7}$|^[A-Z]{2,3}\d{6}$/;
 
 const impl: Validator = {
   name: 'Tanzanian Passport Number',
   localName: 'Pasipoti ya Tanzania',
   abbreviation: 'PASSPORT',
-  examples: ['A1234567', 'AB123456'],
-  formats: ['acnnnnnn'],
+  examples: ['A1234567', 'AB123456', 'ABC123456'],
+  formats: ['acnnnnnn', 'aaannnnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -54,7 +55,7 @@ const impl: Validator = {
       return { isValid: false, error };
     }
 
-    if (value.length !== 8) {
+    if (value.length < 8 || value.length > 9) {
       return { isValid: false, error: new exceptions.InvalidLength() };
     }
 
