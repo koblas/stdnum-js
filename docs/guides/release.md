@@ -1,6 +1,6 @@
 ---
 title: "How to release a new version to npm"
-description: "How maintainers release a new version of stdnum: pull request titles, page histories, the release pull request and publishing to npm."
+description: "How maintainers release a new version of stdnum: pull request titles, the release pull request and publishing to npm."
 ---
 
 # How to release a version
@@ -17,16 +17,6 @@ Pull requests are squash merged, so the title becomes the commit on `main`. It m
 | `feat(br): …` | Minor |
 | `feat(br)!: …`, or a `BREAKING CHANGE:` footer | Major |
 
-## 2. Update the history of the number pages
+## 2. Merge the release pull request
 
-```bash
-npm run docs:history
-```
-
-Each number's page has a History section, built from `CHANGELOG.md`. This command writes which validators each new commit changed to `tools/docs/history.json`. Commit the file when it changes. It needs the `gh` CLI when the clone is shallow.
-
-Without this step, a change still shows on the pages that its title names, such as `fix(de/vat): …`.
-
-## 3. Merge the release pull request
-
-Every push to `main` updates it with the next version and the `CHANGELOG.md` entry. Merging it tags the release, creates the GitHub release and publishes the package to npm with provenance. The workflow is [`release.yaml`](https://github.com/koblas/stdnum-js/blob/main/.github/workflows/release.yaml).
+Every push to `main` updates it with the next version and the `CHANGELOG.md` entry. The History section of each number's page is built from that file when the site is published, so a release needs no extra step for it. Merging it tags the release, creates the GitHub release and publishes the package to npm with provenance. The workflow is [`release.yaml`](https://github.com/koblas/stdnum-js/blob/main/.github/workflows/release.yaml).

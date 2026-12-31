@@ -19,7 +19,7 @@ The pages for countries and numbers, [All numbers](../reference/numbers.md), [VA
 | The opening sentence | The same properties, and the lists in `src/index.ts`. The generator writes the sentence |
 | Where the examples come from | An `Examples:` section in that comment |
 | The code example | Nothing: the generator runs the validator on its first example |
-| The History section | The titles of pull requests, through `CHANGELOG.md`. [How to release a version](release.md) has the step |
+| The History section | The titles of pull requests, through `CHANGELOG.md`. The build reads from git which validators a commit changed, so build from a full clone to see every row |
 | The python-stdnum section | `DIFFERENCES.md` |
 | The layout of these pages | `tools/docs/generate.mjs` |
 | The link preview and the breadcrumb data of every page | `tools/docs/overrides/main.html` |
