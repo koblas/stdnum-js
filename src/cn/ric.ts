@@ -14,11 +14,16 @@
  * the GB/T 2260 province codes. python-stdnum also checks the full 6 digit
  * county code against a dated list.
  *
+ * People from Hong Kong, Macau and Taiwan who live in mainland China can get a
+ * residence permit with a number of this kind. Its location code is 810000,
+ * 820000 or 830000.
+ *
  * Birth dates in the future are rejected; python-stdnum only checks that the
  * date exists. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source
+ *   https://www.gov.cn/zhengce/content/2018-08/19/content_5314865.htm (article 3: residence permits)
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/cn/ric.py
  *   https://zh.wikipedia.org/wiki/中华人民共和国行政区划代码
  *
@@ -30,12 +35,14 @@ import { strings, weightedSum } from '../util';
 import { Validator, ValidateReturn } from '../types';
 import { isValidDateCompactYYYYMMDD } from '../util/isValidDate';
 
-// GB/T 2260 province codes (71 Taiwan, 81 Hong Kong, 82 Macau)
+// GB/T 2260 province codes (71 Taiwan, 81 Hong Kong, 82 Macau), and 83 for
+// people from Taiwan with a residence permit
 // prettier-ignore
 const PROVINCES = new Set([
   '11', '12', '13', '14', '15', '21', '22', '23', '31', '32', '33', '34',
   '35', '36', '37', '41', '42', '43', '44', '45', '46', '50', '51', '52',
   '53', '54', '61', '62', '63', '64', '65', '71', '81', '82',
+  '83',
 ]);
 
 function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
