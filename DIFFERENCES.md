@@ -164,6 +164,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** the official [list of courts](https://www.xrepository.de/details/urn:xoev-de:xjustiz:codeliste:gds.gerichte), version 3.7. All 1,191 local courts in it, 422 of them closed, are accepted here. For GsR, the [Gesellschaftsregisterverordnung, annex 1](https://www.gesetze-im-internet.de/gesrv/anlage_1.html).
 - **Not verified:** the annex could not be opened. The list of courts doesn't say which ones keep a register. The limits of 6 digits and 3 letters come from python-stdnum.
 
+### `de/idnr`: the same digit three times in a row is rejected
+
+- **Here:** a digit can appear three times in the first 10 digits, but not at three places in a row.
+- **python-stdnum:** accepts three in a row.
+- **Why:** the tax offices never give out such a number.
+- **Source:** section 2 of the German tax offices' [guide to checking tax numbers](https://download.elster.de/download/schnittstellen/Pruefung_der_Steuer_und_Steueridentifikatsnummer.pdf) (ELSTER).
+
 ### `de/leitweg`: an empty middle part is rejected
 
 - **Here:** `991--35` is invalid.
