@@ -14,7 +14,7 @@
  *  - a check digit
  *
  * Source
- *     https://mnis.govmu.org/English/ID%20Card/Pages/default.aspx
+ *     https://web.archive.org/web/20200813031731/http://mnis.govmu.org/English/ID%20Card/Pages/default.aspx
  *
  * PERSON
  */

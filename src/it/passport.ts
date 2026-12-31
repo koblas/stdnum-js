@@ -8,7 +8,6 @@
  *
  * Source
  *   https://learn.microsoft.com/en-us/purview/sit-defn-italy-passport-number
- *   https://docs.trellix.com/bundle/data-loss-prevention-11.10.x-classification-definitions-reference-guide/page/UUID-8d3d80c4-db8b-0524-8845-e2af30c6de6d.html
  *
  * PERSON
  */

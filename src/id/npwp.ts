@@ -21,7 +21,7 @@
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Indonesia-TIN.pdf
  *   https://metacpan.org/pod/Business::ID::NPWP
  *   https://wiki.scn.sap.com/wiki/display/CRM/Indonesia
- *   https://www.grantthornton.co.id/insights/global-insights1/updates-regarding-the-format-of-indonesian-tax-id-numbers/
+ *   https://www.hukumonline.com/berita/a/simak-begini-format-npwp-terbaru-lt62d885d8eb274?page=all
  *   https://github.com/arthurdejong/python-stdnum/commit/e951dac
  *
  * PERSON/ENTITY

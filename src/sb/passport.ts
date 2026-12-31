@@ -8,7 +8,6 @@
  * Source
  *   https://en.wikipedia.org/wiki/Solomon_Islands_passport
  *   https://immigration.gov.sb/epassport/
- *   https://www.commerce.gov.sb/departments-units/immigration/passports/i-want-to-apply-for-a/for-an-epassport.html
  *
  * PERSON
  */

@@ -36,7 +36,7 @@
  *   https://en.wikipedia.org/wiki/Resident_registration_number
  *   https://techscience.org/a/2015092901/
  *   https://www.fnnews.com/news/202006291754239525
- *   https://www.law.go.kr/LSW//lumLsLinkPop.do?lspttninfSeq=82633&chrClsCd=010202
+ *   https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=68893
  *   https://overseas.mofa.go.kr/hn-ko/brd/m_6364/view.do?seq=918639
  *
  * PERSON
