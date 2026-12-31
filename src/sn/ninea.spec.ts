@@ -7,19 +7,20 @@ import {
 } from '../exceptions';
 
 describe('sn/ninea', () => {
-  it('format:30672212G2', () => {
-    expect(format('30672212G2')).toEqual('3067221 2G2');
+  // All numbers here are made up
+  it('format:12345672G2', () => {
+    expect(format('12345672G2')).toEqual('1234567 2G2');
   });
 
   it.each([
-    ['306 7221', '3067221'],
-    ['3067221-2G2', '30672212G2'],
-    ['0,017,766 2G3', '00177662G3'],
-    ['00140012G3', '00140012G3'],
-    ['005,830,866 1V1', '0058308661V1'],
-    ['0020884 2 G 3', '00208842G3'],
-    ['005023081', '005023081'],
-    ['0044440722V1', '0044440722V1'],
+    ['123 4567', '1234567'],
+    ['1234567-2G2', '12345672G2'],
+    ['1,234,567 2G3', '12345672G3'],
+    ['50005000A0', '50005000A0'],
+    ['987,654,326 1V1', '9876543261V1'],
+    ['1234567 2 G 3', '12345672G3'],
+    ['001234567', '001234567'],
+    ['1234567842V1', '1234567842V1'],
   ])('validate:%s', (value, compact) => {
     const result = validate(value);
 
@@ -29,10 +30,10 @@ describe('sn/ninea', () => {
   it.each([
     ['12345', InvalidLength], // too short
     ['VV34567', InvalidFormat], // letters
-    ['30672213G2', InvalidComponent], // tax status
-    ['30672212I2', InvalidComponent], // tax centre
-    ['30672212GA', InvalidComponent], // legal form
-    ['3067222', InvalidChecksum], // wrong check digit
+    ['12345673G2', InvalidComponent], // tax status
+    ['12345672I2', InvalidComponent], // tax centre
+    ['12345672GA', InvalidComponent], // legal form
+    ['1234568', InvalidChecksum], // wrong check digit
   ])('rejects %s', (value, error) => {
     expect(validate(value).error).toBeInstanceOf(error);
   });

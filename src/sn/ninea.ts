@@ -42,7 +42,7 @@ const impl: Validator = {
   localName:
     "Numéro d'Identification Nationale des Entreprises et Associations",
   abbreviation: 'NINEA',
-  examples: ['3067221', '30672212G2', '005371026', '0051126442L1'],
+  examples: ['1234567', '12345672G2', '123456784', '1234567842L1'],
   formats: ['nnnnnnn', 'nnnnnnnnn', 'nnnnnnn nan', 'nnnnnnnnn nan'],
 
   compact(input: string): string {

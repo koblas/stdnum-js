@@ -64,7 +64,7 @@ const impl: Validator = {
   name: 'Czech VAT Number',
   localName: 'Daňové identifikační číslo',
   abbreviation: 'DIČ',
-  examples: ['25123891', '687836437'],
+  examples: ['12345679', '612345670'],
   formats: ['nnnnnnnn', 'nnnnnnnnn', 'nnnnnnnnnn'],
 
   compact(input: string): string {
