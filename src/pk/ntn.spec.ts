@@ -40,4 +40,13 @@ describe('pk/ntn', () => {
   it('validate:12345-1234567-0 (CNIC bad gender)', () => {
     expect(validate('12345-1234567-0').error).toBeInstanceOf(InvalidComponent);
   });
+
+  it('validate:1234567 (a person or a company)', () => {
+    expect(validate('1234567')).toEqual({
+      isValid: true,
+      compact: '1234567',
+      isIndividual: true,
+      isCompany: true,
+    });
+  });
 });
