@@ -42,28 +42,28 @@ describe('lv/pvn', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 
-  // Personal codes issued since 2017-07-01 start with 32 to 39 and have
-  // no birth date. The values from 33 on are made up
+  // Personal codes issued since 2017-07-01 start with 32 to 39. Their other
+  // digits are random, so they have no birth date and no check digit. The
+  // values from 33 on are made up, and so are those after the first 5
   test.each([
     '32867300679',
     '32579461005',
     '33000000002',
     '38000000005',
     '39999999997',
+    '32867300678',
+    '33000000003',
+    '38000000000',
+    '39999999999',
   ])('validate:%s', value => {
     const result = validate(value);
 
     expect(result.isValid && result.isIndividual).toEqual(true);
   });
 
-  it('validate:32867300678', () => {
-    const result = validate('32867300678');
-
-    expect(result.error).toBeInstanceOf(InvalidChecksum);
-  });
-
-  it('validate:33000000003', () => {
-    const result = validate('33000000003');
+  // Older personal codes still have a check digit
+  it('validate:161175-19998', () => {
+    const result = validate('161175-19998');
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
