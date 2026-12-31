@@ -54,3 +54,18 @@ describe('ad/nrt', () => {
     expect(compact('U-132950-X')).toEqual('U132950X');
   });
 });
+
+describe('ad/nrt: person or company', () => {
+  test.each([
+    ['F123456A', true, false],
+    ['E799999A', false, true],
+    ['E800000A', true, true],
+    ['U132950X', false, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});

@@ -8,6 +8,10 @@
  * followed by a check letter. Numbers starting with F must be below 700000 and
  * numbers starting with A or L must be between 700000 and 799999.
  *
+ * F is for people who live in Andorra. E is for people and companies that don't.
+ * Below 800000, a number with E belongs to a company. From 800000 up it can belong
+ * to either. The other letters are for companies and other organizations.
+ *
  * More information:
  * https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Andorra-TIN.pdf
  *
@@ -81,8 +85,8 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: v,
-      isIndividual: 'FE'.includes(v[0]),
-      isCompany: !'FE'.includes(v[0]),
+      isIndividual: v[0] === 'F' || (v[0] === 'E' && mid > '799999'),
+      isCompany: v[0] !== 'F',
     };
   },
 };
