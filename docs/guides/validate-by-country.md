@@ -1,3 +1,7 @@
+---
+description: "Validate a personal or company number in JavaScript when the country comes from a form or a database, with one function for all countries."
+---
+
 # How to validate by country code
 
 Use this guide when the country comes from a form or a database, so you don't know it when you write the code.

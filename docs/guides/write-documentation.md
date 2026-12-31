@@ -1,3 +1,7 @@
+---
+description: "How to write a page for the stdnum documentation site: where it belongs, how to show code that is tested, and how to preview it."
+---
+
 # How to write documentation
 
 The site is built by [Zensical](https://zensical.org) from `mkdocs.yml` and `docs/`. It follows the [Divio documentation system](https://docs.divio.com/documentation-system/): each page is a tutorial, a concept, a how-to guide or reference, never a mix of them.
@@ -23,7 +27,13 @@ The pages for countries and numbers, [All numbers](../reference/numbers.md), [VA
 | Get one task done | How-to, titled "How to …" | `docs/guides/` |
 | Look something up | Reference | `docs/reference/` |
 
-Add a new page to `nav` in `mkdocs.yml`.
+Add a new page to `nav` in `mkdocs.yml`. Start the page with a description of 50 to 160 characters, which search engines show under the title. Each page needs its own:
+
+```yaml
+---
+description: "Validate a VAT number in JavaScript or TypeScript with validateVat."
+---
+```
 
 ## 3. Show code that runs
 

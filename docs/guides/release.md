@@ -1,3 +1,7 @@
+---
+description: "How maintainers release a new version of stdnum: pull request titles, the release pull request and publishing to npm."
+---
+
 # How to release a version
 
 This is for maintainers. [release-please](https://github.com/googleapis/release-please) does the work: it reads the commits on `main` and keeps one release pull request up to date.

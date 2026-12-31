@@ -1,3 +1,7 @@
+---
+description: "The laws, tax offices and other sources behind the rules in stdnum, and what is recorded when a source could not be read."
+---
+
 # Where the rules come from
 
 A validator that rejects a good number is worse than no validator, because it stops a real person from filling in a form. So each rule needs a source. When there is no source for a rule, the validator leaves that rule out and accepts more numbers.

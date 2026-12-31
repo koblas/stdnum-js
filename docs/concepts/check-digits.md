@@ -1,3 +1,7 @@
+---
+description: "What a check digit is, how to calculate one by hand, and which typing mistakes it catches. With a worked example for the Brazilian CPF."
+---
+
 # Check digits
 
 A check digit is calculated from the other digits of a number. Anyone can repeat the calculation. So most typing mistakes can be caught on the spot, without looking the number up anywhere.

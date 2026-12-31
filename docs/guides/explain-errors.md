@@ -1,3 +1,7 @@
+---
+description: "Turn a failed check of an ID or tax number into a clear message. Map each stdnum error to words that help people fix what they typed."
+---
+
 # How to explain a rejected number
 
 A failed result has an `error`. Its `name` says which kind of mistake it is.

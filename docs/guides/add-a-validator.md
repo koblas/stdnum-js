@@ -1,3 +1,7 @@
+---
+description: "How to add a new country or number to stdnum: find a source for the rule, create the files, write the check and test it."
+---
+
 # How to add a validator
 
 You need a clone of the [repository](https://github.com/koblas/stdnum-js) and Node.js 22 or later.

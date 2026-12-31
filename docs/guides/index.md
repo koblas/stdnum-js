@@ -1,3 +1,7 @@
+---
+description: "Step-by-step guides for stdnum: validate ID, tax, VAT and passport numbers, build a form, and store the numbers people type."
+---
+
 # Guides
 
 Each guide gets one task done. The [API](../reference/api.md) and [Countries](../reference/countries/index.md) pages have the full lists.

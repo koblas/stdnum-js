@@ -1,3 +1,7 @@
+---
+description: "Short definitions of the terms used on this site, such as check digit, compact form, country code and VAT prefix."
+---
+
 # Glossary
 
 **Check digit**

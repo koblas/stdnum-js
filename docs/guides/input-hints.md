@@ -1,3 +1,7 @@
+---
+description: "Show people what to type in an ID or tax number field. Use the examples and patterns that come with each stdnum validator."
+---
+
 # How to show input hints
 
 Every validator comes with example numbers and the pattern of its formatted output. Use them to show people what to type.
