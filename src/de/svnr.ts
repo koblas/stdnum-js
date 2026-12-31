@@ -6,7 +6,11 @@
  * It is also called a social insurance number. The number has 12 characters:
  * 11 digits and one letter, which is the 9th character.
  *
+ * Digits 3 to 8 are the date of birth, as day, month and year. The month is 00 if
+ * the passport of the person gives no day or month of birth.
+ *
  * Source
+ *   https://www.vdek.com/vertragspartner/arbeitgeber/deuev/_jcr_content/par/download_1271059187/file.res/2026-06-17_GemRS.pdf (section 3.1.1.2: month 00)
  *   https://de.wikipedia.org/wiki/Versicherungsnummer
  *   https://allaboutberlin.com/guides/german-versicherungsnummer
  *
@@ -52,6 +56,7 @@ const AREA_NUMBER_OPTIONS = [
 ].concat([...Array(79 - 42 + 1).keys()].map(x => (x + 42).toString())); // '42'-'79'
 
 const BIRTH_MONTH_OPTIONS = [
+  '00', // not known
   '01',
   '02',
   '03',
