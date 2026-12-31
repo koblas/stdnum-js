@@ -14,6 +14,9 @@
  * 07.
  *
  * Sources:
+ *   https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-436 (structure)
+ *   https://www.seg-social.es/descarga/es/230584 (field 1220: provinces)
+ *   https://www.ine.es/daco/daco42/codmun/cod_provincia.htm (province codes)
  *   https://intervia.com/doc/validar-numeros-de-la-seguridad-social/ (checksum)
  *   https://cis.ier.hit-u.ac.jp/English/society/conference1001/delgado-paper.pdf
  *   https://www.grupoalquerque.es/ferias/2012/archivos/digitos/codigo_seguridad_social.pdf
@@ -40,6 +43,7 @@ const PROVINCES = {
   CÁDIZ: '11',
   CANTABRIA: '39',
   CASTELLÓN: '12',
+  CEUTA: '51',
   'CIUDAD REAL': '13',
   CÓRDOBA: '14',
   CORUÑA: '15',
@@ -56,6 +60,7 @@ const PROVINCES = {
   LUGO: '27',
   MADRID: '28',
   MÁLAGA: '29',
+  MELILLA: '52',
   MURCIA: '30',
   NAVARRA: '31',
   ORENSE: '32',
