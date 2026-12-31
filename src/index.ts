@@ -682,7 +682,7 @@ export const euVat: Record<string, Validator[]> = {
   MT: [MT.vat],
   NL: [NL.btw],
   PL: [PL.nip],
-  PT: [PT.nif], // same as PR.nipc
+  PT: [PT.nif],
   RO: [RO.cif],
   SE: [SE.vat],
   SI: [SI.ddv],
