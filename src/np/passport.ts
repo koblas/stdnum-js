@@ -1,10 +1,9 @@
 /**
  * Nepalese Passport Number (नेपाली राहदानी).
  *
- * The number has 8 digits. Both the older Machine-Readable Passport (MRP) and
- * the newer IDEMIA e-passport (issued from 17 Nov 2021) use an 8-digit serial.
- * Older MRP serials begin with 06, 07 or 08. E-passport serials have been seen
- * that begin with 11 (e.g. 11234567).
+ * The number has 8 digits (e.g. 08123456), or the letters PA or BA followed by 7
+ * digits (e.g. PA1234567). A list from the government of Nepal has numbers of
+ * both kinds. It doesn't say which passports have the letters.
  *
  * Source
  *   https://giwmscdntwo.gov.np/media/pdf_upload/Passport%20List%2013%20Feb_1mzczns.pdf
@@ -22,14 +21,14 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -./,');
 }
 
-const idRegexp = /^\d{8}$/;
+const idRegexp = /^(\d{8}|[PB]A\d{7})$/;
 
 const impl: Validator = {
   name: 'Nepalese Passport Number',
   localName: 'नेपाली राहदानी',
   abbreviation: 'PASSPORT',
-  examples: ['08123456'],
-  formats: ['nnnnnnnn'],
+  examples: ['08123456', 'PA1234567'],
+  formats: ['nnnnnnnn', 'PAnnnnnnn', 'BAnnnnnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -54,7 +53,7 @@ const impl: Validator = {
       return { isValid: false, error };
     }
 
-    if (value.length !== 8) {
+    if (value.length < 8 || value.length > 9) {
       return { isValid: false, error: new exceptions.InvalidLength() };
     }
 
