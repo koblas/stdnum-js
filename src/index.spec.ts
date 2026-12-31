@@ -131,3 +131,23 @@ describe('person and entity lookup in Taiwan and India', () => {
     });
   });
 });
+
+describe('validator names', () => {
+  // Each of these was once misspelled or left as the template's placeholder.
+  it.each([
+    [lib.IL.idnr, 'Israeli Identity Number'],
+    [lib.MK.edb, 'North Macedonia Tax Number'],
+    [lib.PL.regon, 'Polish Statistical Identification Number'],
+    [lib.TR.tckimlik, 'Turkish Identification Number'],
+  ])('is spelled right: %#', (validator, name) => {
+    expect(validator.name).toBe(name);
+  });
+
+  it('has no placeholder left from bin/tmpl', () => {
+    const left = Object.values(lib.stdnum)
+      .flatMap(country => Object.values(country))
+      .filter(v => v.name === 'NAME' || v.localName === 'NAME');
+
+    expect(left).toEqual([]);
+  });
+});

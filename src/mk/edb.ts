@@ -1,5 +1,5 @@
 /**
- * ЕДБ (Едниствен Даночен Број, North Macedonia tax number).
+ * ЕДБ (Единствен даночен број, North Macedonia tax number).
  *
  * The number has 13 digits, sometimes with an added "MK" prefix.
  *
@@ -24,8 +24,8 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 // const ALPHABET = '0123456789X';
 
 const impl: Validator = {
-  name: 'NAME',
-  localName: 'NAME',
+  name: 'North Macedonia Tax Number',
+  localName: 'Единствен даночен број',
   abbreviation: 'EDB',
   examples: ['4020990116747'],
   formats: ['nnnnnnnnnnnnn'],

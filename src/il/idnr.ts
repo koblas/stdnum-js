@@ -22,7 +22,7 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
 }
 
 const impl: Validator = {
-  name: 'Israeli Identify Number',
+  name: 'Israeli Identity Number',
   localName: 'Mispar Zehut, מספר זהות',
   examples: ['39337423'],
   formats: [
