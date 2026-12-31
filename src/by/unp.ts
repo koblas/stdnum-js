@@ -5,7 +5,8 @@
  * Payer account number) is issued to organizations and individuals for tax
  * purposes. The number has 9 characters (all digits for organizations, letters
  * and digits for individuals) and contains a region identifier, a serial per
- * region and a check digit.
+ * region and a check digit. A person who runs a business can have a number of
+ * digits only, so such a number doesn't show who the holder is.
  *
  * Source
  *   https://be.wikipedia.org/wiki/Уліковы_нумар_плацельшчыка
@@ -112,7 +113,8 @@ const impl: Validator = {
       isValid: true,
       compact: value,
       isIndividual: true,
-      isCompany: true,
+      // Numbers with letters are only for people
+      isCompany: strings.isdigits(head),
     };
   },
 };
