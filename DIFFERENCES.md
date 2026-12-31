@@ -309,13 +309,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Not verified:** the Minister of Justice's rule for alien registration numbers, which isn't public.
 - **Details:** [#202](https://github.com/koblas/stdnum-js/pull/202), [#256](https://github.com/koblas/stdnum-js/pull/256)
 
-### `lv/pvn`: personal codes starting with 33 to 39 are accepted
+### `lv/pvn`: personal codes starting with 32 to 39 have no check digit
 
-- **Here:** a personal code that starts with 32 to 39 has no birth date, so only its check digit is verified.
-- **python-stdnum:** does this only for 32, and rejects 33 to 39 because they are not a day of the month.
-- **Why:** codes issued since 2017-07-01 start with 3 and a random digit from 2 to 9.
-- **Source:** [section 6 of the Law on the Register of Natural Persons](https://likumi.lv/ta/id/296185) and the [OECD sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf).
-- **Not verified:** whether these codes have a check digit. Both sources say that all digits after the second are random, and mention no check digit. Both libraries verify one.
+- **Here:** a personal code that starts with 32 to 39 has no birth date and no check digit, so only the length and the digits are checked. A typing mistake in it is not caught.
+- **python-stdnum:** verifies a check digit for codes that start with 32, and rejects 33 to 39 because they are not a day of the month.
+- **Why:** codes issued since 2017-07-01 start with 3 and a random digit from 2 to 9, and all their other digits are random. A check digit would reject about 9 in 10 of them.
+- **Source:** [section 6 of the Law on the Register of Natural Persons](https://likumi.lv/ta/id/296185), the [office that issues the codes](https://www.pmlp.gov.lv/en/change-personal-identity-number) and the [OECD sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf).
+- **Not verified:** the rule against real codes. The sources describe the digits as random, but none says in so many words that there is no check digit. Microsoft Purview lists a checksum for Latvian personal codes, without a source.
+- **Details:** [#361](https://github.com/koblas/stdnum-js/pull/361)
 
 ### `md/idno`: the first digit must be 1
 
