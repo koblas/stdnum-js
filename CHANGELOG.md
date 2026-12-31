@@ -10,6 +10,65 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.20.0](https://github.com/koblas/stdnum-js/compare/v1.19.1...v1.20.0) (2026-12-31)
+
+
+### Features
+
+* reject the wrong kind of holder in validatePerson and validateEntity ([#399](https://github.com/koblas/stdnum-js/issues/399)) ([e0a2be5](https://github.com/koblas/stdnum-js/commit/e0a2be560c233b0b619671845c800b2acff1b0f5))
+
+
+### Bug Fixes
+
+* **ad/nrt:** tell people and companies apart in E numbers ([#381](https://github.com/koblas/stdnum-js/issues/381)) ([669547f](https://github.com/koblas/stdnum-js/commit/669547f216ec2f6e0687d3d9d62a6d56da41dd22))
+* **ao/nif:** only say company for numbers starting with 5 ([#384](https://github.com/koblas/stdnum-js/issues/384)) ([63f9977](https://github.com/koblas/stdnum-js/commit/63f9977b04db44eb0ed8c6feaae74b705fa44df0))
+* **az/pin:** accept real PINs of 7 letters and digits ([#360](https://github.com/koblas/stdnum-js/issues/360)) ([468158d](https://github.com/koblas/stdnum-js/commit/468158dc067437331b9744f868c405aa4aee9cde))
+* **bo/ci:** accept the number without a department ([#377](https://github.com/koblas/stdnum-js/issues/377)) ([b2a909e](https://github.com/koblas/stdnum-js/commit/b2a909e1edcb26fc9f824c9d8ff65023f6d609dd))
+* **by/unp:** mark numbers with letters as a person ([#385](https://github.com/koblas/stdnum-js/issues/385)) ([3209c6d](https://github.com/koblas/stdnum-js/commit/3209c6d65a987819a2440f741bbff772b322c7ea))
+* **cl/run:** mark the RUN as a person ([#386](https://github.com/koblas/stdnum-js/issues/386)) ([da71f06](https://github.com/koblas/stdnum-js/commit/da71f065713cd0b4d4afed908c508e5052ebe344))
+* **cn/ric:** accept residence permits of people from Taiwan ([#372](https://github.com/koblas/stdnum-js/issues/372)) ([3710aac](https://github.com/koblas/stdnum-js/commit/3710aac9e70239ffac436a924950fb4aad9723f1))
+* **cn/uscc:** accept codes starting with A, N or Y ([#373](https://github.com/koblas/stdnum-js/issues/373)) ([fd1fadb](https://github.com/koblas/stdnum-js/commit/fd1fadbd49e2eace4a45a96cda01106e888dffe6))
+* correct misspelled and wrong validator names ([#378](https://github.com/koblas/stdnum-js/issues/378)) ([9f7d9da](https://github.com/koblas/stdnum-js/commit/9f7d9da7298624d8a8fd6766789e1e9013ebd7bf))
+* **cr/cpj:** accept letters in the last six characters ([#380](https://github.com/koblas/stdnum-js/issues/380)) ([4af9a86](https://github.com/koblas/stdnum-js/commit/4af9a86646f4088708677e5dc81019625b0f70d0))
+* **cz/dic, sn/ninea:** use made-up numbers in examples and tests ([#365](https://github.com/koblas/stdnum-js/issues/365)) ([624eb8c](https://github.com/koblas/stdnum-js/commit/624eb8cb91b71c96b469dad0bc5eb06a76dc92e9))
+* **cz/rc:** reject impossible months ([#407](https://github.com/koblas/stdnum-js/issues/407)) ([af68ca6](https://github.com/koblas/stdnum-js/commit/af68ca60c11381be61c05901ef264e0cd7d80c2f))
+* **de/idnr:** reject the same digit three times in a row ([#406](https://github.com/koblas/stdnum-js/issues/406)) ([ce02d31](https://github.com/koblas/stdnum-js/commit/ce02d310d842f412669511982c1ecc4d64b87676))
+* **de/svnr:** accept month 00 when the birth date is not known ([#375](https://github.com/koblas/stdnum-js/issues/375)) ([5d06bfe](https://github.com/koblas/stdnum-js/commit/5d06bfee52aa4ce8d053e11eb3ef8c987b12d0d0))
+* **ec/ruc:** tell people, companies and public bodies apart ([#395](https://github.com/koblas/stdnum-js/issues/395)) ([ede4a75](https://github.com/koblas/stdnum-js/commit/ede4a75d0d03a6584da348da88e80a2447851bd1))
+* **es/nss:** accept numbers from Ceuta and Melilla ([#362](https://github.com/koblas/stdnum-js/issues/362)) ([176ed98](https://github.com/koblas/stdnum-js/commit/176ed9874d2a6e272a4a51dd512bbcf51ec1b7ae))
+* find more numbers with validatePerson and validateEntity ([#396](https://github.com/koblas/stdnum-js/issues/396)) ([112b17a](https://github.com/koblas/stdnum-js/commit/112b17a9584bdfaacf917af176f71f9c5a6a1815))
+* **fr/tva:** accept VAT numbers whose SIREN fails the Luhn check ([#404](https://github.com/koblas/stdnum-js/issues/404)) ([648e8fb](https://github.com/koblas/stdnum-js/commit/648e8fb097b70a1ac721a0fcfb3f3d9bb28b569b))
+* **ie/pps:** accept the old Z suffix ([#405](https://github.com/koblas/stdnum-js/issues/405)) ([c52c864](https://github.com/koblas/stdnum-js/commit/c52c86472c06592a987d67209dbe92bd01f10983))
+* **il/idnr, mk/edb, pl/regon, tr/tckimlik:** correct validator names ([#357](https://github.com/koblas/stdnum-js/issues/357)) ([a89013f](https://github.com/koblas/stdnum-js/commit/a89013f31688425b832d9b434fd0fe958f3c6cd1))
+* **in/passport:** accept e-passports with two letters ([#368](https://github.com/koblas/stdnum-js/issues/368)) ([f8986f5](https://github.com/koblas/stdnum-js/commit/f8986f58d5c0ad2ffb4f0f12ae519b4436e16015))
+* **jm/tin:** use the first digit to tell people and companies apart ([#389](https://github.com/koblas/stdnum-js/issues/389)) ([3a4d0f9](https://github.com/koblas/stdnum-js/commit/3a4d0f93d4eac2c0a3f84d8cfe4f41df5c2c7d4f))
+* **kr/brn:** mark the business number of a person as a person ([#387](https://github.com/koblas/stdnum-js/issues/387)) ([506f34f](https://github.com/koblas/stdnum-js/commit/506f34f7d442783d09d9a4d0aca403b0b885e662))
+* **lv/pvn:** accept new personal codes without a check digit ([#400](https://github.com/koblas/stdnum-js/issues/400)) ([14f9bd9](https://github.com/koblas/stdnum-js/commit/14f9bd970727aec63de2464a439e0786e39f8389))
+* **lv/pvn:** accept personal codes starting with 33 to 39 ([#361](https://github.com/koblas/stdnum-js/issues/361)) ([490fe69](https://github.com/koblas/stdnum-js/commit/490fe69bbc0617719d67f836356ee4665930d0d4))
+* mark numbers that people and companies share as both ([#383](https://github.com/koblas/stdnum-js/issues/383)) ([0296e18](https://github.com/koblas/stdnum-js/commit/0296e18920d6cc53173e6c89d7bd74398f80f74d))
+* **md/idno:** reject numbers that do not start with 1 ([#397](https://github.com/koblas/stdnum-js/issues/397)) ([d1f04b0](https://github.com/koblas/stdnum-js/commit/d1f04b056f4b4143b1026b73b50cf2f009b9729f))
+* **no/fodselsnummer:** accept the new numbers from 2032 on ([#409](https://github.com/koblas/stdnum-js/issues/409)) ([0927998](https://github.com/koblas/stdnum-js/commit/09279980ba1927cfa099f5cbd5676e5e6f6b0eaa))
+* **no/kontonr:** stop marking bank accounts as a company ([#388](https://github.com/koblas/stdnum-js/issues/388)) ([8157fa1](https://github.com/koblas/stdnum-js/commit/8157fa1c424c2a6341fb9e98e1a815212f4dc9c0))
+* **np/passport:** accept PA and BA with 7 digits ([#366](https://github.com/koblas/stdnum-js/issues/366)) ([2a58c33](https://github.com/koblas/stdnum-js/commit/2a58c330491a3cabf0786162e6f5db6b7680c2d4))
+* **nz/bank:** correct the check digit for six banks ([#393](https://github.com/koblas/stdnum-js/issues/393)) ([17ffae2](https://github.com/koblas/stdnum-js/commit/17ffae2485c9719dda061d9c912dbadd8870f4c5))
+* **pe/ruc:** tell people and companies apart ([#390](https://github.com/koblas/stdnum-js/issues/390)) ([bf62125](https://github.com/koblas/stdnum-js/commit/bf6212514c810bd936f9f687087bdff1ecb31123))
+* **pk/ntn:** accept the CNIC of individuals ([#354](https://github.com/koblas/stdnum-js/issues/354)) ([8e69cb5](https://github.com/koblas/stdnum-js/commit/8e69cb5abfbc1b49bba9ac1b7c652959513ac2c4))
+* **pk/ntn:** mark 7-digit numbers as person or company ([#394](https://github.com/koblas/stdnum-js/issues/394)) ([3551442](https://github.com/koblas/stdnum-js/commit/35514422024ed491d1c657751e1fe16e4ce76c97))
+* **pt/nipc:** reject the numbers of people ([#398](https://github.com/koblas/stdnum-js/issues/398)) ([6ebc910](https://github.com/koblas/stdnum-js/commit/6ebc91082393387ce07d66fccbafad2198eca1cd))
+* reject the wrong kind of holder in validatePerson and validateEntity ([e0a2be5](https://github.com/koblas/stdnum-js/commit/e0a2be560c233b0b619671845c800b2acff1b0f5))
+* **ro/cif:** accept tax numbers starting with 9000 ([#376](https://github.com/koblas/stdnum-js/issues/376)) ([1bb280d](https://github.com/koblas/stdnum-js/commit/1bb280d0e2fc13b73c59482ba90fa38b5dcb36b7))
+* **si/emso:** reject numbers that have no check digit ([#402](https://github.com/koblas/stdnum-js/issues/402)) ([8a68160](https://github.com/koblas/stdnum-js/commit/8a681602ac7b3d0e319b862030a3ff1233b35977))
+* **sk/rc:** reject months and check digits that only Czechia uses ([#401](https://github.com/koblas/stdnum-js/issues/401)) ([48326dc](https://github.com/koblas/stdnum-js/commit/48326dc460e5710dd5ffe44ff60b3c3d60991da0))
+* **sm/passport:** accept the letter O and six digits ([#369](https://github.com/koblas/stdnum-js/issues/369)) ([64ca915](https://github.com/koblas/stdnum-js/commit/64ca91512dc35644b17a64818212b843f26dc865))
+* **sv/nit:** accept DUI numbers ([#353](https://github.com/koblas/stdnum-js/issues/353)) ([4ee99df](https://github.com/koblas/stdnum-js/commit/4ee99df467a7a60f429e897d56a9d2a6cf7c43c7))
+* **th/tin:** mark numbers starting with 0991 as a person ([#391](https://github.com/koblas/stdnum-js/issues/391)) ([f26a439](https://github.com/koblas/stdnum-js/commit/f26a439bbc16b825dcff0c48c62c6d0e3c9d0ab4))
+* **tw, in:** check personal and company numbers in the right lookup ([#359](https://github.com/koblas/stdnum-js/issues/359)) ([8e024b9](https://github.com/koblas/stdnum-js/commit/8e024b9cc55ce90f8e0d9f465a68392c2831d64e))
+* **tz/passport:** accept three letters and six digits ([#367](https://github.com/koblas/stdnum-js/issues/367)) ([39657a5](https://github.com/koblas/stdnum-js/commit/39657a518dd976f352eb9e8c58e448bce4276565))
+* **ve/rif:** accept the letter C for communes and councils ([#374](https://github.com/koblas/stdnum-js/issues/374)) ([a43dbb1](https://github.com/koblas/stdnum-js/commit/a43dbb131461b452e28991e5a50602f5bf2a052f))
+* **ve/rif:** mark numbers starting with P as a person ([#392](https://github.com/koblas/stdnum-js/issues/392)) ([7e87364](https://github.com/koblas/stdnum-js/commit/7e8736429656ac6dfb235780716c2d1c4e704e4f))
+* **vn/passport:** accept a letter and 8 digits ([#364](https://github.com/koblas/stdnum-js/issues/364)) ([74710a6](https://github.com/koblas/stdnum-js/commit/74710a616dbfb8d9c75bce358f6dfbabd3a55f6f))
+* **za/idnr:** accept ID numbers of refugees ([#363](https://github.com/koblas/stdnum-js/issues/363)) ([c6ab0d1](https://github.com/koblas/stdnum-js/commit/c6ab0d194d63961fc2a00b52872a6e8417a9a3e3))
+
 ## [1.19.1](https://github.com/koblas/stdnum-js/compare/v1.19.0...v1.19.1) (2026-12-30)
 
 
