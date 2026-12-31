@@ -6,7 +6,7 @@
  *
  * - Legacy TINs have 9 digits. The first two digits give the registration
  *   type: 01-26 individual, 30 partnership, 40 shipping and insurance,
- *   50 company, 60 non-profit organisation, 70 estate, 75 trust,
+ *   50 company, 60 non-profit organization, 70 estate, 75 trust,
  *   80 co-operative and 90 government.
  * - TINs issued through the online portal (TPOS) have 10 digits and start
  *   with 29, whatever the registration type.

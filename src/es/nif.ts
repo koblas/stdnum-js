@@ -4,9 +4,11 @@
  * The Spanish VAT number has 9 characters. The first, the last or both can be
  * letters.
  *
- * The number is either a DNI (Documento Nacional de Identidad, for Spaniards),
- * a NIE (Número de Identificación de Extranjero, for foreigners) or a CIF
- * (Código de Identificación Fiscal, for legal entities and others).
+ * The number is one of three kinds:
+ *
+ * - a DNI (Documento Nacional de Identidad, for Spaniards)
+ * - a NIE (Número de Identificación de Extranjero, for foreigners)
+ * - a CIF (Código de Identificación Fiscal, for legal entities and others)
  *
  * Check digit:
  *

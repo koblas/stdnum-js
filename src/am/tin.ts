@@ -6,10 +6,10 @@
  * on the previous 7 digits".
  *
  * The State Revenue Committee does not publish the check digit algorithm. The
- * one used here was derived from published TINs: the check digit is the
+ * one used here was derived from published TINs. The check digit is the
  * weighted sum of the serial digits, with weights 2, 10, 5, 3, 3, 4, 9, modulo
  * 11. Serials where that sum is 0 or 10 are not issued, so a check digit of 0
- * is never valid. The rule was fitted on 36 bank and foundation TINs and then
+ * is never valid. The rule was fitted on 36 bank and foundation TINs. It then
  * matched all 5,492 TINs in the SRC's published list of non-profit and
  * foundation reports, none of which ends in 0. Almost all of those TINs start
  * with 0, so the weight of the first digit rests on two bank TINs that start

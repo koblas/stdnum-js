@@ -13,9 +13,9 @@
  * (Nomor Induk Kependudukan), for others it is the old 15 digit number with a
  * leading 0.
  *
- * The first 2 digits are not checked against a list of known entity types:
- * the published lists are incomplete, and real numbers use prefixes (such as
- * 03, 66, 75 and 90) that they leave out.
+ * The first 2 digits are not checked against a list of known entity types. The
+ * published lists are incomplete: real numbers use prefixes (such as 03, 66, 75
+ * and 90) that the lists leave out.
  *
  * Source
  *   https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Indonesia-TIN.pdf

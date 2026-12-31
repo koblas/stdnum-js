@@ -3,10 +3,10 @@
  *
  * The PHN is a unique, numerical, lifetime identifier. It identifies an
  * individual client or patient who has had any interaction with the British
- * Columbia health system. It is assigned to and used by only one person and
- * will not be assigned to any other person.
- * Having a PHN does not mean a person is eligible for health care services in
- * BC, and it says nothing about the person's benefit status.
+ * Columbia health system. It is assigned to and used by only one person and is
+ * never assigned to any other person. Having a PHN does not mean a person is
+ * eligible for health care services in BC, and it says nothing about the
+ * person's benefit status.
  *
  * The PHN has 10 digits. The first digit is always 9 and the last digit is a
  * MOD-11 check digit.

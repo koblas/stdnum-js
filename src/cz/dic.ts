@@ -2,10 +2,14 @@
  * DIČ (Daňové identifikační číslo, Czech VAT number).
  *
  * The number has 8, 9 or 10 digits and includes a check digit. It identifies
- * taxpayers for VAT (DPH in Czech). The number can refer to legal entities (8
- * digit numbers), individuals with a RČ (the 9 or 10 digit Czech birth number)
- * or individuals without a RČ (9 digit numbers that begin with a 6). Legal
- * entities without a business number also get a number that begins with a 6.
+ * taxpayers for VAT (DPH in Czech). The number can refer to:
+ *
+ * - legal entities (8 digit numbers)
+ * - individuals with a RČ (the 9 or 10 digit Czech birth number)
+ * - individuals without a RČ (9 digit numbers that begin with a 6)
+ *
+ * Legal entities without a business number also get a number that begins
+ * with a 6.
  *
  * Check digit:
  *

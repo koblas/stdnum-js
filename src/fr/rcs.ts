@@ -2,8 +2,8 @@
  * RCS (Registre du commerce et des sociétés, French trade register number).
  *
  * The number is "RCS", the city of the registry, a letter for the kind of
- * business and the SIREN: A for traders, B for commercial companies, C for
- * economic interest groups (GIE) and D for civil companies.
+ * business and the SIREN. The letter is A for traders, B for commercial
+ * companies, C for economic interest groups (GIE) and D for civil companies.
  *
  * The result is in upper case. The city may contain spaces, but it isn't checked
  * against a list. This differs from python-stdnum, see

@@ -10,9 +10,9 @@
  * same scheme gives citizens and residents their numbers.
  *
  * The ministry doesn't publish how the check digit is calculated. The Luhn
- * check digit fits the numbers of all 37 banks in the Saudi Central Bank's list,
- * and every number that was tried from the list of the Saudi Food and Drug
- * Authority.
+ * check digit fits the numbers of all 37 banks in the Saudi Central Bank's
+ * list. It also fits every number that was tried from the list of the Saudi
+ * Food and Drug Authority.
  *
  * Check digit:
  *

@@ -6,7 +6,7 @@
  *
  * The NIF applies to physical persons, legal persons, legal entities,
  * administrative entities, local branches for foreign companies, associations,
- * professional organizations, etc.
+ * professional organizations and others.
  *
  * The NIF has 15 digits. Sometimes it has 20 digits, to represent branches or
  * secondary establishments.

@@ -19,17 +19,22 @@
  * shows the branch of the enterprise. They are usually separated from the first
  * ten digits by a dash (-).
  *
- * Since 1 July 2025 the tax number of individuals, households and household
- * businesses is the 12 digit personal identification number (số định danh cá
- * nhân) of the individual or the head of the household or business. People who
- * have none, such as foreigners, still get a 10 digit number. So a 10 digit
- * number can belong to a person or to a company.
+ * Since 1 July 2025 individuals, households and household businesses use a 12
+ * digit personal identification number (số định danh cá nhân) as their tax
+ * number. It is the number of the individual, or of the head of the household
+ * or business. People who have none, such as foreigners, still get a 10 digit
+ * number. So a 10 digit number can belong to a person or to a company.
  *
- * The 12 digits are the province or country where the birth was registered (3),
- * the century and sex (1: 0 and 1 for 1900-1999, 2 and 3 for 2000-2099, and so
- * on), the year of birth (2) and a random number (6). There is no check digit.
- * The layout comes from Decree 137/2015, repealed in 2024. No newer rule
- * defines it.
+ * The 12 digits are, in order:
+ *
+ * - 3 digits for the province or country where the birth was registered
+ * - 1 digit for the century and sex: 0 and 1 for 1900-1999, 2 and 3 for
+ *   2000-2099, and so on
+ * - 2 digits for the year of birth
+ * - 6 digits of a random number
+ *
+ * There is no check digit. The layout comes from Decree 137/2015, repealed
+ * in 2024. No newer rule defines it.
  *
  * Differs from python-stdnum, which only accepts 10 and 13 digits. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.

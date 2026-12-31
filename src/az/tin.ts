@@ -2,10 +2,10 @@
  * VÖEN (Vergi identifikasiya nömrəsi, Azerbaijani Tax Identification Number).
  *
  * The number has 10 digits. The first two digits are the code of the
- * territorial administrative unit, followed by a six digit serial number, a
- * check digit, and a final digit for the legal status (1 for legal persons,
- * 2 for natural persons). A 9 digit number is taken to have lost its leading
- * 0, as python-stdnum does.
+ * territorial administrative unit. Then come a six digit serial number and a
+ * check digit. The final digit is the legal status: 1 for legal persons, 2 for
+ * natural persons. A 9 digit number is taken to have lost its leading 0, as
+ * python-stdnum does.
  *
  * Check digit:
  *

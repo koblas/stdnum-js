@@ -12,7 +12,7 @@
  *
  * The office that issues the card doesn't publish how the last digit is
  * calculated. Other software uses the Luhn check digit, but developers have
- * reported cards that don't fit it. The last digit is therefore not checked, and a
+ * reported cards that don't fit it. So the last digit is not checked, and a
  * number with a typing mistake can be valid here.
  *
  * Sources

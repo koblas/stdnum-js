@@ -15,11 +15,11 @@
  *
  * Check digit:
  *
- * The check digit is the last digit. Multiply the first eleven digits by 2, 1, 6,
- * 3, 7, 9, 10, 5, 8, 4 and 2, and add the results. Divide the sum by 11 and
- * subtract the remainder from 11. The result is the check digit. When the result
- * is 10 or 11, no check digit fits, and the number is rejected. A valid number
- * therefore never ends with 0.
+ * The check digit is the last digit. Multiply the first eleven digits by 2, 1,
+ * 6, 3, 7, 9, 10, 5, 8, 4 and 2, and add the results. Divide the sum by 11 and
+ * subtract the remainder from 11. The result is the check digit. When the
+ * result is 10 or 11, no check digit fits, and the number is rejected. So a
+ * valid number never ends with 0.
  *
  * Sources
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/kuwait-tin.pdf

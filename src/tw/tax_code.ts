@@ -1,12 +1,12 @@
 /**
  * Tax Code
  *
- * Individual taxpayers who have neither a National ID Card Number nor a UI
- * Number (usually because they were not physically present or only stayed for a
- * short period of time in the R.O.C.) may make their own Tax Code to use as
- * their TIN. The Tax Code follows these rules:
+ * Some individual taxpayers have neither a National ID Card Number nor a UI
+ * Number. This is usually because they were not physically present in the
+ * R.O.C., or only stayed there for a short period of time. They may make their
+ * own Tax Code to use as their TIN. The Tax Code follows these rules:
  *
- * - For individuals of Mainland China area: a seven-digit code that begins with
+ * - For individuals of Mainland China area: a seven-digit code. It begins with
  *   9, followed by the last two numbers of the person's birth year and the four
  *   numbers of the person's birth month and day (mmdd).
  * - For all other individuals: a ten-digit code that begins with the person's

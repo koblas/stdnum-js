@@ -6,7 +6,7 @@
  * check digit.
  *
  * The SRC does not publish the check digit rule. The one used here was derived
- * from TINs in the SRC's public register of businesses: the last digit is the
+ * from TINs in the SRC's public register of businesses. The last digit is the
  * weighted sum of the first 8 digits, with weights 1, 4, 3, 7, 5, 8, 6, 9,
  * modulo 11. Numbers where that sum is 10 are not issued. The rule matched
  * 1,241 of the 1,242 TINs in the register search results.

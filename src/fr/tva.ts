@@ -20,11 +20,11 @@
  * and take the remainder again. This remainder, written with two digits, is
  * the check digits.
  *
- * When at least one check character is a letter: each character has a value.
- * A digit counts as its own value. The letters count from A = 10 in the order
- * of the alphabet, but I and O are not used: H is 17, J is 18, N is 22, P is
- * 23 and Z is 33. Call the value of the first character "first" and the value
- * of the second "second". Then work out one check value:
+ * When at least one check character is a letter: each character has a value. A
+ * digit counts as its own value. The letters count from A = 10 in the order of
+ * the alphabet, but I and O are not used. So H is 17, J is 18, N is 22, P is 23
+ * and Z is 33. Call the value of the first character "first" and the value of
+ * the second "second". Then work out one check value:
  *
  * - When the first character is a digit: first times 24, plus second, minus
  *   10.

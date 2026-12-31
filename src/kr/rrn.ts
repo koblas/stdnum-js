@@ -13,11 +13,11 @@
  * a check digit.
  *
  * Since October 2020 the six digits after the century/gender digit of a newly
- * issued (or changed) number are random, so they carry no place of birth and
- * no computable check digit. The issue date can't be read from the number, so
- * for anyone born in 2020 or later only the length, digits and birth date are
- * checked. Replacement numbers issued since 2020 to people born earlier will
- * still fail the check digit.
+ * issued (or changed) number are random, so they carry no place of birth and no
+ * computable check digit. The issue date can't be read from the number, so for
+ * anyone born in 2020 or later only the length, digits and birth date are
+ * checked. Replacement numbers issued since 2020 to people born earlier still
+ * fail the check digit.
  *
  * Birth dates in the future are rejected; python-stdnum only checks that the
  * date exists. See https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
@@ -25,10 +25,10 @@
  * For an alien registration number (century/gender digit 5 to 8) only the
  * length, digits and birth date are checked. The Enforcement Decree of the
  * Immigration Act (Article 40-3) defines it as 13 digits showing the date of
- * birth, sex and registering office, and leaves the rest of the scheme to the
- * Minister of Justice, who hasn't published it. The check digit formula
- * isn't public: python-stdnum applies the RRN formula, other validators add
- * 2 to it, and neither cites a source. This differs from python-stdnum, see
+ * birth, sex and registering office. It leaves the rest of the scheme to the
+ * Minister of Justice, who hasn't published it. The check digit formula isn't
+ * public: python-stdnum applies the RRN formula, other validators add 2 to it,
+ * and neither cites a source. This differs from python-stdnum, see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Source:
