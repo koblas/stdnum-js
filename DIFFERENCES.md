@@ -281,6 +281,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Not verified:** the 2025 decree itself. Codes 65, 92 and 96 rest on that table.
 - **Details:** [#214](https://github.com/koblas/stdnum-js/pull/214)
 
+### `ie/pps`: the letter Z is accepted at the end
+
+- **Here:** the second letter can be `Z`, as well as `A`, `B`, `H`, `T`, `W` and `X`. The check ignores it, as it does for `T`, `W` and `X`.
+- **python-stdnum:** rejects `Z`.
+- **Why:** employers added `X`, `T` or `Z` to a PPS number until 31 December 2018, so older records can hold any of them.
+- **Source:** Revenue's [Tax and Duty Manual, part 42-04-35A](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-35a.pdf).
+- **Not verified:** that the check ignores the letter. The manual doesn't say so.
+
 ### `in/gstin`: state codes 38 and 97 are accepted
 
 - **Here:** 38 (Ladakh) and 97 (Other Territory) are valid state codes.
