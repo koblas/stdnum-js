@@ -8,7 +8,7 @@
 2. `validate(value)` returns an object. It does not return a boolean, and it does not throw for a bad number. Test `result.isValid`.
 3. A valid result has `compact`, `isIndividual` and `isCompany`. There is no `isEntity`.
 4. An invalid result has `error`, whose `name` is `InvalidLength`, `InvalidFormat`, `InvalidChecksum` or `InvalidComponent`.
-5. When the country is only known at run time, call `validatePerson`, `validateEntity`, `validateVat` or `validatePassport` with `(country, value)`. Read `checked` first: it is `false` when the country isn't covered, and `isValid` is then missing.
+5. When the country is only known at run time, call `validatePerson`, `validateEntity`, `validateVat` or `validatePassport` with `(country, value)`. Read `checked` first: it is `false` when the country isn't covered, and `isValid` is then missing. `validatePerson` rejects a number that only a company can have, and `validateEntity` rejects a number that only a person can have.
 6. `validateVat` takes the country code, not the VAT prefix: `GR` for Greece, not `EL`. The United Kingdom is not covered: use `GB.vat`. It also accepts the `XI` prefix of Northern Ireland.
 7. Validate before you call `format()`. Some validators throw on a wrong length.
 8. In browser code import one country or one path, `stdnum/br/cpf`. The `stdnum` object adds the whole library to the bundle.
@@ -29,7 +29,7 @@ BR.cpf.validate('390.533.447-06').error?.name; // => 'InvalidChecksum'
 ## Links
 
 - [All numbers](https://www.stdnum.com/reference/numbers/): every validator name, with an example and a pattern
-- [Countries](https://www.stdnum.com/reference/countries/): an overview of each country, and a page per number, such as https://www.stdnum.com/reference/countries/br/cpf/
+- [Countries](https://www.stdnum.com/reference/countries/): an overview of each country, and a page per number with its format and a code example, such as https://www.stdnum.com/reference/countries/br/cpf/
 - [API](https://www.stdnum.com/reference/api/)
 - [Errors](https://www.stdnum.com/reference/errors/)
 - [Guides](https://www.stdnum.com/guides/)

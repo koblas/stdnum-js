@@ -2,10 +2,10 @@
  * Ugandan Passport Number (Passapooti ya Uganda).
  *
  * The Danske Bank national identifier list describes the number as '8 or 9
- * digits' in one of three forms: X9999999 (one letter and seven digits),
- * XX999999 (two letters and six digits) or X99999999 (one letter and eight
- * digits). Diplomatic passports use a 'DA' prefix. So the number has one or two
- * Latin letters followed by 6-8 digits, and 8 or 9 characters in total.
+ * digits' in one of three forms. They are X9999999 (one letter and seven
+ * digits), XX999999 (two letters and six digits) and X99999999 (one letter and
+ * eight digits). Diplomatic passports use a 'DA' prefix. So the number has one
+ * or two Latin letters followed by 6-8 digits, and 8 or 9 characters in total.
  *
  * Source
  *   https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf

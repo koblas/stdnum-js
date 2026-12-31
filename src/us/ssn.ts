@@ -2,9 +2,9 @@
  * SSN (U.S. Social Security Number).
  *
  * The Social Security Number is used to identify individuals for taxation
- * purposes. It is a 9-digit number that consists of a 3-digit area number, a
- * 2-digit group number and a 4-digit serial number. The number does not use a
- * check digit. Area 000, 666 and 900-999, group 00 and serial 0000 are never
+ * purposes. It is a 9-digit number that has a 3-digit area number, a 2-digit
+ * group number and a 4-digit serial number. The number does not use a check
+ * digit. Area 000, 666 and 900-999, group 00 and serial 0000 are never
  * assigned.
  *
  * Placeholders such as 111-11-1111 and numbers from sample cards and

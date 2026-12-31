@@ -2,10 +2,10 @@
  * Norwegian Passport Number (Norsk pass).
  *
  * Passports issued since 19 October 2020 have a number that starts with a
- * letter (C ordinary, K emergency, FG diplomatic, FH service, FJ special, FL
- * aliens, FK travel document) followed by letters or digits. Older passports
- * use eight digits. The exact length after the prefix is not published, so 8 or
- * 9 characters are accepted.
+ * letter code, followed by letters or digits. The codes are C (ordinary), K
+ * (emergency), FG (diplomatic), FH (service), FJ (special), FL (aliens) and FK
+ * (travel document). Older passports use eight digits. The exact length after
+ * the prefix is not published, so 8 or 9 characters are accepted.
  *
  * Source
  *   https://en.wikipedia.org/wiki/Norwegian_passport

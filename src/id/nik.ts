@@ -11,10 +11,10 @@
  * to the day). The last 4 digits make the number unique.
  *
  * Unlike python-stdnum, only the province code is checked, against the 38
- * Kemendagri province codes. python-stdnum checks the first 4 digits against
- * a regency list that uses older province codes (Papua as 94, West Papua as
- * 91) and lacks North Kalimantan (65) and the provinces created in 2022, so
- * it rejects NIKs issued there.
+ * Kemendagri province codes. python-stdnum checks the first 4 digits against a
+ * regency list. That list uses older province codes (Papua as 94, West Papua as
+ * 91). It lacks North Kalimantan (65) and the provinces created in 2022, so
+ * python-stdnum rejects NIKs issued there.
  *
  * Source
  *   https://id.wikipedia.org/wiki/Nomor_Induk_Kependudukan

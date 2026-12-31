@@ -6,8 +6,8 @@
  * about the type of company, the county, a sequence number and the registration
  * year. This number can change when registration information changes.
  *
- * On 2024-07-26 a new 14 character format without slashes was introduced:
- * the register letter, the registration year, a 6 digit serial number, the
+ * On 2024-07-26 a new 14 character format without slashes was introduced. It
+ * has the register letter, the registration year, a 6 digit serial number, the
  * county code (00 for registrations after that date) and a check digit. Both
  * formats are in use.
  *

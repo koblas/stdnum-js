@@ -23,6 +23,7 @@ extra_javascript:
 
 theme:
   name: material
+  custom_dir: tools/docs/overrides
   variant: modern
   font: false # the reader's own fonts: a page doesn't wait for Google Fonts
   features:
@@ -86,6 +87,7 @@ nav:
       - How to validate by country code: guides/validate-by-country.md
       - How to validate a VAT number: guides/validate-vat.md
       - How to validate a passport number: guides/validate-passports.md
+      - How to check a list of supplier numbers: guides/check-a-list.md
       - How to show input hints: guides/input-hints.md
       - How to explain a rejected number: guides/explain-errors.md
       - How to store and compare numbers: guides/store-numbers.md

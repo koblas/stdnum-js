@@ -1,4 +1,5 @@
 ---
+title: "Tutorial: validate a tax number in JavaScript"
 description: "Install stdnum, check a Brazilian tax number in TypeScript, and see why a mistyped number is rejected. Takes about five minutes."
 ---
 
@@ -57,7 +58,7 @@ result.error?.name; // => 'InvalidChecksum'
 
 The number still has 11 digits. It fails because the last two digits are calculated from the first nine, and they no longer match.
 
-## 4. Drop a digit
+## 4. Leave out a digit
 
 ```ts
 import { stdnum } from 'stdnum';

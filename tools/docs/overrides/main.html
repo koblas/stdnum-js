@@ -1,0 +1,56 @@
+{#-
+  Adds to every page what a link preview and a search result are built from:
+  Open Graph tags (the title, description and picture that a chat or social app
+  shows for a link) and the breadcrumb trail as JSON-LD. The trail is the one
+  the page shows above its heading. The picture is docs/images/social-preview.png,
+  rendered from tools/docs/social-preview.html.
+-#}
+{% extends "base.html" %}
+{% block extrahead %}
+  {% if page and page.canonical_url %}
+    {% set title = page.meta.title or page.title %}
+    {% set description = page.meta.description or config.site_description %}
+    <meta property="og:type" content="{{ 'article' if page.url else 'website' }}">
+    <meta property="og:site_name" content="{{ config.site_name }}">
+    <meta property="og:title" content="{{ title | e }}">
+    <meta property="og:description" content="{{ description | e }}">
+    <meta property="og:url" content="{{ page.canonical_url }}">
+    <meta property="og:image" content="{{ config.site_url }}images/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="stdnum: validate national IDs, tax numbers, VAT numbers and passports in JavaScript and TypeScript">
+    <meta name="twitter:card" content="summary_large_image">
+    {% set trail = namespace(items = [{"name": config.site_name, "url": ""}], own = page.title) %}
+    {% for section in page.ancestors | reverse %}
+      {% set found = namespace(index = none) %}
+      {% for child in section.children %}
+        {% if child.is_index and found.index is none %}
+          {% set found.index = child %}
+        {% endif %}
+      {% endfor %}
+      {% set target = found.index or section.children | first %}
+      {% if target.url == page.url %}
+        {#- The page is the index of this section: it takes the section's name. -#}
+        {% set trail.own = section.title %}
+      {% elif target.url %}
+        {% set trail.items = trail.items + [{"name": section.title, "url": target.url}] %}
+      {% endif %}
+    {% endfor %}
+    {% if page.url %}
+      {% set trail.items = trail.items + [{"name": trail.own, "url": page.url}] %}
+    {% endif %}
+    {% if trail.items | length > 1 %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {%- for item in trail.items %}
+        {"@type": "ListItem", "position": {{ loop.index }}, "name": {{ item.name | tojson }}, "item": {{ (config.site_url ~ item.url) | tojson }}}{{ "," if not loop.last }}
+        {%- endfor %}
+      ]
+    }
+    </script>
+    {% endif %}
+  {% endif %}
+{% endblock %}

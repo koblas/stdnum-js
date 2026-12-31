@@ -31,7 +31,7 @@ A valid number has the right shape and its parts agree. That doesn't mean it was
 
 - [Your first validation](https://www.stdnum.com/tutorials/first-validation/)
 - [Countries and their numbers](https://www.stdnum.com/reference/countries/)
-- [Guides](https://www.stdnum.com/guides/): validate by country code, VAT numbers, passports, error messages, bundle size
+- [Guides](https://www.stdnum.com/guides/): validate by country code, VAT numbers, passports, lists of supplier numbers, error messages, bundle size
 - [API](https://www.stdnum.com/reference/api/)
 
 ## Contributing

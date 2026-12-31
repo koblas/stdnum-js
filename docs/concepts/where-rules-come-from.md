@@ -1,4 +1,5 @@
 ---
+title: "Where the rules for ID and tax numbers come from"
 description: "The laws, tax offices and other sources behind the rules in stdnum, and what is recorded when a source could not be read."
 ---
 
@@ -12,7 +13,7 @@ This library started as a TypeScript port of [python-stdnum](https://github.com/
 
 ## Official sources win
 
-Rules change, and python-stdnum is sometimes out of date. When a tax authority, a law or an [OECD sheet](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/) says something else, the validator follows that. [Differences from python-stdnum](../reference/differences.md) lists each case with its reason and its source.
+Rules change, and python-stdnum is sometimes out of date. When a tax office, a law or an [OECD sheet](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/) says something else, the validator follows that. [Differences from python-stdnum](../reference/differences.md) lists each case with its reason and its source.
 
 ## What isn't known is written down
 

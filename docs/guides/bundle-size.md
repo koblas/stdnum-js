@@ -1,20 +1,21 @@
 ---
+title: "Bundle size: how to import only the validators you need"
 description: "Measured sizes for each way to import stdnum, and how to add only the ID and tax number validators that your page needs."
 ---
 
 # How to keep the bundle small
 
-The whole library is about 400 KB minified. Import only the parts your page needs.
+The whole library is about 430 KB minified. Import only the parts your page needs.
 
 | Import | Minified | Gzipped |
 | --- | --- | --- |
-| `import { stdnum } from 'stdnum'` | 428 KB | 98 KB |
-| `import { validateEntity } from 'stdnum'` | 139 KB | 31 KB |
+| `import { stdnum } from 'stdnum'` | 430 KB | 100 KB |
+| `import { validateEntity } from 'stdnum'` | 156 KB | 36 KB |
 | `import { validateVat } from 'stdnum'` | 44 KB | 11 KB |
 | `import { BR } from 'stdnum'` | 7.6 KB | 2.6 KB |
 | `import { validate } from 'stdnum/br/cpf'` | 5.5 KB | 2.0 KB |
 
-Measured with version 1.19.1 and esbuild 0.28.2. Other bundlers give other sizes. With Rolldown 1.6.0, `validateVat` is 40 KB. Rolldown 1.5.0 removes less unused code, and gives 185 KB.
+Measured with version 1.20.0 and esbuild 0.28.2. Other bundlers give other sizes. With Rolldown 1.6.0, `validateVat` is 40 KB. Rolldown 1.5.0 removes less unused code, and gives 205 KB.
 
 ## You know the country
 

@@ -1,4 +1,5 @@
 ---
+title: "Glossary of ID and tax number terms"
 description: "Short definitions of the terms used on this site, such as check digit, compact form, country code and VAT prefix."
 ---
 
@@ -23,7 +24,7 @@ description: "Short definitions of the terms used on this site, such as check di
 :   The shape of the formatted form, as in the `formats` property. `n` is a digit, `a` is a letter, `c` is a digit or a letter, and any other character stands for itself: `nnn.nnn.nnn-nn`.
 
 **TIN**
-:   Taxpayer identification number. The number a tax authority uses for a person or a company. Most countries have their own name for it.
+:   Taxpayer identification number. The number a tax office uses for a person or a company. Most countries have their own name for it.
 
 **Valid**
 :   Has the right shape, and its parts agree. Not the same as issued: see [What a valid number means](what-valid-means.md).

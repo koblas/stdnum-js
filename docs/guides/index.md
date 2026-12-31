@@ -1,4 +1,5 @@
 ---
+title: "Guides: validate ID, tax and VAT numbers in JavaScript"
 description: "Step-by-step guides for stdnum: validate ID, tax, VAT and passport numbers, build a form, and store the numbers people type."
 ---
 
@@ -11,6 +12,7 @@ Each guide gets one task done. The [API](../reference/api.md) and [Countries](..
 - [How to validate by country code](validate-by-country.md)
 - [How to validate a VAT number](validate-vat.md)
 - [How to validate a passport number](validate-passports.md)
+- [How to check a list of supplier numbers](check-a-list.md)
 
 ## Build a form
 

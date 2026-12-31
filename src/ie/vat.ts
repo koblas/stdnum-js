@@ -1,9 +1,12 @@
 /**
  * VAT (Irish tax reference number).
  *
- * The Irish VAT number has 8 or 9 characters. The number is either 7 digits
- * and 1 letter (optionally followed by a W for married women), 7 digits and 2
- * letters, or 6 digits and 2 letters or symbols (in second and last position).
+ * The Irish VAT number has 8 or 9 characters. The number has one of three
+ * shapes:
+ *
+ * - 7 digits and 1 letter (optionally followed by a W for married women)
+ * - 7 digits and 2 letters
+ * - 6 digits and 2 letters or symbols (in second and last position)
  *
  * Check digit:
  *

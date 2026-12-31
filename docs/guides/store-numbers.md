@@ -1,5 +1,6 @@
 ---
-description: "Store ID and tax numbers in compact form, compare numbers that were typed in different ways, and format them again for display."
+title: "How to store and compare ID and tax numbers"
+description: "Store ID and tax numbers in compact form, compare numbers typed in different ways, format them for display and keep them out of logs."
 ---
 
 # How to store and compare numbers
@@ -44,3 +45,19 @@ stdnum.BR.cpf.format('39053344705'); // => '390.533.447-05'
 
 !!! warning "Validate before formatting"
     `format()` and `compact()` don't check the number. Given a value of the wrong length, some validators return it unchanged, some return a wrong shape and some throw an error.
+
+## 4. Keep full numbers out of logs
+
+A person's number is personal data. Show and log a masked form, and keep the full number only where it is needed:
+
+```ts
+function mask(compact: string): string {
+  return compact.slice(-4).padStart(compact.length, '*');
+}
+
+mask('39053344705'); // => '*******4705'
+```
+
+- Ask for a number only when you need it.
+- Don't write the full number to logs, error reports or analytics.
+- Limit who can read the stored value.

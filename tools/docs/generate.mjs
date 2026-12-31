@@ -9,8 +9,8 @@
 //   mkdocs.gen.yml                  mkdocs.yml with the country pages in nav
 //
 // None of these are committed. Everything on them comes from running the
-// compiled validators, from their doc comments, or from DIFFERENCES.md, so to
-// change a page change the source it comes from.
+// compiled validators, from their doc comments, from DIFFERENCES.md or from
+// CHANGELOG.md, so to change a page change the source it comes from.
 //
 // Run it with `npm run docs:generate`, which compiles the library first.
 
@@ -103,31 +103,37 @@ function escapeProse(text) {
 const TAG = /^[A-Z][A-Z/ ()]{2,}$/;
 const SOURCE = /^(sources?|references?|see also|more information):?$/i;
 const CHECK = /^check digits?:$/i;
+const EXAMPLES = /^examples:$/i;
 
 /** The module doc comment as prose blocks and a list of source lines. */
 function docComment(file) {
   const text = readFileSync(file, 'utf8');
   const match = /^\s*\/\*\*([\s\S]*?)\*\//.exec(text);
-  if (!match) return { prose: '', check: '', sources: [] };
+  if (!match) return { prose: '', check: '', examples: '', sources: [] };
 
   const lines = match[1]
     .split('\n')
     .map(l => l.replace(/^\s*\* ?/, '').trimEnd());
-  // "Check digit:" and "Sources:" on a line of their own start a section, and
-  // an all-caps tag line ends it.
-  const parts = { prose: [], check: [], sources: [] };
+  // "Check digit:", "Examples:" and "Sources:" on a line of their own start a
+  // section, and an all-caps tag line ends it. An indented line is never a tag:
+  // it can be a row of check letters.
+  const parts = { prose: [], check: [], examples: [], sources: [] };
   let part = 'prose';
   for (const line of lines) {
     const trimmed = line.trim();
+    const tag =
+      TAG.test(trimmed) && !/\d/.test(trimmed) && !/^\s{2,}/.test(line);
     if (SOURCE.test(trimmed)) part = 'sources';
     else if (CHECK.test(trimmed)) part = 'check';
-    else if (TAG.test(trimmed) && !/\d/.test(trimmed)) part = 'prose';
+    else if (EXAMPLES.test(trimmed)) part = 'examples';
+    else if (tag) part = 'prose';
     else parts[part].push(line);
   }
 
   return {
     prose: proseBlocks(parts.prose),
     check: proseBlocks(parts.check),
+    examples: proseBlocks(parts.examples),
     sources: sourceList(parts.sources),
   };
 }
@@ -675,6 +681,75 @@ const linkNames = (text, prefix) =>
   );
 
 // ---------------------------------------------------------------------------
+// CHANGELOG.md
+//
+// release-please writes one line per pull request: "* **ca/bn, ca/gst:** text
+// ([#349](link)) ([b33a5ec](link))". A line belongs to the validators that its
+// commit changed (tools/docs/history.json, written by history.mjs) and to the
+// ones that the line names.
+
+const commitFiles = JSON.parse(
+  readFileSync(join(root, 'tools/docs/history.json'), 'utf8'),
+);
+const kinds = { 'Bug Fixes': 'Fix', Features: 'New', Reverts: 'Reverted' };
+
+const releases = [];
+{
+  let version = '';
+  let date = '';
+  let kind = '';
+  const lines = readFileSync(join(root, 'CHANGELOG.md'), 'utf8').split('\n');
+  for (const line of lines) {
+    const release =
+      /^#{1,3} \[?(\d+\.\d+\.\d+)\]?.*\((\d{4}-\d{2}-\d{2})\)$/.exec(line);
+    const section = /^### (.+)$/.exec(line);
+    const item = /^\* (?:\*\*([^*]+):\*\* )?(.*)$/.exec(line);
+    if (release) [, version, date] = release;
+    else if (section) kind = kinds[section[1]] ?? '';
+    else if (item && version && kind) {
+      const [, scope = '', rest] = item;
+      const sha = /\/commit\/([0-9a-f]{40})\)/.exec(rest)?.[1] ?? '';
+      const pulls = [...rest.matchAll(/\[#(\d+)\]\([^)]*\)/g)].map(m => m[1]);
+      const text = rest
+        .replace(/ \(\[#\d+\]\([^)]*\)\)/g, '')
+        .replace(/ \(\[[0-9a-f]{7,}\]\([^)]*\)\)/g, '')
+        .trim();
+      const project = repo.replace('/blob/main', '');
+      const link = pulls.length
+        ? `[#${pulls.at(-1)}](${project}/pull/${pulls.at(-1)})`
+        : sha && `[${sha.slice(0, 7)}](${project}/commit/${sha})`;
+
+      // "ca/bn", "de.svnr" and the old scope "de_stnr" name a validator. A
+      // country scope names the ones in brackets: "**ae:** add ... (eid, tin)".
+      const named = [
+        ...`${scope} ${text}`.matchAll(/\b([a-z]{2,3})[/.]([a-z]\w*)/g),
+        ...scope.matchAll(/^([a-z]{2,3})_(\w+)$/g),
+      ].map(m => `${m[1]}/${m[2]}`);
+      const listed = /^[a-z]{2,3}$/.test(scope)
+        ? (/\(([a-z_0-9, ]+)\)$/.exec(text)?.[1].split(/, */) ?? []).map(
+            key => `${scope}/${key}`,
+          )
+        : [];
+      releases.push({
+        version,
+        date,
+        kind,
+        text: upperFirst(text),
+        link,
+        validators: new Set([...(commitFiles[sha] ?? []), ...named, ...listed]),
+      });
+    }
+  }
+}
+const parts = v => v.split('.').map(Number);
+const firstVersion = releases
+  .map(change => change.version)
+  .sort((a, b) => {
+    const [x, y] = [parts(a), parts(b)];
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  })[0];
+
+// ---------------------------------------------------------------------------
 // Pages
 
 const note = '<!-- Generated by tools/docs/generate.mjs. Do not edit. -->';
@@ -718,10 +793,33 @@ function searchName(n) {
     : `${key} (${n.title})`;
 }
 
+// Numbers named after the local word for VAT, in countries that validateVat()
+// doesn't cover.
+const vatKeys = ['vat', 'vsk', 'tva', 'mva'];
+
+/**
+ * The name for the search title. People search for "VAT number", so the VAT
+ * number of a country says so before its local name. A general tax number that
+ * is also used for VAT, such as the Argentinian CUIT, keeps its own name.
+ */
+function titleName(n) {
+  const name = searchName(n);
+  const vat =
+    /\bVAT\b/i.test(n.validator.name) &&
+    (n.uses.includes('VAT') || vatKeys.includes(n.key));
+  if (!vat) return name;
+  return /^vat\b/i.test(name)
+    ? name.replace(/^vat(?: reg)?(?: no)?\b/i, 'VAT number')
+    : `VAT number (${name.replace(/ \((.*)\)$/, ', $1')})`;
+}
+
 function numberFrontMatter(country, n) {
   const v = n.validator;
   const name = searchName(n);
   const subject = country.code ? `${country.name} ${name}` : name;
+  const heading = country.code
+    ? `${country.name} ${titleName(n)}`
+    : titleName(n);
   const local =
     v.localName && ![name, v.name].includes(v.localName)
       ? ` (${v.localName.trim()})`
@@ -735,9 +833,9 @@ function numberFrontMatter(country, n) {
   return frontMatter(
     fitting(
       [
-        `${subject}: ${n.checkDigit ? parts : 'format and validation'}`,
-        `${subject}: format`,
-        subject,
+        `${heading}: ${n.checkDigit ? parts : 'format and validation'}`,
+        `${heading}: format`,
+        heading,
       ],
       maxTitle,
     ),
@@ -776,6 +874,192 @@ function countryFrontMatter(country) {
       maxDescription,
     ),
   );
+}
+
+const latin = text => /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}°]+$/u.test(text);
+const words = text =>
+  text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+
+/**
+ * Who has the number, said only when two things agree: the lookup tables, and
+ * the `isIndividual` and `isCompany` fields that the examples give.
+ */
+function holder(n) {
+  const person = n.uses.includes('Person');
+  const entity = n.uses.includes('Entity');
+  const results = n.validator.examples
+    .map(example => check(n.validator, example))
+    .filter(result => result.isValid);
+  const people = results.some(result => result.isIndividual);
+  const companies = results.some(result => result.isCompany);
+
+  if (person && entity && people && companies)
+    return ' People and companies can both have it.';
+  if (person && !entity && people && !companies)
+    return ' It is a number for people.';
+  if (entity && !person && companies && !people)
+    return ' It is a number for companies and other organizations.';
+  return '';
+}
+
+/**
+ * The sentence a page opens with: what the number is, who has it and what it
+ * looks like. All of it comes from the validator and the lookup tables.
+ */
+function lead(country, n) {
+  const v = n.validator;
+  const example = code(v.format(v.examples[0]));
+  const localName = v.localName.trim();
+  if (n.key === 'passport') {
+    const local = localName ? ` (${localName})` : '';
+    return `The ${country.name} passport number${local} looks like ${example}.`;
+  }
+
+  const short = (v.abbreviation ?? '').replace(/\.$/, '');
+  const subject = short || (latin(localName) ? localName : '');
+  const said = words(`${subject} ${v.name}`);
+  // Brackets inside brackets are hard to read, so commas take their place.
+  const nested = /[()]/.test(`${subject}${localName}`);
+  const local = !(localName && words(localName).some(w => !said.includes(w)))
+    ? ''
+    : nested
+      ? `, ${localName},`
+      : ` (${localName})`;
+  // "The Tax Code is the Tax Code" says nothing.
+  const repeats = words(subject).every(w => words(v.name).includes(w));
+  const first =
+    subject && !repeats
+      ? `${short ? 'The ' : ''}${subject}${local} is the ${v.name}.`
+      : `This is the ${v.name}${local}.`;
+  return `${first}${holder(n)} It looks like ${example}.`;
+}
+
+/**
+ * The doc comment without its first line, when that line only repeats the name,
+ * local name and abbreviation that the opening sentence already gives.
+ */
+function proseAfterLead(country, n) {
+  const [first, ...rest] = n.doc.prose.split('\n\n');
+  const v = n.validator;
+  const known = words(
+    `${n.title} ${n.key} ${v.abbreviation ?? ''} ${v.localName} ${v.name} ${country.name} the a an of number`,
+  );
+  const repeats =
+    /^[^\n]{1,160}\.$/.test(first) &&
+    /\(.*\)\.$/.test(first) &&
+    words(first.replace(/\\/g, '')).every(w => known.includes(w));
+  return repeats ? rest.join('\n\n') : n.doc.prose;
+}
+
+const quote = text => `'${text.replace(/[\\']/g, '\\$&')}'`;
+
+const guides = {
+  validatePerson: ['How to validate by country code', 'validate-by-country'],
+  validateEntity: ['How to validate by country code', 'validate-by-country'],
+  validateVat: ['How to validate a VAT number', 'validate-vat'],
+  validatePassport: ['How to validate a passport number', 'validate-passports'],
+};
+
+/**
+ * The code that checks this number. Each value after `// =>` comes from
+ * running the line, so the page can't state a result the library doesn't give.
+ */
+function usage(n) {
+  const v = n.validator;
+  const module = require(join(lib, `${n.path}.js`));
+  for (const name of ['validate', 'format'])
+    if (typeof module[name] !== 'function')
+      throw new Error(`src/${n.path}.ts: no ${name} export`);
+
+  const compact = v.compact(v.examples[0]);
+  const formatted = v.format(compact);
+  const good = [formatted, compact].find(value => check(v, value).isValid);
+  if (!good) throw new Error(`src/${n.path}.ts: the first example is rejected`);
+  // A mistake that validate() answers with an error. A few validators throw.
+  const bad = [
+    'InvalidChecksum',
+    'InvalidComponent',
+    'InvalidLength',
+    'InvalidFormat',
+  ]
+    .map(name => n.rejected.get(name))
+    .filter(Boolean)
+    .find(mistake => {
+      try {
+        return (
+          module.validate(mistake.value).error?.name === mistake.error.name
+        );
+      } catch {
+        return false;
+      }
+    });
+  const formats = formatted !== compact;
+
+  const lines = [
+    `import { ${formats ? 'format, ' : ''}validate } from 'stdnum/${n.path}';`,
+    '',
+    `validate(${quote(good)}).isValid; // => true`,
+    ...(bad
+      ? [
+          `validate(${quote(bad.value)}).error?.name; // => ${quote(bad.error.name)}`,
+        ]
+      : []),
+    ...(formats
+      ? [`format(${quote(compact)}); // => ${quote(formatted)}`]
+      : []),
+  ];
+
+  const calls = n.functions.map(
+    f => `[\`${f}()\`](../../api.md#${f.toLowerCase()})`,
+  );
+  const guide = guides[n.functions[0]];
+  const byCountry = calls.length
+    ? ` ${new Intl.ListFormat('en').format(calls)} also ${calls.length > 1 ? 'try' : 'tries'} this validator, for code that gets the country when it runs. [${guide[0]}](../../../guides/${guide[1]}.md) shows the steps.`
+    : '';
+  return [
+    ['```ts', ...lines, '```'].join('\n'),
+    `The code is the same in JavaScript and TypeScript.${byCountry}`,
+  ].join('\n\n');
+}
+
+/** Links to the other numbers of the country, so each page leads to the rest. */
+function related(country, n) {
+  const others = country.numbers.filter(o => o !== n);
+  if (!others.length) return [];
+  return [
+    '## Related numbers',
+    `Also on the [${country.name}](index.md) page:`,
+    others
+      .map(o => `- [${o.title}](${o.key}.md): ${o.validator.name}`)
+      .join('\n'),
+  ];
+}
+
+const examplesNote =
+  'By the rule of this project, a valid example is an official sample or a made-up value that passes the checks, never the number of a real person. A made-up number can still match an issued one by chance. Each rejected input is a valid example with the one change that the Detail column names. [Where the rules come from](../../../concepts/where-rules-come-from.md#the-examples) has more.';
+
+/** The released changes to a validator, newest first, from CHANGELOG.md. */
+function history(n) {
+  const names = new Set([n.path, `${n.path.split('/')[0]}/${n.key}`]);
+  const rows = releases
+    .filter(change => [...names].some(name => change.validators.has(name)))
+    .map(change => [
+      change.version,
+      change.date,
+      `${change.kind}: ${change.text}${change.link ? ` (${change.link})` : ''}`,
+    ]);
+  const commits = `[history of \`src/${n.path}.ts\`](${repo.replace('/blob/', '/commits/')}/src/${n.path}.ts)`;
+  const log = `[changelog](${repo}/CHANGELOG.md)`;
+  const rest = `Older changes, and changes that are not in a release yet, are in the ${commits}.`;
+  return rows.length
+    ? [
+        table(['Version', 'Date', 'Change'], rows),
+        `The table comes from the ${log}, which starts at version ${firstVersion}. A link leads to the pull request, which has the reasons and the sources. ${rest}`,
+      ].join('\n\n')
+    : `The ${log} starts at version ${firstVersion} and records no change to this validator since then. ${rest}`;
 }
 
 function numberPage(country, n) {
@@ -820,10 +1104,15 @@ function numberPage(country, n) {
     numberFrontMatter(country, n),
     note,
     `# ${n.title}: ${v.name}`,
+    lead(country, n),
     table(['Field', 'Value'], fields),
-    n.doc.prose,
+    proseAfterLead(country, n),
+    '## Validate it in JavaScript',
+    usage(n),
     '## Examples',
     table(['Input', 'Result', 'Detail'], [...accepted, ...rejected]),
+    n.doc.examples,
+    examplesNote,
     '## What is checked',
     checkedList(n),
     ...(n.checkDigit
@@ -836,6 +1125,9 @@ function numberPage(country, n) {
     n.doc.sources.length
       ? n.doc.sources.map(s => `- ${s}`).join('\n')
       : `None recorded in ${n.source}.`,
+    '## History',
+    history(n),
+    ...related(country, n),
   ]
     .filter(Boolean)
     .join('\n\n');

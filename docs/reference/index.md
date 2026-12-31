@@ -1,4 +1,5 @@
 ---
+title: "Reference: API, errors and number formats by country"
 description: "Reference pages for stdnum: the API, the errors, and tables of the ID, tax, VAT and passport numbers it validates by country."
 ---
 

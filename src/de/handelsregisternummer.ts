@@ -1,10 +1,10 @@
 /**
  * Handelsregisternummer (German company register number).
  *
- * The number is the court that keeps the register, the kind of register, a
- * number of up to 6 digits and, at some courts, one to three letters such as
- * the B used in Berlin. The number is only unique together with the court.
- * There is no check digit. The registers are:
+ * The number is the court that keeps the register, the kind of register and a
+ * number of up to 6 digits. Some courts add one to three letters, such as the B
+ * used in Berlin. The number is only unique together with the court. There is
+ * no check digit. The registers are:
  *   HRA  sole traders and partnerships (OHG, KG)
  *   HRB  companies with limited liability (GmbH, UG, AG)
  *   GnR  cooperatives
