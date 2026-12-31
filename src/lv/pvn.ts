@@ -10,11 +10,14 @@
  *
  * Check digit:
  *
- * The rule depends on the first digit.
+ * The rule depends on the first digits.
  *
- * A number that starts with 0, 1, 2 or 3 is a personal code. The check digit is
- * the last digit. Multiply the first 10 digits, from left to right, by these
- * weights:
+ * A number that starts with 32 to 39 is a newer personal code. It has no check
+ * digit, because its digits are random. A typing mistake in it is not caught.
+ *
+ * Any other number that starts with 0, 1, 2 or 3 is an older personal code. The
+ * check digit is the last digit. Multiply the first 10 digits, from left to
+ * right, by these weights:
  *
  *   10, 5, 8, 4, 2, 1, 6, 3, 7, 9
  *
@@ -31,11 +34,14 @@
  * Add the results. Divide the sum by 11 and take the remainder. The number is
  * valid when the remainder is 3.
  *
- * The law doesn't mention a check digit for the newer personal codes. This
- * library checks it, as python-stdnum does for codes that start with 32.
+ * Differences from python-stdnum (see
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
+ *  - Personal codes that start with 33 to 39 are accepted.
+ *  - No check digit is verified for personal codes that start with 32 to 39.
  *
  * Source
  *   https://likumi.lv/ta/id/296185 (section 6, personal codes)
+ *   https://www.pmlp.gov.lv/en/change-personal-identity-number (personal codes)
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf
  *
  * PERSON/ENTITY
@@ -91,15 +97,21 @@ const impl: Validator = {
 
     const isIndividual = '0123'.includes(value[0]);
 
+    // Personal codes issued since 2017-07-01 start with 32 to 39. Their other
+    // digits are random, so they have no birth date and no check digit
+    if (/^3[2-9]/.test(value)) {
+      return {
+        isValid: true,
+        compact: value,
+        isIndividual: true,
+        isCompany: false,
+      };
+    }
+
     if (isIndividual) {
       const [dd, mm, yy, century] = strings.splitAt(value, 2, 4, 6, 7);
 
-      // Personal codes issued since 2017-07-01 start with 32 to 39 and carry
-      // no birth date, so only the check digit applies to them
-      if (
-        !/^3[2-9]/.test(value) &&
-        !isValidDate(`${18 + parseInt(century, 10)}${yy}`, mm, dd, true)
-      ) {
+      if (!isValidDate(`${18 + parseInt(century, 10)}${yy}`, mm, dd, true)) {
         return { isValid: false, error: new exceptions.InvalidComponent() };
       }
 

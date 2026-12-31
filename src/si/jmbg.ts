@@ -9,10 +9,10 @@
  */
 
 import { Validator } from '../types';
-import * as jmbg from '../ba/jmbg';
+import * as emso from './emso';
 
 const impl: Validator = {
-  ...jmbg,
+  ...emso,
   name: 'Slovene Unique Master Citizen Number',
   localName: 'Enotna Matična Številka Občana',
   abbreviation: 'EMŠO',
