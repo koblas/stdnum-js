@@ -41,3 +41,16 @@ describe('qa/tin', () => {
     expect(validate(value).error).toBeInstanceOf(error);
   });
 });
+
+describe('qa/tin: person or company', () => {
+  test.each([
+    ['5000485011', true, true],
+    ['T00001', false, true],
+  ])('%s', (value, isIndividual, isCompany) => {
+    expect(validate(value)).toMatchObject({
+      isValid: true,
+      isIndividual,
+      isCompany,
+    });
+  });
+});

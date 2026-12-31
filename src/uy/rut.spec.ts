@@ -48,3 +48,16 @@ describe('uy/rut', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('uy/rut: person or company', () => {
+  test.each([['211003420017', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

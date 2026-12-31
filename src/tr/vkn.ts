@@ -2,8 +2,9 @@
  * VKN (Vergi Kimlik Numarası, Turkish tax identification number).
  *
  * The Vergi Kimlik Numarası is the Turkish tax identification number for
- * businesses. The number has 10 digits, and the first digit is derived from the
- * company name.
+ * businesses. Foreigners who have no Turkish number for foreigners also get one.
+ * The number has 10 digits. The first three come from the name of the company or
+ * person. They don't show which of the two the holder is.
  *
  * Check digit:
  *
@@ -25,9 +26,10 @@
  * check digit 0.
  *
  * Source:
+ *    https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/turkiye-tin.pdf
  *    https://www.turkiye.gov.tr/gib-intvrg-vergi-kimlik-numarasi-dogrulama
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -98,7 +100,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

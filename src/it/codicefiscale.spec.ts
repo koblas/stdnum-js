@@ -71,3 +71,16 @@ describe('it/codicefiscale', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('it/codicefiscale: person or company', () => {
+  test.each([['01234560124', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

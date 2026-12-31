@@ -4,7 +4,8 @@
  * The General Tax Authority (GTA) gives this number to companies, and to people
  * who run a business. It is on the tax card and on the tax registration
  * certificate. Other people don't get one. Qatar identifies them by the number on
- * their ID card, which is `qa/qid`.
+ * their ID card, which is `qa/qid`. The 10-digit number doesn't show whether the
+ * holder is a person or a company.
  *
  * It has 10 digits. The first digit is 5, the number of Qatar among the Gulf
  * states. The next eight digits identify the taxpayer, and the last one is a check
@@ -30,7 +31,7 @@
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/qatar-tin.pdf
  *     (who gets which number, both structures and the sample certificate)
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -91,7 +92,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: !isQfc,
       isCompany: true,
     };
   },

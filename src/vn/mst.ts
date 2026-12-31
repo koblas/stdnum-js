@@ -22,7 +22,8 @@
  * Since 1 July 2025 the tax number of individuals, households and household
  * businesses is the 12 digit personal identification number (số định danh cá
  * nhân) of the individual or the head of the household or business. People who
- * have none, such as foreigners, still get a 10 digit number.
+ * have none, such as foreigners, still get a 10 digit number. So a 10 digit
+ * number can belong to a person or to a company.
  *
  * The 12 digits are the province or country where the birth was registered (3),
  * the century and sex (1: 0 and 1 for 1900-1999, 2 and 3 for 2000-2099, and so
@@ -130,7 +131,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: value.length === 10,
       isCompany: true,
     };
   },

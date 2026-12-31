@@ -32,3 +32,16 @@ describe('gt/nit', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('gt/nit: person or company', () => {
+  test.each([['576937K', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

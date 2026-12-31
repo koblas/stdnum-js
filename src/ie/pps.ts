@@ -5,7 +5,8 @@
  * first letter is a check character. A second letter should be present on new
  * numbers as of 2013. It can be 'A' (for individuals) or 'H' (for
  * non-individuals, such as limited companies, trusts, partnerships and
- * unincorporated bodies). As of 2024, 'B' was accepted as a second letter on
+ * unincorporated bodies). Some people also got a number with 'H', for a tax on
+ * their home. So 'H' doesn't show who the holder is. As of 2024, 'B' was accepted as a second letter on
  * all new PPS numbers. Pre-2013 values may have 'W', 'T', or 'X' as the second
  * letter; the check ignores it.
  *
@@ -19,6 +20,9 @@
  * The check character is the letter with that value.
  *
  * The check letter is calculated the same way as in ie/vat.
+ *
+ * Source
+ *   https://www.revenue.ie/en/tax-professionals/tdm/stamp-duty/file-and-pay/chapter-03-tax-reference-numbers/tax-reference-numbers.pdf (the letter H)
  *
  * PERSON
  */
@@ -83,7 +87,7 @@ const impl: Validator = {
       isValid: true,
       compact: value,
       isIndividual: true,
-      isCompany: false,
+      isCompany: value[8] === 'H',
     };
   },
 };

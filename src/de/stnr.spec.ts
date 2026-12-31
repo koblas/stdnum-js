@@ -106,3 +106,16 @@ describe('de/stnr', () => {
   //   expect(result.isValid).toEqual(true);
   // });
 });
+
+describe('de/stnr: person or company', () => {
+  test.each([['18181508155', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

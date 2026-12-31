@@ -26,3 +26,16 @@ describe('au/abn', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('au/abn: person or company', () => {
+  test.each([['83914571673', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

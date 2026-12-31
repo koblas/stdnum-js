@@ -26,3 +26,16 @@ describe('tr/vkn', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 });
+
+describe('tr/vkn: person or company', () => {
+  test.each([['4540536920', true, true]])(
+    '%s',
+    (value, isIndividual, isCompany) => {
+      expect(validate(value)).toMatchObject({
+        isValid: true,
+        isIndividual,
+        isCompany,
+      });
+    },
+  );
+});

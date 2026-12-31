@@ -4,7 +4,8 @@
  * The number has 8, 9 or 10 digits and includes a check digit. It identifies
  * taxpayers for VAT (DPH in Czech). The number can refer to legal entities (8
  * digit numbers), individuals with a RČ (the 9 or 10 digit Czech birth number)
- * or individuals without a RČ (9 digit numbers that begin with a 6).
+ * or individuals without a RČ (9 digit numbers that begin with a 6). Legal
+ * entities without a business number also get a number that begins with a 6.
  *
  * Check digit:
  *
@@ -25,7 +26,10 @@
  * Any other number is a birth number. It is checked the same way as cz/rc: one
  * with 10 digits has a check digit, and one with 9 digits has none.
  *
- * ENTITY
+ * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/czechia-tin.pdf
+ *
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -139,7 +143,7 @@ const impl: Validator = {
       return {
         isValid: true,
         compact: value,
-        isIndividual: false,
+        isIndividual: true,
         isCompany: true,
       };
     }

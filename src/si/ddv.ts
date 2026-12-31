@@ -2,9 +2,13 @@
  * ID za DDV (Davčna številka, Slovenian VAT number).
  *
  * The DDV number (Davčna številka) is used for VAT (DDV, Davek na dodano
- * vrednost). It has 8 digits, and the last is a check digit.
+ * vrednost). It has 8 digits, and the last is a check digit. It is the tax number
+ * of both people and legal entities, and doesn't show which.
  *
- * ENTITY
+ * Source
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/slovenia-tin.pdf
+ *
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -68,7 +72,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

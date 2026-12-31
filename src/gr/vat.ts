@@ -6,7 +6,8 @@
  * public offices, banks or payment companies.
  *
  * The number has 9 digits. The last one is a check digit. The number can be
- * written with the prefix EL or GR.
+ * written with the prefix EL or GR. It doesn't show whether the holder is a
+ * person or a company.
  *
  * Check digit:
  *
@@ -19,7 +20,7 @@
  * Source
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/greece-tin.pdf
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -92,7 +93,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

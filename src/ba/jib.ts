@@ -5,7 +5,8 @@
  * tax number of legal entities, branches and sole proprietors. The first
  * digits give the type of taxpayer:
  *
- *   41       registered by the Indirect Taxation Authority (UIO)
+ *   41       registered by the Indirect Taxation Authority (UIO): farmers, and
+ *            foreign people or companies
  *   42       legal entity (Federation of BiH)
  *   43       sole proprietor (Federation of BiH)
  *   44       legal entity (Republika Srpska)
@@ -33,7 +34,7 @@
  *   https://www.uino.gov.ba/portal/wp-content/uploads/PROPISI/2_Porezi/1_PDV/2_Pravilnici/B/B-2-Pravilnik-o-registraciji-i-upisu-u-Jedinstveni-registar-obveznika-indirektnih-poreza-Sluzbeni-glasnik-BiH-broj-5112b.pdf
  *   https://lookuptax.com/docs/tax-identification-number/bosnia-and-herzegovina-tax-id-guide
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -127,15 +128,15 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidChecksum() };
     }
 
-    // 41 (UIO, farmers and foreign persons), 43 and 45 (sole proprietors)
-    // are individuals
-    const isIndividual = ['41', '43', '45'].includes(value.substring(0, 2));
+    // 43 and 45 are sole proprietors. 41 is for farmers, and also for foreign
+    // people and companies that sell in the country
+    const prefix = value.substring(0, 2);
 
     return {
       isValid: true,
       compact: value,
-      isIndividual,
-      isCompany: !isIndividual,
+      isIndividual: ['41', '43', '45'].includes(prefix),
+      isCompany: !['43', '45'].includes(prefix),
     };
   },
 };

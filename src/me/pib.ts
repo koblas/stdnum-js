@@ -1,13 +1,16 @@
 /**
  * PIB (Poreski Identifikacioni Broj, Montenegro tax number).
  *
- * The number has 8 digits.
+ * The number has 8 digits. Companies have one, and so do people who work for
+ * themselves, such as lawyers. The number doesn't show which. Other people use
+ * their 13-digit personal number, which is me/jmbg.
  *
  * Source
+ *   https://wapi.gov.me/download/5da6b192-28f0-4a85-a076-7e184b3ebea0?version=1.0 (draft of the 2026 rules)
  *   http://www.pretraga.crps.me:8083/
  *   https://www.vatify.eu/montenegro-vat-number.html
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 import * as exceptions from '../exceptions';
 import { strings } from '../util';
@@ -69,7 +72,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

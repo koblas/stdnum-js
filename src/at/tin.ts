@@ -6,6 +6,8 @@
  * 2 digits for the issuing tax office (Finanzamtsnummer) and 7 digits for the
  * subject (Steuernummer). The last of those 7 digits is a check digit.
  *
+ * Both people and companies have one. The number doesn't show which.
+ *
  * Check digit:
  *
  * The check digit is the last digit. It is calculated from the first 8 digits.
@@ -22,7 +24,7 @@
  *    https://de.wikipedia.org/wiki/Abgabenkontonummer
  *    https://service.bmf.gv.at/Service/Anwend/Behoerden/show_mast.asp
  *
- * ENTITY
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -142,7 +144,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },

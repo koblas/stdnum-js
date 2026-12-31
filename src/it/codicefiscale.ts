@@ -3,7 +3,8 @@
  *
  * The Codice Fiscale identifies individuals residing in Italy with a code of 16
  * letters and digits. For non-individuals it has 11 digits and matches the
- * Imposta sul valore aggiunto.
+ * Imposta sul valore aggiunto. A person can also have a temporary code of 11
+ * digits, so an 11-digit code doesn't show who the holder is.
  *
  * The 16 character code has three characters derived from the person's last
  * name and three from the person's first name. Then come five that hold the
@@ -35,9 +36,10 @@
  *
  * Source
  *   https://it.m.wikipedia.org/wiki/Codice_fiscale
+ *   https://telematici.agenziaentrate.gov.it/VerificaCF/Scegli.jsp (temporary codes)
  *   https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/it/codicefiscale.py
  *
- * PERSON
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -183,7 +185,7 @@ const impl: Validator = {
       const result = iva.validate(value);
 
       return result.isValid
-        ? { ...result, isIndividual: false, isCompany: true }
+        ? { ...result, isIndividual: true, isCompany: true }
         : result;
     }
     if (value.length !== 16) {
