@@ -391,6 +391,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Not verified:** the uen.gov.sg page that should list the types. EC rests on a single registered entity.
 - **Details:** [#298](https://github.com/koblas/stdnum-js/pull/298)
 
+### `si/emso`: numbers with remainder 1 are rejected
+
+- **Here:** when the weighted sum of the first 12 digits modulo 11 gives 1, no check digit is valid. `si/jmbg` follows the same rule.
+- **python-stdnum:** accepts check digit 0 for them.
+- **Why:** the check digit would be 10, so the registry skips that serial number.
+- **Source:** [Decree on the personal identification number](https://pisrs.si/api/uradni-list/objava/u1999008.pdf) (Official Gazette 8/1999), article 4.
+- **Not verified:** numbers given out before 1999 or in other parts of Yugoslavia, which some people in Slovenia hold. The decree covers only numbers that the Slovenian registry assigns.
+
 ### `sv/nit`: DUI numbers are accepted
 
 - **Here:** the number of the ID card (DUI, 8 digits and a check digit) is valid, as the number of an individual. The 14 digit NIT is checked as before.
