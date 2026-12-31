@@ -391,6 +391,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Not verified:** the uen.gov.sg page that should list the types. EC rests on a single registered entity.
 - **Details:** [#298](https://github.com/koblas/stdnum-js/pull/298)
 
+### `sk/rc`: the extra Czech rules don't apply
+
+- **Here:** only 50 can be added to the month, and a number with 10 digits must always divide by 11.
+- **python-stdnum:** uses the Czech rules. It also accepts 20 or 70 added to the month, and check digit 0 when the first 9 digits modulo 11 give 10.
+- **Why:** Slovak law has neither rule. Numbers given out before the law stay valid only if they meet its conditions.
+- **Source:** [Act 301/1995](https://static.slov-lex.sk/static/SK/ZZ/1995/301/20240715.html), sections 2 and 10.
+- **Not verified:** whether anyone in Slovakia still holds a number with remainder 10. About a thousand were given out in Czechoslovakia up to 1985, according to [Wikipedia](https://sk.wikipedia.org/wiki/Rodn%C3%A9_%C4%8D%C3%ADslo). They are rejected here.
+
 ### `sv/nit`: DUI numbers are accepted
 
 - **Here:** the number of the ID card (DUI, 8 digits and a check digit) is valid, as the number of an individual. The 14 digit NIT is checked as before.

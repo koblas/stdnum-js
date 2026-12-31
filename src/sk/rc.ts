@@ -7,9 +7,14 @@
  * number.
  *
  * The number has 9 or 10 digits, often written with a slash after the sixth.
- * The first 6 digits are the birth date: year, month and day. A month from 51
- * to 62 is also possible: it is the month plus 50. It is checked the same way
- * as cz/rc.
+ * People born before 1954 have 9 digits, and people born later have 10. The
+ * first 6 digits are the birth date: year, month and day. For women, 50 is added
+ * to the month, so it is 51 to 62.
+ *
+ * Differences from python-stdnum (see
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
+ *  - A month with 20 or 70 added is rejected. Only Czechia uses those.
+ *  - A number with 10 digits must always divide by 11, with no exception.
  *
  * Check digit:
  *
@@ -17,23 +22,19 @@
  * digit is the check digit.
  *
  * Read the first 9 digits as one number. Divide it by 11 and take the
- * remainder. When the remainder is less than 10, it is the check digit.
- *
- * When the remainder is 10, the result depends on the birth year. For a birth
- * year before 1985, the check digit is 0. For a birth year from 1985 on, no
- * check digit fits, and the number is never valid.
- *
- * In a number of 10 digits, the first 2 digits give the birth year. The digits
- * 54 to 99 mean 1954 to 1999. The digits 00 to 53 mean 2000 to 2053. So the
- * years before 1985 are the ones with the digits 54 to 84.
+ * remainder. When the remainder is less than 10, it is the check digit. The
+ * whole number then divides by 11. When the remainder is 10, no check digit
+ * fits, and the number is never valid.
  *
  * Source
+ *   https://static.slov-lex.sk/static/SK/ZZ/1995/301/20240715.html (Act 301/1995, sections 2 and 10)
  *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/slovak-republic-tin.pdf
  *
  * PERSON
  */
 
-import { Validator } from '../types';
+import * as exceptions from '../exceptions';
+import { Validator, ValidateReturn } from '../types';
 import * as rc from '../cz/rc';
 
 const impl: Validator = {
@@ -41,6 +42,28 @@ const impl: Validator = {
   name: 'Slovak Birth Number',
   localName: 'Rodné číslo',
   abbreviation: 'RC',
+
+  validate(input: string): ValidateReturn {
+    const result = rc.validate(input);
+
+    if (!result.isValid) {
+      return result;
+    }
+
+    const value = result.compact;
+    const month = parseInt(value.slice(2, 4), 10) % 50;
+
+    // Unlike the Czech number, only 50 can be added to the month
+    if (month > 12) {
+      return { isValid: false, error: new exceptions.InvalidComponent() };
+    }
+    // The Czech exception for a remainder of 10 is not in the Slovak law
+    if (value.length === 10 && parseInt(value, 10) % 11 !== 0) {
+      return { isValid: false, error: new exceptions.InvalidChecksum() };
+    }
+
+    return result;
+  },
 };
 
 export const {
