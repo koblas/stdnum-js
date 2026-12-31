@@ -102,16 +102,16 @@ const impl = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    const leading = ALPHABET.indexOf(issuer) - 10;
-    const sum =
-      weightedSum(`${gender}${code}${check}`, {
-        weights: [8, 7, 6, 5, 4, 3, 2, 1, 1],
+    // The issuer counts as the two digits of its value, 10 to 35
+    const sum = weightedSum(
+      `${ALPHABET.indexOf(issuer)}${gender}${code}${check}`,
+      {
+        weights: [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1],
         alphabet: ALPHABET,
         modulus: 10,
-      }) +
-      Math.floor(leading / 10 + 1) +
-      leading * 9;
-    if (sum % 10 !== 0) {
+      },
+    );
+    if (sum !== 0) {
       return { isValid: false, error: new exceptions.InvalidChecksum() };
     }
 

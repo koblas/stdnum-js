@@ -5,6 +5,15 @@
  * The Austrian UID has 9 characters: the letter U followed by 8 digits. AT may
  * come before it. The last digit is a check digit.
  *
+ * Check digit:
+ *
+ * The last digit is the check digit. The calculation is like Luhn, with 4 added
+ * to the sum. Take the 7 digits after the U. Double the 2nd, 4th and 6th of
+ * them. When a result has two digits, add them together. Add these results, the
+ * other four digits and 4. Divide the sum by 10 and take the remainder. The
+ * check digit is 10 minus the remainder. A remainder of 0 gives the check digit
+ * 0.
+ *
  * ENTITY
  */
 
