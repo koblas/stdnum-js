@@ -21,7 +21,9 @@ Read the diff or the code, and list what changed for a user: an export, a field,
 | Wrong or missing | Fix it in |
 | --- | --- |
 | A number's description or sources | The doc comment at the top of `src/<cc>/<name>.ts` |
-| Name, examples, pattern | The validator's properties |
+| Name, examples, pattern | The validator's properties. `name` and `localName` are published in the heading and in the search description, so check their spelling |
+| The text of a source link | `linkText()` in `tools/docs/generate.mjs` works it out from the address. Words in brackets after the address in the doc comment are kept, so use them to say which part of the source counts |
+| The search title or description of a generated page | `numberFrontMatter()` and `countryFrontMatter()` in `tools/docs/generate.mjs`. The build fails when one is too long or two pages share one |
 | A difference from python-stdnum | `DIFFERENCES.md`, in its entry format |
 | "Used by" | `personValidators`, `entityValidators` or `euVat` in `src/index.ts` |
 | "The calculation is in …" with no explanation | The validator does its own arithmetic, so the generator can't work the sum. Write a `Check digit:` section in the doc comment (see the voice rule), and test it: code the rule from your prose alone and compare it with `validate()` on the examples and on every one-character change of them |
@@ -29,6 +31,12 @@ Read the diff or the code, and list what changed for a user: an export, a field,
 | The layout | `tools/docs/generate.mjs` |
 
 A new validator or country needs no page written by hand: the generator makes its pages. The doc comment is published text and follows the same voice rule ("Validator doc comments"), so read the result: `npm run docs:generate`, then `docs/reference/countries/<cc>/<number>.md`. Lines after `Check digit:` become the start of the page's Check digit section. Lines after `Source`, `Sources:` or `More information:` become the source list. Lines indented under a paragraph become a code block, and `- ` starts a list.
+
+A number page with little text needs facts, not filler: who issues the number, who gets it, where to find it and what its parts mean. For a tax number, start with the country's OECD sheet, `https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/<country>-tin.pdf`. Not every country has one.
+
+- Write the facts in your own words and add the sheet to the sources. Don't copy its text.
+- Run the validator on each rule you state. When the sheet has a rule that the validator doesn't check, say so on the page.
+- When the sheet contradicts the validator, don't write the page around it. That is a bug, and its fix goes in its own `fix(cc/name)` pull request.
 
 ## 3. Pick the kind of page
 
