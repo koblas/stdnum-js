@@ -4,6 +4,7 @@
  * The tax office uses this number for income tax. For a Pakistani with an ID
  * card, it is the 13 digit number of the card (CNIC). Companies and
  * associations of persons have a 7 digit NTN, and so do foreigners who register.
+ * So a 7 digit number doesn't show whether the holder is a person or a company.
  *
  * A 13 digit number is checked as in pk/cnic. For a 7 digit number, only the
  * length and the digits are checked. The check digit that can follow it after
@@ -72,7 +73,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: true,
       isCompany: true,
     };
   },
