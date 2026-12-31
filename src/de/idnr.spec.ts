@@ -42,4 +42,19 @@ describe('de/idnr', () => {
 
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });
+
+  // Made up, with the right check digit
+  it('validate:12345556788', () => {
+    const result = validate('12345556788');
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
+  });
+
+  // Three times the same digit is fine when they are not all in a row, or when
+  // the third one is the check digit
+  test.each(['12345565787', '56432791000'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
 });

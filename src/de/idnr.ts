@@ -6,10 +6,16 @@
  * Steuernummer. The number has 11 digits and holds no personal information.
  *
  * The first digit is never 0. Among the first 10 digits, exactly one digit
- * appears two or three times. No other digit appears more than once. The last
- * digit is a check digit.
+ * appears two or three times. No other digit appears more than once. When a
+ * digit appears three times, the three are never all next to each other. The
+ * last digit is a check digit.
+ *
+ * Differences from python-stdnum (see
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
+ *  - The same digit three times in a row is rejected.
  *
  * Source
+ *   https://download.elster.de/download/schnittstellen/Pruefung_der_Steuer_und_Steueridentifikatsnummer.pdf
  *   https://de.wikipedia.org/wiki/Steuerliche_Identifikationsnummer
  *   http://www.identifikationsmerkmal.de/
  *
@@ -76,6 +82,11 @@ const impl: Validator = {
       });
     const more = Object.values(counter).filter(v => v > 1);
     if (more.length !== 1 || ![2, 3].includes(more[0])) {
+      return { isValid: false, error: new exceptions.InvalidComponent() };
+    }
+
+    // The same digit is never at three places in a row
+    if (/(\d)\1\1/.test(value.slice(0, 10))) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
