@@ -28,6 +28,27 @@ describe('fr/tva', () => {
     expect(result.isValid).toEqual(true);
   });
 
+  // Made up. The SIREN fails the Luhn check, but the check digits are right
+  it('validate:32123456789', () => {
+    const result = validate('32123456789');
+
+    expect(result.isValid && result.compact).toEqual('32123456789');
+  });
+
+  // The check digits are still checked
+  it('validate:33123456789', () => {
+    const result = validate('33123456789');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
+  // With a letter, the SIREN must pass the Luhn check. The key fits this one
+  it('validate:A8123456789', () => {
+    const result = validate('A8123456789');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
   it('validate:12345678', () => {
     const result = validate('12345678');
 
