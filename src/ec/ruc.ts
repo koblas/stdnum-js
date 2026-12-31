@@ -1,24 +1,32 @@
 /**
- * RUC (Registro Único de Contribuyentes, Ecuadorian company tax number).
+ * RUC (Registro Único de Contribuyentes, Ecuadorian tax number).
  *
- * The RUC is a tax identification number for legal entities. It has 13 digits,
- * and the third digit gives the type of entity.
+ * The RUC is the tax number of people who run a business and of legal entities. It
+ * has 13 digits, and the third digit gives the type of holder:
+ *
+ * - 0 to 5: a person. The first 10 digits are the number of the identity card
+ *   (cedula).
+ * - 6: a public body when the 10th digit is 0. Any other number is checked as the
+ *   number of a person.
+ * - 9: a private company, or a foreigner without an identity card. The number
+ *   doesn't show which.
  *
  * The SRI states that RUCs issued to private companies, public entities and
  * foreign natural persons without a cedula have no specific validation
  * algorithm. The historical mod-11 check digit stopped applying to company RUCs
  * once their sequence number grew past 6 digits. It also rejects real,
  * registered numbers. So company RUCs (third digit 6 = public, 9 =
- * private/juridical) only get structural checks. Cedula-based RUCs (third digit
- * 0-5) still carry the cedula's check digit.
+ * private/juridical) only get structural checks. Cedula-based RUCs still carry the
+ * cedula's check digit.
  *
  * Check digit:
  *
  * The third digit decides how the number is checked.
  *
- * If the third digit is 6 or 9, no check digit is calculated.
+ * If the third digit is 9, no check digit is calculated. The same is true if the
+ * third digit is 6 and the 10th digit is 0.
  *
- * If the third digit is 0 to 5, the first 10 digits are checked the same way
+ * For any other number, the first 10 digits are checked the same way
  * as ec/ci. The check digit is the 10th digit. Count the positions from the
  * left, starting at 1. Each digit in positions 1, 3, 5, 7 and 9 is doubled. If
  * the doubled value is more than 9, subtract 9 from it. The digits in
@@ -27,10 +35,11 @@
  * 3 digits take no part in the calculation.
  *
  * Sources
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ecuador-tin.pdf
  *   https://www.sri.gob.ec/web/intersri/facturacion-electronica
  *   https://minka.gob.ec/mintel/ge/rutr/gobec_forms/-/issues/32
  *
- * TAX/VAT
+ * PERSON/ENTITY
  */
 
 import * as exceptions from '../exceptions';
@@ -81,7 +90,10 @@ const impl: Validator = {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 
-    if (parseInt(value[2], 10) < 6) {
+    // The 10th digit of a public RUC is always 0
+    const isPublic = value[2] === '6' && value[9] === '0';
+
+    if (parseInt(value[2], 10) <= 6 && !isPublic) {
       //  Natural RUC: CI plus establishment number
       const [front, end] = strings.splitAt(value, 10);
       if (end === '000') {
@@ -94,7 +106,7 @@ const impl: Validator = {
       return result.isValid ? { ...result, compact: value } : result;
     }
 
-    if (value[2] === '6') {
+    if (isPublic) {
       // Public RUC: no published check digit, so only the establishment
       // number is checked.
       const [, end] = strings.splitAt(value, 9);
@@ -115,7 +127,7 @@ const impl: Validator = {
     return {
       isValid: true,
       compact: value,
-      isIndividual: false,
+      isIndividual: value[2] === '9',
       isCompany: true,
     };
   },

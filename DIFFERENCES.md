@@ -173,7 +173,7 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 
 ### `ec/ruc`: company numbers have no check digit
 
-- **Here:** when the third digit is 6 or 9, only the length, the province and the establishment number are checked.
+- **Here:** when the third digit is 9, or it is 6 and the 10th digit is 0, only the length, the province and the establishment number are checked.
 - **python-stdnum:** applies the old modulus 11 check digit. If a number fails one reading, it also tries another, so it accepts a few with establishment number 000.
 - **Why:** the tax authority says these numbers have no specific validation algorithm, and the old check rejects real registered numbers.
 - **Source:** [SRI electronic invoicing](https://www.sri.gob.ec/web/intersri/facturacion-electronica) and [minka.gob.ec issue 32](https://minka.gob.ec/mintel/ge/rutr/gobec_forms/-/issues/32).
