@@ -404,7 +404,7 @@ describe('the kind of holder in the lookups', () => {
     ['BG', '1234567890', lib.BG.vat],
     ['BY', 'MA1953684', lib.BY.unp],
     ['BZ', '00000510', lib.BZ.tin],
-    ['CZ', '212325670', lib.CZ.dic],
+    ['CZ', '210325670', lib.CZ.dic],
     ['EC', '1234567897001', lib.EC.ruc],
     ['FJ', '201234565', lib.FJ.tin],
     ['FR', 'RCS NANCY A 123456782', lib.FR.rcs],

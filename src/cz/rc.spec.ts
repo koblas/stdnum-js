@@ -48,4 +48,32 @@ describe('cz/rc', () => {
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
+
+  // Made up, with the right check digit. 20 or 70 is added to the month
+  test.each(['0421011008', '0471011002'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
+  // No such months
+  test.each(['0441011010', '0491011004'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
+  });
+
+  // 20 is added only in numbers with 10 digits
+  test.each(['402101123', '407101123'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.error).toBeInstanceOf(InvalidComponent);
+  });
+
+  // The serial 000 was given out before 1954
+  it('validate:400101000', () => {
+    const result = validate('400101000');
+
+    expect(result.isValid && result.compact).toEqual('400101000');
+  });
 });

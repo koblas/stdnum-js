@@ -5,7 +5,11 @@
  * number has 9 or 10 digits. Numbers given out after January 1st 1954 should
  * have 10 digits. The number includes the person's birth date and gender.
  *
- * This number is the same as its Slovak counterpart.
+ * For women, 50 is added to the month. When the numbers for a day run out, 20
+ * more is added to the month in a number with 10 digits. So the month is 1 to
+ * 12, 21 to 32, 51 to 62 or 71 to 82.
+ *
+ * The Slovak number (sk/rc) looks the same, but its rules are stricter.
  *
  * Differences from python-stdnum (see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
@@ -13,6 +17,7 @@
  *    only for birth years before 1985, when FSÚ regulation Vk. 2898/1985
  *    ended that exception. python-stdnum accepts it for any year.
  *  - Birth dates in the future are rejected.
+ *  - Months outside the four ranges above are rejected.
  *
  * Check digit:
  *
@@ -27,6 +32,7 @@
  * remainder of 10 is never valid.
  *
  * Source
+ *   https://dastacr.cz/dasta/hypertext/DSBET.htm (quotes Act 133/2000)
  *   https://www.domzo13.cz/sw/evok/help/born_numbers.html
  *
  * PERSON
@@ -76,8 +82,15 @@ const impl: Validator = {
     }
 
     const [yy, mm, dd] = strings.splitAt(value, 2, 4, 6);
-    // Gender encode in month, Y2K incoded as well
-    const mon = (parseInt(mm, 10) % 50) % 20;
+    // 50 is added to the month for women. In 10 digit numbers, 20 more is added
+    // when the numbers for a day run out
+    let mon = parseInt(mm, 10);
+    if (mon > 50) {
+      mon -= 50;
+    }
+    if (mon > 20 && value.length === 10) {
+      mon -= 20;
+    }
     let year = parseInt(yy, 10) + 1900;
     if (value.length === 9) {
       if (year >= 1980) {
