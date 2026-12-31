@@ -133,6 +133,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Why:** the character stands for the office that registered the organization. A is the military, N is agriculture and Y is any other.
 - **Source:** [Sanming city government](http://www.sm.gov.cn/wz/hdjlzsk/tjj/tjzs/202309/t20230913_1942920.htm), and [a copy of amendment 1 to GB 32100-2015](https://zh.wikisource.org/wiki/GB_32100—2015《法人和其他组织统一社会信用代码编码规则》国家标准第1号修改单) on Wikisource.
 
+### `cr/cpj`: the last six characters can have letters
+
+- **Here:** the last six characters can be digits or the letters A to Z.
+- **python-stdnum:** accepts only digits.
+- **Why:** the six digit sequence was expected to run out in the last quarter of 2026. New numbers then look like `3-101-A00001`.
+- **Source:** [notice of the Registro Nacional](https://www.rnpdigital.com/personas_juridicas/documentos/Comunicado%20DG%20cambio%20formato%20de%20cedula%20juridica.pdf).
+- **Not verified:** the date the change started, and which letters are used in which places.
+
 ### `cz/bankaccount`: the bank is not checked, and two digits other than 0 are required
 
 - **Here:** any 4-digit bank code is accepted. The account needs at least two digits other than 0, and nothing may follow the bank code.
