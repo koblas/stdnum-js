@@ -425,3 +425,11 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Why:** since 2025-07-01 the personal identification number is the tax number of individuals, households and household businesses. In 10 and 13 digit numbers, the first two digits are the code of the province that issued the number, and the published lists of codes start at 01 (Hanoi).
 - **Source:** [Article 11 of the Law on Tax Administration](https://english.luatvietnam.vn/law-on-tax-administration-no-108-2025-qh15-dated-december-10-2025-of-the-national-assembly-421539-doc1.html) and the [government's news portal](https://en.baochinhphu.vn/id-numbers-to-be-used-as-personal-tax-code-from-july-2025-111241230102120542.htm) for personal numbers, and [Circular 95/2016/TT-BTC](https://luatminhkhue.vn/van-ban/thong-tu-95-2016-tt-btc.aspx) for the first two digits.
 - **Not verified:** the list of province and country codes in the first three digits of personal numbers, so any code is accepted. The circular was read only as a search result, and the official list of province codes was not found. The layout of personal numbers comes from Decree 137/2015, repealed in 2024. No newer rule defines it.
+
+### `za/idnr`: numbers of refugees are accepted
+
+- **Here:** digit 11 can be 0, 1 or 2.
+- **python-stdnum:** accepts only 0 and 1.
+- **Why:** 0 is a citizen, 1 a permanent resident and 2 a refugee.
+- **Source:** South Africa's [OECD sheet](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/South-Africa-TIN.pdf).
+- **Not verified:** the Identification Act regulation was read only on [a private site](https://api.acts.co.za/identification-act-1997/r978_3__identity_number.php). It lists 0 for citizens and 1 for others, and doesn't mention refugees.
