@@ -1,5 +1,7 @@
 /**
  * Konto nr. (Kontonummer, Norwegian bank account number).
+ *
+ * The number doesn't show who the account belongs to.
  */
 
 import * as exceptions from '../exceptions';
@@ -76,7 +78,7 @@ const impl: Validator = {
       isValid: true,
       compact: value,
       isIndividual: false,
-      isCompany: true,
+      isCompany: false,
     };
   },
 };
