@@ -294,6 +294,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Not verified:** the Minister of Justice's rule for alien registration numbers, which isn't public.
 - **Details:** [#202](https://github.com/koblas/stdnum-js/pull/202), [#256](https://github.com/koblas/stdnum-js/pull/256)
 
+### `lv/pvn`: personal codes starting with 33 to 39 are accepted
+
+- **Here:** a personal code that starts with 32 to 39 has no birth date, so only its check digit is verified.
+- **python-stdnum:** does this only for 32, and rejects 33 to 39 because they are not a day of the month.
+- **Why:** codes issued since 2017-07-01 start with 3 and a random digit from 2 to 9.
+- **Source:** [section 6 of the Law on the Register of Natural Persons](https://likumi.lv/ta/id/296185) and the [OECD sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf).
+- **Not verified:** whether these codes have a check digit. Both sources say that all digits after the second are random, and mention no check digit. Both libraries verify one.
+
 ### `nl/postcode`: 0001 to 0999 are accepted
 
 - **Here:** the numbers 0001 to 0999 are valid. The compact form has no space.
