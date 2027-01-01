@@ -12,6 +12,22 @@ describe('gb/vat', () => {
     expect(result).toEqual('980 7806 84');
   });
 
+  it.each([
+    ['GD100', 'GD100'],
+    ['GB GD 100', 'GD100'],
+    ['XI HA 500', 'HA500'],
+  ])('format:%s has no space after the letters', (input, expected) => {
+    expect(format(input)).toEqual(expected);
+  });
+
+  it('format:GB980780684001 puts a space before the branch identifier', () => {
+    expect(format('GB980780684001')).toEqual('980 7806 84 001');
+  });
+
+  it('format:GD888810003 keeps its grouping', () => {
+    expect(format('GD888810003')).toEqual('GD8 8881 0003');
+  });
+
   it('validate:ZZ100', () => {
     const result = validate('ZZ100');
 

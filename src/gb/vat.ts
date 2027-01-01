@@ -42,6 +42,8 @@
  *
  * History:
  *
+ * - 2027-01-01: Format GD and HA numbers without a space, and put a space
+ *   before the branch identifier of a 12-digit number.
  * - 2026-12-29, 1.19.0 (#333): Accept the XI prefix of Northern Ireland VAT
  *   numbers.
  * - 2026-11-10, 1.16.0 (#232): Reject unknown prefixes on 5-character numbers.
@@ -78,9 +80,9 @@ const impl: Validator = {
   examples: ['980780684', 'GD100'],
   formats: [
     'nnn nnnn nn',
-    'nnn nnnn nnnnn',
-    'GDn nn',
-    'HAn nn',
+    'nnn nnnn nn nnn',
+    'GDnnn',
+    'HAnnn',
     'GD8 888n nnnn',
     'HA8 888n nnnn',
   ],
@@ -96,6 +98,13 @@ const impl: Validator = {
 
   format(input: string): string {
     const [value] = clean(input);
+
+    if (/^(GD|HA)\d{3}$/.test(value)) {
+      return value;
+    }
+    if (value.length === 12) {
+      return strings.splitAt(value, 3, 7, 9).join(' ');
+    }
 
     return strings.splitAt(value, 3, 7).join(' ');
   },
