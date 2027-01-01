@@ -21,10 +21,6 @@ hide:
 
 </div>
 
-!!! note "Looking for Python?"
-
-    stdnum is for JavaScript and TypeScript. For Python, use [python-stdnum](https://arthurdejong.org/python-stdnum/), the library that stdnum started from.
-
 ```bash
 npm install stdnum
 ```
@@ -94,5 +90,9 @@ It can't tell whether a number was issued, or to whom. Only the office that issu
 | Look up a function | [API](reference/api.md) |
 | Move from the Python library | [How to move from python-stdnum](guides/from-python-stdnum.md) |
 | Add a country or fix a rule | [How to add a validator](guides/add-a-validator.md) |
+
+!!! note "Looking for Python or PHP?"
+
+    stdnum is for JavaScript and TypeScript. For Python, use [python-stdnum](https://arthurdejong.org/python-stdnum/), the library that stdnum started from. For PHP, use [php-stdnum](https://php-stdnum.org).
 
 </div>

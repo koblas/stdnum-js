@@ -6,9 +6,14 @@
  * characters in front. In old style numbers both are digits. In new style
  * numbers at least one is a letter.
  *
+ * The number can be written with the country code FR in front. It then has 13
+ * characters. The two characters of the number itself can be FR too, so FR at
+ * the start of an 11 character number is part of the number.
+ *
  * Differences from python-stdnum (see
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md):
  *  - The Luhn check on the SIREN is left out for old style numbers.
+ *  - An 11 character number that starts with FR is accepted.
  *
  * Check digit:
  *
@@ -44,6 +49,8 @@
  *
  * History:
  *
+ * - 2027-01-01: Accept a number whose first two characters are FR without the
+ *   country code in front.
  * - 2026-12-31 (#404): Accept VAT numbers whose SIREN fails the Luhn check.
  * - 2024-06-04, 1.10.6 (ef5e5c1): Accept numbers whose check digits start with
  *   0.
@@ -67,7 +74,9 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   if (err !== null) {
     return [value, err];
   }
-  if (value.startsWith('FR')) {
+  // FR is the country code only in front of a whole number. In an 11 character
+  // value it is the two check characters of the number itself
+  if (value.length === 13 && value.startsWith('FR')) {
     return [value.slice(2), null];
   }
 

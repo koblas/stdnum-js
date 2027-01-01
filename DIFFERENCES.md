@@ -249,13 +249,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** the Paris commercial court registry's [list for civil companies](https://greffe-tc-paris.fr/procedure_sheet_download/mentionsrcsimmatsc), which calls their register "RCS D".
 - **Not verified:** that page was read only as a search result. No source was found for C (economic interest groups).
 
-### `fr/tva`: the SIREN can fail the Luhn check
+### `fr/tva`: the SIREN can fail the Luhn check, and the check characters can be FR
 
-- **Here:** when both check characters are digits, only those check digits are verified. When one is a letter, the SIREN must pass the Luhn check too.
-- **python-stdnum:** the SIREN must always pass the Luhn check, except in numbers from Monaco.
-- **Why:** at least one active French VAT number has the right check digits and a SIREN that fails the Luhn check.
-- **Source:** the European Commission's [VIES service](https://ec.europa.eu/taxation_customs/vies/) confirmed that number on 2026-12-31. [php-stdnum](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/fr.md) found it in the French tax office's list of active numbers.
-- **Not verified:** how many numbers are like this. php-stdnum reports one in about 4.8 million. No official text for the rule was found.
+- **Here:** when both check characters are digits, only those check digits are verified. When one is a letter, the SIREN must pass the Luhn check too. `FR` is removed as the country code only from a 13 character number, so an 11 character number that starts with `FR` is valid when `FR` fits as its check characters.
+- **python-stdnum:** the SIREN must always pass the Luhn check, except in numbers from Monaco. It removes `FR` from the start of any number, so it rejects the 11 character form of a number whose check characters are `FR`.
+- **Why:** at least one active French VAT number has the right check digits and a SIREN that fails the Luhn check. At least one has the check characters `FR`, and the compact form of that number must be valid too.
+- **Source:** the European Commission's [VIES service](https://ec.europa.eu/taxation_customs/vies/) confirmed the first number on 2026-12-31. [php-stdnum](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/fr.md) found it in the French tax office's [list of active numbers](https://data.economie.gouv.fr/explore/dataset/numeros-de-tva-intracommunautaires-francais/), which also has the number with `FR`.
+- **Not verified:** how many numbers are like this. php-stdnum reports one in about 4.8 million for the first kind, and the list had one of the second kind on 2027-01-01. No official text for either rule was found.
 
 ### `gb/upn`: the local authority is not checked
 
@@ -340,6 +340,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [section 6 of the Law on the Register of Natural Persons](https://likumi.lv/ta/id/296185), the [office that issues the codes](https://www.pmlp.gov.lv/en/change-personal-identity-number) and the [OECD sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf).
 - **Not verified:** the rule against real codes. The sources describe the digits as random, but none says in so many words that there is no check digit. Microsoft Purview lists a checksum for Latvian personal codes, without a source.
 - **Details:** [#361](https://github.com/koblas/stdnum-js/pull/361)
+
+### `mc/tva`: the check characters can be FR
+
+- **Here:** `FR` is removed as the country code only from a 13 character number, so a number whose check characters are `FR` is valid with and without the country code.
+- **python-stdnum:** removes `FR` from the start of any number, so it rejects the 11 character form of such a number.
+- **Why:** the number is checked the same way as `fr/tva`, where `FR` is a possible pair of check characters.
+- **Source:** none for Monaco. The French tax office's [list of active numbers](https://data.economie.gouv.fr/explore/dataset/numeros-de-tva-intracommunautaires-francais/) has a French number with these check characters.
+- **Not verified:** whether a number from Monaco with the check characters `FR` exists.
 
 ### `md/idno`: the first digit must be 1
 
