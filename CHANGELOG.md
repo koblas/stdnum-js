@@ -10,6 +10,13 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.20.2](https://github.com/koblas/stdnum-js/compare/v1.20.1...v1.20.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **gb/vat:** format GD and HA numbers and the branch identifier correctly ([#415](https://github.com/koblas/stdnum-js/issues/415)) ([9497336](https://github.com/koblas/stdnum-js/commit/949733610bc79e5b4093ec16fa573cef7b1b0d09)), closes [#414](https://github.com/koblas/stdnum-js/issues/414)
+
 ## [1.20.1](https://github.com/koblas/stdnum-js/compare/v1.20.0...v1.20.1) (2027-01-01)
 
 
