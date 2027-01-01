@@ -10,6 +10,13 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.20.1](https://github.com/koblas/stdnum-js/compare/v1.20.0...v1.20.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **fr/tva, mc/tva:** keep FR when it is the check characters ([#412](https://github.com/koblas/stdnum-js/issues/412)) ([d6dc9d2](https://github.com/koblas/stdnum-js/commit/d6dc9d2a7b80b5fd39d0a719b4d36bb54eb5d888))
+
 ## [1.20.0](https://github.com/koblas/stdnum-js/compare/v1.19.1...v1.20.0) (2026-12-31)
 
 
