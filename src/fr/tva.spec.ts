@@ -49,6 +49,36 @@ describe('fr/tva', () => {
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
 
+  // Made up. The two check characters of this number are FR (issue #411)
+  it.each(['FR123450249', 'FRFR123450249', 'FR FR 123 450 249'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
+
+      expect(result.isValid && result.compact).toEqual('FR123450249');
+    },
+  );
+
+  it('format:FR123450249', () => {
+    const result = format('FR123450249');
+
+    expect(result).toEqual('FR 123 450 249');
+  });
+
+  // The check characters FR don't fit this number
+  it('validate:FR123450256', () => {
+    const result = validate('FR123450256');
+
+    expect(result.error).toBeInstanceOf(InvalidChecksum);
+  });
+
+  // The country code twice is still wrong
+  it('validate:FRFR40303265045', () => {
+    const result = validate('FRFR40303265045');
+
+    expect(result.error).toBeInstanceOf(InvalidLength);
+  });
+
   it('validate:12345678', () => {
     const result = validate('12345678');
 
