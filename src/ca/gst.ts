@@ -9,6 +9,7 @@
  *
  * History:
  *
+ * - 2027-01-02: Format the number in groups, as 75403 9725 RT 0001.
  * - 2026-12-31 (#378): Change the English name from "Goods and service Tax
  *   Number" to "Goods and Services Tax Number". Change the local name from
  *   "Goods and service Tax Number" to "Goods and Services Tax Number".
@@ -27,7 +28,7 @@
 import * as exceptions from '../exceptions';
 import { strings } from '../util';
 import { Validator, ValidateReturn } from '../types';
-import { validate as bnValidate } from './bn';
+import { validate as bnValidate, format as bnFormat } from './bn';
 
 function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -');
@@ -42,7 +43,7 @@ const impl: Validator = {
   localName: 'Goods and Services Tax Number',
   abbreviation: 'GST',
   examples: ['754039725RT0001'],
-  formats: ['nnnnnnnnnaannnn'],
+  formats: ['nnnnn nnnn RT nnnn'],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -57,7 +58,8 @@ const impl: Validator = {
   format(input: string): string {
     const [value] = clean(input);
 
-    return value;
+    // A GST number is a business number, so it is written the same way
+    return bnFormat(value);
   },
 
   validate(input: string): ValidateReturn {
