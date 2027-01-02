@@ -1,11 +1,24 @@
 import { validate, format } from './nif';
+import { format as cifFormat } from './cif';
+import { format as dniFormat } from './dni';
+import { format as nieFormat } from './nie';
 import { InvalidLength, InvalidChecksum, InvalidFormat } from '../exceptions';
 
 describe('es/nif', () => {
   it('format:ES B58378431', () => {
     const result = format('ES B58378431');
 
-    expect(result).toEqual('B-58378431');
+    expect(result).toEqual('B-5837843-1');
+  });
+
+  it.each([
+    ['B58378431', cifFormat],
+    ['Q2876031B', cifFormat],
+    ['M1234567L', dniFormat],
+    ['54362315K', dniFormat],
+    ['X5253868R', nieFormat],
+  ])('formats %s the way its own validator does', (value, own) => {
+    expect(format(value)).toEqual(own(value));
   });
 
   it.each([
@@ -17,8 +30,8 @@ describe('es/nif', () => {
     expect(format(input)).toEqual(expected);
   });
 
-  it('format:M1234567L keeps its grouping', () => {
-    expect(format('M1234567L')).toEqual('M-1234567L');
+  it('format:M1234567L puts a hyphen before the check letter', () => {
+    expect(format('M1234567L')).toEqual('M1234567-L');
   });
 
   it('validate:ES B-58378431', () => {
