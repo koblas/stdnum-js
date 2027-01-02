@@ -36,6 +36,8 @@
  *
  * History:
  *
+ * - 2027-01-02: Format a company number as B-5837843-1 and a K, L or M number
+ *   as M1234567-L.
  * - 2027-01-02: Format a DNI as 54362315-K and a NIE as X-5253868-R.
  * - 2026-11-10, 1.16.0 (#244): Require digits in K, L and M numbers.
  * - 2020-11-20, 0.0.2 or earlier (782f53a): Added.
@@ -68,7 +70,7 @@ const impl: Validator = {
   localName: 'Número de Identificación Fiscal',
   abbreviation: 'NIF',
   examples: ['B58378431', '54362315K', 'X5253868R'],
-  formats: ['nnnnnnnn-a', 'a-nnnnnnn-a', 'a-nnnnnnnc'],
+  formats: ['nnnnnnnn-a', 'a-nnnnnnn-a', 'annnnnnn-a', 'a-nnnnnnn-c'],
   compact(input: string): string {
     const [value, err] = clean(input);
 
@@ -82,14 +84,16 @@ const impl: Validator = {
   format(input: string): string {
     const [value] = clean(input);
 
-    if (/^\d/.test(value)) {
+    // Each kind of number is written the way its own validator writes it. A
+    // K, L or M number is checked and written like a DNI
+    if (/^[\dKLM]/.test(value)) {
       return dni.format(value);
     }
     if (/^[XYZ]/.test(value)) {
       return nie.format(value);
     }
 
-    return strings.splitAt(value, 1).join('-');
+    return cif.format(value);
   },
 
   validate(input: string): ValidateReturn {
