@@ -404,6 +404,14 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** [OECD sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/romania-tin.pdf).
 - **Not verified:** whether the number has a check digit. The sheet gives none.
 
+### `ro/cnp`: 29 February 2000 is accepted for residents
+
+- **Here:** a code that starts with 7 or 8 may have a birth date in the 1900s or in the 2000s, so 29 February 2000 is valid.
+- **python-stdnum:** reads the birth date of these codes as 19xx, and 1900 had no 29 February.
+- **Why:** 7 and 8 mark a foreign resident, male or female. Unlike 1 to 6, they don't encode the century.
+- **Source:** [Romanian Wikipedia](https://ro.wikipedia.org/wiki/Cod_numeric_personal), which cites annex 3 of the rules for applying the asylum law 122/2006, and the [cnp-spec](https://github.com/vimishor/cnp-spec/blob/master/spec.md) draft ("century does not apply").
+- **Not verified:** the text of the annex itself. The sources don't describe 9, so it is still read as 19xx, as in python-stdnum.
+
 ### `ru/ogrn`: only numbers that identify a company or sole trader are accepted
 
 - **Here:** a 13-digit number must start with 1 or 5, and a 15-digit number with 3.

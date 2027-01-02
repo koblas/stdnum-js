@@ -71,4 +71,21 @@ describe('ro/cnp', () => {
 
     expect(result.error).toBeInstanceOf(InvalidComponent);
   });
+
+  // 7 and 8 don't encode the century, and 2000 had a 29 February
+  it.each(['7000229479992', '8000229489991'])('validate:%s', value => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
+  // 1900, 1901 and 2001 had no 29 February, and no year has a 30 February
+  it.each(['1000229479991', '9000229479996', '7000230479993', '7010229479990'])(
+    'validate:%s',
+    value => {
+      const result = validate(value);
+
+      expect(result.error).toBeInstanceOf(InvalidComponent);
+    },
+  );
 });
