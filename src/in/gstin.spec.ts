@@ -1,5 +1,9 @@
 import { validate, format } from './gstin';
-import { InvalidLength, InvalidChecksum } from '../exceptions';
+import {
+  InvalidLength,
+  InvalidChecksum,
+  InvalidComponent,
+} from '../exceptions';
 
 describe('in/gstin', () => {
   it('format:27AAPFU0939F1ZV', () => {
@@ -40,4 +44,36 @@ describe('in/gstin', () => {
 
     expect(result.error).toBeInstanceOf(InvalidChecksum);
   });
+
+  // The numbers below are made up.
+  test.each([
+    ['tax collector', '27AAACZ9999Z1CN'],
+    ['tax deductor with a PAN', '27AAAGZ9999Z1DD'],
+    ['tax deductor with a TAN', '27ZZZZ99999Z1D7'],
+  ])('validate %s: %s', (_, value) => {
+    const result = validate(value);
+
+    expect(result.isValid && result.compact).toEqual(value);
+  });
+
+  test.each(['27AAAGZ9999Z1DE', '27ZZZZ99999Z1D8'])(
+    'validate:%s (bad check character)',
+    value => {
+      expect(validate(value).error).toBeInstanceOf(InvalidChecksum);
+    },
+  );
+
+  test.each(['27ZZZZ99999Z1C9', '27ZZZZ99999Z1ZY'])(
+    'validate:%s (TAN without D)',
+    value => {
+      expect(validate(value).error).toBeInstanceOf(InvalidComponent);
+    },
+  );
+
+  test.each(['27AAACZ9999Z1AR', '27AAAGZ9999Z0DE'])(
+    'validate:%s (bad 13th or 14th character)',
+    value => {
+      expect(validate(value).error).toBeInstanceOf(InvalidComponent);
+    },
+  );
 });

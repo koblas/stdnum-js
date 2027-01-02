@@ -6,10 +6,21 @@
  * registered under the Goods and Services Tax (GST) Act, 2017.
  *
  * Each GSTIN begins with a 2 digit state code. The next 10 characters are the
- * holder's PAN. The 13th character is a letter or digit that represents the
- * number of GSTIN registrations made in a state or union territory for the same
- * PAN. The 14th character is 'Z'. The last character is a check character, a
- * letter or digit calculated with the Luhn mod 36 algorithm.
+ * holder's PAN. Some tax deductors have their TAN (Tax Deduction and
+ * Collection Account Number) there instead. A TAN has 4 letters, 5 digits and
+ * 1 letter. The 13th character is a letter or digit that represents the number
+ * of GSTIN registrations made in a state or union territory for the same PAN
+ * or TAN. The last character is a check character, a letter or digit
+ * calculated with the Luhn mod 36 algorithm.
+ *
+ * The 14th character is usually 'Z'. An online marketplace that collects tax
+ * from its sellers has a 'C' there. A tax deductor, mostly a government office
+ * that keeps back tax when it pays a supplier, has a 'D'. The GST portal's
+ * script has this form, with a PAN or a TAN, as the pattern 'tdsid'. No
+ * official source for the meaning of 'C' was found.
+ *
+ * Differs from python-stdnum, which only accepts 'Z' and a PAN. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
  *
  * Check digit:
  *
@@ -28,8 +39,14 @@
  * the remainder from 36. If that gives 36, use 0. The check character is the
  * digit or letter with this value.
  *
+ * Examples:
+ *
+ * 27AAACZ9999Z1CN and 27ZZZZ99999Z1D7 are made up.
+ *
  * History:
  *
+ * - 2027-01-01: Accept the numbers of tax collectors, with 'C' as 14th
+ *   character, and of tax deductors, with 'D'.
  * - 2026-12-26, 1.17.8 (#296): Accept state codes 38 (Ladakh) and 97 (Other
  *   Territory).
  * - 2023-09-28, 1.10.2 (3cd61f8): Set the English name to "Indian VAT Number".
@@ -37,6 +54,9 @@
  * - 2023-07-10, 1.9.8 (90932e9): Added.
  *
  * Source
+ *   https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter3/rule10_v1.00.html
+ *   https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter6/section25_v1.00.html
+ *   https://static.gst.gov.in/uiassets/js/common/directives2.0.js
  *   https://bajajfinserv.in/insights/what-is-goods-and-service-tax-identification-number
  *   https://ddvat.gov.in/docs/List%20of%20State%20Code.pdf
  *   https://en.wikipedia.org/wiki/Goods_and_Services_Tax_(India)
@@ -54,7 +74,8 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -');
 }
 
-const validRe = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]{3}$/;
+// Characters 3-12 are a PAN or a TAN. Only the 5th of them differs in kind.
+const validRe = /^[0-9]{2}[A-Z]{4}[0-9A-Z][0-9]{4}[A-Z][0-9A-Z]{3}$/;
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -106,8 +127,18 @@ const impl: Validator = {
   name: 'Indian VAT Number',
   localName: 'Goods and Services Tax Identification Number',
   abbreviation: 'GSTIN',
-  examples: ['27AAPFU0939F1ZV', '29AAGCB7383J1Z4'],
-  formats: ['nnaaaaannnnacZc'],
+  examples: [
+    '27AAPFU0939F1ZV',
+    '29AAGCB7383J1Z4',
+    '27AAACZ9999Z1CN',
+    '27ZZZZ99999Z1D7',
+  ],
+  formats: [
+    'nnaaaaannnnacZc',
+    'nnaaaaannnnacCc',
+    'nnaaaaannnnacDc',
+    'nnaaaannnnnacDc',
+  ],
 
   compact(input: string): string {
     const [value, err] = clean(input);
@@ -143,10 +174,11 @@ const impl: Validator = {
     if (!VALID_STATE_CODES.includes(state)) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
-    if (value[12] === '0' || value[13] !== 'Z') {
+    if (value[12] === '0' || !['Z', 'C', 'D'].includes(value[13])) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
-    if (!panValidate(panValue).isValid) {
+    const isTan = value[13] === 'D' && /^[A-Z]{4}[0-9]/.test(panValue);
+    if (!isTan && !panValidate(panValue).isValid) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
 

@@ -297,13 +297,13 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Source:** Revenue's [Tax and Duty Manual, part 42-04-35A](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-35a.pdf).
 - **Not verified:** that the check ignores the letter. The manual doesn't say so.
 
-### `in/gstin`: state codes 38 and 97 are accepted
+### `in/gstin`: tax collectors, tax deductors and state codes 38 and 97 are accepted
 
-- **Here:** 38 (Ladakh) and 97 (Other Territory) are valid state codes.
-- **python-stdnum:** rejects both.
-- **Why:** both codes are in use.
-- **Source:** the [ClearTax state list](https://docs.cleartax.in/cleartax-docs/e-invoicing-api/e-invoicing-api-reference/resources-and-master/state-master), as cited in the module.
-- **Not verified:** the list was not opened when this entry was written.
+- **Here:** the 14th character can be `C` (marketplace that collects tax) or `D` (tax deductor) as well as `Z`, and with `D` characters 3-12 can be a TAN. 38 (Ladakh) and 97 (Other Territory) are valid state codes.
+- **python-stdnum:** requires `Z` and a PAN, and rejects both state codes. Its unreleased code accepts 38.
+- **Why:** such numbers are registered and in use.
+- **Source:** [CGST rule 10(1)](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter3/rule10_v1.00.html) for the PAN or TAN, the pattern `tdsid` in the [GST portal's script](https://static.gst.gov.in/uiassets/js/common/directives2.0.js) for `D` with either, and the [ClearTax state list](https://docs.cleartax.in/cleartax-docs/e-invoicing-api/e-invoicing-api-reference/resources-and-master/state-master) for the state codes.
+- **Not verified:** an official page that names `C`. Its meaning rests on unofficial copies of the taxpayer register, where numbers with `C` are tax collectors filing GSTR-8. The pattern `gstin` in the portal's script lets `C` and `D` through, but also `1`-`9`, `A`, `B` and `E`-`J`. Those stay refused here, because no official source for who gets them was found. The state list was not opened.
 - **Details:** [#296](https://github.com/koblas/stdnum-js/pull/296)
 
 ### `is/kennitala`: personal numbers have no check digit, and system IDs are accepted
