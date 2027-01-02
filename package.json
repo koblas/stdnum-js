@@ -1,6 +1,6 @@
 {
   "name": "stdnum",
-  "version": "1.20.2",
+  "version": "1.20.3",
   "description": "Validate national IDs, tax numbers, VAT numbers and passports from more than 140 countries, in JavaScript and TypeScript.",
   "files": [
     "README.md",
