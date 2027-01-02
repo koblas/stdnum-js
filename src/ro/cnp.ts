@@ -6,6 +6,7 @@
  *
  * History:
  *
+ * - 2027-01-02: Accept 29 February 2000 in codes that start with 7 or 8.
  * - 2026-11-08, 1.14.0 (#170): Accept county codes 70 and 80-83 to match
  *   python-stdnum.
  * - 2023-08-30, 1.10.0 (34b1c1f): Reject a birth date in the future.
@@ -26,17 +27,18 @@ function clean(input: string): ReturnType<typeof strings.cleanUnicode> {
   return strings.cleanUnicode(input, ' -');
 }
 
-const century: Record<string, string> = {
-  '0': '19', // shouldn't happen,
-  '1': '19',
-  '2': '19',
-  '3': '18',
-  '4': '18',
-  '5': '20',
-  '6': '20',
-  '7': '19',
-  '8': '19',
-  '9': '19',
+// The centuries a first digit can stand for. The codes of residents (7, 8)
+// don't encode the century.
+const centuries: Record<string, string[]> = {
+  '1': ['19'],
+  '2': ['19'],
+  '3': ['18'],
+  '4': ['18'],
+  '5': ['20'],
+  '6': ['20'],
+  '7': ['19', '20'],
+  '8': ['19', '20'],
+  '9': ['19'],
 };
 
 // The Romanian counties
@@ -141,7 +143,11 @@ const impl: Validator = {
 
     const [first, dvalue, county] = strings.splitAt(value, 1, 7, 9);
 
-    if (!isValidDateCompactYYYYMMDD(`${century[first]}${dvalue}`, true)) {
+    if (
+      !centuries[first].some(cc =>
+        isValidDateCompactYYYYMMDD(`${cc}${dvalue}`, true),
+      )
+    ) {
       return { isValid: false, error: new exceptions.InvalidComponent() };
     }
     if (!VALID_COUNTIES.includes(county)) {
