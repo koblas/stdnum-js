@@ -1,4 +1,5 @@
 import { validate, format } from './gst';
+import { format as bnFormat } from './bn';
 import {
   InvalidLength,
   InvalidChecksum,
@@ -6,10 +7,14 @@ import {
 } from '../exceptions';
 
 describe('ca/gst', () => {
-  it('format:754039725 RT 0001', () => {
-    const result = format('754039725 RT 0001');
+  it('format:754039725RT0001', () => {
+    const result = format('754039725RT0001');
 
-    expect(result).toEqual('754039725RT0001');
+    expect(result).toEqual('75403 9725 RT 0001');
+  });
+
+  it('formats a number the way ca/bn does', () => {
+    expect(format('754039725 RT 0001')).toEqual(bnFormat('754039725 RT 0001'));
   });
 
   it('fvalidate:754039725 RT 0001', () => {

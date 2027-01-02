@@ -1,4 +1,5 @@
 import { validate, format } from './cif';
+import { format as cnpFormat } from './cnp';
 import { InvalidLength, InvalidChecksum } from '../exceptions';
 
 describe('ro/cif', () => {
@@ -6,6 +7,19 @@ describe('ro/cif', () => {
     const result = format('RO 185 472 90');
 
     expect(result).toEqual('185 472 90');
+  });
+
+  // A personal code and a NIF are written without spaces
+  test.each([
+    ['1630615123457', '1630615123457'],
+    ['9000123456789', '9000123456789'],
+    ['RO 9000123456789', '9000123456789'],
+  ])('format:%s', (value, expected) => {
+    expect(format(value)).toEqual(expected);
+  });
+
+  it('formats a personal code the way ro/cnp does', () => {
+    expect(format('1630615123457')).toEqual(cnpFormat('1630615123457'));
   });
 
   it('validate:RO 185 472 90', () => {

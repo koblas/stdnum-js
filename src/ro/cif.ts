@@ -11,6 +11,7 @@
  *
  * History:
  *
+ * - 2027-01-02: Format 13 digit numbers without spaces.
  * - 2026-12-31 (#376): Accept tax numbers starting with 9000.
  * - 2021-11-19, 1.2.1 or earlier (7840339): Added.
  *
@@ -37,7 +38,7 @@ const impl: Validator = {
   examples: ['18547290', '1630615123457', '9000123456789'],
   formats: [
     'nnn nnn nn',
-    'nnn nnn nnnnnnn',
+    'nnnnnnnnnnnnn',
     'nnn nnn n',
     'nnn nnn nnn',
     'nnn nnn',
@@ -59,6 +60,12 @@ const impl: Validator = {
 
   format(input: string): string {
     const [value] = clean(input);
+
+    // A 13 digit number is a personal code or a NIF, not a company number, and
+    // those are written without spaces
+    if (value.length === 13) {
+      return value;
+    }
 
     return cuiFormat(value);
   },
