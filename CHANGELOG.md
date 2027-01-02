@@ -10,6 +10,17 @@
 
 * add de.svnr support ([ee03c72](https://github.com/koblas/stdnum-js/commit/ee03c72e62254c488e5ae3f889b1ee8c823b2cc4))
 
+## [1.20.3](https://github.com/koblas/stdnum-js/compare/v1.20.2...v1.20.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **ca/gst, ro/cif:** format numbers like ca/bn and ro/cnp ([#421](https://github.com/koblas/stdnum-js/issues/421)) ([36c7c33](https://github.com/koblas/stdnum-js/commit/36c7c3395f612d0341cf2fee094fecb3c312e1c5))
+* **es/nif:** format company and K, L, M numbers like es/cif and es/dni ([#422](https://github.com/koblas/stdnum-js/issues/422)) ([57b3129](https://github.com/koblas/stdnum-js/commit/57b3129e57ed63e548b7dca76be9d9f9dc2b63b9))
+* **es/nif:** format DNI and NIE numbers like es/dni and es/nie ([#418](https://github.com/koblas/stdnum-js/issues/418)) ([c74f06c](https://github.com/koblas/stdnum-js/commit/c74f06c704fd1092b1544702a4a92c09c3eebc7b))
+* **in/gstin:** accept tax collector and tax deductor numbers ([#417](https://github.com/koblas/stdnum-js/issues/417)) ([3699682](https://github.com/koblas/stdnum-js/commit/36996821d0e5222d901b1a689a5168bdffa985db))
+* **ro/cnp:** accept 29 February 2000 for residents ([#419](https://github.com/koblas/stdnum-js/issues/419)) ([58aec51](https://github.com/koblas/stdnum-js/commit/58aec519641cf6a2a14f0114713cc1d92fef75cb))
+
 ## [1.20.2](https://github.com/koblas/stdnum-js/compare/v1.20.1...v1.20.2) (2027-01-01)
 
 
