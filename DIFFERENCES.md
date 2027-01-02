@@ -409,7 +409,7 @@ Applies to `be/iban`, `es/iban`, `eu/at_02`, `me/iban` and `no/iban`.
 - **Here:** a code that starts with 7 or 8 may have a birth date in the 1900s or in the 2000s, so 29 February 2000 is valid.
 - **python-stdnum:** reads the birth date of these codes as 19xx, and 1900 had no 29 February.
 - **Why:** 7 and 8 mark a foreign resident, male or female. Unlike 1 to 6, they don't encode the century.
-- **Source:** [Romanian Wikipedia](https://ro.wikipedia.org/wiki/Cod_numeric_personal), which cites annex 3 of the rules for applying the asylum law 122/2006, and the [cnp-spec](https://github.com/vimishor/cnp-spec/blob/master/spec.md) draft ("century does not apply").
+- **Source:** the [OECD sheet for Romania](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/romania-tin.pdf), which gives a century for 1 to 6 and none for 7 and 8. [Romanian Wikipedia](https://ro.wikipedia.org/wiki/Cod_numeric_personal) cites annex 3 of the rules for applying the asylum law 122/2006, and the [cnp-spec](https://github.com/vimishor/cnp-spec/blob/master/spec.md) draft says "century does not apply".
 - **Not verified:** the text of the annex itself. The sources don't describe 9, so it is still read as 19xx, as in python-stdnum.
 
 ### `ru/ogrn`: only numbers that identify a company or sole trader are accepted
