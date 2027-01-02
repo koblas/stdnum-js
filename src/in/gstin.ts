@@ -15,8 +15,9 @@
  *
  * The 14th character is usually 'Z'. An online marketplace that collects tax
  * from its sellers has a 'C' there. A tax deductor, mostly a government office
- * that keeps back tax when it pays a supplier, has a 'D'. No official source
- * for the meaning of 'C' and 'D' was found.
+ * that keeps back tax when it pays a supplier, has a 'D'. The GST portal's
+ * script has this form, with a PAN or a TAN, as the pattern 'tdsid'. No
+ * official source for the meaning of 'C' was found.
  *
  * Differs from python-stdnum, which only accepts 'Z' and a PAN. See
  * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
