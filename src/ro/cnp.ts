@@ -4,6 +4,13 @@
  * The CNP has 13 digits. It includes information on the person's gender, birth
  * date and county.
  *
+ * The first digit gives the sex and, for 1 to 6, the century of birth. 7 and 8
+ * mark a foreign resident and don't encode the century, so the birth date of
+ * such a code can be in the 1900s or in the 2000s.
+ *
+ * Differs from python-stdnum, which reads these birth dates as 19xx. See
+ * https://github.com/koblas/stdnum-js/blob/main/DIFFERENCES.md.
+ *
  * History:
  *
  * - 2027-01-02: Accept 29 February 2000 in codes that start with 7 or 8.
@@ -14,7 +21,9 @@
  * - 2021-03-30, 0.3.0 (01d2646): Added.
  *
  * Source:
- * https://ro.wikipedia.org/wiki/Cod_numeric_personal
+ *   https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/romania-tin.pdf
+ *   https://ro.wikipedia.org/wiki/Cod_numeric_personal
+ *   https://github.com/vimishor/cnp-spec/blob/master/spec.md
  *
  * PERSON
  */
